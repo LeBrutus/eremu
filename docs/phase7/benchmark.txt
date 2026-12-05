@@ -1,0 +1,19 @@
+Benchmark: BENCH=3:5:1600, seed 12345. 3x3 areas of 11x11 chunks, 1600 blocks apart, centred on 20000,20000.
+Each area is generated twice in the same server: RealTerra's overworld, then the built-in vanilla_benchmark
+dimension (vanilla noise settings and multi_noise overworld biomes) on the same chunk coordinates.
+
+   18400, 18400: RealTerra 135.7 ms/chunk, vanilla 61.0 ms/chunk, ratio 2.23
+   18400, 20000: RealTerra 166.9 ms/chunk, vanilla 57.9 ms/chunk, ratio 2.88
+   18400, 21600: RealTerra 249.5 ms/chunk, vanilla 54.4 ms/chunk, ratio 4.58
+   20000, 18400: RealTerra 160.4 ms/chunk, vanilla 53.7 ms/chunk, ratio 2.99
+   20000, 20000: RealTerra 176.0 ms/chunk, vanilla 61.7 ms/chunk, ratio 2.85
+   20000, 21600: RealTerra 144.2 ms/chunk, vanilla 57.9 ms/chunk, ratio 2.49
+   21600, 18400: RealTerra 126.3 ms/chunk, vanilla 59.9 ms/chunk, ratio 2.11
+   21600, 20000: RealTerra 142.0 ms/chunk, vanilla 58.9 ms/chunk, ratio 2.41
+   21600, 21600: RealTerra 154.5 ms/chunk, vanilla 61.8 ms/chunk, ratio 2.50
+  total 1089 chunks each: RealTerra 161.7 ms/chunk, vanilla 58.6 ms/chunk, ratio 2.76 (budget 3.0)
+
+Before the Phase 7 performance pass (same benchmark):
+  total 1089 chunks each: RealTerra 434.7 ms/chunk, vanilla 59.5 ms/chunk, ratio 7.30
+After the first two fixes (column cache, gated fallback cliffs):
+  total 1089 chunks each: RealTerra 279.4 ms/chunk, vanilla 58.4 ms/chunk, ratio 4.78
