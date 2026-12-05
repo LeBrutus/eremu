@@ -1,7 +1,17 @@
 {
   "replace": false,
   "values": [
+    "realterra:bungle_bungle_range",
     "realterra:colorado_plateau",
-    "realterra:saharan_erg"
+    "realterra:exmouth_peninsula",
+    "realterra:hamersley_gorges",
+    "realterra:hejaz_wadis",
+    "realterra:maranhao_dunes",
+    "realterra:moab_red_rock_country",
+    "realterra:najd_rocky_desert",
+    "realterra:namib_coast",
+    "realterra:saharan_erg",
+    "realterra:socotra_coast",
+    "realterra:tuwaiq_escarpment"
   ]
 }

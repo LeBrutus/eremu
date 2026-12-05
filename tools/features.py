@@ -13,11 +13,11 @@ def boulder(rock, min_size=2, max_size=8, moss=False, min_sink=0.3, max_sink=0.5
             'min_sink': min_sink, 'max_sink': max_sink, 'moss': moss, 'flatten': flatten}}
 
 
-def placed(feature, rarity=None, count=None, extra=()):
+def placed(feature, rarity=None, count=None, extra=(), heightmap='OCEAN_FLOOR_WG'):
     p = []
     if count: p.append({'type': 'minecraft:count', 'count': count})
     if rarity: p.append({'type': 'minecraft:rarity_filter', 'chance': rarity})
-    p += [{'type': 'minecraft:in_square'}, {'type': 'minecraft:heightmap', 'heightmap': 'OCEAN_FLOOR_WG'}]
+    p += [{'type': 'minecraft:in_square'}, {'type': 'minecraft:heightmap', 'heightmap': heightmap}]
     p += list(extra)
     p.append({'type': 'minecraft:biome'})
     return {'feature': feature, 'placement': p}

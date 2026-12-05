@@ -1,6 +1,14 @@
 {
   "replace": false,
   "values": [
-    "realterra:norwegian_fjords"
+    "realterra:antarctic_peninsula",
+    "realterra:fiordland",
+    "realterra:icelandic_highlands",
+    "realterra:norwegian_fjords",
+    "realterra:patagonian_andes",
+    "realterra:rocky_mountain_lakes",
+    "realterra:socotra_highlands",
+    "realterra:southern_alps",
+    "realterra:wulingyuan_pillars"
   ]
 }

@@ -1,6 +1,20 @@
 {
   "replace": false,
   "values": [
-    "realterra:great_rift_valley_savanna"
+    "realterra:bungle_bungle_range",
+    "realterra:exmouth_peninsula",
+    "realterra:great_rift_valley_savanna",
+    "realterra:icelandic_highlands",
+    "realterra:kimberley_scrubland",
+    "realterra:menabe_baobab_plains",
+    "realterra:najd_rocky_desert",
+    "realterra:patagonian_steppe",
+    "realterra:rocky_mountain_geyser_basin",
+    "realterra:rocky_mountain_hot_spring",
+    "realterra:sahel_scrub",
+    "realterra:siberian_tundra",
+    "realterra:socotra_coast",
+    "realterra:socotra_highlands",
+    "realterra:south_iceland_coast"
   ]
 }

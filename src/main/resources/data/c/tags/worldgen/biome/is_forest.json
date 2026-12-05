@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "realterra:fiordland",
+    "realterra:guilin_karst",
+    "realterra:japanese_ginkgo_forest",
+    "realterra:northern_california_redwoods",
+    "realterra:patagonian_forest",
+    "realterra:rocky_mountain_lakes",
+    "realterra:scandinavian_taiga",
+    "realterra:sichuan_travertine_lakes",
+    "realterra:takachiho_gorge",
+    "realterra:wulingyuan_pillars"
+  ]
+}

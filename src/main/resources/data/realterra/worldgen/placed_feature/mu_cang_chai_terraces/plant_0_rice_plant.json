@@ -1,0 +1,25 @@
+{
+  "feature": "realterra:mu_cang_chai_terraces/plant_0_rice_plant",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 8
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "realterra:altitude",
+      "min_y": -2048,
+      "full_below": 500,
+      "none_above": 680
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

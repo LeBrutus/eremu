@@ -1,0 +1,36 @@
+{
+  "feature": "realterra:tree_template/date_palm",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 12
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "realterra:noise_mask",
+      "noise": "realterra:ground_cover",
+      "scale": 96.0,
+      "salt": 9.0,
+      "min": 0.2
+    },
+    {
+      "type": "minecraft:surface_water_depth_filter",
+      "max_water_depth": 0
+    },
+    {
+      "type": "realterra:altitude",
+      "min_y": 64,
+      "full_below": 260,
+      "none_above": 460
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

@@ -189,15 +189,17 @@
       "minecraft:disk_gravel"
     ],
     [],
-    [],
+    [
+      "realterra:norwegian_fjords/waterfall"
+    ],
     [
       "minecraft:glow_lichen",
       "minecraft:patch_large_fern",
-      "minecraft:trees_birch",
-      "minecraft:trees_taiga",
       "minecraft:patch_grass_taiga",
       "minecraft:brown_mushroom_taiga",
       "minecraft:red_mushroom_taiga",
+      "realterra:norwegian_fjords/tree_birch",
+      "realterra:norwegian_fjords/tree_spruce_fir",
       "realterra:small_stones_6"
     ],
     [

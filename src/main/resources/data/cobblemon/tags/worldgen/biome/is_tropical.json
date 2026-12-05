@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "realterra:ha_long_bay",
+    "realterra:malagasy_highlands",
+    "realterra:menabe_baobab_plains",
+    "realterra:mu_cang_chai_terraces",
+    "realterra:northern_thai_rice_terraces",
+    "realterra:phang_nga_bay"
+  ]
+}

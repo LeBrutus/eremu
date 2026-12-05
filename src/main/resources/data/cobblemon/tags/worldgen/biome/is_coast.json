@@ -1,7 +1,15 @@
 {
   "replace": false,
   "values": [
+    "realterra:antarctic_ice_shelf",
     "realterra:chukotka_tundra",
-    "realterra:norwegian_fjords"
+    "realterra:exmouth_peninsula",
+    "realterra:ha_long_bay",
+    "realterra:maranhao_dunes",
+    "realterra:namib_coast",
+    "realterra:norwegian_fjords",
+    "realterra:phang_nga_bay",
+    "realterra:socotra_coast",
+    "realterra:south_iceland_coast"
   ]
 }

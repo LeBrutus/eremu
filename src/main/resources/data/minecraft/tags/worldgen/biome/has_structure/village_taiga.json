@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "realterra:norwegian_fjords"
+    "realterra:norwegian_fjords",
+    "realterra:scandinavian_taiga"
   ]
 }

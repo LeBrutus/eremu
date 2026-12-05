@@ -1,0 +1,7 @@
+{
+  "type": "realterra:waterfall",
+  "config": {
+    "min_drop": 12,
+    "reach": 6
+  }
+}

@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "realterra:great_rift_valley_savanna"
+    "realterra:great_rift_valley_savanna",
+    "realterra:kimberley_scrubland",
+    "realterra:menabe_baobab_plains",
+    "realterra:sahel_scrub"
   ]
 }

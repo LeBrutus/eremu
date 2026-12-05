@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "realterra:antarctic_ice_sheet",
+    "realterra:antarctic_ice_shelf",
+    "realterra:antarctic_peninsula"
+  ]
+}

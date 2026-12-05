@@ -304,7 +304,12 @@ def biome_source():
                 'temperature': rng(sl['T']), 'humidity': rng(sl['H']), 'continentalness': rng(sl['C']),
                 'erosion': rng(sl['E']), 'weirdness': rng(sl['W']),
                 'depth': d if isinstance(d, (int, float)) else [d[0], d[1]], 'offset': sl['offset']}})
-    return {'type': 'minecraft:multi_noise', 'biomes': out}
+    src = {'type': 'minecraft:multi_noise', 'biomes': out}
+    # hot spring pools turn their patch of the geyser basin into a sub-biome (realterra:hot_springs wraps the source)
+    if 'rocky_mountain_hot_spring' in biomes.BIOMES:
+        src = {'type': 'realterra:hot_springs', 'parent': src, 'host': 'realterra:rocky_mountain_geyser_basin',
+               'spring': 'realterra:rocky_mountain_hot_spring'}
+    return src
 
 
 def world_presets():

@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "realterra:colorado_plateau"
+    "realterra:bungle_bungle_range",
+    "realterra:colorado_plateau",
+    "realterra:hamersley_gorges",
+    "realterra:moab_red_rock_country"
   ]
 }

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "realterra:hokkaido_volcanic_plain",
+    "realterra:icelandic_highlands",
+    "realterra:rocky_mountain_geyser_basin",
+    "realterra:rocky_mountain_hot_spring"
+  ]
+}

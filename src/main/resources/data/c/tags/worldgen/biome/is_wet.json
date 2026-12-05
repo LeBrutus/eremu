@@ -2,6 +2,18 @@
   "replace": false,
   "values": [
     "realterra:chukotka_tundra",
-    "realterra:norwegian_fjords"
+    "realterra:fiordland",
+    "realterra:guilin_karst",
+    "realterra:ha_long_bay",
+    "realterra:malagasy_highlands",
+    "realterra:menabe_baobab_plains",
+    "realterra:mu_cang_chai_terraces",
+    "realterra:northern_california_redwoods",
+    "realterra:northern_thai_rice_terraces",
+    "realterra:norwegian_fjords",
+    "realterra:patagonian_forest",
+    "realterra:phang_nga_bay",
+    "realterra:sichuan_travertine_lakes",
+    "realterra:takachiho_gorge"
   ]
 }

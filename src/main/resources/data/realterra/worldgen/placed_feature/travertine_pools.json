@@ -1,0 +1,22 @@
+{
+  "feature": "realterra:travertine_pools",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 2
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "realterra:altitude",
+      "min_y": 65,
+      "full_below": 420,
+      "none_above": 421
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

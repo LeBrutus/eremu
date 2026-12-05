@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "realterra:aso_grasslands"
+    "realterra:aso_grasslands",
+    "realterra:guilin_karst",
+    "realterra:icelandic_highlands",
+    "realterra:japanese_lily_fields",
+    "realterra:malagasy_highlands",
+    "realterra:mu_cang_chai_terraces",
+    "realterra:northern_thai_rice_terraces",
+    "realterra:southern_alps"
   ]
 }

@@ -1,0 +1,28 @@
+{
+  "type": "realterra:boulder",
+  "config": {
+    "rock": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:stone"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "minecraft:sandstone"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "min_size": 2,
+    "max_size": 8,
+    "min_sink": 0.3,
+    "max_sink": 0.5,
+    "moss": true,
+    "flatten": 0.75
+  }
+}

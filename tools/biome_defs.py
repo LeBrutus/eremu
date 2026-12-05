@@ -19,7 +19,7 @@ def biome(id, **kw):
 
 
 # ---------------------------------------------------------------- polar
-biome('chukotka_tundra', base='snowy_plains', temperature=0.2, downfall=0.6, precipitation=True,
+biome('chukotka_tundra', band='polar', base='snowy_plains', temperature=0.2, downfall=0.6, precipitation=True,
       sky=0x9DB4CF, fog=0xB7C2CC, water=0x5A7486, water_fog=0x1E2A33, grass=0x948A4C, foliage=0x8A6F3C,
       ground=dict(top=B + 'grass_block', patches=[('minecraft:surface', 0.35, 0.6, B + 'moss_block'), ('minecraft:surface', -0.6, -0.4, B + 'coarse_dirt'),
                                                  ('minecraft:surface_secondary', 0.45, 1e6, B + 'podzol')],
@@ -35,12 +35,13 @@ biome('chukotka_tundra', base='snowy_plains', temperature=0.2, downfall=0.6, pre
             'minecraft:has_structure/trail_ruins', 'minecraft:has_structure/stronghold'])
 
 # ---------------------------------------------------------------- cold
-biome('norwegian_fjords', base='taiga', temperature=0.25, downfall=0.85, precipitation=True,
+biome('norwegian_fjords', band='cold', base='taiga', temperature=0.25, downfall=0.85, precipitation=True,
       sky=0x8EB1D8, fog=0xA9BCC8, water=0x1F5F6B, water_fog=0x0B2E35, grass=0x5F9449, foliage=0x4E7F3A,
       ground=dict(top=B + 'grass_block', patches=[('minecraft:surface', 0.3, 0.55, B + 'podzol'), ('minecraft:surface', -0.55, -0.35, B + 'moss_block')],
                   under=B + 'dirt', underwater=B + 'gravel'),
       cliff=dict(palette=[(B + 'stone', 5), (B + 'andesite', 3), (B + 'tuff', 1), (B + 'mossy_cobblestone', 1)], wet=True, slope=42),
-      veg=['minecraft:trees_taiga', 'minecraft:trees_birch', 'minecraft:patch_large_fern', 'minecraft:patch_grass_taiga'],
+      veg=['minecraft:patch_large_fern', 'minecraft:patch_grass_taiga'],
+      trees=[('spruce_fir', 3), ('birch', 0.7)], waterfalls=1.5,
       boulders=dict(rock=[(B + 'stone', 3), (B + 'andesite', 2), (B + 'mossy_cobblestone', 2)], rarity=7, moss=True),
       large_rocks=60, small_stones=6,
       tags=['minecraft:is_overworld', 'minecraft:is_taiga', 'minecraft:is_forest', 'minecraft:is_mountain', 'c:is_cold', 'c:is_cold/overworld', 'c:is_coniferous_tree',
@@ -49,11 +50,12 @@ biome('norwegian_fjords', base='taiga', temperature=0.25, downfall=0.85, precipi
             'minecraft:has_structure/pillager_outpost', 'minecraft:has_structure/stronghold', 'minecraft:has_structure/trail_ruins'])
 
 # ---------------------------------------------------------------- temperate
-biome('aso_grasslands', base='plains', temperature=0.7, downfall=0.6, precipitation=True,
+biome('aso_grasslands', band='temperate', base='plains', temperature=0.7, downfall=0.6, precipitation=True,
       sky=0x86B0E8, fog=0xD3DCE3, water=0x3F76E4, water_fog=0x050533, grass=0x7DB650, foliage=0x5FA83A,
       ground=dict(top=B + 'grass_block', patches=[], under=B + 'dirt', underwater=B + 'gravel'),
       cliff=dict(palette=[(B + 'andesite', 4), (B + 'tuff', 2), (B + 'stone', 2)], wet=False),
-      veg=['minecraft:patch_tall_grass', 'minecraft:patch_tall_grass_2', 'minecraft:patch_grass_plain', 'minecraft:flower_plains'],
+      veg=['minecraft:patch_grass_plain', 'minecraft:flower_plains'],
+      plants=[('realterra:pampas_grass', 6, 48, dict(clump=-0.1, scale=160))],
       boulders=dict(rock=[(B + 'andesite', 3), (B + 'tuff', 1), (B + 'stone', 1)], rarity=30), small_stones=10,
       tags=['minecraft:is_overworld', 'c:is_plains', 'c:is_temperate', 'c:is_temperate/overworld', 'cobblemon:is_grassland', 'cobblemon:is_plains',
             'cobblemon:is_temperate', 'cobblemon:is_hills', 'minecraft:has_structure/village_plains', 'minecraft:has_structure/mineshaft',
@@ -61,7 +63,7 @@ biome('aso_grasslands', base='plains', temperature=0.7, downfall=0.6, precipitat
             'minecraft:has_structure/trail_ruins'])
 
 # ---------------------------------------------------------------- arid
-biome('saharan_erg', base='desert', temperature=2.0, downfall=0.0, precipitation=False,
+biome('saharan_erg', band='arid', base='desert', temperature=2.0, downfall=0.0, precipitation=False,
       sky=0xD8C39A, fog=0xE8C08A, water=0x3D9DB8, water_fog=0x0D3B47, grass=0xBFB755, foliage=0xAEA42A,
       ground=dict(top=B + 'sand', top_depth=3, patches=[], under=B + 'sandstone', underwater=B + 'sand'),
       cliff=dict(palette=[(B + 'sandstone', 1)], wet=False, scree=False),
@@ -74,23 +76,24 @@ biome('saharan_erg', base='desert', temperature=2.0, downfall=0.0, precipitation
 COLORADO_STRATA = [(B + 'red_terracotta', 6), (B + 'orange_terracotta', 4), (B + 'white_terracotta', 2), (B + 'brown_terracotta', 3),
                    (B + 'terracotta', 3), (B + 'orange_terracotta', 2), (B + 'red_terracotta', 5), (B + 'white_terracotta', 1), (B + 'brown_terracotta', 2),
                    (B + 'red_terracotta', 3), (B + 'light_gray_terracotta', 1)]
-biome('colorado_plateau', base='badlands', temperature=2.0, downfall=0.0, precipitation=False,
+biome('colorado_plateau', band='arid', base='badlands', temperature=2.0, downfall=0.0, precipitation=False,
       sky=0x9FC2E8, fog=0xE7B98F, water=0x4F7F4A, water_fog=0x1E3B1C, grass=0x9E8F54, foliage=0x8A8A4A,
       ground=dict(top=B + 'red_sand', top_depth=1, patches=[('minecraft:surface', 0.25, 0.65, B + 'coarse_dirt')], under=B + 'red_sandstone',
                   underwater=B + 'red_sand'),
       cliff=dict(strata=COLORADO_STRATA, wet=False, slope=40),
-      veg=['minecraft:patch_dead_bush_badlands', 'minecraft:trees_badlands'],
+      veg=['minecraft:patch_dead_bush_badlands'], trees=[('juniper', 0.6, dict(clump=0.1))],
       boulders=dict(rock=[(B + 'red_terracotta', 2), (B + 'orange_terracotta', 2), (B + 'terracotta', 1)], rarity=40), small_stones=0,
       tags=['minecraft:is_overworld', 'minecraft:is_badlands', 'c:is_badlands', 'c:is_hot', 'c:is_hot/overworld', 'c:is_dry', 'c:is_dry/overworld',
             'c:is_plateau', 'cobblemon:is_badlands', 'cobblemon:is_arid', 'cobblemon:is_plateau', 'minecraft:has_structure/mineshaft_mesa',
             'minecraft:has_structure/ruined_portal_desert', 'minecraft:has_structure/stronghold'])
 
 # ---------------------------------------------------------------- tropical
-biome('great_rift_valley_savanna', base='savanna', temperature=1.8, downfall=0.0, precipitation=False,
+biome('great_rift_valley_savanna', band='tropical', base='savanna', temperature=1.8, downfall=0.0, precipitation=False,
       sky=0x9EBBE6, fog=0xE5D3A8, water=0x44AFF5, water_fog=0x0C3F5E, grass=0xC8B45A, foliage=0xA8A050,
       ground=dict(top=B + 'grass_block', patches=[('minecraft:surface', 0.4, 0.62, B + 'coarse_dirt')], under=B + 'dirt', underwater=B + 'sand'),
       cliff=dict(palette=[(B + 'granite', 3), (B + 'andesite', 2), (B + 'stone', 1)], wet=False),
-      veg=['realterra:sparse_acacia', 'minecraft:patch_tall_grass_2', 'minecraft:patch_tall_grass', 'minecraft:patch_grass_savanna'],
+      veg=['minecraft:patch_grass_savanna'], trees=[('umbrella_acacia', 0.35)],
+      plants=[('realterra:golden_tall_grass', 5, 40, dict(clump=-0.2, scale=200))],
       boulders=dict(rock=[(B + 'granite', 3), (B + 'andesite', 1)], rarity=12), large_rocks=80, small_stones=0,
       tags=['minecraft:is_overworld', 'minecraft:is_savanna', 'c:is_savanna', 'c:is_hot', 'c:is_hot/overworld', 'c:is_sparse_vegetation',
             'cobblemon:is_savanna', 'cobblemon:is_arid', 'cobblemon:is_grassland', 'minecraft:has_structure/village_savanna',
@@ -119,3 +122,342 @@ biome('abyssal_plain', base='deep_ocean', temperature=0.5, downfall=0.5, precipi
             'cobblemon:is_ocean', 'cobblemon:is_deep_ocean', 'minecraft:has_structure/ocean_monument', 'minecraft:has_structure/shipwreck',
             'minecraft:has_structure/ocean_ruin_cold', 'minecraft:has_structure/ruined_portal_ocean', 'minecraft:has_structure/mineshaft',
             'minecraft:has_structure/stronghold'])
+
+
+# =====================================================================================================================
+# Phase 5: the remaining land biomes and the transition biomes. Tags come from the band and a few kind words.
+# =====================================================================================================================
+BAND_TAGS = {
+    'polar': ['c:is_cold', 'c:is_cold/overworld', 'c:is_snowy', 'cobblemon:is_cold', 'cobblemon:is_snowy'],
+    'cold': ['c:is_cold', 'c:is_cold/overworld', 'cobblemon:is_cold'],
+    'temperate': ['c:is_temperate', 'c:is_temperate/overworld', 'cobblemon:is_temperate'],
+    'arid': ['c:is_hot', 'c:is_hot/overworld', 'c:is_dry', 'c:is_dry/overworld', 'cobblemon:is_arid'],
+    'tropical': ['c:is_hot', 'c:is_hot/overworld', 'c:is_wet', 'c:is_wet/overworld', 'cobblemon:is_tropical'],
+}
+KIND_TAGS = {
+    'forest': ['minecraft:is_forest', 'c:is_forest', 'cobblemon:is_forest'],
+    'taiga': ['minecraft:is_taiga', 'c:is_taiga', 'c:is_coniferous_tree', 'cobblemon:is_taiga'],
+    'jungle': ['minecraft:is_jungle', 'c:is_jungle', 'cobblemon:is_jungle'],
+    'mountain': ['minecraft:is_mountain', 'c:is_mountain', 'cobblemon:is_mountain'],
+    'hills': ['minecraft:is_hill', 'c:is_hill', 'cobblemon:is_hills'],
+    'plains': ['c:is_plains', 'cobblemon:is_plains', 'cobblemon:is_grassland'],
+    'plateau': ['c:is_plateau', 'cobblemon:is_plateau'],
+    'desert': ['c:is_desert', 'c:is_sandy', 'cobblemon:is_desert', 'cobblemon:is_sandy'],
+    'badlands': ['minecraft:is_badlands', 'c:is_badlands', 'cobblemon:is_badlands'],
+    'savanna': ['minecraft:is_savanna', 'c:is_savanna', 'cobblemon:is_savanna'],
+    'beach': ['minecraft:is_beach', 'c:is_beach', 'cobblemon:is_beach', 'cobblemon:is_coast'],
+    'coast': ['cobblemon:is_coast'],
+    'swamp': ['c:is_swamp', 'cobblemon:is_swamp'],
+    'icy': ['c:is_icy', 'cobblemon:is_glacial'],
+    'tundra': ['cobblemon:is_tundra'],
+    'volcanic': ['cobblemon:is_volcanic'],
+    'floral': ['c:is_flower_forest', 'cobblemon:is_floral'],
+    'sparse': ['c:is_sparse_vegetation'],
+    'dense': ['c:is_dense_vegetation'],
+    'wet': ['c:is_wet'],
+    'magical': ['cobblemon:is_magical'],
+}
+STRUCT = {
+    'default': ['mineshaft', 'stronghold', 'ruined_portal_standard'],
+    'mountain': ['mineshaft', 'stronghold', 'ruined_portal_mountain'],
+    'desert': ['mineshaft', 'stronghold', 'ruined_portal_desert'],
+    'mesa': ['mineshaft_mesa', 'stronghold', 'ruined_portal_desert'],
+    'jungle': ['mineshaft', 'stronghold', 'ruined_portal_jungle', 'jungle_temple'],
+    'swamp': ['mineshaft', 'stronghold', 'ruined_portal_swamp'],
+}
+
+
+def land(id, band, kinds=(), structures='default', extra_structures=(), **kw):
+    tags = ['minecraft:is_overworld'] + BAND_TAGS[band]
+    for k in kinds: tags += KIND_TAGS[k]
+    tags += ['minecraft:has_structure/' + x for x in STRUCT[structures] + list(extra_structures)]
+    return biome(id, band=band, tags=list(dict.fromkeys(tags)), **kw)
+
+
+def rock(*entries): return [(B + b if ':' not in b else b, w) for b, w in entries]
+
+
+RT = 'realterra:'
+LAKES, LOCAL = 1, 2   # generation steps (see tools/biomes.py)
+GRASS = B + 'grass_block'
+
+# ---------------------------------------------------------------- polar
+land('antarctic_ice_sheet', 'polar', ['icy'], base='ice_spikes', temperature=-0.7, downfall=0.4, precipitation=True,
+     sky=0xC4D6EA, fog=0xE4ECF4, water=0x3B5F8A, water_fog=0x0E1E33,
+     ground=dict(top=B + 'snow_block', patches=[('minecraft:surface', 0.3, 0.6, B + 'packed_ice'), ('minecraft:surface', 0.62, 1e6, B + 'blue_ice')],
+                 under=B + 'packed_ice', underwater=B + 'packed_ice'),
+     cliff=dict(palette=rock(('deepslate', 3), ('blackstone', 1)), wet=False, scree=False), veg=[], no_montane_rock=True)
+land('antarctic_ice_shelf', 'polar', ['icy', 'coast'], base='snowy_beach', temperature=-0.7, downfall=0.4, precipitation=True,
+     sky=0xC4D6EA, fog=0xDCE6F0, water=0x14284B, water_fog=0x050C1A,
+     ground=dict(top=B + 'snow_block', patches=[('minecraft:surface', 0.35, 1e6, B + 'packed_ice')], under=B + 'packed_ice', underwater=B + 'packed_ice'),
+     cliff=dict(palette=rock(('packed_ice', 3), ('blue_ice', 1)), wet=False, scree=False, slope=40), veg=[], no_montane_rock=True)
+land('antarctic_peninsula', 'polar', ['icy', 'mountain'], structures='mountain', base='frozen_peaks', temperature=-0.5, downfall=0.5, precipitation=True,
+     sky=0xB8CCE2, fog=0xC9D8E8, water=0x2D4F70, water_fog=0x0B1A2A,
+     ground=dict(top=B + 'snow_block', patches=[('minecraft:surface', -0.6, -0.35, B + 'gravel'), ('minecraft:surface', 0.4, 1e6, B + 'packed_ice')],
+                 under=B + 'snow_block', underwater=B + 'gravel', beach=B + 'gravel'),
+     cliff=dict(palette=rock(('deepslate', 3), ('stone', 2), ('blackstone', 1)), wet=False), veg=[], no_montane_rock=True)
+land('siberian_tundra', 'polar', ['tundra', 'plains', 'sparse'], extra_structures=['igloo'], base='snowy_plains', temperature=0.0, downfall=0.4,
+     precipitation=True, sky=0xA6BACF, fog=0xC2CACF, water=0x5E6E78, water_fog=0x1F262B, grass=0x8E9150, foliage=0x7C7A44,
+     ground=dict(top=GRASS, patches=[('minecraft:surface', 0.3, 0.55, B + 'moss_block'), ('minecraft:surface', -0.7, -0.45, B + 'snow_block')],
+                 under=B + 'dirt', underwater=B + 'gravel'),
+     cliff=dict(palette=rock(('stone', 4), ('gravel', 1), ('andesite', 1)), wet=False),
+     veg=['minecraft:patch_grass_taiga_2'], trees=[('dwarf_larch', 0.12, dict(clump=0.2))],
+     plants=[(RT + 'tundra_shrub_rust', 3, 24, dict(clump=-0.1)), (RT + 'tundra_shrub_red', 2, 16, dict(clump=0.1, salt=41))],
+     boulders=dict(rock=rock(('stone', 3), ('andesite', 1)), rarity=20), small_stones=10)
+# Chukotka gets its tundra shrubs now that the blocks exist
+BIOMES['chukotka_tundra']['plants'] = [(RT + 'tundra_shrub_rust', 4, 32, dict(clump=-0.2)), (RT + 'tundra_shrub_red', 3, 24, dict(clump=0.0, salt=17))]
+
+# ---------------------------------------------------------------- cold
+land('south_iceland_coast', 'cold', ['beach', 'sparse'], base='stony_shore', temperature=0.3, downfall=0.8, precipitation=True,
+     sky=0x9AB0C4, fog=0xA9B6BC, water=0x4D6E68, water_fog=0x1A2826, grass=0x6F9A4E,
+     ground=dict(top=B + 'moss_block', patches=[('minecraft:surface', 0.2, 1e6, GRASS)], under=B + 'dirt', underwater=RT + 'black_sand',
+                 beach=RT + 'black_sand', beach_height=4),
+     cliff=dict(palette=rock(('basalt', 3), ('smooth_basalt', 1), ('blackstone', 1), ('deepslate', 1)), wet=True, slope=42),
+     veg=['minecraft:patch_grass_plain'], plants=[(B + 'moss_carpet', 3, 24, dict(clump=0.0))], waterfalls=1.5,
+     boulders=dict(rock=rock(('basalt', 3), ('blackstone', 1)), rarity=10, moss=True), montane_rock=B + 'basalt')
+land('icelandic_highlands', 'cold', ['volcanic', 'hills', 'sparse'], structures='mountain', base='windswept_gravelly_hills', temperature=0.2,
+     downfall=0.7, precipitation=True, sky=0x9DB2C6, fog=0xB4C0C8, water=0x5FB3C9, water_fog=0x1D4552, grass=0x6E9A52,
+     ground=dict(top=B + 'moss_block', patches=[('minecraft:surface', 0.3, 0.55, B + 'coarse_dirt'), ('minecraft:surface', -0.6, -0.35, B + 'gravel')],
+                 under=B + 'dirt', underwater=B + 'gravel'),
+     cliff=dict(palette=rock(('basalt', 3), ('tuff', 2), ('blackstone', 1)), wet=True),
+     veg=[], plants=[(B + 'moss_carpet', 4, 32, dict(clump=-0.2))], waterfalls=3,
+     boulders=dict(rock=rock(('basalt', 3), ('tuff', 1)), rarity=12, moss=True), montane_rock=B + 'basalt')
+land('patagonian_andes', 'cold', ['mountain'], structures='mountain', base='jagged_peaks', temperature=0.1, downfall=0.5, precipitation=True,
+     sky=0x8DB0DC, fog=0xBFCCD8, water=0x6FC3C0, water_fog=0x24504F, grass=0x7FA05A, foliage=0x5E7F3E,
+     ground=dict(top=B + 'gravel', patches=[('minecraft:surface', -0.2, 0.35, GRASS), ('minecraft:surface', 0.6, 1e6, B + 'snow_block')],
+                 under=B + 'gravel', underwater=B + 'gravel'),
+     cliff=dict(palette=rock(('granite', 4), ('stone', 2), ('diorite', 1)), wet=False, slope=40),
+     veg=['minecraft:patch_grass_taiga'], trees=[('southern_beech', 0.8, dict(clump=0.0))], waterfalls=2,
+     boulders=dict(rock=rock(('granite', 3), ('diorite', 1)), rarity=8), large_rocks=40, montane_rock=B + 'granite')
+land('patagonian_steppe', 'cold', ['plains', 'sparse'], base='plains', temperature=0.4, downfall=0.2, precipitation=True,
+     sky=0x93B6E0, fog=0xD6D2BC, water=0x7CC8C0, water_fog=0x2A4A47, grass=0xC9B860, foliage=0xA99E4E,
+     ground=dict(top=GRASS, patches=[('minecraft:surface', 0.35, 0.6, B + 'coarse_dirt')], under=B + 'dirt', underwater=B + 'gravel'),
+     cliff=dict(palette=rock(('andesite', 3), ('sandstone', 1)), wet=False),
+     veg=['minecraft:patch_grass_plain'], plants=[(RT + 'golden_tall_grass', 6, 48, dict(clump=-0.25, scale=180)),
+                                                 (RT + 'tundra_shrub_rust', 1, 8, dict(clump=0.2, salt=9))],
+     lakes=dict(rarity=12, barrier=GRASS), boulders=dict(rock=rock(('andesite', 2), ('sandstone', 1)), rarity=24), small_stones=12)
+land('fiordland', 'cold', ['forest', 'mountain', 'wet', 'dense'], structures='mountain', base='old_growth_spruce_taiga', temperature=0.4, downfall=1.0,
+     precipitation=True, sky=0x7F99AF, fog=0x9AA8AE, water=0x10303A, water_fog=0x041015, grass=0x4F8A3E, foliage=0x3E6E30,
+     ground=dict(top=B + 'moss_block', patches=[('minecraft:surface', 0.25, 0.6, B + 'podzol')], under=B + 'dirt', underwater=B + 'gravel'),
+     cliff=dict(palette=rock(('stone', 3), ('andesite', 2), ('mossy_cobblestone', 2)), wet=True, slope=42),
+     veg=['minecraft:patch_large_fern', 'minecraft:patch_grass_taiga'], trees=[('southern_beech', 6)],
+     plants=[(B + 'moss_carpet', 3, 32, dict(clump=-0.3))], fallen_logs=(B + 'oak_log', 3), waterfalls=4,
+     boulders=dict(rock=rock(('stone', 2), ('mossy_cobblestone', 2)), rarity=10, moss=True))
+land('southern_alps', 'cold', ['mountain', 'hills'], structures='mountain', base='meadow', temperature=0.3, downfall=0.6, precipitation=True,
+     sky=0x86AEDF, fog=0xC4D2DE, water=0x58B6D6, water_fog=0x1A4252, grass=0xA8A060, foliage=0x5E7F3E,
+     ground=dict(top=GRASS, patches=[('minecraft:surface', 0.35, 0.6, B + 'gravel')], under=B + 'dirt', underwater=B + 'gravel'),
+     cliff=dict(palette=rock(('stone', 3), ('andesite', 2), ('diorite', 1)), wet=False),
+     veg=['minecraft:patch_grass_taiga'], trees=[('southern_beech', 1.5, dict(clump=-0.1))],
+     plants=[(RT + 'golden_tall_grass', 4, 32, dict(clump=-0.1, scale=120))], waterfalls=2,
+     boulders=dict(rock=rock(('stone', 2), ('diorite', 1)), rarity=10), large_rocks=60)
+land('hokkaido_volcanic_plain', 'cold', ['volcanic', 'plains', 'floral'], base='meadow', temperature=0.4, downfall=0.6, precipitation=True,
+     sky=0x8CB4E6, fog=0xD4D8D8, water=0x3F8FE0, water_fog=0x0E2F52, grass=0xB8B04E, foliage=0x7FA046,
+     ground=dict(top=GRASS, patches=[('minecraft:surface', 0.35, 0.6, B + 'podzol')], under=B + 'dirt', underwater=B + 'gravel'),
+     cliff=dict(palette=rock(('tuff', 3), ('basalt', 2), ('stone', 1)), wet=False),
+     veg=['minecraft:patch_grass_plain'], trees=[('white_blossom', 0.4, dict(clump=0.15)), ('red_pine', 0.5, dict(clump=0.0, salt=5))],
+     plants=[(RT + 'golden_tall_grass', 6, 48, dict(clump=-0.2, scale=200))],
+     boulders=dict(rock=rock(('tuff', 2), ('basalt', 1)), rarity=20), montane_rock=B + 'tuff')
+land('scandinavian_taiga', 'cold', ['taiga', 'forest'], extra_structures=['village_taiga'], base='taiga', temperature=0.25, downfall=0.8,
+     precipitation=True, sky=0x8EB1D8, fog=0xB0C0CB, water=0x2B5A6E, water_fog=0x0C2430, grass=0x6A9450, foliage=0x55803F,
+     ground=dict(top=B + 'podzol', patches=[('minecraft:surface', -0.3, 0.3, GRASS), ('minecraft:surface', 0.55, 1e6, B + 'moss_block')],
+                 under=B + 'dirt', underwater=B + 'gravel'),
+     cliff=dict(palette=rock(('stone', 4), ('andesite', 2), ('mossy_cobblestone', 1)), wet=True),
+     veg=['minecraft:patch_grass_taiga', 'minecraft:patch_berry_common'],
+     trees=[('spruce_fir', 5), ('birch', 0.6, dict(clump=0.2)), ('larch', 0.4, dict(clump=0.1, salt=11))],
+     fallen_logs=(B + 'spruce_log', 4), boulders=dict(rock=rock(('stone', 3), ('mossy_cobblestone', 2), ('andesite', 1)), rarity=4, moss=True),
+     large_rocks=30, small_stones=8)
+land('patagonian_forest', 'cold', ['forest', 'wet'], base='forest', temperature=0.35, downfall=0.85, precipitation=True,
+     sky=0x8AAAD0, fog=0xB0BEC4, water=0x3E7A84, water_fog=0x112E33, grass=0x5C8E44, foliage=0x4A7434,
+     ground=dict(top=B + 'moss_block', patches=[('minecraft:surface', -0.4, 0.3, GRASS)], under=B + 'dirt', underwater=B + 'gravel'),
+     cliff=dict(palette=rock(('stone', 3), ('andesite', 2), ('mossy_cobblestone', 1)), wet=True),
+     veg=['minecraft:patch_large_fern'], trees=[('southern_beech', 5), ('larch', 0.8, dict(clump=0.1))],
+     plants=[(B + 'moss_carpet', 3, 32, dict(clump=-0.3))], fallen_logs=(B + 'oak_log', 3),
+     boulders=dict(rock=rock(('stone', 2), ('mossy_cobblestone', 2)), rarity=10, moss=True))
+
+# ---------------------------------------------------------------- temperate
+land('takachiho_gorge', 'temperate', ['forest', 'wet'], base='forest', temperature=0.7, downfall=0.85, precipitation=True,
+     sky=0x86AEE0, fog=0xC4D4CC, water=0x1E8C6E, water_fog=0x0A3328, grass=0x5FA040, foliage=0x4E9030,
+     ground=dict(top=GRASS, patches=[('minecraft:surface', 0.35, 1e6, B + 'moss_block')], under=B + 'dirt', underwater=B + 'gravel'),
+     cliff=dict(palette=rock(('basalt', 3), ('smooth_basalt', 1), ('andesite', 2)), wet=True, slope=42),
+     veg=['minecraft:patch_grass_forest', 'minecraft:patch_large_fern'],
+     trees=[('japanese_cedar', 2.5), ('japanese_maple', 1.5, dict(clump=-0.1)), ('red_pine', 0.2)],
+     plants=[(B + 'moss_carpet', 2, 24, dict(clump=0.0))], fallen_logs=(B + 'spruce_log', 6), waterfalls=4,
+     boulders=dict(rock=rock(('basalt', 2), ('andesite', 2)), rarity=12, moss=True), montane_rock=B + 'basalt')
+land('japanese_ginkgo_forest', 'temperate', ['forest'], base='birch_forest', temperature=0.7, downfall=0.7, precipitation=True,
+     sky=0x93B6E2, fog=0xE8D49A, water=0x4A86C8, water_fog=0x10263B, grass=0x9EB04C, foliage=0xD8B830,
+     ground=dict(top=GRASS, patches=[('minecraft:surface', 0.2, 0.6, B + 'podzol')], under=B + 'dirt', underwater=B + 'gravel'),
+     cliff=dict(palette=rock(('stone', 3), ('andesite', 2)), wet=False),
+     veg=['minecraft:patch_grass_forest'], trees=[('ginkgo', 4)],
+     plants=[(RT + 'fallen_gold_leaves', 8, 64, dict(clump=-0.35, scale=48))], fallen_logs=(B + 'oak_log', 8),
+     boulders=dict(rock=rock(('stone', 2), ('andesite', 1)), rarity=24), small_stones=10)
+land('japanese_lily_fields', 'temperate', ['plains', 'floral', 'hills'], base='flower_forest', temperature=0.7, downfall=0.8, precipitation=True,
+     sky=0x9CB6D4, fog=0xBFC3C6, water=0x4A7FB0, water_fog=0x13243A, grass=0x6EA448, foliage=0x5C9038,
+     ground=dict(top=GRASS, patches=[], under=B + 'dirt', underwater=B + 'gravel'),
+     cliff=dict(palette=rock(('stone', 3), ('tuff', 2)), wet=False),
+     veg=['minecraft:patch_grass_plain'], trees=[('japanese_maple', 0.4, dict(clump=0.1)), ('red_pine', 0.1)],
+     plants=[(RT + 'red_spider_lily', 10, 64, dict(clump=-0.15, scale=110))],
+     boulders=dict(rock=rock(('stone', 2), ('tuff', 1)), rarity=30), small_stones=12)
+land('rocky_mountain_geyser_basin', 'temperate', ['volcanic', 'plains', 'sparse'], base='meadow', temperature=0.5, downfall=0.4, precipitation=True,
+     sky=0x8DB4E8, fog=0xD8DEE2, water=0x4A9BD8, water_fog=0x123049, grass=0x9AA560, foliage=0x6F8C44,
+     ground=dict(top=B + 'coarse_dirt', patches=[('minecraft:surface', -0.15, 0.25, B + 'calcite'), ('minecraft:surface', 0.25, 0.5, B + 'white_terracotta'),
+                                               ('minecraft:surface', -0.7, -0.35, GRASS)], under=B + 'calcite', underwater=B + 'calcite'),
+     cliff=dict(palette=rock(('calcite', 2), ('diorite', 2), ('tuff', 1)), wet=False),
+     veg=[], trees=[('lodgepole_pine', 2, dict(clump=0.25, scale=128))], extra_features=[(LOCAL, 'realterra:hot_spring')],
+     surface_also=['realterra:rocky_mountain_hot_spring'], montane_rock=B + 'diorite')
+land('rocky_mountain_hot_spring', 'temperate', ['volcanic', 'sparse'], base='meadow', temperature=0.5, downfall=0.4, precipitation=True,
+     sky=0x8DB4E8, fog=0xD8DEE2, water=0x1FA9E5, water_fog=0x0B4A6A, grass=0x9AA560, foliage=0x6F8C44,
+     ground=BIOMES['rocky_mountain_geyser_basin']['ground'], cliff=BIOMES['rocky_mountain_geyser_basin']['cliff'],
+     veg=[], extra_features=[(LOCAL, 'realterra:hot_spring')], sub_biome=True)
+land('rocky_mountain_lakes', 'temperate', ['mountain', 'forest', 'taiga'], structures='mountain', base='taiga', temperature=0.4, downfall=0.6,
+     precipitation=True, sky=0x7FAEEA, fog=0xC6D6E4, water=0x2F7FD8, water_fog=0x0B2547, grass=0x6E9A52, foliage=0x55803F,
+     ground=dict(top=GRASS, patches=[('minecraft:surface', 0.3, 0.6, B + 'podzol')], under=B + 'dirt', underwater=B + 'gravel', beach=B + 'gravel', beach_height=1),
+     cliff=dict(palette=rock(('granite', 3), ('stone', 2), ('andesite', 1)), wet=False, slope=42),
+     veg=['minecraft:patch_grass_taiga'], trees=[('spruce_fir', 3), ('lodgepole_pine', 1)], fallen_logs=(B + 'spruce_log', 4),
+     lakes=dict(rarity=3, barrier=B + 'gravel'), waterfalls=3,
+     boulders=dict(rock=rock(('granite', 2), ('stone', 2)), rarity=8), large_rocks=50, montane_rock=B + 'granite')
+land('northern_california_redwoods', 'temperate', ['forest', 'taiga', 'dense', 'wet'], base='old_growth_spruce_taiga', temperature=0.6, downfall=0.9,
+     precipitation=True, sky=0x9AB8DC, fog=0xE6D3A3, water=0x3D6E8A, water_fog=0x10222E, grass=0x5E8C40, foliage=0x4A7A34,
+     ground=dict(top=B + 'podzol', patches=[('minecraft:surface', -0.3, 0.25, B + 'coarse_dirt'), ('minecraft:surface', 0.5, 1e6, GRASS)],
+                 under=B + 'rooted_dirt', underwater=B + 'gravel'),
+     cliff=dict(palette=rock(('stone', 3), ('andesite', 2)), wet=True),
+     veg=['minecraft:patch_large_fern', 'minecraft:patch_grass_taiga'], trees=[('coast_redwood', 0.7), ('spruce_fir', 0.6)],
+     plants=[(B + 'fern', 6, 48, dict(clump=-0.4))], fallen_logs=(RT + 'redwood_log', 4),
+     boulders=dict(rock=rock(('stone', 2), ('mossy_cobblestone', 1)), rarity=20, moss=True))
+AUTUMN = [('autumn_red', 1.0), ('autumn_orange', 1.0, dict(clump=-0.2, salt=3)), ('autumn_gold', 1.0, dict(clump=-0.2, salt=8))]
+land('guilin_karst', 'temperate', ['forest', 'hills', 'wet'], base='forest', temperature=0.7, downfall=0.8, precipitation=True,
+     sky=0x9BB8D6, fog=0xC9D3D0, water=0x3C8C5A, water_fog=0x123620, grass=0x7FA048, foliage=0xB06A2A,
+     ground=dict(top=GRASS, patches=[('minecraft:surface', 0.45, 1e6, B + 'moss_block')], under=B + 'dirt', underwater=B + 'gravel'),
+     cliff=dict(palette=rock(('stone', 3), ('calcite', 1), ('diorite', 1)), wet=True, slope=42),
+     veg=['minecraft:patch_grass_forest'], trees=AUTUMN, plants=[(RT + 'fallen_red_leaves', 3, 32, dict(clump=0.0)),
+                                                                (RT + 'fallen_gold_leaves', 3, 32, dict(clump=0.0, salt=23))],
+     fallen_logs=(B + 'dark_oak_log', 6), boulders=dict(rock=rock(('stone', 2), ('calcite', 1)), rarity=20, moss=True))
+land('wulingyuan_pillars', 'temperate', ['forest', 'mountain', 'dense', 'magical'], structures='mountain', base='forest', temperature=0.7, downfall=0.9,
+     precipitation=True, sky=0xA8BCCF, fog=0xE0E4E6, water=0x3E8A78, water_fog=0x12302A, grass=0x5E9A3E, foliage=0x4A8A30,
+     ground=dict(top=GRASS, patches=[('minecraft:surface', 0.35, 1e6, B + 'moss_block')], under=B + 'dirt', underwater=B + 'gravel'),
+     cliff=dict(palette=rock(('stone', 3), ('andesite', 2), ('sandstone', 1)), wet=True, slope=42),
+     veg=['minecraft:patch_grass_forest', 'minecraft:patch_large_fern'],
+     trees=[('red_pine', 1.5), ('japanese_cedar', 1), ('jungle_small', 1.5)], waterfalls=2,
+     boulders=dict(rock=rock(('stone', 2), ('sandstone', 1)), rarity=16, moss=True))
+land('sichuan_travertine_lakes', 'temperate', ['forest', 'wet'], base='forest', temperature=0.6, downfall=0.8, precipitation=True,
+     sky=0x8EB4E4, fog=0xCAD6D8, water=0x2FD3D0, water_fog=0x0E5E5C, grass=0x7A9E48, foliage=0xC08A30,
+     ground=dict(top=GRASS, patches=[('minecraft:surface', 0.4, 1e6, B + 'calcite')], under=B + 'dirt', underwater=B + 'calcite'),
+     cliff=dict(palette=rock(('calcite', 3), ('diorite', 2)), wet=True),
+     veg=['minecraft:patch_grass_forest'], trees=AUTUMN + [('larch', 0.8, dict(clump=0.1, salt=31))],
+     extra_features=[(LAKES, 'realterra:travertine_pools')], fallen_logs=(B + 'dark_oak_log', 6), waterfalls=1.5,
+     boulders=dict(rock=rock(('calcite', 2), ('diorite', 1)), rarity=20), montane_rock=B + 'diorite')
+
+# ---------------------------------------------------------------- arid
+land('namib_coast', 'arid', ['desert', 'beach'], structures='desert', base='desert', temperature=1.6, downfall=0.0, precipitation=False,
+     sky=0xB9CCE0, fog=0xD9D4C9, water=0x2A6F8A, water_fog=0x0B2630,
+     ground=dict(top=B + 'red_sand', top_depth=3, patches=[('minecraft:surface', -0.2, 0.25, B + 'sand')], under=B + 'red_sandstone', underwater=B + 'sand'),
+     cliff=dict(palette=rock(('red_sandstone', 1)), wet=False, scree=False), veg=[], no_montane_rock=True)
+land('maranhao_dunes', 'arid', ['desert', 'beach'], structures='desert', base='beach', temperature=1.4, downfall=0.6, precipitation=True,
+     sky=0x86B6EA, fog=0xDDE8EE, water=0x21D1C6, water_fog=0x0B5A55,
+     ground=dict(top=RT + 'white_sand', top_depth=3, patches=[], under=B + 'sandstone', underwater=RT + 'white_sand'),
+     cliff=dict(palette=rock(('calcite', 1)), wet=False, scree=False), veg=[], no_montane_rock=True)
+TUWAIQ_STRATA = [(B + 'orange_terracotta', 5), (B + 'yellow_terracotta', 3), (B + 'white_terracotta', 2), (B + 'sandstone', 3),
+                 (B + 'orange_terracotta', 3), (B + 'white_terracotta', 1), (B + 'yellow_terracotta', 2)]
+land('tuwaiq_escarpment', 'arid', ['desert', 'plateau'], structures='desert', base='badlands', temperature=2.0, downfall=0.0, precipitation=False,
+     sky=0xC6CEDA, fog=0xD9C29A, water=0x3D8EA8, water_fog=0x0F2F3A,
+     ground=dict(top=B + 'sand', patches=[('minecraft:surface', 0.25, 0.55, B + 'coarse_dirt'), ('minecraft:surface', -0.6, -0.35, B + 'gravel')],
+                 under=B + 'sandstone', underwater=B + 'sand'),
+     cliff=dict(strata=TUWAIQ_STRATA, wet=False, slope=40), veg=[], boulders=dict(rock=rock(('sandstone', 2), ('orange_terracotta', 1)), rarity=30))
+land('najd_rocky_desert', 'arid', ['desert', 'sparse'], structures='desert', base='desert', temperature=2.0, downfall=0.0, precipitation=False,
+     sky=0xC6CEDA, fog=0xD9C29A, water=0x3D8EA8, water_fog=0x0F2F3A, grass=0xBFB755, foliage=0xAEA42A,
+     ground=dict(top=B + 'gravel', patches=[('minecraft:surface', 0.2, 0.5, B + 'coarse_dirt'), ('minecraft:surface', -0.55, -0.25, B + 'red_sand')],
+                 under=B + 'gravel', underwater=B + 'gravel'),
+     cliff=dict(palette=rock(('granite', 3), ('red_sandstone', 2)), wet=False),
+     veg=[], trees=[('umbrella_acacia', 0.06)], boulders=dict(rock=rock(('granite', 3), ('red_sandstone', 1)), rarity=6), large_rocks=20)
+land('hejaz_wadis', 'arid', ['desert'], structures='desert', base='desert', temperature=2.0, downfall=0.0, precipitation=False,
+     sky=0xA8C4E6, fog=0xE2D0A8, water=0x3D9DB8, water_fog=0x0D3B47, grass=0xBFB755, foliage=0xAEA42A,
+     ground=dict(top=B + 'sand', patches=[('minecraft:surface', 0.25, 0.6, B + 'coarse_dirt')], under=B + 'sandstone', underwater=B + 'sand'),
+     cliff=dict(palette=rock(('red_sandstone', 3), ('orange_terracotta', 1)), wet=False, slope=40),
+     veg=[], trees=[('umbrella_acacia', 0.25), ('date_palm', 0.5, dict(clump=0.15, scale=80))],
+     boulders=dict(rock=rock(('red_sandstone', 2), ('orange_terracotta', 1)), rarity=16))
+MOAB_STRATA = [(B + 'red_sandstone', 5), (B + 'orange_terracotta', 3), (B + 'red_terracotta', 3), (B + 'red_sandstone', 3),
+               (B + 'sandstone', 1), (B + 'orange_terracotta', 2), (B + 'red_terracotta', 2)]
+land('moab_red_rock_country', 'arid', ['badlands', 'plateau'], structures='mesa', base='badlands', temperature=2.0, downfall=0.0, precipitation=False,
+     sky=0x7FAEEA, fog=0xE6C3A0, water=0x4F7F4A, water_fog=0x1E3B1C, grass=0x9E8F54, foliage=0x7F8A4A,
+     ground=dict(top=B + 'red_sand', patches=[('minecraft:surface', 0.25, 0.6, B + 'coarse_dirt')], under=B + 'red_sandstone', underwater=B + 'red_sand'),
+     cliff=dict(strata=MOAB_STRATA, wet=False, slope=40),
+     veg=['minecraft:patch_dead_bush_badlands'], trees=[('juniper', 0.5, dict(clump=0.0))],
+     boulders=dict(rock=rock(('red_sandstone', 2), ('orange_terracotta', 1)), rarity=24))
+BUNGLE_STRATA = [(B + 'orange_terracotta', 4), (B + 'black_terracotta', 2), (B + 'orange_terracotta', 3), (B + 'black_terracotta', 1),
+                 (B + 'orange_terracotta', 5), (B + 'black_terracotta', 2)]
+land('bungle_bungle_range', 'arid', ['badlands', 'sparse'], structures='mesa', base='badlands', temperature=2.0, downfall=0.1, precipitation=False,
+     sky=0x86B0E6, fog=0xE6C79A, water=0x4AA0B0, water_fog=0x103A40, grass=0xB5A55A, foliage=0x9E9A4A,
+     ground=dict(top=B + 'red_sand', patches=[('minecraft:surface', -0.2, 0.3, GRASS)], under=B + 'red_sandstone', underwater=B + 'red_sand'),
+     cliff=dict(strata=BUNGLE_STRATA, wet=False, slope=40, amplitude=4.0),
+     veg=[], trees=[('date_palm', 0.08, dict(clump=0.2))], plants=[(RT + 'spinifex', 4, 32, dict(clump=-0.3))])
+HAMERSLEY_STRATA = [(B + 'red_terracotta', 2), (B + 'brown_terracotta', 1), (B + 'red_terracotta', 2), (B + 'granite', 1),
+                    (B + 'brown_terracotta', 2), (B + 'red_terracotta', 1)]
+land('hamersley_gorges', 'arid', ['badlands'], structures='mesa', base='badlands', temperature=2.0, downfall=0.1, precipitation=False,
+     sky=0x86B0E6, fog=0xE2BE94, water=0x3FC7C5, water_fog=0x0F4A48, grass=0xB5A55A, foliage=0x9E9A4A,
+     ground=dict(top=B + 'red_sand', patches=[('minecraft:surface', 0.25, 0.6, B + 'coarse_dirt')], under=B + 'red_sandstone', underwater=B + 'red_sand'),
+     cliff=dict(strata=HAMERSLEY_STRATA, wet=False, slope=40, amplitude=3.0),
+     veg=[], trees=[('eucalyptus', 0.3, dict(clump=0.0))], plants=[(RT + 'spinifex', 4, 32, dict(clump=-0.3))], waterfalls=1)
+land('exmouth_peninsula', 'arid', ['desert', 'beach', 'sparse'], structures='desert', base='desert', temperature=2.0, downfall=0.1, precipitation=False,
+     sky=0x86B6EA, fog=0xE6D6B4, water=0x3BD0D6, water_fog=0x0F5054,
+     ground=dict(top=B + 'sand', patches=[('minecraft:surface', 0.3, 0.6, B + 'coarse_dirt')], under=B + 'sandstone', underwater=B + 'sand'),
+     cliff=dict(palette=rock(('calcite', 3), ('orange_terracotta', 1)), wet=False, slope=40),
+     veg=[], plants=[(RT + 'spinifex', 2, 16, dict(clump=0.0))])
+land('socotra_highlands', 'arid', ['plateau', 'sparse', 'magical'], structures='mountain', base='savanna_plateau', temperature=1.6, downfall=0.2,
+     precipitation=False, sky=0xB4BEDC, fog=0xD8CCE0, water=0x4A9AB8, water_fog=0x123040, grass=0xA8A060, foliage=0x8A9A4A,
+     ground=dict(top=B + 'coarse_dirt', patches=[('minecraft:surface', 0.25, 0.6, B + 'gravel'), ('minecraft:surface', -0.6, -0.35, GRASS)],
+                 under=B + 'coarse_dirt', underwater=B + 'gravel'),
+     cliff=dict(palette=rock(('diorite', 3), ('calcite', 2), ('stone', 1)), wet=False, slope=40),
+     veg=[], trees=[('dragons_blood', 0.7, dict(clump=-0.1))], boulders=dict(rock=rock(('diorite', 2), ('calcite', 1)), rarity=12), montane_rock=B + 'diorite')
+land('socotra_coast', 'arid', ['beach', 'sparse'], structures='desert', base='beach', temperature=1.6, downfall=0.2, precipitation=False,
+     sky=0x9EC0E6, fog=0xDCD4E4, water=0x2FCFD0, water_fog=0x0D5050,
+     ground=dict(top=RT + 'white_sand', patches=[('minecraft:surface', 0.3, 0.6, B + 'coarse_dirt')], under=B + 'sandstone', underwater=RT + 'white_sand'),
+     cliff=dict(palette=rock(('diorite', 3), ('calcite', 2)), wet=False),
+     veg=[], trees=[('dragons_blood', 0.08)], plants=[(RT + 'spinifex', 2, 12, dict(clump=0.1))])
+land('sahel_scrub', 'arid', ['savanna', 'sparse'], extra_structures=['village_savanna'], base='savanna', temperature=1.8, downfall=0.1,
+     precipitation=False, sky=0xA9C2E2, fog=0xE6D4AC, water=0x44A0C8, water_fog=0x0C344A, grass=0xC8B45A, foliage=0xA8A050,
+     ground=dict(top=GRASS, patches=[('minecraft:surface', 0.2, 0.5, B + 'sand'), ('minecraft:surface', -0.55, -0.3, B + 'coarse_dirt')],
+                 under=B + 'dirt', underwater=B + 'sand'),
+     cliff=dict(palette=rock(('sandstone', 2), ('granite', 1)), wet=False),
+     veg=['minecraft:patch_grass_savanna'], trees=[('umbrella_acacia', 0.3)], plants=[(RT + 'golden_tall_grass', 2, 24, dict(clump=0.0))])
+land('kimberley_scrubland', 'arid', ['savanna', 'sparse'], base='savanna', temperature=2.0, downfall=0.2, precipitation=False,
+     sky=0x86B0E6, fog=0xE2C29A, water=0x4AA0B0, water_fog=0x103A40, grass=0xB5A55A, foliage=0x9E9A4A,
+     ground=dict(top=B + 'red_sand', patches=[('minecraft:surface', -0.3, 0.2, GRASS)], under=B + 'red_sandstone', underwater=B + 'red_sand'),
+     cliff=dict(palette=rock(('red_sandstone', 3), ('granite', 1)), wet=False),
+     veg=[], trees=[('eucalyptus', 0.4)], plants=[(RT + 'spinifex', 5, 32, dict(clump=-0.3))],
+     boulders=dict(rock=rock(('red_sandstone', 2), ('granite', 1)), rarity=20))
+
+# ---------------------------------------------------------------- tropical
+land('menabe_baobab_plains', 'tropical', ['savanna', 'plains', 'sparse'], base='savanna', temperature=1.8, downfall=0.3, precipitation=True,
+     sky=0x93B8E6, fog=0xE6CFA8, water=0x5CA0B8, water_fog=0x173440, grass=0xB8A85A, foliage=0x9E9A4A,
+     ground=dict(top=GRASS, patches=[('minecraft:surface', 0.15, 0.55, B + 'coarse_dirt'), ('minecraft:surface', -0.6, -0.35, B + 'red_sand')],
+                 under=B + 'coarse_dirt', underwater=B + 'red_sand'),
+     cliff=dict(palette=rock(('red_sandstone', 1)), wet=False),
+     veg=['minecraft:patch_grass_savanna'], trees=[('baobab', 0.45, dict(clump=-0.2))], plants=[(RT + 'spinifex', 2, 16, dict(clump=0.1))])
+land('malagasy_highlands', 'tropical', ['plains', 'hills'], base='plains', temperature=1.2, downfall=0.7, precipitation=True,
+     sky=0x86B4EC, fog=0xCFE0E6, water=0x3F86D0, water_fog=0x0E2A44, grass=0x6EAE44, foliage=0x55943A,
+     ground=dict(top=GRASS, patches=[], under=B + 'dirt', underwater=B + 'gravel'),
+     cliff=dict(palette=rock(('granite', 1)), wet=False),
+     veg=['minecraft:patch_grass_plain'], trees=[('jungle_small', 0.08, dict(clump=0.3))],
+     boulders=dict(rock=rock(('granite', 1)), rarity=30), small_stones=14, montane_rock=B + 'granite')
+land('northern_thai_rice_terraces', 'tropical', ['jungle', 'hills', 'wet'], structures='jungle', base='sparse_jungle', temperature=1.2, downfall=0.9,
+     precipitation=True, sky=0x93B8DC, fog=0xC8D2CC, water=0x4A9A8C, water_fog=0x123A33, grass=0x6EB040, foliage=0x4E9A30,
+     ground=dict(top=GRASS, patches=[('minecraft:surface', 0.45, 1e6, B + 'mud')], under=B + 'dirt', underwater=B + 'mud'),
+     cliff=dict(palette=rock(('stone', 1)), wet=True),
+     veg=['minecraft:patch_grass_jungle'], trees=[('tropical_jungle', 0.8, dict(clump=0.0)), ('jungle_small', 1)],
+     plants=[(RT + 'rice_plant', 6, 64, dict(on='water', spread=6, states=[({'age': '1', 'half': 'lower'}, 1), ({'age': '2', 'half': 'lower'}, 2),
+                                                                            ({'age': '3', 'half': 'lower'}, 3)]))])
+land('mu_cang_chai_terraces', 'tropical', ['hills', 'wet'], structures='jungle', base='sparse_jungle', temperature=1.1, downfall=0.9,
+     precipitation=True, sky=0x93B8DC, fog=0xC8D2CC, water=0x4A9A8C, water_fog=0x123A33, grass=0x7EB848, foliage=0x5EA038,
+     ground=dict(top=GRASS, patches=[('minecraft:surface', 0.5, 1e6, B + 'mud')], under=B + 'dirt', underwater=B + 'mud'),
+     cliff=dict(palette=rock(('stone', 1)), wet=True),
+     veg=['minecraft:patch_grass_jungle'], trees=[('jungle_small', 0.2, dict(clump=0.2))],
+     plants=[(RT + 'rice_plant', 8, 64, dict(on='water', spread=6, states=[({'age': '2', 'half': 'lower'}, 1), ({'age': '3', 'half': 'lower'}, 3)]))])
+land('ha_long_bay', 'tropical', ['jungle', 'coast', 'wet'], structures='jungle', base='sparse_jungle', temperature=1.3, downfall=0.9, precipitation=True,
+     sky=0x9CBAD6, fog=0xCCD8D4, water=0x1F9E8A, water_fog=0x0A3E36, grass=0x5EAA3E, foliage=0x4A9A30,
+     ground=dict(top=GRASS, patches=[('minecraft:surface', 0.4, 1e6, B + 'moss_block')], under=B + 'dirt', underwater=B + 'sand', beach=B + 'sand', beach_height=2),
+     cliff=dict(palette=rock(('stone', 3), ('calcite', 1), ('diorite', 1)), wet=True, slope=42),
+     veg=['minecraft:patch_grass_jungle'], trees=[('tropical_jungle', 1), ('jungle_small', 1.5), ('coconut_palm', 0.15, dict(clump=0.2))])
+land('phang_nga_bay', 'tropical', ['jungle', 'swamp', 'coast', 'wet'], structures='swamp', base='mangrove_swamp', temperature=1.3, downfall=0.9,
+     precipitation=True, sky=0x9CBAD6, fog=0xC6D4CC, water=0x3A8F6E, water_fog=0x103628, grass=0x5EAA3E, foliage=0x4A9A30,
+     ground=dict(top=B + 'mud', patches=[('minecraft:surface', -0.2, 0.4, GRASS)], under=B + 'mud', underwater=B + 'mud'),
+     cliff=dict(palette=rock(('stone', 3), ('calcite', 1)), wet=True, slope=42),
+     veg=['minecraft:patch_grass_jungle'], trees=[('mangrove', 2, dict(water=3, min_y=60)), ('tropical_jungle', 0.7, dict(min_y=66))])

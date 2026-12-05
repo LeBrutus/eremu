@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "realterra:norwegian_fjords"
+    "realterra:northern_california_redwoods",
+    "realterra:norwegian_fjords",
+    "realterra:rocky_mountain_lakes",
+    "realterra:scandinavian_taiga"
   ]
 }

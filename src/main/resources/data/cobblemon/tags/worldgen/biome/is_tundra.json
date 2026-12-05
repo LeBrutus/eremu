@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "realterra:chukotka_tundra"
+    "realterra:chukotka_tundra",
+    "realterra:siberian_tundra"
   ]
 }

@@ -1,6 +1,12 @@
 {
   "replace": false,
   "values": [
-    "realterra:saharan_erg"
+    "realterra:exmouth_peninsula",
+    "realterra:hejaz_wadis",
+    "realterra:maranhao_dunes",
+    "realterra:najd_rocky_desert",
+    "realterra:namib_coast",
+    "realterra:saharan_erg",
+    "realterra:tuwaiq_escarpment"
   ]
 }

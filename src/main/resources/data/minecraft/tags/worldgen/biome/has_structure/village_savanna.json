@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "realterra:great_rift_valley_savanna"
+    "realterra:great_rift_valley_savanna",
+    "realterra:sahel_scrub"
   ]
 }

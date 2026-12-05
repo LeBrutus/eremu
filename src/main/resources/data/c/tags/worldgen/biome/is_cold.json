@@ -1,7 +1,20 @@
 {
   "replace": false,
   "values": [
+    "realterra:antarctic_ice_sheet",
+    "realterra:antarctic_ice_shelf",
+    "realterra:antarctic_peninsula",
     "realterra:chukotka_tundra",
-    "realterra:norwegian_fjords"
+    "realterra:fiordland",
+    "realterra:hokkaido_volcanic_plain",
+    "realterra:icelandic_highlands",
+    "realterra:norwegian_fjords",
+    "realterra:patagonian_andes",
+    "realterra:patagonian_forest",
+    "realterra:patagonian_steppe",
+    "realterra:scandinavian_taiga",
+    "realterra:siberian_tundra",
+    "realterra:south_iceland_coast",
+    "realterra:southern_alps"
   ]
 }

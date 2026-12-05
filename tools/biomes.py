@@ -1,11 +1,24 @@
 """Generators for built biomes: biome JSON, surface rules, features, tags."""
 import collections
 import vanilla, features
+import trees as trees_mod
+B = 'minecraft:'
 from surface import *
 from biome_defs import BIOMES
 
 STEPS = 11
-VEGETAL, LAKES, LOCAL = 9, 1, 2
+VEGETAL, LAKES, LOCAL, FLUID = 9, 1, 2, 8
+
+# Altitude zones (spec): montane, alpine and nival start Y per band; trees thin out through the montane zone and stop
+# at the alpine line. Base values are the temperate band; cold bands shift down, tropical up.
+ZONE_BASE = (220, 420, 600)
+ZONE_SHIFT = {'polar': -260, 'cold': -120, 'temperate': 0, 'arid': 40, 'tropical': 80}
+
+
+def zones(b):
+    sh = ZONE_SHIFT[b.get('band', 'temperate')]
+    return tuple(z + sh for z in ZONE_BASE)
+
 
 
 def vanilla_feature_rank():
@@ -67,6 +80,45 @@ def biome_features(b, write):
             out[LOCAL].append('realterra:%s/large_rocks' % bid)
     if b.get('small_stones'):
         out[VEGETAL].append('realterra:small_stones_%d' % b['small_stones'])
+    mont, alp, niv = zones(b)
+    # trees: (species, trees per chunk[, options]); options: clump (noise min), water (max water depth), min_y
+    for t in b.get('trees', []):
+        sp, d = t[0], t[1]
+        o = t[2] if len(t) > 2 else {}
+        feat = ('realterra:tree_template/' if sp in trees_mod.SIGNATURE else 'realterra:tree/') + sp
+        extra = [{'type': 'minecraft:surface_water_depth_filter', 'max_water_depth': o.get('water', 0)},
+                 {'type': 'realterra:altitude', 'min_y': o.get('min_y', SEA + 1), 'full_below': mont, 'none_above': alp}]
+        if 'clump' in o:
+            extra.insert(0, clump(o['clump'], o.get('scale', 96), o.get('salt', len(sp))))
+        cnt, rar = per_chunk(d)
+        write(pf + bid + '/tree_%s.json' % sp, features.placed(feat, rarity=rar, count=cnt, extra=extra))
+        out[VEGETAL].append('realterra:%s/tree_%s' % (bid, sp))
+    # plants: (block, patches per chunk, tries per patch[, options]); options: clump, scale, on ('air' or 'water')
+    for i, pl in enumerate(b.get('plants', [])):
+        blk, d, tries = pl[0], pl[1], pl[2]
+        o = pl[3] if len(pl) > 3 else {}
+        name = 'plant_%d_%s' % (i, blk.split(':')[1])
+        write(cf + bid + '/' + name + '.json', plant_patch(blk, tries, o.get('spread', 7), o.get('on', 'air'), o.get('states')))
+        extra = [{'type': 'realterra:altitude', 'min_y': o.get('min_y', -2048), 'full_below': alp, 'none_above': niv}]
+        if 'clump' in o:
+            extra.insert(0, clump(o['clump'], o.get('scale', 64), o.get('salt', i * 7 + 3)))
+        cnt, rar = per_chunk(d)
+        write(pf + bid + '/' + name + '.json', features.placed('realterra:%s/%s' % (bid, name), rarity=rar, count=cnt, extra=extra,
+                                                            heightmap='OCEAN_FLOOR_WG' if o.get('on') == 'water' else 'WORLD_SURFACE_WG'))
+        out[VEGETAL].append('realterra:%s/%s' % (bid, name))
+    fl = b.get('fallen_logs')
+    if fl:
+        write(cf + bid + '/fallen_log.json', {'type': 'realterra:fallen_log', 'config': {'log': {'Name': fl[0], 'Properties': {'axis': 'y'}}}})
+        write(pf + bid + '/fallen_log.json', features.placed('realterra:%s/fallen_log' % bid, rarity=fl[1], heightmap='WORLD_SURFACE_WG',
+                                                         extra=[{'type': 'realterra:altitude', 'min_y': SEA + 1, 'full_below': mont, 'none_above': alp}]))
+        out[VEGETAL].append('realterra:%s/fallen_log' % bid)
+    wf = b.get('waterfalls')
+    if wf:
+        cnt, rar = per_chunk(wf)
+        write(pf + bid + '/waterfall.json', features.placed('realterra:waterfall', rarity=rar, count=cnt, heightmap='WORLD_SURFACE_WG'))
+        out[FLUID].append('realterra:%s/waterfall' % bid)
+    for step, pid in b.get('extra_features', []):
+        out[step].append(pid)
     lk = b.get('lakes')
     if lk:
         write(cf + bid + '/lake.json', {'type': 'minecraft:lake', 'config': {
@@ -80,7 +132,42 @@ def biome_features(b, write):
     return out
 
 
+SEA = 63
+
+
+def per_chunk(d):
+    """(count, rarity) for a density in features per chunk."""
+    if d >= 1: return int(round(d)), None
+    return None, max(2, int(round(1 / d)))
+
+
+def clump(lo, scale, salt):
+    return {'type': 'realterra:noise_mask', 'noise': 'realterra:ground_cover', 'scale': float(scale), 'salt': float(salt), 'min': float(lo)}
+
+
+def plant_patch(blk, tries, spread, on, states=None):
+    """Noise-free random patch of one plant; double plants place both halves (simple_block does)."""
+    provider = {'type': 'minecraft:simple_state_provider', 'state': {'Name': blk}} if not states else \
+        {'type': 'minecraft:weighted_state_provider', 'entries': [{'data': {'Name': blk, 'Properties': p}, 'weight': w} for p, w in states]}
+    here = {'type': 'minecraft:matching_blocks', 'blocks': 'minecraft:air'} if on == 'air' else \
+        {'type': 'minecraft:matching_fluids', 'fluids': 'minecraft:water'}
+    return {'type': 'minecraft:random_patch', 'config': {'tries': tries, 'xz_spread': spread, 'y_spread': 3, 'feature': {
+        'feature': {'type': 'minecraft:simple_block', 'config': {'to_place': provider}},
+        'placement': [{'type': 'minecraft:block_predicate_filter', 'predicate': {'type': 'minecraft:all_of', 'predicates': [
+            here, {'type': 'minecraft:would_survive', 'state': {'Name': blk}}]}}]}}}
+
+
 def shared_features(write):
+    # clumped ground cover: one world-seeded noise, sampled per plant with its own scale and offset
+    write('realterra/worldgen/noise/ground_cover.json', {'firstOctave': 0, 'amplitudes': [1.0, 0.6, 0.3]})
+    cf, pf = 'realterra/worldgen/configured_feature/', 'realterra/worldgen/placed_feature/'
+    write(cf + 'waterfall.json', {'type': 'realterra:waterfall', 'config': {'min_drop': 12, 'reach': 6}})
+    write(cf + 'hot_spring.json', {'type': 'realterra:hot_spring', 'config': {}})
+    write(pf + 'hot_spring.json', {'feature': 'realterra:hot_spring', 'placement': []})
+    write(cf + 'travertine_pools.json', {'type': 'realterra:travertine_pools', 'config': {}})
+    write(pf + 'travertine_pools.json', {'feature': 'realterra:travertine_pools', 'placement': [
+        {'type': 'minecraft:rarity_filter', 'chance': 2}, {'type': 'minecraft:heightmap', 'heightmap': 'WORLD_SURFACE_WG'},
+        {'type': 'realterra:altitude', 'min_y': SEA + 2, 'full_below': 420, 'none_above': 421}, {'type': 'minecraft:biome'}]})
     for rarity in sorted({b.get('small_stones') for b in BIOMES.values() if b.get('small_stones')}):
         write('realterra/worldgen/placed_feature/small_stones_%d.json' % rarity, {'feature': 'realterra:placeholder_small_stones', 'placement': [
             {'type': 'minecraft:rarity_filter', 'chance': rarity}, {'type': 'minecraft:in_square'},
@@ -133,11 +220,41 @@ def ground_rules(g):
         cond(floor(0, True), block(g['under']))))
 
 
+# Alpine ground: grass, moss and scree, no trees. Dry bands get coarse dirt instead of grass. Nival: snow, ice, rock.
+ALPINE = dict(top=B + 'grass_block', patches=[('minecraft:surface', 0.25, 0.55, B + 'gravel'), ('minecraft:surface', -0.55, -0.3, B + 'moss_block'),
+                                              ('minecraft:surface', 0.55, 1e6, B + 'stone')], under=B + 'dirt', underwater=B + 'gravel')
+ALPINE_DRY = dict(top=B + 'coarse_dirt', patches=[('minecraft:surface', 0.2, 0.55, B + 'gravel'), ('minecraft:surface', 0.55, 1e6, B + 'stone')],
+                  under=B + 'coarse_dirt', underwater=B + 'gravel')
+NIVAL = dict(top=B + 'snow_block', patches=[('minecraft:surface', 0.45, 0.7, B + 'packed_ice'), ('minecraft:surface', 0.7, 1e6, B + 'stone')],
+             under=B + 'snow_block', underwater=B + 'packed_ice')
+
+
+def altitude_rules(b):
+    """Zone rules above the biome's own ground (cliffs stay rock): nival, alpine, and rock patches in the montane zone."""
+    if b.get('ocean'): return []
+    mont, alp, niv = zones(b)
+    dry = b.get('band') == 'arid' or b['ground']['top'] not in (B + 'grass_block', B + 'podzol', B + 'moss_block')
+    rock = b.get('montane_rock', B + 'stone')
+    rules = [cond(y_above(niv, 2), ground_rules(NIVAL)),
+             cond(y_above(alp, 2), ground_rules(ALPINE_DRY if dry else ALPINE))]
+    if not b.get('no_montane_rock'):
+        rules.append(cond(y_above(mont, 2), ground_rules(dict(b['ground'], patches=[('minecraft:surface', 0.45, 1e6, rock)] + b['ground'].get('patches', [])))))
+    return rules
+
+
+def beach_rules(b):
+    """Beach block on ground near sea level (spec: black beaches, white sand shores)."""
+    g = b['ground']
+    if 'beach' not in g: return []
+    return [cond(NOT(y_above(SEA + g.get('beach_height', 3), 1)), ground_rules(dict(g, top=g['beach'], patches=[], under=g.get('beach_under', g['beach']))))]
+
+
 def biome_surface_rule(b):
     c = b.get('cliff', {})
     rock = strata(c['strata'], amplitude=c.get('amplitude', 10.0)) if 'strata' in c else palette(c['palette'])
     rules = cliff_rules(rock, wet=c.get('wet', False), scree=c.get('scree', True), slope_min=c.get('slope', CLIFF_SLOPE))
-    return cond(dithered(['realterra:' + b['id']], b.get('dither', 40)), seq(*(rules + [ground_rules(b['ground'])])))
+    rules += altitude_rules(b) + beach_rules(b)
+    return cond(dithered(['realterra:' + b['id']] + b.get('surface_also', []), b.get('dither', 40)), seq(*(rules + [ground_rules(b['ground'])])))
 
 
 def surface_rules():

@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "realterra:colorado_plateau"
+    "realterra:colorado_plateau",
+    "realterra:moab_red_rock_country",
+    "realterra:socotra_highlands",
+    "realterra:tuwaiq_escarpment"
   ]
 }

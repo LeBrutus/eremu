@@ -1,6 +1,16 @@
 {
   "replace": false,
   "values": [
-    "realterra:aso_grasslands"
+    "realterra:aso_grasslands",
+    "realterra:guilin_karst",
+    "realterra:japanese_ginkgo_forest",
+    "realterra:japanese_lily_fields",
+    "realterra:northern_california_redwoods",
+    "realterra:rocky_mountain_geyser_basin",
+    "realterra:rocky_mountain_hot_spring",
+    "realterra:rocky_mountain_lakes",
+    "realterra:sichuan_travertine_lakes",
+    "realterra:takachiho_gorge",
+    "realterra:wulingyuan_pillars"
   ]
 }

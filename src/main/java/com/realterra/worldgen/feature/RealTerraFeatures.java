@@ -21,6 +21,10 @@ public final class RealTerraFeatures {
     public static final Feature<NoneFeatureConfiguration> TERRACE_PADDIES = new TerracePaddyFeature();
     public static final Feature<GorgeWaterFeature.Config> GORGE_WATER = new GorgeWaterFeature();
     public static final Feature<DuneLagoonsFeature.Config> DUNE_LAGOONS = new DuneLagoonsFeature();
+    public static final Feature<FallenLogFeature.Config> FALLEN_LOG = new FallenLogFeature();
+    public static final Feature<WaterfallFeature.Config> WATERFALL = new WaterfallFeature();
+    public static final Feature<TravertinePoolsFeature.Config> TRAVERTINE_POOLS = new TravertinePoolsFeature();
+    public static final Feature<NoneFeatureConfiguration> HOT_SPRING = new HotSpringFeature();
     public static final Feature<com.realterra.worldgen.tree.TreeSpecies> TREE = new com.realterra.worldgen.tree.GeneratedTreeFeature();
     public static final Feature<com.realterra.worldgen.tree.TemplateTreeFeature.Config> TREE_TEMPLATE = new com.realterra.worldgen.tree.TemplateTreeFeature();
 
@@ -33,7 +37,14 @@ public final class RealTerraFeatures {
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("dune_lagoons"), DUNE_LAGOONS);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("tree"), TREE);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("tree_template"), TREE_TEMPLATE);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("fallen_log"), FALLEN_LOG);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("waterfall"), WATERFALL);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("travertine_pools"), TRAVERTINE_POOLS);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("hot_spring"), HOT_SPRING);
         com.realterra.worldgen.placement.LandformMaskFilter.register();
+        com.realterra.worldgen.placement.AltitudeFilter.register();
+        com.realterra.worldgen.placement.NoiseMaskFilter.register();
+        com.realterra.worldgen.biome.HotSpringBiomeSource.register();
 
         // Slab smoothing runs last in every Overworld biome (vanilla placeholders included).
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.TOP_LAYER_MODIFICATION,

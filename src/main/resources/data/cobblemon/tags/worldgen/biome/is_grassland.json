@@ -2,6 +2,13 @@
   "replace": false,
   "values": [
     "realterra:aso_grasslands",
-    "realterra:great_rift_valley_savanna"
+    "realterra:great_rift_valley_savanna",
+    "realterra:hokkaido_volcanic_plain",
+    "realterra:japanese_lily_fields",
+    "realterra:malagasy_highlands",
+    "realterra:menabe_baobab_plains",
+    "realterra:patagonian_steppe",
+    "realterra:rocky_mountain_geyser_basin",
+    "realterra:siberian_tundra"
   ]
 }

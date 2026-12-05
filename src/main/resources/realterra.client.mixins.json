@@ -3,6 +3,11 @@
   "minVersion": "0.8",
   "package": "com.realterra.mixin.client",
   "compatibilityLevel": "JAVA_21",
-  "client": ["OverworldCloudHeightMixin"],
-  "injectors": {"defaultRequire": 1}
+  "client": [
+    "OverworldCloudHeightMixin",
+    "GeyserSteamMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

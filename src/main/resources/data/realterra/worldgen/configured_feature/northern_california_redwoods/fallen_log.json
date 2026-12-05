@@ -1,0 +1,11 @@
+{
+  "type": "realterra:fallen_log",
+  "config": {
+    "log": {
+      "Name": "realterra:redwood_log",
+      "Properties": {
+        "axis": "y"
+      }
+    }
+  }
+}

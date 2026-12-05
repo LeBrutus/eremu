@@ -162,10 +162,10 @@
     [],
     [
       "minecraft:glow_lichen",
-      "minecraft:trees_badlands",
       "minecraft:patch_dead_bush_badlands",
       "minecraft:brown_mushroom_normal",
-      "minecraft:red_mushroom_normal"
+      "minecraft:red_mushroom_normal",
+      "realterra:colorado_plateau/tree_juniper"
     ],
     [
       "minecraft:freeze_top_layer"

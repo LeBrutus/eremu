@@ -1,8 +1,27 @@
 {
   "replace": false,
   "values": [
+    "realterra:bungle_bungle_range",
     "realterra:colorado_plateau",
+    "realterra:exmouth_peninsula",
     "realterra:great_rift_valley_savanna",
-    "realterra:saharan_erg"
+    "realterra:ha_long_bay",
+    "realterra:hamersley_gorges",
+    "realterra:hejaz_wadis",
+    "realterra:kimberley_scrubland",
+    "realterra:malagasy_highlands",
+    "realterra:maranhao_dunes",
+    "realterra:menabe_baobab_plains",
+    "realterra:moab_red_rock_country",
+    "realterra:mu_cang_chai_terraces",
+    "realterra:najd_rocky_desert",
+    "realterra:namib_coast",
+    "realterra:northern_thai_rice_terraces",
+    "realterra:phang_nga_bay",
+    "realterra:saharan_erg",
+    "realterra:sahel_scrub",
+    "realterra:socotra_coast",
+    "realterra:socotra_highlands",
+    "realterra:tuwaiq_escarpment"
   ]
 }

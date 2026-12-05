@@ -1,0 +1,32 @@
+{
+  "feature": "realterra:south_iceland_coast/plant_0_moss_carpet",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 3
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "realterra:noise_mask",
+      "noise": "realterra:ground_cover",
+      "scale": 64.0,
+      "salt": 3.0,
+      "min": 0.0
+    },
+    {
+      "type": "realterra:altitude",
+      "min_y": -2048,
+      "full_below": 300,
+      "none_above": 480
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

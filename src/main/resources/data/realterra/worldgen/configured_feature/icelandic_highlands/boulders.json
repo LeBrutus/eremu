@@ -1,0 +1,28 @@
+{
+  "type": "realterra:boulder",
+  "config": {
+    "rock": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:basalt"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:tuff"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "min_size": 2,
+    "max_size": 8,
+    "min_sink": 0.3,
+    "max_sink": 0.5,
+    "moss": true,
+    "flatten": 0.75
+  }
+}
