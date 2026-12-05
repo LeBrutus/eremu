@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "realterra:block/glowing_violet_coral_block"
+  }
+}

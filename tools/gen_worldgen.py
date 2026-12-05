@@ -73,6 +73,9 @@ NOISES = {
     # landform archetypes: sampled at coordinates already divided by the feature size
     'landform_a': (0, [1, 0.5, 0.25]),
     'landform_b': (0, [1, 0.5]),
+    # giant cavern layer: sampled at coordinates already divided by the chamber size
+    'cavern_a': (0, [1, 0.5, 0.25]),
+    'cavern_b': (0, [1, 0.5]),
 }
 
 
@@ -135,6 +138,11 @@ def density_functions():
     df['detail'] = mul(noise('realterra:terrain_detail', 1.0, 0.35), add(0.05, mul(0.6, RT + 'steepness')))
     df['sloped'] = once(add(RT + 'base_density', RT + 'detail'))
 
+    # giant cavern layer (spec "Caves"): chambers between Y -400 and -150, opening under each Great Blue Hole shaft
+    hole = archetypes.mask_ids(['great_blue_hole'], 'blue_hole')
+    df['caverns'] = {'type': 'realterra:giant_caverns', 'height': RT + 'height', 'hole_mask': hole[0] if hole else 0.0,
+                     'noise': 'realterra:cavern_a', 'noise2': 'realterra:cavern_b', 'params': {'min_y': -400.0, 'max_y': -150.0}}
+
     # caves: vanilla shapes, stretched over the new depth
     sp = vanilla.data('worldgen/density_function/overworld/caves/spaghetti_2d')
     sp_s = json.dumps(sp).replace('"from_y": -64', '"from_y": %d' % MIN_Y).replace('"to_y": 320', '"to_y": %d' % MAX_Y)
@@ -185,6 +193,7 @@ def final_density():
     caves = choice(sloped, -1000000.0, 1.5625, mn(sloped, mul(5.0, V + 'entrances')), underground)
     # well above the surface: skip all cave noise
     shaped = choice(RT + 'base_density', -1000000.0, -1.5, RT + 'base_density', caves)
+    shaped = mn(shaped, RT + 'caverns')
     if archetypes.INSTANCES and any(k in archetypes.THREE_D for k, *_ in archetypes.INSTANCES):
         shaped = mx(shaped, RT + 'pillars')
     faded = add(0.1171875, mul(ygrad(MIN_Y, MIN_Y + 24, 0.0, 1.0),
@@ -305,11 +314,13 @@ def biome_source():
                 'erosion': rng(sl['E']), 'weirdness': rng(sl['W']),
                 'depth': d if isinstance(d, (int, float)) else [d[0], d[1]], 'offset': sl['offset']}})
     src = {'type': 'minecraft:multi_noise', 'biomes': out}
-    # hot spring pools turn their patch of the geyser basin into a sub-biome (realterra:hot_springs wraps the source)
-    if 'rocky_mountain_hot_spring' in biomes.BIOMES:
-        src = {'type': 'realterra:hot_springs', 'parent': src, 'host': 'realterra:rocky_mountain_geyser_basin',
-               'spring': 'realterra:rocky_mountain_hot_spring'}
-    return src
+    # sub-biomes (realterra:sub_biomes wraps the source): the cave biome of the giant cavern layer; the pools of the
+    # geyser basin and the brine pools; the lagoons inside the Maldivian atolls
+    return {'type': 'realterra:sub_biomes', 'parent': src, 'rules': [
+        {'kind': 'layer', 'biome': 'realterra:son_doong_caverns', 'min_y': -400, 'max_y': -150, 'min_depth': 50},
+        {'kind': 'pools', 'pools': 'hot_springs', 'host': 'realterra:rocky_mountain_geyser_basin', 'biome': 'realterra:rocky_mountain_hot_spring'},
+        {'kind': 'pools', 'pools': 'brine_pools', 'host': 'realterra:gulf_of_mexico_brine_pools', 'biome': 'realterra:gulf_of_mexico_brine_pool'},
+        {'kind': 'shallow', 'host': 'realterra:maldivian_atolls', 'biome': 'realterra:maldivian_atoll_lagoon', 'min_surface': 40}]}
 
 
 def world_presets():

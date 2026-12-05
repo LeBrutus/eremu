@@ -1,0 +1,9 @@
+{
+  "type": "realterra:giant_kelp",
+  "config": {
+    "kelp": "realterra:glow_kelp",
+    "to_surface": 0.5,
+    "min_height": 12,
+    "max_floor": -50
+  }
+}

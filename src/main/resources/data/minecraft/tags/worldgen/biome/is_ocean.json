@@ -2,6 +2,18 @@
   "replace": false,
   "values": [
     "realterra:abyssal_plain",
-    "realterra:monterey_kelp_forest"
+    "realterra:coral_triangle_shallows",
+    "realterra:emperor_seamounts",
+    "realterra:great_barrier_reef",
+    "realterra:great_blue_hole",
+    "realterra:gulf_of_mexico_brine_pool",
+    "realterra:gulf_of_mexico_brine_pools",
+    "realterra:maldivian_atoll_lagoon",
+    "realterra:maldivian_atolls",
+    "realterra:mariana_trench",
+    "realterra:mid_atlantic_ridge",
+    "realterra:monterey_kelp_forest",
+    "realterra:polar_ocean",
+    "realterra:sargasso_sea"
   ]
 }

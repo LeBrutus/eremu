@@ -1,0 +1,102 @@
+package com.realterra.worldgen.biome;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.realterra.RealTerra;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.RegistryCodecs;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.biome.Climate;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Stream;
+
+/**
+ * {@code realterra:sub_biomes}: wraps the Overworld biome source and swaps in small sub-biomes by rule, first match wins.
+ * <ul>
+ * <li>{@code pools}: inside a host biome, the patch around each pool of a {@link HotSprings} set (hot springs, brine pools)</li>
+ * <li>{@code shallow}: inside a host biome, where the terrain surface is at least {@code min_surface} (atoll lagoons)</li>
+ * <li>{@code layer}: anywhere between {@code min_y} and {@code max_y} at least {@code min_depth} blocks below the surface
+ * (the giant cavern layer's cave biome)</li>
+ * </ul>
+ * The surface height is read back from the sampler's depth parameter (realterra:overworld/depth = (height - y) / 128).
+ */
+public class SubBiomeSource extends BiomeSource {
+
+    public record Rule(String kind, Optional<HolderSet<Biome>> host, Holder<Biome> biome, String pools, int minSurface,
+                       int minY, int maxY, int minDepth) {
+        public static final Codec<Rule> CODEC = RecordCodecBuilder.create(i -> i.group(
+                Codec.STRING.fieldOf("kind").forGetter(Rule::kind),
+                RegistryCodecs.homogeneousList(Registries.BIOME).optionalFieldOf("host").forGetter(Rule::host),
+                Biome.CODEC.fieldOf("biome").forGetter(Rule::biome),
+                Codec.STRING.optionalFieldOf("pools", "hot_springs").forGetter(Rule::pools),
+                Codec.INT.optionalFieldOf("min_surface", 0).forGetter(Rule::minSurface),
+                Codec.INT.optionalFieldOf("min_y", 0).forGetter(Rule::minY),
+                Codec.INT.optionalFieldOf("max_y", 0).forGetter(Rule::maxY),
+                Codec.INT.optionalFieldOf("min_depth", 0).forGetter(Rule::minDepth)
+        ).apply(i, Rule::new));
+
+        boolean hosts(Holder<Biome> b) { return host.isEmpty() || host.get().contains(b); }
+    }
+
+    public static final MapCodec<SubBiomeSource> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+            BiomeSource.CODEC.fieldOf("parent").forGetter(s -> s.parent),
+            Rule.CODEC.listOf().fieldOf("rules").forGetter(s -> s.rules)
+    ).apply(i, SubBiomeSource::new));
+
+    private final BiomeSource parent;
+    private final List<Rule> rules;
+
+    public SubBiomeSource(BiomeSource parent, List<Rule> rules) { this.parent = parent; this.rules = rules; }
+
+    public BiomeSource parent() { return parent; }
+
+    @Override protected MapCodec<? extends BiomeSource> codec() { return CODEC; }
+
+    @Override
+    protected Stream<Holder<Biome>> collectPossibleBiomes() {
+        return Stream.concat(parent.possibleBiomes().stream(), rules.stream().map(Rule::biome)).distinct();
+    }
+
+    /** Surface height of column (qx, qz) from the sampler's depth parameter at quart y. */
+    private static double surface(int qx, int qy, int qz, Climate.Sampler sampler) {
+        return Climate.unquantizeCoord(sampler.sample(qx, qy, qz).depth()) * 128.0 + (qy << 2);
+    }
+
+    @Override
+    public Holder<Biome> getNoiseBiome(int qx, int qy, int qz, Climate.Sampler sampler) {
+        int y = qy << 2;
+        for (Rule r : rules) {
+            if (r.kind.equals("layer") && y >= r.minY && y <= r.maxY && surface(qx, qy, qz, sampler) - y >= r.minDepth) return r.biome;
+        }
+        Holder<Biome> b = parent.getNoiseBiome(qx, qy, qz, sampler);
+        for (Rule r : rules) {
+            switch (r.kind) {
+                case "pools" -> {
+                    if (r.hosts(b) && HotSprings.byName(r.pools).poolCovering((qx << 2) + 2, (qz << 2) + 2) != null) return r.biome;
+                }
+                case "shallow" -> {
+                    if (r.hosts(b) && surface(qx, 63 >> 2, qz, sampler) >= r.minSurface) return r.biome;
+                }
+                default -> {}
+            }
+        }
+        return b;
+    }
+
+    @Override
+    public void addDebugInfo(List<String> info, net.minecraft.core.BlockPos pos, Climate.Sampler sampler) {
+        parent.addDebugInfo(info, pos, sampler);
+    }
+
+    public static void register() {
+        Registry.register(BuiltInRegistries.BIOME_SOURCE, RealTerra.id("sub_biomes"), CODEC);
+    }
+}

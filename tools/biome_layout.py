@@ -71,16 +71,17 @@ def layout():
     # ------------------------------------------------------------ oceans
     s.append(slot('polar_ocean', T=POLAR, C=(-1.2, LAND)))
     s.append(slot('abyssal_plain', T=(-0.45, 1.0), C=DEEP))
-    s.append(slot('mariana_trench', T=(-0.45, 1.0), C=(-1.2, -0.85), W=(-1.0, -0.72)))
-    s.append(slot('mid_atlantic_ridge', T=(-0.45, 0.2), C=(-0.85, -0.5), W=(-0.06, 0.06)))
-    s.append(slot('emperor_seamounts', T=(-0.15, 1.0), C=(-0.9, -0.5), W=(0.62, 1.0)))
-    s.append(slot('gulf_of_mexico_brine_pools', T=(0.4, 1.0), C=(-0.9, -0.55), W=(-0.62, -0.42)))
-    s.append(slot('great_blue_hole', T=(0.55, 1.0), H=(0.3, 1.0), C=(-0.5, -0.455), W=(0.25, 0.32), offset=0.0))
+    # deep ocean (continentalness below -0.455 is about a tenth of the world, mostly -0.47..-0.6): split by ridge noise
+    s.append(slot('mariana_trench', T=(-0.45, 1.0), C=(-1.2, -0.47), W=(-1.0, -0.36)))
+    s.append(slot('gulf_of_mexico_brine_pools', T=(0.3, 1.0), C=(-1.2, -0.47), W=(-0.36, -0.14)))
+    s.append(slot('mid_atlantic_ridge', T=(-0.45, 0.3), C=(-1.2, -0.47), W=(-0.09, 0.09)))
+    s.append(slot('emperor_seamounts', T=(-0.15, 1.0), C=(-1.2, -0.47), W=(0.28, 1.0)))
     s.append(slot('monterey_kelp_forest', T=(-0.45, 0.2), C=SHELF))
     s.append(slot('sargasso_sea', T=HOT, H=(-1.0, 0.0), C=SHELF))
     s.append(slot('coral_triangle_shallows', T=(0.2, 0.62), H=(0.0, 1.0), C=SHELF))
     s.append(slot('great_barrier_reef', T=(0.62, 1.0), H=(0.0, 1.0), C=SHELF, W=(-1.0, 0.3)))
     s.append(slot('maldivian_atolls', T=(0.62, 1.0), H=(0.0, 1.0), C=SHELF, W=(0.3, 1.0)))
+    s.append(slot('great_blue_hole', T=(0.62, 0.85), H=(0.1, 0.45), C=(-0.4, -0.2), W=(-0.3, 0.0)))          # rare, in the reef
     # ------------------------------------------------------------ polar
     s.append(slot('antarctic_ice_shelf', T=DEEP_POLAR, C=(LAND, -0.05), E=NOT_MOUNTAIN))
     s.append(slot('antarctic_ice_sheet', T=DEEP_POLAR, C=INLAND, E=NOT_MOUNTAIN))

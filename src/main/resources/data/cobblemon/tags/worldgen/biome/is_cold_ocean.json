@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "realterra:mariana_trench",
+    "realterra:mid_atlantic_ridge",
     "realterra:monterey_kelp_forest"
   ]
 }

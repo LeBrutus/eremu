@@ -175,7 +175,8 @@
       "minecraft:red_mushroom_normal",
       "minecraft:seagrass_cold",
       "minecraft:seagrass_simple",
-      "minecraft:kelp_cold"
+      "realterra:monterey_kelp_forest/giant_kelp_0",
+      "realterra:monterey_kelp_forest/giant_kelp_1"
     ],
     [
       "minecraft:freeze_top_layer"

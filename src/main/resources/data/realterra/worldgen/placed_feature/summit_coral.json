@@ -1,0 +1,25 @@
+{
+  "feature": "minecraft:warm_ocean_vegetation",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 4
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "realterra:altitude",
+      "min_y": -15,
+      "full_below": 2048,
+      "none_above": 2049
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

@@ -117,6 +117,26 @@ def biome_features(b, write):
         cnt, rar = per_chunk(wf)
         write(pf + bid + '/waterfall.json', features.placed('realterra:waterfall', rarity=rar, count=cnt, heightmap='WORLD_SURFACE_WG'))
         out[FLUID].append('realterra:%s/waterfall' % bid)
+    # Phase 6 ocean features
+    ar = b.get('arches')
+    if ar:
+        write(cf + bid + '/rock_arch.json', {'type': 'realterra:rock_arch', 'config': {'rock': weighted(ar['rock'])}})
+        write(pf + bid + '/rock_arch.json', features.placed('realterra:%s/rock_arch' % bid, rarity=ar['rarity'], heightmap='OCEAN_FLOOR_WG'))
+        out[LOCAL].append('realterra:%s/rock_arch' % bid)
+    gl = b.get('glow')
+    if gl:
+        write(cf + bid + '/glow_life.json', {'type': 'realterra:glow_life', 'config': {
+            'floor': weighted(gl['floor']), 'wall': weighted(gl['wall']), 'tries': gl['tries'], 'wall_chance': gl['wall_chance'], 'max_y': gl['max_y']}})
+        cnt, rar = per_chunk(1.0 / gl['rarity'])
+        write(pf + bid + '/glow_life.json', features.placed('realterra:%s/glow_life' % bid, rarity=rar, count=cnt, heightmap='OCEAN_FLOOR_WG'))
+        out[VEGETAL].append('realterra:%s/glow_life' % bid)
+    for i, gk in enumerate(b.get('giant_kelp', [])):
+        cfg = {'kelp': gk.get('kelp', 'minecraft:kelp'), 'to_surface': gk.get('to_surface', 0.75), 'min_height': gk.get('min_height', 12)}
+        if 'max_floor' in gk: cfg['max_floor'] = gk['max_floor']
+        write(cf + bid + '/giant_kelp_%d.json' % i, {'type': 'realterra:giant_kelp', 'config': cfg})
+        write(pf + bid + '/giant_kelp_%d.json' % i, features.placed('realterra:%s/giant_kelp_%d' % (bid, i), rarity=gk.get('rarity'),
+                                                                 count=gk.get('count'), heightmap='OCEAN_FLOOR_WG'))
+        out[VEGETAL].append('realterra:%s/giant_kelp_%d' % (bid, i))
     for step, pid in b.get('extra_features', []):
         out[step].append(pid)
     lk = b.get('lakes')
@@ -139,6 +159,12 @@ def per_chunk(d):
     """(count, rarity) for a density in features per chunk."""
     if d >= 1: return int(round(d)), None
     return None, max(2, int(round(1 / d)))
+
+
+def weighted(entries):
+    if len(entries) == 1:
+        return {'type': 'minecraft:simple_state_provider', 'state': {'Name': entries[0][0]}}
+    return {'type': 'minecraft:weighted_state_provider', 'entries': [{'data': {'Name': e[0]}, 'weight': e[1]} for e in entries]}
 
 
 def clump(lo, scale, salt):
@@ -168,6 +194,7 @@ def shared_features(write):
     write(pf + 'travertine_pools.json', {'feature': 'realterra:travertine_pools', 'placement': [
         {'type': 'minecraft:rarity_filter', 'chance': 2}, {'type': 'minecraft:heightmap', 'heightmap': 'WORLD_SURFACE_WG'},
         {'type': 'realterra:altitude', 'min_y': SEA + 2, 'full_below': 420, 'none_above': 421}, {'type': 'minecraft:biome'}]})
+    ocean_shared(write)
     for rarity in sorted({b.get('small_stones') for b in BIOMES.values() if b.get('small_stones')}):
         write('realterra/worldgen/placed_feature/small_stones_%d.json' % rarity, {'feature': 'realterra:placeholder_small_stones', 'placement': [
             {'type': 'minecraft:rarity_filter', 'chance': rarity}, {'type': 'minecraft:in_square'},
@@ -177,6 +204,45 @@ def shared_features(write):
         {'type': 'minecraft:surface_water_depth_filter', 'max_water_depth': 0},
         {'type': 'minecraft:block_predicate_filter', 'predicate': {'type': 'minecraft:would_survive',
                                                                   'state': {'Name': 'minecraft:acacia_sapling', 'Properties': {'stage': '0'}}}}]))
+
+
+def ocean_shared(write):
+    cf, pf = 'realterra/worldgen/configured_feature/', 'realterra/worldgen/placed_feature/'
+    floor = lambda extra=(): [{'type': 'minecraft:in_square'}, {'type': 'minecraft:heightmap', 'heightmap': 'OCEAN_FLOOR_WG'}] + list(extra) + [{'type': 'minecraft:biome'}]
+    alt = lambda lo: {'type': 'realterra:altitude', 'min_y': lo, 'full_below': 2048, 'none_above': 2049}
+    below = lambda hi: {'type': 'minecraft:block_predicate_filter', 'predicate': {'type': 'minecraft:not', 'predicate': {
+        'type': 'minecraft:matching_blocks', 'offset': [0, hi, 0], 'blocks': 'minecraft:water'}}}
+    # denser coral on the Great Barrier Reef
+    write(pf + 'dense_reef.json', {'feature': 'minecraft:warm_ocean_vegetation', 'placement': [{'type': 'minecraft:count', 'count': 6}] + floor()})
+    # coral and kelp on seamount summits only
+    write(pf + 'summit_coral.json', {'feature': 'minecraft:warm_ocean_vegetation', 'placement': [{'type': 'minecraft:count', 'count': 4}] + floor([alt(-15)])})
+    write(pf + 'summit_kelp.json', {'feature': 'minecraft:kelp', 'placement': [{'type': 'minecraft:count', 'count': 10}] + floor([alt(-70)])})
+    # kelp at the shallower edges of the polar ocean
+    write(pf + 'edge_kelp.json', {'feature': 'minecraft:kelp', 'placement': [{'type': 'minecraft:count', 'count': 8}] + floor([alt(-90)])})
+    write(cf + 'vent.json', {'type': 'realterra:vent', 'config': {}})
+    write(pf + 'vent.json', {'feature': 'realterra:vent', 'placement': [{'type': 'minecraft:rarity_filter', 'chance': 3}] + floor()})
+    write(cf + 'brine_pool.json', {'type': 'realterra:brine_pool', 'config': {}})
+    write(pf + 'brine_pool.json', {'feature': 'realterra:brine_pool', 'placement': []})
+    write(cf + 'pack_ice.json', {'type': 'realterra:pack_ice', 'config': {}})
+    write(pf + 'pack_ice.json', {'feature': 'realterra:pack_ice', 'placement': []})
+    write(cf + 'shaft_stalactites.json', {'type': 'realterra:shaft_stalactites', 'config': {}})
+    write(pf + 'shaft_stalactites.json', {'feature': 'realterra:shaft_stalactites', 'placement': [
+        {'type': 'minecraft:count', 'count': 48}, {'type': 'minecraft:in_square'},
+        {'type': 'minecraft:height_range', 'height': {'type': 'minecraft:uniform', 'min_inclusive': {'absolute': -300}, 'max_inclusive': {'absolute': -50}}},
+        {'type': 'minecraft:biome'}]})
+    # giant cavern layer: hanging and standing spikes, and small dripstone on floors and roofs
+    write(cf + 'cavern_spikes.json', {'type': 'realterra:cavern_spikes', 'config': {}})
+    write(pf + 'cavern_spikes.json', {'feature': 'realterra:cavern_spikes', 'placement': [
+        {'type': 'minecraft:count', 'count': 10}, {'type': 'minecraft:in_square'},
+        {'type': 'minecraft:height_range', 'height': {'type': 'minecraft:uniform', 'min_inclusive': {'absolute': -390}, 'max_inclusive': {'absolute': -160}}},
+        {'type': 'minecraft:biome'}]})
+    write(pf + 'cavern_pointed_dripstone.json', {'feature': 'minecraft:pointed_dripstone', 'placement': [
+        {'type': 'minecraft:count', 'count': {'type': 'minecraft:uniform', 'min_inclusive': 96, 'max_inclusive': 160}}, {'type': 'minecraft:in_square'},
+        {'type': 'minecraft:height_range', 'height': {'type': 'minecraft:uniform', 'min_inclusive': {'absolute': -400}, 'max_inclusive': {'absolute': -150}}},
+        {'type': 'minecraft:count', 'count': {'type': 'minecraft:uniform', 'min_inclusive': 1, 'max_inclusive': 5}},
+        {'type': 'minecraft:random_offset', 'xz_spread': {'type': 'minecraft:clamped_normal', 'mean': 0.0, 'deviation': 3.0, 'min_inclusive': -10, 'max_inclusive': 10},
+         'y_spread': {'type': 'minecraft:clamped_normal', 'mean': 0.0, 'deviation': 0.6, 'min_inclusive': -2, 'max_inclusive': 2}},
+        {'type': 'minecraft:biome'}]})
 
 
 # ------------------------------------------------------------------------------------------- biome JSON
@@ -259,10 +325,16 @@ def biome_surface_rule(b):
 
 
 def surface_rules():
-    return [biome_surface_rule(b) for b in BIOMES.values()]
+    return [biome_surface_rule(b) for b in BIOMES.values() if not b.get('cave')]
 
 
 # ------------------------------------------------------------------------------------------- tags
+# Tags this mod owns outright. Vanilla puts ocean monuments in every #is_deep_ocean biome; here deep floors are 150 to
+# 480 blocks below the monument, which would stand on prismarine pillars that tall, so monuments go only where the
+# floor is near vanilla depth (Monterey Kelp Forest, floor -40..20).
+REPLACE_TAGS = {'minecraft:has_structure/ocean_monument'}
+
+
 def tags(write):
     t = collections.defaultdict(list)
     for b in BIOMES.values():
@@ -271,7 +343,7 @@ def tags(write):
         if 'minecraft:is_overworld' not in b.get('tags', []): t['minecraft:is_overworld'].append('realterra:' + b['id'])
     for tag, ids in sorted(t.items()):
         ns, path = tag.split(':')
-        write('%s/tags/worldgen/biome/%s.json' % (ns, path), {'replace': False, 'values': sorted(set(ids))})
+        write('%s/tags/worldgen/biome/%s.json' % (ns, path), {'replace': tag in REPLACE_TAGS, 'values': sorted(set(ids))})
     return t
 
 

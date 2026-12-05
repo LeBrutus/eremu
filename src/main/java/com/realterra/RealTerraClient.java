@@ -18,6 +18,7 @@ public final class RealTerraClient implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlock(RealTerraBlocks.GRASS_SLAB, RenderType.cutoutMipped());
         RealTerraBlocks.LEAVES.forEach(b -> BlockRenderLayerMap.INSTANCE.putBlock(b, RenderType.cutoutMipped()));
         RealTerraBlocks.FALLEN_LEAVES.forEach(b -> BlockRenderLayerMap.INSTANCE.putBlock(b, RenderType.cutoutMipped()));
+        RealTerraBlocks.OCEAN_CUTOUT.forEach(b -> BlockRenderLayerMap.INSTANCE.putBlock(b, RenderType.cutout()));
         RealTerraBlocks.PLANTS.forEach(b -> BlockRenderLayerMap.INSTANCE.putBlock(b, RenderType.cutout()));
         net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry.getInstance().register(
                 com.realterra.block.WhiteBlossomLeavesBlock.PETALS, com.realterra.client.WhitePetalParticle.Provider::new);

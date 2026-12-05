@@ -17,7 +17,7 @@
       "min": 0.5,
       "masks": [
         "realterra:overworld/landform/17_gorge_takachiho_gorge_mask",
-        "realterra:overworld/landform/29_pillars_south_iceland_coast_mask"
+        "realterra:overworld/landform/43_pillars_south_iceland_coast_mask"
       ]
     },
     {

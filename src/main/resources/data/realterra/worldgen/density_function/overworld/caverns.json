@@ -1,0 +1,11 @@
+{
+  "type": "realterra:giant_caverns",
+  "height": "realterra:overworld/height",
+  "hole_mask": "realterra:overworld/landform/32_blue_hole_great_blue_hole_mask",
+  "noise": "realterra:cavern_a",
+  "noise2": "realterra:cavern_b",
+  "params": {
+    "min_y": -400.0,
+    "max_y": -150.0
+  }
+}

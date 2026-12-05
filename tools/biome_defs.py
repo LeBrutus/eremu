@@ -100,30 +100,6 @@ biome('great_rift_valley_savanna', band='tropical', base='savanna', temperature=
             'minecraft:has_structure/mineshaft', 'minecraft:has_structure/ruined_portal_standard', 'minecraft:has_structure/pillager_outpost',
             'minecraft:has_structure/stronghold'])
 
-# ---------------------------------------------------------------- oceans
-biome('monterey_kelp_forest', base='cold_ocean', temperature=0.5, downfall=0.5, precipitation=True, ocean=True,
-      sky=0x8AAFD6, fog=0xC0D8FF, water=0x2E7F78, water_fog=0x0F3D3A,
-      ground=dict(top=B + 'gravel', patches=[('minecraft:surface', 0.2, 0.6, B + 'stone'), ('minecraft:surface', -0.6, -0.3, B + 'andesite'),
-                                             ('minecraft:surface_secondary', 0.5, 1e6, B + 'sand')], under=B + 'gravel', underwater=None),
-      cliff=dict(palette=[(B + 'stone', 3), (B + 'andesite', 2), (B + 'tuff', 1)], wet=False, scree=False),
-      veg=['minecraft:seagrass_cold', 'minecraft:kelp_cold', 'minecraft:seagrass_simple'],
-      boulders=dict(rock=[(B + 'stone', 2), (B + 'andesite', 2), (B + 'mossy_cobblestone', 1)], rarity=6), small_stones=0,
-      tags=['minecraft:required_ocean_monument_surrounding', 'minecraft:is_ocean', 'minecraft:is_overworld', 'c:is_ocean', 'c:is_aquatic', 'c:is_shallow_ocean', 'cobblemon:is_ocean', 'cobblemon:is_cold_ocean',
-            'minecraft:has_structure/shipwreck', 'minecraft:has_structure/ocean_ruin_cold', 'minecraft:has_structure/ruined_portal_ocean',
-            'minecraft:has_structure/mineshaft', 'minecraft:has_structure/stronghold', 'minecraft:has_structure/buried_treasure'])
-
-biome('abyssal_plain', base='deep_ocean', temperature=0.5, downfall=0.5, precipitation=True, ocean=True,
-      sky=0x7BA4D6, fog=0xC0D8FF, water=0x0B1F3A, water_fog=0x02060E,
-      ground=dict(top=B + 'deepslate', patches=[('minecraft:surface', 0.25, 0.7, B + 'gravel'), ('minecraft:surface', -0.7, -0.35, B + 'tuff'),
-                                                ('minecraft:surface_secondary', 0.6, 1e6, B + 'gravel')], under=B + 'deepslate', underwater=None),
-      cliff=dict(palette=[(B + 'deepslate', 4), (B + 'tuff', 2), (B + 'basalt', 1)], wet=False, scree=False),
-      veg=[], boulders=dict(rock=[(B + 'deepslate', 3), (B + 'tuff', 2), (B + 'basalt', 1)], rarity=10, min_size=3, max_size=10), small_stones=0,
-      tags=['minecraft:required_ocean_monument_surrounding', 'minecraft:is_ocean', 'minecraft:is_deep_ocean', 'minecraft:is_overworld', 'c:is_ocean', 'c:is_deep_ocean', 'c:is_aquatic',
-            'cobblemon:is_ocean', 'cobblemon:is_deep_ocean', 'minecraft:has_structure/ocean_monument', 'minecraft:has_structure/shipwreck',
-            'minecraft:has_structure/ocean_ruin_cold', 'minecraft:has_structure/ruined_portal_ocean', 'minecraft:has_structure/mineshaft',
-            'minecraft:has_structure/stronghold'])
-
-
 # =====================================================================================================================
 # Phase 5: the remaining land biomes and the transition biomes. Tags come from the band and a few kind words.
 # =====================================================================================================================
@@ -461,3 +437,162 @@ land('phang_nga_bay', 'tropical', ['jungle', 'swamp', 'coast', 'wet'], structure
      ground=dict(top=B + 'mud', patches=[('minecraft:surface', -0.2, 0.4, GRASS)], under=B + 'mud', underwater=B + 'mud'),
      cliff=dict(palette=rock(('stone', 3), ('calcite', 1)), wet=True, slope=42),
      veg=['minecraft:patch_grass_jungle'], trees=[('mangrove', 2, dict(water=3, min_y=60)), ('tropical_jungle', 0.7, dict(min_y=66))])
+
+
+# =====================================================================================================================
+# Phase 6: ocean biomes, their sub-biomes, and the giant cavern layer's cave biome.
+# Floors are shaped by the 'seabed' archetype (tools/archetypes.py); features are listed per biome.
+# =====================================================================================================================
+VEGETAL = 9
+OCEAN_TAGS = ['minecraft:is_ocean', 'minecraft:is_overworld', 'c:is_ocean', 'c:is_aquatic', 'cobblemon:is_ocean']
+SHALLOW_TAGS = ['c:is_shallow_ocean']
+DEEP_TAGS = ['minecraft:is_deep_ocean', 'c:is_deep_ocean', 'cobblemon:is_deep_ocean', 'minecraft:required_ocean_monument_surrounding']
+TEMP_TAGS = {'warm': ['cobblemon:is_warm_ocean', 'c:is_hot', 'c:is_hot/overworld'],
+             'lukewarm': ['cobblemon:is_lukewarm_ocean', 'c:is_temperate', 'c:is_temperate/overworld'],
+             'cold': ['cobblemon:is_cold_ocean', 'c:is_cold', 'c:is_cold/overworld'],
+             'frozen': ['cobblemon:is_frozen_ocean', 'c:is_cold', 'c:is_cold/overworld', 'c:is_icy', 'c:is_snowy']}
+SEA_STRUCT = {'warm': ['shipwreck', 'ocean_ruin_warm', 'ruined_portal_ocean', 'mineshaft', 'stronghold'],
+              'lukewarm': ['shipwreck', 'ocean_ruin_warm', 'ruined_portal_ocean', 'mineshaft', 'stronghold'],
+              'cold': ['shipwreck', 'ocean_ruin_cold', 'ruined_portal_ocean', 'mineshaft', 'stronghold'],
+              'frozen': ['shipwreck', 'ocean_ruin_cold', 'ruined_portal_ocean', 'mineshaft', 'stronghold']}
+
+
+def sea(id, temp, deep, extra_tags=(), monument=False, **kw):
+    tags = OCEAN_TAGS + (DEEP_TAGS if deep else SHALLOW_TAGS) + TEMP_TAGS[temp] + list(extra_tags)
+    tags += ['minecraft:has_structure/' + s for s in SEA_STRUCT[temp] + (['ocean_monument'] if monument else [])]
+    if not deep: tags.append('minecraft:required_ocean_monument_surrounding')
+    kw.setdefault('small_stones', 0)
+    kw.setdefault('precipitation', True)
+    kw.setdefault('downfall', 0.5)
+    return biome(id, ocean=True, band={'warm': 'tropical', 'lukewarm': 'temperate', 'cold': 'cold', 'frozen': 'polar'}[temp],
+                 tags=list(dict.fromkeys(tags)), **kw)
+
+
+def glow(floor, wall, rarity, max_y=-50, tries=10, wall_chance=0.3):
+    """A glowing-life feature spec for biome 'glow' (see tools/biomes.py)."""
+    return dict(floor=floor, wall=wall, rarity=rarity, max_y=max_y, tries=tries, wall_chance=wall_chance)
+
+
+WARM_REEF = ['minecraft:warm_ocean_vegetation', 'minecraft:seagrass_warm', 'minecraft:sea_pickle']
+FANS = [(RT + 'glowing_blue_coral_fan', 2), (RT + 'glowing_violet_coral_fan', 2)]
+CORAL_BLOCKS = [(RT + 'glowing_blue_coral_block', 1), (RT + 'glowing_violet_coral_block', 1)]
+WORMS = [(RT + 'glowing_tube_worms', 1)]
+REEF_ROCK = rock(('calcite', 3), ('stone', 2), ('diorite', 1))
+
+sea('coral_triangle_shallows', 'warm', False, base='warm_ocean', temperature=0.8,
+    sky=0x78B8F0, fog=0xC8E6F5, water=0x2BD9C9, water_fog=0x0E7F86,
+    ground=dict(top=B + 'sand', patches=[('minecraft:surface', 0.35, 0.7, RT + 'white_sand'), ('minecraft:surface', -0.7, -0.45, B + 'gravel')],
+                under=B + 'sand', underwater=None),
+    cliff=dict(palette=REEF_ROCK, wet=False, scree=False),
+    veg=WARM_REEF, arches=dict(rock=rock(('stone', 3), ('calcite', 2), ('tuff', 1)), rarity=3))
+
+sea('maldivian_atolls', 'warm', True, base='warm_ocean', temperature=0.8,
+    sky=0x6FB2F2, fog=0xC8E6F5, water=0x1B3C8C, water_fog=0x071A40,
+    ground=dict(top=B + 'sand', patches=[('minecraft:surface', 0.0, 1e6, RT + 'white_sand')], under=B + 'sand', underwater=None,
+                beach=RT + 'white_sand', beach_height=6),
+    cliff=dict(palette=REEF_ROCK, wet=False, scree=False),
+    veg=WARM_REEF, trees=[('coconut_palm', 0.4)], surface_also=['realterra:maldivian_atoll_lagoon'])
+sea('maldivian_atoll_lagoon', 'warm', False, base='warm_ocean', temperature=0.8,
+    sky=0x6FB2F2, fog=0xC8E6F5, water=0x3EE6D6, water_fog=0x17A5A8,
+    ground=BIOMES['maldivian_atolls']['ground'], cliff=BIOMES['maldivian_atolls']['cliff'],
+    veg=WARM_REEF, trees=[('coconut_palm', 0.4)], sub_biome=True, extra_tags=['c:is_beach', 'cobblemon:is_coast'])
+
+sea('great_barrier_reef', 'warm', False, base='warm_ocean', temperature=0.8,
+    sky=0x74B4F0, fog=0xC8E6F5, water=0x2E9BE6, water_fog=0x0F5CA0,
+    ground=dict(top=B + 'sand', patches=[('minecraft:surface', 0.3, 1e6, RT + 'white_sand'), ('minecraft:surface', -0.8, -0.55, B + 'gravel')],
+                under=B + 'sand', underwater=None),
+    cliff=dict(palette=REEF_ROCK, wet=False, scree=False),
+    veg=WARM_REEF + ['realterra:dense_reef'],
+    # glowing coral in the reef cracks: the spec's per-biome table puts it here, above the general -50 line
+    glow=glow(FANS, CORAL_BLOCKS, rarity=2, max_y=40, wall_chance=0.6))
+
+biome('monterey_kelp_forest', base='cold_ocean', temperature=0.5, downfall=0.5, precipitation=True, ocean=True,
+      sky=0x8AAFD6, fog=0xC0D8FF, water=0x2E7F78, water_fog=0x0F3D3A,
+      ground=dict(top=B + 'gravel', patches=[('minecraft:surface', 0.2, 0.6, B + 'stone'), ('minecraft:surface', -0.6, -0.3, B + 'andesite'),
+                                             ('minecraft:surface_secondary', 0.5, 1e6, B + 'sand')], under=B + 'gravel', underwater=None),
+      cliff=dict(palette=[(B + 'stone', 3), (B + 'andesite', 2), (B + 'tuff', 1)], wet=False, scree=False),
+      veg=['minecraft:seagrass_cold', 'minecraft:seagrass_simple'],
+      giant_kelp=[dict(count=10, to_surface=0.8), dict(count=2, kelp=RT + 'glow_kelp', max_floor=-50, to_surface=0.5)],
+      boulders=dict(rock=[(B + 'stone', 2), (B + 'andesite', 2), (B + 'mossy_cobblestone', 1)], rarity=6), small_stones=0,
+      tags=['minecraft:required_ocean_monument_surrounding', 'minecraft:is_ocean', 'minecraft:is_overworld', 'c:is_ocean', 'c:is_aquatic', 'c:is_shallow_ocean', 'cobblemon:is_ocean', 'cobblemon:is_cold_ocean',
+            'minecraft:has_structure/shipwreck', 'minecraft:has_structure/ocean_ruin_cold', 'minecraft:has_structure/ruined_portal_ocean',
+            'minecraft:has_structure/mineshaft', 'minecraft:has_structure/stronghold', 'minecraft:has_structure/buried_treasure',
+            'minecraft:has_structure/ocean_monument'])
+
+sea('sargasso_sea', 'lukewarm', False, base='lukewarm_ocean', temperature=0.6,
+    sky=0x6EA8F0, fog=0xC4DDF5, water=0x1446B8, water_fog=0x0A2E80,
+    ground=dict(top=B + 'sand', patches=[('minecraft:surface', 0.3, 0.65, B + 'gravel'), ('minecraft:surface', -0.65, -0.4, B + 'clay')],
+                under=B + 'sand', underwater=None),
+    cliff=dict(palette=rock(('stone', 3), ('andesite', 1)), wet=False, scree=False),
+    veg=['minecraft:seagrass_deep', 'minecraft:seagrass_normal', 'minecraft:seagrass_deep_warm'],
+    plants=[(RT + 'sargassum_mat', 3, 48, dict(clump=0.15, scale=110, spread=9))],
+    giant_kelp=[dict(rarity=2, kelp=RT + 'glow_kelp', min_height=5, to_surface=0.0, max_floor=-50)])
+
+sea('emperor_seamounts', 'lukewarm', True, base='deep_lukewarm_ocean', temperature=0.6,
+    sky=0x6FA6E8, fog=0xC4DDF5, water=0x1F4FA0, water_fog=0x0A1F50,
+    ground=dict(top=B + 'gravel', patches=[('minecraft:surface', 0.2, 0.6, B + 'basalt'), ('minecraft:surface', -0.6, -0.35, B + 'tuff')],
+                under=B + 'stone', underwater=None, beach=B + 'gravel', beach_height=3),
+    cliff=dict(palette=rock(('basalt', 3), ('stone', 2), ('blackstone', 1)), wet=False, scree=False),
+    veg=['realterra:summit_coral', 'realterra:summit_kelp'],
+    glow=glow(FANS, CORAL_BLOCKS, rarity=4, max_y=-50, wall_chance=0.4))
+
+sea('great_blue_hole', 'warm', False, base='warm_ocean', temperature=0.8,
+    sky=0x74B4F0, fog=0xC8E6F5, water=0x0E2A66, water_fog=0x020A24,
+    ground=dict(top=RT + 'white_sand', patches=[('minecraft:surface', 0.3, 1e6, B + 'sand')], under=B + 'sand', underwater=None),
+    cliff=dict(palette=rock(('stone', 3), ('calcite', 2), ('tuff', 1)), wet=False, scree=False),
+    veg=['minecraft:seagrass_warm', 'minecraft:sea_pickle'], extra_features=[(VEGETAL, 'realterra:shaft_stalactites')])
+
+sea('mid_atlantic_ridge', 'cold', True, base='deep_cold_ocean', temperature=0.4,
+    sky=0x7BA4D6, fog=0xC0D8FF, water=0x1A2B3A, water_fog=0x2A1508,
+    ground=dict(top=B + 'basalt', patches=[('minecraft:surface', 0.2, 0.6, B + 'blackstone'), ('minecraft:surface', -0.7, -0.4, B + 'gravel')],
+                under=B + 'basalt', underwater=None),
+    cliff=dict(palette=rock(('basalt', 4), ('blackstone', 3), ('smooth_basalt', 1)), wet=False, scree=False),
+    veg=[], extra_features=[(LOCAL, 'realterra:vent')],
+    glow=glow(WORMS, rock(('magma_block', 1)), rarity=3, wall_chance=0.15))
+
+sea('gulf_of_mexico_brine_pools', 'lukewarm', True, base='deep_lukewarm_ocean', temperature=0.6,
+    sky=0x6FA6E8, fog=0xC4DDF5, water=0x2B4A3A, water_fog=0x0B1E14,
+    ground=dict(top=B + 'gravel', patches=[('minecraft:surface', 0.25, 0.7, B + 'tuff'), ('minecraft:surface', -0.7, -0.4, B + 'clay')],
+                under=B + 'tuff', underwater=None),
+    cliff=dict(palette=rock(('tuff', 3), ('deepslate', 2)), wet=False, scree=False),
+    veg=[], extra_features=[(TOP, 'realterra:brine_pool')], surface_also=['realterra:gulf_of_mexico_brine_pool'],
+    glow=glow([(B + 'glow_lichen', 1)], [(RT + 'mussel_bed', 1)], rarity=3, wall_chance=0.5))
+sea('gulf_of_mexico_brine_pool', 'lukewarm', True, base='deep_lukewarm_ocean', temperature=0.6,
+    sky=0x6FA6E8, fog=0xC4DDF5, water=0x6A8A30, water_fog=0x1E2E08,
+    ground=BIOMES['gulf_of_mexico_brine_pools']['ground'], cliff=BIOMES['gulf_of_mexico_brine_pools']['cliff'],
+    veg=[], extra_features=[(TOP, 'realterra:brine_pool')], sub_biome=True)
+
+biome('abyssal_plain', base='deep_ocean', temperature=0.5, downfall=0.5, precipitation=True, ocean=True,
+      sky=0x7BA4D6, fog=0xC0D8FF, water=0x0B1F3A, water_fog=0x02060E,
+      ground=dict(top=B + 'deepslate', patches=[('minecraft:surface', 0.25, 0.7, B + 'gravel'), ('minecraft:surface', -0.7, -0.35, B + 'tuff'),
+                                                ('minecraft:surface_secondary', 0.6, 1e6, B + 'gravel')], under=B + 'deepslate', underwater=None),
+      cliff=dict(palette=[(B + 'deepslate', 4), (B + 'tuff', 2), (B + 'basalt', 1)], wet=False, scree=False),
+      veg=[], boulders=dict(rock=[(B + 'deepslate', 3), (B + 'tuff', 2), (B + 'basalt', 1)], rarity=10, min_size=3, max_size=10), small_stones=0,
+      glow=glow(FANS + WORMS, CORAL_BLOCKS, rarity=12, tries=6, wall_chance=0.2),
+      tags=['minecraft:required_ocean_monument_surrounding', 'minecraft:is_ocean', 'minecraft:is_deep_ocean', 'minecraft:is_overworld', 'c:is_ocean', 'c:is_deep_ocean', 'c:is_aquatic',
+            'cobblemon:is_ocean', 'cobblemon:is_deep_ocean', 'minecraft:has_structure/shipwreck',
+            'minecraft:has_structure/ocean_ruin_cold', 'minecraft:has_structure/ruined_portal_ocean', 'minecraft:has_structure/mineshaft',
+            'minecraft:has_structure/stronghold'])
+
+sea('mariana_trench', 'cold', True, base='deep_cold_ocean', temperature=0.4,
+    sky=0x7BA4D6, fog=0xC0D8FF, water=0x050B18, water_fog=0x010204,
+    ground=dict(top=B + 'deepslate', patches=[('minecraft:surface', 0.3, 0.7, B + 'blackstone'), ('minecraft:surface', -0.6, -0.4, B + 'gravel')],
+                under=B + 'deepslate', underwater=None),
+    cliff=dict(palette=rock(('deepslate', 4), ('blackstone', 2), ('basalt', 1)), wet=False, scree=False),
+    veg=[], glow=glow(FANS + WORMS, CORAL_BLOCKS, rarity=30, tries=5, wall_chance=0.3))
+
+sea('polar_ocean', 'frozen', True, base='deep_frozen_ocean', temperature=-0.5, downfall=0.5,
+    sky=0x8FA9C9, fog=0xC9D6E4, water=0x2B4C78, water_fog=0x0C1A2E,
+    ground=dict(top=B + 'gravel', patches=[('minecraft:surface', 0.35, 0.7, B + 'stone'), ('minecraft:surface', -0.7, -0.45, B + 'clay')],
+                under=B + 'gravel', underwater=None),
+    cliff=dict(palette=rock(('stone', 3), ('andesite', 2), ('packed_ice', 1)), wet=False, scree=False),
+    veg=['realterra:edge_kelp', 'minecraft:seagrass_cold'], extra_features=[(TOP, 'realterra:pack_ice')])
+
+# The giant cavern layer's cave biome (Y -400..-150, below the surface everywhere): blue-grey fog, dripstone.
+biome('son_doong_caverns', base='dripstone_caves', temperature=0.8, downfall=0.4, precipitation=True, ocean=True, cave=True,
+      sky=0x7C8C9E, fog=0x7C8C9E, water=0x3F6E8C, water_fog=0x0F2433,
+      ground=dict(top=B + 'stone', under=B + 'stone', underwater=None),
+      cliff=dict(palette=rock(('stone', 3), ('tuff', 1)), wet=False, scree=False),
+      veg=['realterra:cavern_spikes', 'realterra:cavern_pointed_dripstone'], small_stones=0,
+      tags=['minecraft:is_overworld', 'c:is_cave', 'c:is_underground', 'cobblemon:is_cave', 'minecraft:has_structure/mineshaft',
+            'minecraft:has_structure/stronghold'])

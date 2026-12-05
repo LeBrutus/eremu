@@ -1,0 +1,8 @@
+{
+  "type": "realterra:giant_kelp",
+  "config": {
+    "kelp": "minecraft:kelp",
+    "to_surface": 0.8,
+    "min_height": 12
+  }
+}

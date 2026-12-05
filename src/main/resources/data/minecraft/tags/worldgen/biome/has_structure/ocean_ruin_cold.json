@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "realterra:abyssal_plain",
-    "realterra:monterey_kelp_forest"
+    "realterra:mariana_trench",
+    "realterra:mid_atlantic_ridge",
+    "realterra:monterey_kelp_forest",
+    "realterra:polar_ocean"
   ]
 }

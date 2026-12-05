@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:seabed",
+      "mask": "realterra:overworld/landform/33_seabed_maldivian_atolls_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "floor_lo": -215.0,
+        "floor_hi": -190.0,
+        "wavelength": 600.0
+      },
+      "input": "realterra:overworld/landform/32_blue_hole_great_blue_hole"
+    }
+  }
+}

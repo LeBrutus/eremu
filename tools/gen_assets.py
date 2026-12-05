@@ -300,6 +300,45 @@ def fallen_leaves_assets(fid, src, lohi, lang):
     lang['block.realterra.' + fid] = title(fid)
 
 
+def ocean_assets(oid, kind, src, lohi, lang):
+    t = tex_dir()
+    lang['block.realterra.' + oid] = title(oid)
+    me = 'realterra:block/' + oid
+    item_flat = lambda tex: write(os.path.join(A, 'models/item', oid + '.json'), {'parent': 'minecraft:item/generated', 'textures': {'layer0': tex}})
+    if kind == 'kelp':
+        for name, vsrc in ((oid, 'kelp'), (oid + '_plant', 'kelp_plant')):
+            recolour(vsrc + '.png', *lohi).save(os.path.join(t, name + '.png'))
+            meta = 'textures/block/%s.png.mcmeta' % vsrc
+            try:
+                open(os.path.join(t, name + '.png.mcmeta'), 'wb').write(vanilla.asset_bytes(meta))
+            except KeyError:
+                pass
+            block_model(name, 'minecraft:block/cross', {'cross': 'realterra:block/' + name})
+            write(os.path.join(A, 'blockstates', name + '.json'), {'variants': {'': {'model': 'realterra:block/' + name}}})
+            simple_loot(name, item='realterra:' + oid)
+        item_flat(me)
+        lang['block.realterra.%s_plant' % oid] = title(oid + '_plant')
+        return
+    recolour(src + '.png', *lohi).save(os.path.join(t, oid + '.png'))
+    if kind in ('coral_block', 'rock'):
+        block_model(oid, 'minecraft:block/cube_all', {'all': me})
+        write(os.path.join(A, 'models/item', oid + '.json'), {'parent': me})
+        simple_loot(oid)
+    elif kind == 'coral_fan':
+        block_model(oid, 'minecraft:block/coral_fan', {'fan': me})
+        item_flat(me)
+        simple_loot(oid, shears=True)
+    elif kind == 'tube':
+        block_model(oid, 'minecraft:block/cross', {'cross': me})
+        item_flat(me)
+        simple_loot(oid, shears=True)
+    elif kind == 'mat':
+        block_model(oid, 'minecraft:block/lily_pad', {'texture': me, 'particle': me})
+        item_flat(me)
+        simple_loot(oid)
+    write(os.path.join(A, 'blockstates', oid + '.json'), {'variants': {'': {'model': me}}})
+
+
 def tag(path, values):
     write(os.path.join(D, path + '.json'), {'replace': False, 'values': sorted(set(values))})
 
@@ -325,6 +364,10 @@ def main():
         plant_assets(pid, kind, texs, lang)
     for fid, src, lohi in blocks.FALLEN_LEAVES:
         fallen_leaves_assets(fid, src, lohi, lang)
+    for oid, kind, src, lohi, _ in blocks.OCEAN:
+        ocean_assets(oid, kind, src, lohi, lang)
+        if kind in ('coral_block', 'rock'):
+            mine['pickaxe'].append('realterra:' + oid)
     logs = ['realterra:%s_%s' % (w[0], k) for w in blocks.NEW_WOODS for k in ('log', 'wood')]
     leaves = ['realterra:' + l[0] for l in blocks.LEAVES]
     tag('minecraft/tags/block/logs', logs); tag('minecraft/tags/item/logs', logs)
@@ -363,7 +406,8 @@ def main():
         'woods': [w[0] for w in blocks.NEW_WOODS],
         'leaves': [{'id': l[0], 'kind': l[3]} for l in blocks.LEAVES],
         'plants': [{'id': p[0], 'kind': p[1]} for p in blocks.PLANTS],
-        'fallen_leaves': [f[0] for f in blocks.FALLEN_LEAVES]})
+        'fallen_leaves': [f[0] for f in blocks.FALLEN_LEAVES],
+        'ocean': [{'id': o[0], 'kind': o[1], 'light': o[4]} for o in blocks.OCEAN]})
     print('wrote %d files' % n_written)
 
 

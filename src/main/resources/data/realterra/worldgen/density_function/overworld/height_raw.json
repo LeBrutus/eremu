@@ -4,7 +4,7 @@
     "type": "realterra:column_cache",
     "argument": {
       "type": "realterra:soft_cap",
-      "input": "realterra:overworld/landform/27_plateau_canyon_moab_red_rock_country",
+      "input": "realterra:overworld/landform/41_plateau_canyon_moab_red_rock_country",
       "knee": 880.0,
       "limit": 990.0
     }

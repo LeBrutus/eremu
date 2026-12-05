@@ -50,6 +50,20 @@ FALLEN_LEAVES = [
     ('fallen_red_leaves', 'oak_leaves', ((112, 16, 12), (214, 58, 32))),
 ]
 
+# Ocean blocks (spec "Ocean" and "Ground"): id, kind, vanilla texture, (dark, light) RGB, light level.
+# kinds: kelp (head + glow_kelp_plant body), coral_block, coral_fan (floor fan, never dies), tube (waterlogged cross
+# plant, never dies), rock (full block), mat (floats on water like a lily pad)
+OCEAN = [
+    ('glow_kelp', 'kelp', 'kelp', ((18, 92, 84), (120, 255, 214)), 6),
+    ('glowing_blue_coral_block', 'coral_block', 'tube_coral_block', ((18, 44, 140), (110, 190, 255)), 8),
+    ('glowing_violet_coral_block', 'coral_block', 'bubble_coral_block', ((70, 18, 128), (214, 140, 255)), 8),
+    ('glowing_blue_coral_fan', 'coral_fan', 'tube_coral_fan', ((24, 60, 170), (140, 210, 255)), 8),
+    ('glowing_violet_coral_fan', 'coral_fan', 'bubble_coral_fan', ((88, 24, 150), (226, 160, 255)), 8),
+    ('glowing_tube_worms', 'tube', 'tube_coral', ((150, 20, 26), (255, 236, 226)), 10),
+    ('mussel_bed', 'rock', 'blackstone', ((16, 18, 30), (74, 78, 108)), 0),
+    ('sargassum_mat', 'mat', 'lily_pad', ((92, 62, 14), (214, 168, 64)), 0),
+]
+
 # New full blocks
 SANDS = [
     # id, dust colour (falling particles), recolour: (dark, light) RGB the sand luminance is mapped between
@@ -112,6 +126,7 @@ def new_block_ids():
     ids = []
     for w, *_ in NEW_WOODS:
         ids += ['%s_log' % w, '%s_wood' % w]
+    ids += [o[0] for o in OCEAN] + ['glow_kelp_plant']
     ids += [l[0] for l in LEAVES] + [p[0] for p in PLANTS] + [f[0] for f in FALLEN_LEAVES]
     return ['realterra:' + i for i in ids]
 

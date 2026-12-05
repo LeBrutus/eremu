@@ -318,4 +318,74 @@ final class Shapes {
         }
         return Mth.clamp(best, -1, 1);
     }
+
+    // ---------------------------------------------------------------- sea floors (ocean biomes)
+    /**
+     * Pulls the sea floor into the depth band {@code floor_lo}..{@code floor_hi} (absolute Y, not scaled), with rolling
+     * relief of wavelength {@code wavelength}. Options: {@code terrace} step height (flat reef plateaus),
+     * {@code channels} depth of winding channels cut through them, {@code ridges} height of ridge lines,
+     * {@code crags} height of rough crag fields, {@code trench} depth of a long narrow trench below the floor
+     * (stepped walls of {@code trench_step}), {@code rift} depth of a rift valley along the biome's core.
+     */
+    static double seabed(Landform f, FunctionContext c, double h, double m) {
+        if (m <= 0) return h;
+        double x = c.blockX(), z = c.blockZ(), hs = hs();
+        double lo = f.p("floor_lo", -100), hi = f.p("floor_hi", -60), wl = f.p("wavelength", 500) * hs;
+        double t = Mth.clamp(0.5 + 0.9 * n(f, x / wl, z / wl) + 0.25 * n2(f, x / (wl * 0.3), z / (wl * 0.3)), 0, 1);
+        double v = Mth.lerp(t, lo, hi);
+        double step = f.p("terrace", 0);
+        if (step > 0) v = terrace(v, step, 0.25);
+        double ridges = f.p("ridges", 0);
+        if (ridges > 0) {
+            double rl = com.realterra.worldgen.density.TerrainHeight.ridgeLine(n2(f, x / (wl * 0.8) + 31, z / (wl * 0.8)), 0.12);
+            v += ridges * rl * rl;
+        }
+        double crags = f.p("crags", 0);
+        if (crags > 0) {
+            double field = smooth(0.1, 0.35, n(f, x / (wl * 1.5) + 90, z / (wl * 1.5)));
+            double rough = Math.abs(n2(f, x / 24, z / 24)) + 0.5 * Math.abs(n2(f, x / 9 + 50, z / 9));
+            v += crags * field * rough;
+        }
+        double ch = f.p("channels", 0);
+        if (ch > 0) {
+            double cl = com.realterra.worldgen.density.TerrainHeight.ridgeLine(n(f, x / (wl * 0.6) + 17, z / (wl * 0.6) - 40), 0.07);
+            v -= ch * smooth(0.0, 0.5, cl);
+        }
+        double trench = f.p("trench", 0);
+        if (trench > 0) {
+            // a long winding line; the depth below the floor rises in flat steps towards the rim
+            double tw = f.p("trench_width", 0.09);
+            double d = com.realterra.worldgen.density.TerrainHeight.ridgeLine(n2(f, x / (wl * 4) - 300, z / (wl * 4) + 120), tw);
+            double depth = trench * Math.pow(d, 0.6);
+            double ts = f.p("trench_step", 0);
+            if (ts > 0) depth = terrace(depth, ts, 0.3);
+            v -= depth * smooth(0.3, 0.7, m);
+        }
+        double rift = f.p("rift", 0);
+        if (rift > 0) {
+            // shoulders rise to floor_hi beside the core; the rift drops `rift` blocks below them where the mask is full
+            double core = smooth(0.82, 0.93, m + 0.05 * n2(f, x / 60, z / 60));
+            v = Mth.lerp(core, v, hi - rift + 6 * n(f, x / 40, z / 40));
+        }
+        return h + (v - h) * m;
+    }
+
+    // ---------------------------------------------------------------- blue hole shafts
+    /** A round vertical shaft from the reef flat down to {@code floor} (see {@link BlueHoles}). */
+    static double blueHole(Landform f, FunctionContext c, double h, double m) {
+        if (m <= 0) return h;
+        double x = c.blockX(), z = c.blockZ();
+        BlueHoles.Hole hole = BlueHoles.near(x, z);
+        if (hole == null) return h;
+        double dx = x - hole.x(), dz = z - hole.z();
+        double r = Math.sqrt(dx * dx + dz * dz) * (1.0 + 0.06 * n(f, x / 14, z / 14));
+        if (r > hole.radius() + 12) return h;
+        final double fx = hole.x(), fz = hole.z();
+        double mc = f.cell(Math.floorDiv((long) x, BlueHoles.CELL), Math.floorDiv((long) z, BlueHoles.CELL), 0, () -> f.maskAt(fx, fz));
+        if (mc < 0.6) return h;
+        double floor = f.p("floor", -300), rim = f.p("rim", Landform.sea() - 13);
+        if (r < hole.radius()) return floor;
+        // a shallow lip around the mouth
+        return Mth.lerp(smooth(hole.radius(), hole.radius() + 12, r), rim - 4, h);
+    }
 }

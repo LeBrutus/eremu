@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "realterra:abyssal_plain"
+    "realterra:abyssal_plain",
+    "realterra:emperor_seamounts",
+    "realterra:gulf_of_mexico_brine_pool",
+    "realterra:gulf_of_mexico_brine_pools",
+    "realterra:maldivian_atolls",
+    "realterra:mariana_trench",
+    "realterra:mid_atlantic_ridge",
+    "realterra:polar_ocean"
   ]
 }

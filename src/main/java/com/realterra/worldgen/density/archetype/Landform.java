@@ -38,7 +38,9 @@ public final class Landform implements DensityFunction {
         ICE_SHELF("ice_shelf", Shapes::iceShelf),
         PILLARS("pillars", Shapes::pillars),
         FINS("fins", Shapes::fins),
-        FLATTEN("flatten", Shapes::flatten);
+        FLATTEN("flatten", Shapes::flatten),
+        SEABED("seabed", Shapes::seabed),
+        BLUE_HOLE("blue_hole", Shapes::blueHole);
 
         public boolean is3d() { return this == PILLARS || this == FINS; }
 

@@ -88,6 +88,8 @@ public final class SelfTest {
             for (var e : res.biomeCounts().entrySet()) rep.printf("    %-48s %d%n", e.getKey(), e.getValue());
         }
 
+        cavernStats(level, out, rep);
+
         List<int[]> centers = new ArrayList<>();
         for (String c : System.getProperty("realterra.selftest.centers", "0,0").split(";")) {
             if (c.trim().startsWith("biome:")) {
@@ -109,6 +111,19 @@ public final class SelfTest {
                 int[] f = findMask(level, name);
                 rep.printf("Archetype %s: %s%n", name, f == null ? "mask core not found within 40000 blocks" : "mask core " + f[0] + "," + f[1]);
                 if (f != null) centers.add(f);
+                continue;
+            }
+            if (c.trim().startsWith("pool:")) {
+                String[] q = c.trim().substring(5).split("=");
+                int[] f = findPool(level, q[0], q[1]);
+                rep.printf("Pool %s: %s%n", q[0], f == null ? "none within 30000 blocks" : "at " + f[0] + "," + f[1] + " radius " + f[2]);
+                if (f != null) centers.add(new int[]{f[0], f[1]});
+                continue;
+            }
+            if (c.trim().equals("bluehole")) {
+                int[] f = findBlueHole(level);
+                rep.printf("Great Blue Hole shaft: %s%n", f == null ? "none within 30000 blocks" : "at " + f[0] + "," + f[1] + " radius " + f[2]);
+                if (f != null) centers.add(new int[]{f[0], f[1]});
                 continue;
             }
             if (c.trim().equals("peak")) {
@@ -267,7 +282,8 @@ public final class SelfTest {
         com.realterra.worldgen.density.ClimateMask want = wiredMask(level, name);
         com.realterra.worldgen.density.archetype.Landform[] lf = new com.realterra.worldgen.density.archetype.Landform[1];
         level.getChunkSource().randomState().router().finalDensity().mapAll(f -> {
-            if (f instanceof com.realterra.worldgen.density.archetype.Landform l && lf[0] == null) {
+            // several archetypes can share a biome's mask: match the kind named after the index too
+            if (f instanceof com.realterra.worldgen.density.archetype.Landform l && lf[0] == null && name.substring(3).startsWith(l.kind().id + "_")) {
                 l.mask().mapAll(g -> { if (g instanceof com.realterra.worldgen.density.ClimateMask cm && cm.slots().equals(want.slots())) lf[0] = l; return g; });
             }
             return f;
@@ -352,6 +368,69 @@ public final class SelfTest {
         return null;
     }
 
+    /** Giant cavern layer: open fraction by height over a 4 km square, and a map of the open space at Y -275. */
+    private static void cavernStats(ServerLevel level, java.nio.file.Path out, PrintWriter rep) throws Exception {
+        com.realterra.worldgen.density.GiantCaverns[] gc = new com.realterra.worldgen.density.GiantCaverns[1];
+        level.getChunkSource().randomState().router().finalDensity().mapAll(f -> {
+            if (f instanceof com.realterra.worldgen.density.GiantCaverns g && gc[0] == null) gc[0] = g;
+            return f;
+        });
+        if (gc[0] == null) { rep.println("Giant cavern layer: not in the noise router"); return; }
+        rep.print("Giant cavern layer, open fraction over 4096x4096 blocks:");
+        for (int y : new int[]{-380, -350, -300, -275, -250, -200, -170}) {
+            int open = 0, n = 0;
+            for (int x = -2048; x < 2048; x += 16) for (int z = -2048; z < 2048; z += 16, n++)
+                if (gc[0].compute(new DensityFunction.SinglePointContext(x, y, z)) < 0) open++;
+            rep.printf(" Y%d %.0f%%", y, 100.0 * open / n);
+        }
+        rep.println();
+        BufferedImage img = new BufferedImage(1024, 1024, BufferedImage.TYPE_INT_RGB);
+        for (int i = 0; i < 1024; i++) for (int j = 0; j < 1024; j++)
+            img.setRGB(i, j, gc[0].compute(new DensityFunction.SinglePointContext(-2048 + i * 4, -275, -2048 + j * 4)) < 0 ? 0x101418 : 0x8A8A8A);
+        ImageIO.write(img, "png", out.resolve("caverns_y-275_4096.png").toFile());
+        BufferedImage sec = new BufferedImage(1024, 260, BufferedImage.TYPE_INT_RGB);
+        for (int i = 0; i < 1024; i++) for (int k = 0; k < 260; k++)
+            sec.setRGB(i, 259 - k, gc[0].compute(new DensityFunction.SinglePointContext(-2048 + i * 4, -410 + k, 0)) < 0 ? 0x101418 : 0x8A8A8A);
+        ImageIO.write(sec, "png", out.resolve("caverns_section_z0_4096.png").toFile());
+    }
+
+    /** Nearest pool of a sub-biome pool set (hot_springs, brine_pools) whose centre has the given biome. */
+    private static int[] findPool(ServerLevel level, String set, String biome) {
+        var src = level.getChunkSource().getGenerator().getBiomeSource();
+        var sampler = level.getChunkSource().randomState().sampler();
+        var h = WorldMaps.findHeight(level.getChunkSource().randomState().router());
+        var pools = com.realterra.worldgen.biome.HotSprings.byName(set);
+        int n = 30000 / pools.cell;
+        for (int r = 0; r <= n; r++)
+            for (int a = -r; a <= r; a++) for (int b = -r; b <= r; b++) {
+                if (Math.max(Math.abs(a), Math.abs(b)) != r) continue;
+                var s = pools.poolInCell(a, b);
+                if (s == null) continue;
+                int y = (int) h.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(s.x(), 0, s.z())) + 2;
+                boolean in = src.getNoiseBiome(s.x() >> 2, y >> 2, s.z() >> 2, sampler).unwrapKey()
+                        .map(k -> k.location().toString().equals(biome)).orElse(false);
+                if (in) return new int[]{s.x(), s.z(), s.radius()};
+            }
+        return null;
+    }
+
+    /** Nearest Great Blue Hole shaft: a hole cell whose centre lies in the Great Blue Hole biome. */
+    private static int[] findBlueHole(ServerLevel level) {
+        var src = level.getChunkSource().getGenerator().getBiomeSource();
+        var sampler = level.getChunkSource().randomState().sampler();
+        int C = com.realterra.worldgen.density.archetype.BlueHoles.CELL, n = 30000 / C;
+        for (int r = 0; r <= n; r++)
+            for (int a = -r; a <= r; a++) for (int b = -r; b <= r; b++) {
+                if (Math.max(Math.abs(a), Math.abs(b)) != r) continue;
+                var hole = com.realterra.worldgen.density.archetype.BlueHoles.inCell(a, b);
+                if (hole == null) continue;
+                boolean in = src.getNoiseBiome(hole.x() >> 2, TerrainConstants.SEA_LEVEL >> 2, hole.z() >> 2, sampler).unwrapKey()
+                        .map(k -> k.location().toString().equals("realterra:great_blue_hole")).orElse(false);
+                if (in) return new int[]{hole.x(), hole.z(), hole.radius()};
+            }
+        return null;
+    }
+
     private static int[] findPeak(ServerLevel level) {
         var h = WorldMaps.findHeight(level.getChunkSource().randomState().router());
         int[] best = {0, 0, Integer.MIN_VALUE};
@@ -415,7 +494,9 @@ public final class SelfTest {
                     BlockState st = s.getBlockState(x, y, z);
                     if (st.isAir()) continue;
                     // vanilla dungeons are kept (owner's decision): their chest and spawner count as structure blocks
-                    boolean inStructure = st.is(net.minecraft.world.level.block.Blocks.CHEST) || st.is(net.minecraft.world.level.block.Blocks.SPAWNER);
+                    // and mineshafts hang chains from their beams up to the roof, past their pieces' boxes
+                    boolean inStructure = st.is(net.minecraft.world.level.block.Blocks.CHEST) || st.is(net.minecraft.world.level.block.Blocks.SPAWNER)
+                            || st.is(net.minecraft.world.level.block.Blocks.CHAIN);
                     if (!inStructure && !here.isEmpty()) {
                         int bx = p.getMinBlockX() + x, by = sy + y, bz = p.getMinBlockZ() + z;
                         for (var b : here) if (b.isInside(bx, by, bz)) { inStructure = true; break; }
@@ -452,7 +533,7 @@ public final class SelfTest {
         if (IsoRender.waterFraction(level, icx, icz, isz) > 0.3) IsoRender.render(level, icx, icz, isz, out.resolve(name + "_iso_seabed.png"), true);
         // vertical section through the middle row (x across, y up)
         int midZ = (minZ + maxZ) / 2;
-        int y0 = Math.max(level.getMinBuildHeight(), Math.min(minS, TerrainConstants.SEA_LEVEL) - 128), y1 = Math.min(level.getMaxBuildHeight() - 1, maxS + 24);
+        int y0 = level.getMinBuildHeight(), y1 = Math.min(level.getMaxBuildHeight() - 1, maxS + 24);
         int h = y1 - y0 + 1;
         BufferedImage sec = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
         for (int x = 0; x < w; x++) {
@@ -467,6 +548,16 @@ public final class SelfTest {
             }
         }
         ImageIO.write(sec, "png", out.resolve(name + "_section_z" + midZ + "_y" + y0 + "-" + y1 + ".png").toFile());
+        // horizontal slice through the giant cavern layer: open space dark (water blue), rock by map colour
+        int sy = -275;
+        BufferedImage slice = new BufferedImage(w, d, BufferedImage.TYPE_INT_RGB);
+        for (int x = 0; x < w; x++) for (int z = 0; z < d; z++) {
+            BlockState st = level.getBlockState(mp.set(minX + x, sy, minZ + z));
+            int col = st.isAir() ? 0x101418 : st.is(net.minecraft.world.level.block.Blocks.WATER) ? 0x2040A0
+                    : st.is(net.minecraft.world.level.block.Blocks.LAVA) ? 0xE05010 : st.getMapColor(level, mp).col;
+            slice.setRGB(x, z, col);
+        }
+        ImageIO.write(slice, "png", out.resolve(name + "_slice_y" + sy + ".png").toFile());
 
         rep.printf("  surface Y range %d..%d; bedrock at floor in %d/%d columns%n", minS, maxS, bedrockOk, bedrockOk + bedrockBad);
         stepCheck(level, minX, minZ, w, d, rep);

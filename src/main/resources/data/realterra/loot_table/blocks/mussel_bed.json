@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "realterra:blocks/mussel_bed",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "realterra:mussel_bed"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

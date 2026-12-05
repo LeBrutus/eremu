@@ -1,0 +1,20 @@
+{
+  "type": "realterra:glow_life",
+  "config": {
+    "floor": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:glow_lichen"
+      }
+    },
+    "wall": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "realterra:mussel_bed"
+      }
+    },
+    "tries": 10,
+    "wall_chance": 0.5,
+    "max_y": -50
+  }
+}

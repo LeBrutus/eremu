@@ -1,6 +1,11 @@
 {
   "replace": false,
   "values": [
-    "realterra:monterey_kelp_forest"
+    "realterra:coral_triangle_shallows",
+    "realterra:great_barrier_reef",
+    "realterra:great_blue_hole",
+    "realterra:maldivian_atoll_lagoon",
+    "realterra:monterey_kelp_forest",
+    "realterra:sargasso_sea"
   ]
 }

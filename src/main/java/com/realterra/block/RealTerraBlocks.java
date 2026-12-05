@@ -38,7 +38,8 @@ public final class RealTerraBlocks {
 
     public static Block GRASS_SLAB, DIRT_SLAB;
     public static SnowSlabBlock SNOW_SLAB;
-    public static final List<Block> LOGS = new ArrayList<>(), LEAVES = new ArrayList<>(), PLANTS = new ArrayList<>(), FALLEN_LEAVES = new ArrayList<>();
+    public static final List<Block> LOGS = new ArrayList<>(), LEAVES = new ArrayList<>(), PLANTS = new ArrayList<>(), FALLEN_LEAVES = new ArrayList<>(),
+            OCEAN_CUTOUT = new ArrayList<>();
 
     public static Block get(String id) {
         Block b = BLOCKS.get(RealTerra.id(id));
@@ -113,6 +114,41 @@ public final class RealTerraBlocks {
             FlammableBlockRegistry.getDefaultInstance().add(b, 30, 60);
             FALLEN_LEAVES.add(b);
         }
+        for (var e : root.getAsJsonArray("ocean")) {
+            JsonObject o = e.getAsJsonObject();
+            String id = o.get("id").getAsString();
+            int light = o.get("light").getAsInt();
+            switch (o.get("kind").getAsString()) {
+                case "kelp" -> {
+                    var props = BlockBehaviour.Properties.ofFullCopy(Blocks.KELP).lightLevel(s -> light);
+                    OceanBlocks.GLOW_KELP = new OceanBlocks.GlowKelp(props);
+                    OceanBlocks.GLOW_KELP_PLANT = new OceanBlocks.GlowKelpPlant(BlockBehaviour.Properties.ofFullCopy(Blocks.KELP_PLANT).lightLevel(s -> light));
+                    add(id, OceanBlocks.GLOW_KELP);
+                    addBlockOnly(id + "_plant", OceanBlocks.GLOW_KELP_PLANT);
+                    OCEAN_CUTOUT.add(OceanBlocks.GLOW_KELP);
+                    OCEAN_CUTOUT.add(OceanBlocks.GLOW_KELP_PLANT);
+                }
+                case "coral_block" -> add(id, new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_BLOCK).lightLevel(s -> light)));
+                case "coral_fan" -> {
+                    Block b = new net.minecraft.world.level.block.BaseCoralFanBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_FAN).lightLevel(s -> light));
+                    add(id, b);
+                    OCEAN_CUTOUT.add(b);
+                }
+                case "tube" -> {
+                    Block b = new net.minecraft.world.level.block.BaseCoralPlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL).lightLevel(s -> light));
+                    add(id, b);
+                    OCEAN_CUTOUT.add(b);
+                }
+                case "mat" -> {
+                    Block b = new net.minecraft.world.level.block.WaterlilyBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.LILY_PAD)
+                            .mapColor(net.minecraft.world.level.material.MapColor.COLOR_BROWN));
+                    addBlockOnly(id, b);
+                    Registry.register(BuiltInRegistries.ITEM, RealTerra.id(id), new net.minecraft.world.item.PlaceOnWaterBlockItem(b, new Item.Properties()));
+                    OCEAN_CUTOUT.add(b);
+                }
+                default -> add(id, new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BLACKSTONE)));
+            }
+        }
         GRASS_SLAB = BLOCKS.get(RealTerra.id("grass_slab"));
         DIRT_SLAB = BLOCKS.get(RealTerra.id("dirt_slab"));
         for (var e : root.getAsJsonObject("slab_map").entrySet()) SLAB_MAP_IDS.put(e.getKey(), e.getValue().getAsString());
@@ -126,8 +162,16 @@ public final class RealTerraBlocks {
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, RealTerra.id("blocks"), FabricItemGroup.builder()
                 .title(Component.translatable("itemGroup.realterra"))
                 .icon(() -> new ItemStack(GRASS_SLAB))
-                .displayItems((params, out) -> BLOCKS.values().forEach(b -> out.accept(b.asItem())))
+                .displayItems((params, out) -> BLOCKS.values().forEach(b -> {
+                    if (b.asItem() != net.minecraft.world.item.Items.AIR) out.accept(b.asItem());
+                }))
                 .build());
+    }
+
+    private static void addBlockOnly(String id, Block block) {
+        ResourceLocation rl = RealTerra.id(id);
+        Registry.register(BuiltInRegistries.BLOCK, rl, block);
+        BLOCKS.put(rl, block);
     }
 
     private static void add(String id, Block block) {

@@ -371,5 +371,47 @@
   "fallen_leaves": [
     "fallen_gold_leaves",
     "fallen_red_leaves"
+  ],
+  "ocean": [
+    {
+      "id": "glow_kelp",
+      "kind": "kelp",
+      "light": 6
+    },
+    {
+      "id": "glowing_blue_coral_block",
+      "kind": "coral_block",
+      "light": 8
+    },
+    {
+      "id": "glowing_violet_coral_block",
+      "kind": "coral_block",
+      "light": 8
+    },
+    {
+      "id": "glowing_blue_coral_fan",
+      "kind": "coral_fan",
+      "light": 8
+    },
+    {
+      "id": "glowing_violet_coral_fan",
+      "kind": "coral_fan",
+      "light": 8
+    },
+    {
+      "id": "glowing_tube_worms",
+      "kind": "tube",
+      "light": 10
+    },
+    {
+      "id": "mussel_bed",
+      "kind": "rock",
+      "light": 0
+    },
+    {
+      "id": "sargassum_mat",
+      "kind": "mat",
+      "light": 0
+    }
   ]
 }

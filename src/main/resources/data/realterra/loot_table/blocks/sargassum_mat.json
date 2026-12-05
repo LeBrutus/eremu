@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "realterra:blocks/sargassum_mat",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "realterra:sargassum_mat"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

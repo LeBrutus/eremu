@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "realterra:emperor_seamounts",
+    "realterra:gulf_of_mexico_brine_pool",
+    "realterra:gulf_of_mexico_brine_pools",
+    "realterra:sargasso_sea"
+  ]
+}

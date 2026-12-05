@@ -20,14 +20,16 @@ public class HotSpringBiomeSource extends BiomeSource {
     public static final MapCodec<HotSpringBiomeSource> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             BiomeSource.CODEC.fieldOf("parent").forGetter(s -> s.parent),
             Biome.CODEC.fieldOf("host").forGetter(s -> s.host),
-            Biome.CODEC.fieldOf("spring").forGetter(s -> s.spring)
+            Biome.CODEC.fieldOf("spring").forGetter(s -> s.spring),
+            com.mojang.serialization.Codec.STRING.optionalFieldOf("pools", "hot_springs").forGetter(s -> s.pools.name)
     ).apply(i, HotSpringBiomeSource::new));
 
     private final BiomeSource parent;
     private final Holder<Biome> host, spring;
+    private final HotSprings pools;
 
-    public HotSpringBiomeSource(BiomeSource parent, Holder<Biome> host, Holder<Biome> spring) {
-        this.parent = parent; this.host = host; this.spring = spring;
+    public HotSpringBiomeSource(BiomeSource parent, Holder<Biome> host, Holder<Biome> spring, String pools) {
+        this.parent = parent; this.host = host; this.spring = spring; this.pools = HotSprings.byName(pools);
     }
 
     public BiomeSource parent() { return parent; }
@@ -42,7 +44,7 @@ public class HotSpringBiomeSource extends BiomeSource {
     @Override
     public Holder<Biome> getNoiseBiome(int qx, int qy, int qz, Climate.Sampler sampler) {
         Holder<Biome> b = parent.getNoiseBiome(qx, qy, qz, sampler);
-        if (b == host && HotSprings.covering((qx << 2) + 2, (qz << 2) + 2) != null) return spring;
+        if (b == host && pools.poolCovering((qx << 2) + 2, (qz << 2) + 2) != null) return spring;
         return b;
     }
 

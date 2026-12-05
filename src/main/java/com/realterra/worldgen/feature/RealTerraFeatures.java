@@ -25,6 +25,14 @@ public final class RealTerraFeatures {
     public static final Feature<WaterfallFeature.Config> WATERFALL = new WaterfallFeature();
     public static final Feature<TravertinePoolsFeature.Config> TRAVERTINE_POOLS = new TravertinePoolsFeature();
     public static final Feature<NoneFeatureConfiguration> HOT_SPRING = new HotSpringFeature();
+    public static final Feature<GiantKelpFeature.Config> GIANT_KELP = new GiantKelpFeature();
+    public static final Feature<NoneFeatureConfiguration> VENT = new VentFeature();
+    public static final Feature<RockArchFeature.Config> ROCK_ARCH = new RockArchFeature();
+    public static final Feature<NoneFeatureConfiguration> BRINE_POOL = new BrinePoolFeature();
+    public static final Feature<NoneFeatureConfiguration> PACK_ICE = new PackIceFeature();
+    public static final Feature<GlowLifeFeature.Config> GLOW_LIFE = new GlowLifeFeature();
+    public static final Feature<NoneFeatureConfiguration> SHAFT_STALACTITES = new ShaftStalactitesFeature();
+    public static final Feature<NoneFeatureConfiguration> CAVERN_SPIKES = new CavernSpikesFeature();
     public static final Feature<com.realterra.worldgen.tree.TreeSpecies> TREE = new com.realterra.worldgen.tree.GeneratedTreeFeature();
     public static final Feature<com.realterra.worldgen.tree.TemplateTreeFeature.Config> TREE_TEMPLATE = new com.realterra.worldgen.tree.TemplateTreeFeature();
 
@@ -41,10 +49,19 @@ public final class RealTerraFeatures {
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("waterfall"), WATERFALL);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("travertine_pools"), TRAVERTINE_POOLS);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("hot_spring"), HOT_SPRING);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("giant_kelp"), GIANT_KELP);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("vent"), VENT);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("rock_arch"), ROCK_ARCH);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("brine_pool"), BRINE_POOL);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("pack_ice"), PACK_ICE);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("glow_life"), GLOW_LIFE);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("shaft_stalactites"), SHAFT_STALACTITES);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("cavern_spikes"), CAVERN_SPIKES);
         com.realterra.worldgen.placement.LandformMaskFilter.register();
         com.realterra.worldgen.placement.AltitudeFilter.register();
         com.realterra.worldgen.placement.NoiseMaskFilter.register();
         com.realterra.worldgen.biome.HotSpringBiomeSource.register();
+        com.realterra.worldgen.biome.SubBiomeSource.register();
 
         // Slab smoothing runs last in every Overworld biome (vanilla placeholders included).
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.TOP_LAYER_MODIFICATION,

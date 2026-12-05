@@ -2,13 +2,17 @@
   "replace": false,
   "values": [
     "realterra:aso_grasslands",
+    "realterra:emperor_seamounts",
     "realterra:guilin_karst",
+    "realterra:gulf_of_mexico_brine_pool",
+    "realterra:gulf_of_mexico_brine_pools",
     "realterra:japanese_ginkgo_forest",
     "realterra:japanese_lily_fields",
     "realterra:northern_california_redwoods",
     "realterra:rocky_mountain_geyser_basin",
     "realterra:rocky_mountain_hot_spring",
     "realterra:rocky_mountain_lakes",
+    "realterra:sargasso_sea",
     "realterra:sichuan_travertine_lakes",
     "realterra:takachiho_gorge",
     "realterra:wulingyuan_pillars"

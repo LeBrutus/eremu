@@ -1,0 +1,48 @@
+{
+  "type": "realterra:glow_life",
+  "config": {
+    "floor": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "realterra:glowing_blue_coral_fan"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "realterra:glowing_violet_coral_fan"
+          },
+          "weight": 2
+        },
+        {
+          "data": {
+            "Name": "realterra:glowing_tube_worms"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "wall": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "realterra:glowing_blue_coral_block"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "realterra:glowing_violet_coral_block"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "tries": 6,
+    "wall_chance": 0.2,
+    "max_y": -50
+  }
+}
