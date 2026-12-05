@@ -23,7 +23,7 @@ FAR = (0.3, 1.0)
 
 # temperature bands
 POLAR, COLD, TEMPERATE, HOT = (-1.0, -0.45), (-0.45, -0.15), (-0.15, 0.2), (0.2, 1.0)
-DEEP_POLAR, TUNDRA_T = (-1.0, -0.84), (-0.84, -0.45)   # Phase 7: ice sheet narrowed (was -0.72: one 15 km region)
+DEEP_POLAR, TUNDRA_T = (-1.0, -0.72), (-0.72, -0.45)
 # hot splits by humidity into the arid and tropical bands; arid splits by temperature into Arabian/Saharan and Australian
 ARID_H, TROPICAL_H = (-1.0, 0.0), (0.0, 1.0)
 SAHARA_T, AUSTRALIA_T = (0.2, 0.62), (0.62, 1.0)
@@ -69,14 +69,18 @@ def slot(biome, T=FULL, H=FULL, C=INLAND, E=FULL, W=FULL, depth=None, offset=0.0
 def layout():
     s = []
     # ------------------------------------------------------------ oceans
-    s.append(slot('polar_ocean', T=(-1.0, -0.8), C=(-1.2, LAND)))     # the coldest seas only (Phase 7: was -0.62, 10 km wide); cold seas go below
-    s.append(slot('abyssal_plain', T=(-0.8, 1.0), C=DEEP))
+    # The coldest seas. Temperature sits near its minimum over whole 10-15 km regions, so humidity splits them
+    # (Phase 7, patch size): the wetter part is open abyssal plain and, on the shelf, cold kelp forest.
+    s.append(slot('polar_ocean', T=(-1.0, -0.62), H=(-1.0, 0.2), C=(-1.2, LAND)))
+    s.append(slot('abyssal_plain', T=(-1.0, -0.62), H=(0.2, 1.0), C=(-1.2, -0.455)))
+    s.append(slot('monterey_kelp_forest', T=(-1.0, -0.62), H=(0.2, 1.0), C=(-0.455, LAND)))
+    s.append(slot('abyssal_plain', T=(-0.62, 1.0), C=DEEP))
     # deep ocean (continentalness below -0.455 is about a tenth of the world, mostly -0.47..-0.6): split by ridge noise
     s.append(slot('mariana_trench', T=(-0.62, 1.0), C=(-1.2, -0.47), W=(-1.0, -0.36)))
     s.append(slot('gulf_of_mexico_brine_pools', T=(0.3, 1.0), C=(-1.2, -0.47), W=(-0.36, -0.14)))
     s.append(slot('mid_atlantic_ridge', T=(-0.62, 0.3), C=(-1.2, -0.47), W=(-0.09, 0.09)))
     s.append(slot('emperor_seamounts', T=(-0.15, 1.0), C=(-1.2, -0.47), W=(0.28, 1.0)))
-    s.append(slot('monterey_kelp_forest', T=(-0.8, 0.2), C=SHELF))
+    s.append(slot('monterey_kelp_forest', T=(-0.62, 0.2), C=SHELF))
     s.append(slot('sargasso_sea', T=HOT, H=(-1.0, 0.0), C=SHELF))
     s.append(slot('coral_triangle_shallows', T=(0.2, 0.62), H=(0.0, 1.0), C=SHELF))
     s.append(slot('great_barrier_reef', T=(0.62, 1.0), H=(0.0, 1.0), C=SHELF, W=(-1.0, 0.3)))
@@ -84,7 +88,9 @@ def layout():
     s.append(slot('great_blue_hole', T=(0.62, 0.85), H=(0.1, 0.45), C=(-0.4, -0.2), W=(-0.3, 0.0)))          # rare, in the reef
     # ------------------------------------------------------------ polar
     s.append(slot('antarctic_ice_shelf', T=DEEP_POLAR, C=(LAND, -0.05), E=NOT_MOUNTAIN))
-    s.append(slot('antarctic_ice_sheet', T=DEEP_POLAR, C=INLAND, E=NOT_MOUNTAIN))
+    s.append(slot('antarctic_ice_sheet', T=DEEP_POLAR, H=(-1.0, 0.1), C=INLAND, E=NOT_MOUNTAIN))
+    # wetter deep-polar land: snow and bare rock of the peninsula (Phase 7, patch size: one 15 km ice sheet otherwise)
+    s.append(slot('antarctic_peninsula', T=DEEP_POLAR, H=(0.1, 1.0), C=INLAND, E=NOT_MOUNTAIN))
     s.append(slot('antarctic_peninsula', T=POLAR, C=(LAND, 1.0), E=MOUNTAIN))
     s.append(slot('chukotka_tundra', T=TUNDRA_T, H=(-0.25, 1.0), C=(LAND, 0.12), E=NOT_MOUNTAIN))
     s.append(slot('siberian_tundra', T=TUNDRA_T, H=(-1.0, -0.25), C=(LAND, 1.0), E=NOT_MOUNTAIN))
