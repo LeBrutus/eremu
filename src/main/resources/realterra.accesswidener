@@ -15,3 +15,4 @@ accessible field net/minecraft/world/level/levelgen/SurfaceRules$Context lastUpd
 accessible field net/minecraft/world/level/levelgen/SurfaceRules$Context lastUpdateY J
 accessible field net/minecraft/world/level/levelgen/SurfaceRules$Context biomeGetter Ljava/util/function/Function;
 accessible field net/minecraft/world/level/levelgen/SurfaceRules$Context biome Ljava/util/function/Supplier;
+accessible method net/minecraft/world/level/levelgen/SurfaceRules$Context getMinSurfaceLevel ()I

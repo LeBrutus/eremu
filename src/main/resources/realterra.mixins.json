@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "com.realterra.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["NoiseBasedChunkGeneratorMixin", "SurfaceBiomeSourceMixin", "ServerLevelSnowMixin"],
+  "mixins": ["NoiseBasedChunkGeneratorMixin", "AquiferAirMixin", "SurfaceBiomeSourceMixin", "ServerLevelSnowMixin"],
   "injectors": {"defaultRequire": 1}
 }

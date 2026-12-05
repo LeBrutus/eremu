@@ -237,9 +237,9 @@ def surface_rule():
         cond(nthresh('minecraft:gravel', -1.0e6, -0.45), block('minecraft:basalt', {'axis': 'y'})),
         block('minecraft:deepslate', {'axis': 'y'})))))
     # built biomes first (their own sea floors included), then the generic deep floor, then placeholders and vanilla
-    for i, r in enumerate(biomes.surface_rules()):
-        s['sequence'].insert(1 + i, r)
-    n = len(biomes.BIOMES)
+    # The biome rules sit behind one cheap gate (realterra:surface_gate) so deep stone skips all of them.
+    s['sequence'].insert(1, cond({'type': 'realterra:surface_gate', 'depth': 8}, seq(*biomes.surface_rules())))
+    n = 1
     s['sequence'].insert(1 + n, deep_floor)
     # Fallback cliffs for vanilla surface biomes (none generate now). Gated: its biome test would otherwise look the
     # biome up for every stone block of the 1536-block column, a fifth of all surface time.
