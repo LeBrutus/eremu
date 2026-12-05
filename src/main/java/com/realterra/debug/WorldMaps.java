@@ -44,6 +44,9 @@ public final class WorldMaps {
         String[][] ids = new String[px][px];
         @SuppressWarnings("unchecked") java.util.List<Float>[] climate = new java.util.List[5];
         for (int k = 0; k < 5; k++) climate[k] = new java.util.ArrayList<>();
+        // one grayscale map per climate parameter (-1 black .. 1 white), sampled every 2nd pixel
+        BufferedImage[] cImg = new BufferedImage[5];
+        for (int k = 0; k < 5; k++) cImg[k] = new BufferedImage(px / 2, px / 2, BufferedImage.TYPE_INT_RGB);
         for (int i = 0; i < px; i++) {
             for (int j = 0; j < px; j++) {
                 int x = centerX - size / 2 + i * step, z = centerZ - size / 2 + j * step;
@@ -54,10 +57,14 @@ public final class WorldMaps {
                 maxH = Math.max(maxH, height);
                 int qy = Math.max(TerrainConstants.SEA_LEVEL, (int) height) >> 2;
                 Holder<Biome> b = biomes.getNoiseBiome(x >> 2, qy, z >> 2, sampler);
-                if ((i & 3) == 0 && (j & 3) == 0) {
+                if ((i & 1) == 0 && (j & 1) == 0) {
                     Climate.TargetPoint tp = sampler.sample(x >> 2, qy, z >> 2);
                     long[] v = {tp.temperature(), tp.humidity(), tp.continentalness(), tp.erosion(), tp.weirdness()};
-                    for (int k = 0; k < 5; k++) climate[k].add(Climate.unquantizeCoord(v[k]));
+                    for (int k = 0; k < 5; k++) {
+                        float c = Climate.unquantizeCoord(v[k]);
+                        if ((i & 3) == 0 && (j & 3) == 0) climate[k].add(c);
+                        if (i / 2 < px / 2 && j / 2 < px / 2) { int g = (int) clamp((c + 1) * 127.5, 0, 255); cImg[k].setRGB(i / 2, j / 2, g * 0x010101); }
+                    }
                 }
                 String id = b.unwrapKey().map(ResourceKey::location).map(Object::toString).orElse("?");
                 counts.merge(id, 1, Integer::sum);
@@ -78,6 +85,8 @@ public final class WorldMaps {
         Path hp = dir.resolve(name + "_height.png"), bp = dir.resolve(name + "_biome.png"), lp = dir.resolve(name + "_biome_legend.txt");
         ImageIO.write(hImg, "png", hp.toFile());
         ImageIO.write(bImg, "png", bp.toFile());
+        String[] cn = {"temperature", "humidity", "continentalness", "erosion", "weirdness"};
+        for (int k = 0; k < 5; k++) ImageIO.write(cImg[k], "png", dir.resolve(name + "_climate_" + cn[k] + ".png").toFile());
         Map<String, List<double[]>> regions = regionSizes(ids, step);
         try (Writer w = Files.newBufferedWriter(lp)) {
             w.write(String.format("center %d,%d size %d step %d blocks/pixel; height range %.0f..%.0f%n", centerX, centerZ, size, step, minH, maxH));

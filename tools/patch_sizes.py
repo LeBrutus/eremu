@@ -29,6 +29,7 @@ for y in range(H):
 print('%-42s %8s %8s %s' % ('biome', 'diam', 'largest', 'patches'))
 rows = []
 for name, ps in patches.items():
+    if name.startswith('#'): continue  # not in the legend (river and lake overlay colours)
     tot = sum(n for n, _ in ps)
     d = sum(n * 2 * math.sqrt(n / math.pi) for n, _ in ps) / tot * step
     big = max(n for n, _ in ps); rows.append((d, name, 2 * math.sqrt(big / math.pi) * step, len(ps)))
