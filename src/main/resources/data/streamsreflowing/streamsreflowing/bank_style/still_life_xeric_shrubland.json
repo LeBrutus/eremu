@@ -1,0 +1,94 @@
+{
+  "biomes": [
+    "still_life:xeric_shrubland"
+  ],
+  "cohesion": 0.15,
+  "wander_across": 1.5,
+  "wander_along": 3,
+  "shore_reach": 0.5,
+  "bed": {
+    "block": "minecraft:gravel",
+    "pattern": "blobs",
+    "overrides": [
+      {
+        "when": {
+          "bend": "> 0.2",
+          "side": "inner"
+        },
+        "block": [
+          "minecraft:gravel",
+          "minecraft:sand"
+        ]
+      }
+    ]
+  },
+  "waterline": {
+    "reach": 15,
+    "block": "minecraft:coarse_dirt",
+    "pattern": "blobs"
+  },
+  "bank": {
+    "reach": 43.75,
+    "block": [
+      "streamsreflowing:chameleon",
+      "streamsreflowing:chameleon",
+      "streamsreflowing:chameleon",
+      "minecraft:coarse_dirt",
+      "minecraft:coarse_dirt"
+    ],
+    "pattern": "blobs",
+    "overrides": [
+      {
+        "when": {
+          "steepness": "> 45"
+        },
+        "fade": 0.1,
+        "block": [
+          "minecraft:stone",
+          "minecraft:andesite"
+        ],
+        "pattern": "blobs"
+      }
+    ]
+  },
+  "top_bank": {
+    "reach": 35,
+    "block": "streamsreflowing:chameleon",
+    "pattern": "clumps",
+    "blob_size": 2,
+    "overrides": [
+      {
+        "when": {
+          "steepness": "> 45"
+        },
+        "fade": 0.1,
+        "block": [
+          "minecraft:stone",
+          "minecraft:andesite"
+        ],
+        "pattern": "blobs"
+      }
+    ]
+  },
+  "rings": [
+    {
+      "reach": 218.75,
+      "block": "streamsreflowing:chameleon",
+      "pattern": "clumps",
+      "blob_size": 2,
+      "overrides": [
+        {
+          "when": {
+            "steepness": "> 45"
+          },
+          "fade": 0.1,
+          "block": [
+            "minecraft:stone",
+            "minecraft:andesite"
+          ],
+          "pattern": "blobs"
+        }
+      ]
+    }
+  ]
+}

@@ -352,8 +352,9 @@ public final class SelfTest {
                 for (int x = 0; x < 16; x++) for (int y = 0; y < 16; y++) for (int z = 0; z < 16; z++) {
                     BlockState st = s.getBlockState(x, y, z);
                     if (st.isAir()) continue;
-                    boolean inStructure = false;
-                    if (!here.isEmpty()) {
+                    // vanilla dungeons are kept (owner's decision): their chest and spawner count as structure blocks
+                    boolean inStructure = st.is(net.minecraft.world.level.block.Blocks.CHEST) || st.is(net.minecraft.world.level.block.Blocks.SPAWNER);
+                    if (!inStructure && !here.isEmpty()) {
                         int bx = p.getMinBlockX() + x, by = sy + y, bz = p.getMinBlockZ() + z;
                         for (var b : here) if (b.isInside(bx, by, bz)) { inStructure = true; break; }
                     }

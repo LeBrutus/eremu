@@ -1,0 +1,91 @@
+{
+  "tags": [
+    "c:is_sandy"
+  ],
+  "cohesion": 0.0,
+  "wander_across": 1.5,
+  "wander_along": 3,
+  "shore_reach": 0.5,
+  "bed": {
+    "block": "minecraft:sand",
+    "pattern": "blobs",
+    "overrides": [
+      {
+        "when": {
+          "bend": "> 0.2",
+          "side": "inner"
+        },
+        "block": "minecraft:sand"
+      }
+    ]
+  },
+  "waterline": {
+    "reach": 15,
+    "block": "minecraft:sand",
+    "pattern": "blobs"
+  },
+  "bank": {
+    "reach": 43.75,
+    "block": [
+      "streamsreflowing:chameleon",
+      "streamsreflowing:chameleon",
+      "streamsreflowing:chameleon",
+      "minecraft:sandstone",
+      "minecraft:sandstone"
+    ],
+    "pattern": "blobs",
+    "overrides": [
+      {
+        "when": {
+          "steepness": "> 45"
+        },
+        "fade": 0.1,
+        "block": [
+          "minecraft:sandstone",
+          "minecraft:sandstone"
+        ],
+        "pattern": "blobs"
+      }
+    ]
+  },
+  "top_bank": {
+    "reach": 35,
+    "block": "streamsreflowing:chameleon",
+    "pattern": "clumps",
+    "blob_size": 2,
+    "overrides": [
+      {
+        "when": {
+          "steepness": "> 45"
+        },
+        "fade": 0.1,
+        "block": [
+          "minecraft:sandstone",
+          "minecraft:sandstone"
+        ],
+        "pattern": "blobs"
+      }
+    ]
+  },
+  "rings": [
+    {
+      "reach": 218.75,
+      "block": "streamsreflowing:chameleon",
+      "pattern": "clumps",
+      "blob_size": 2,
+      "overrides": [
+        {
+          "when": {
+            "steepness": "> 45"
+          },
+          "fade": 0.1,
+          "block": [
+            "minecraft:sandstone",
+            "minecraft:sandstone"
+          ],
+          "pattern": "blobs"
+        }
+      ]
+    }
+  ]
+}

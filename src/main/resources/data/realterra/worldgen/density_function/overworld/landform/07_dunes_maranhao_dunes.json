@@ -10,7 +10,6 @@
       "params": {
         "min_height": 6.0,
         "max_height": 30.0,
-        "base_offset": -7.0,
         "wavelength": 150.0
       },
       "input": "realterra:overworld/landform/06_dunes_namib_coast"

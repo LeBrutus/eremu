@@ -14,10 +14,10 @@ INSTANCES = [
     ('plateau_canyon', ['hejaz_wadis'], {'lift': 60, 'canyon_depth': 70, 'canyon_width': 0.1, 'step': 10}, {}),
     ('plateau_canyon', ['hamersley_gorges'], {'lift': 50, 'step': 12, 'canyon_depth': 0}, {}),
     ('plateau_canyon', ['exmouth_peninsula'], {'lift': 40, 'step': 10, 'canyon_depth': 50}, {}),
-    # dune fields (Maranhao: base below sea level, so the hollows between dunes hold lagoons)
+    # dune fields (Maranhao's interdune lagoons are a feature after terrain: realterra:dune_lagoons)
     ('dunes', ['saharan_erg'], {}, {}),
     ('dunes', ['namib_coast'], {'max_height': 50, 'angle': 1.9, 'wavelength': 260}, {}),
-    ('dunes', ['maranhao_dunes'], {'min_height': 6, 'max_height': 30, 'base_offset': -7, 'wavelength': 150}, {}),
+    ('dunes', ['maranhao_dunes'], {'min_height': 6, 'max_height': 30, 'wavelength': 150}, {}),
     ('dunes', ['socotra_coast'], {'min_height': 5, 'max_height': 25, 'wavelength': 160}, {}),
     # flooded U-valleys; the mask reaches out over the shallow shelf so the troughs open to the sea between skerries
     ('u_valley', ['norwegian_fjords', 'fiordland'], {}, {'c_lo': -0.19}),

@@ -64,7 +64,7 @@ def slab_map():
 
 
 # Blocks terrain generation may place (spec "Natural block whitelist") plus ores, fluids and cave/geode blocks
-# vanilla worldgen places underground. packed_mud: Streams Reflowing's dry-climate stream banks. Structures are not terrain and are reported separately.
+# vanilla worldgen places underground. Structures are not terrain and are reported separately.
 def whitelist():
     rock = ['stone', 'cobblestone', 'mossy_cobblestone', 'andesite', 'diorite', 'granite', 'tuff', 'calcite', 'deepslate',
             'dripstone_block', 'pointed_dripstone', 'basalt', 'smooth_basalt', 'blackstone', 'sandstone', 'red_sandstone',
@@ -72,7 +72,7 @@ def whitelist():
             ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan', 'purple',
              'blue', 'brown', 'green', 'red', 'black']]
     loose = ['gravel', 'sand', 'red_sand', 'clay', 'mud', 'dirt', 'coarse_dirt', 'rooted_dirt', 'podzol', 'grass_block',
-             'moss_block', 'moss_carpet', 'mycelium', 'packed_mud', 'snow', 'snow_block', 'powder_snow', 'ice', 'packed_ice', 'blue_ice']
+             'moss_block', 'moss_carpet', 'mycelium', 'snow', 'snow_block', 'powder_snow', 'ice', 'packed_ice', 'blue_ice']
     ores = ['coal', 'iron', 'copper', 'gold', 'redstone', 'emerald', 'lapis', 'diamond']
     under = [o + '_ore' for o in ores] + ['deepslate_%s_ore' % o for o in ores] + [
         'raw_iron_block', 'raw_copper_block', 'infested_stone', 'infested_deepslate', 'amethyst_block', 'budding_amethyst',

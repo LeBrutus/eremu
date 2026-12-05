@@ -1,0 +1,90 @@
+{
+  "_about": "Mediterranean shrubland and Still Life's mediterranean river: cobblestone with blobs of cyan terracotta under the water and a little above it, its top edge stepping in and out along the bank; then blobs of cyan terracotta, the ground's own material, packed mud and grass; ground steeper than 25 degrees is cyan terracotta. Land beside a mediterranean river the world generated wears this too.",
+  "biomes": [
+    "still_life:mediterranean_shrubland",
+    "still_life:mediterranean_river"
+  ],
+  "claims_banks": true,
+  "cohesion": 0.2,
+  "wander_across": 1.5,
+  "wander_along": 3,
+  "shore_reach": 0.5,
+  "bed": {
+    "block": [
+      "minecraft:cobblestone",
+      "minecraft:cobblestone",
+      "minecraft:cobblestone",
+      "minecraft:cyan_terracotta"
+    ],
+    "pattern": "blobs"
+  },
+  "waterline": {
+    "reach": 15,
+    "block": [
+      "minecraft:cobblestone",
+      "minecraft:cobblestone",
+      "minecraft:cobblestone",
+      "minecraft:cyan_terracotta"
+    ],
+    "pattern": "blobs"
+  },
+  "bank": {
+    "reach": 43.75,
+    "block": [
+      "minecraft:cyan_terracotta",
+      "streamsreflowing:chameleon",
+      "minecraft:coarse_dirt",
+      "minecraft:grass_block"
+    ],
+    "pattern": "blobs",
+    "overrides": [
+      {
+        "when": {
+          "steepness": "> 45"
+        },
+        "fade": 0.1,
+        "block": "minecraft:cyan_terracotta"
+      }
+    ]
+  },
+  "top_bank": {
+    "reach": 35,
+    "block": [
+      "minecraft:cyan_terracotta",
+      "streamsreflowing:chameleon",
+      "minecraft:coarse_dirt",
+      "minecraft:grass_block"
+    ],
+    "pattern": "blobs",
+    "overrides": [
+      {
+        "when": {
+          "steepness": "> 45"
+        },
+        "fade": 0.1,
+        "block": "minecraft:cyan_terracotta"
+      }
+    ]
+  },
+  "rings": [
+    {
+      "reach": 218.75,
+      "block": [
+        "minecraft:cyan_terracotta",
+        "streamsreflowing:chameleon",
+        "minecraft:coarse_dirt",
+        "minecraft:grass_block"
+      ],
+      "pattern": "blobs",
+      "overrides": [
+        {
+          "when": {
+            "steepness": "> 45"
+          },
+          "fade": 0.1,
+          "block": "minecraft:cyan_terracotta"
+        }
+      ]
+    }
+  ]
+}
