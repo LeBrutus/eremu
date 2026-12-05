@@ -10,5 +10,12 @@ public final class RealTerraDensityFunctions {
     public static void register() {
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("warped_noise"), WarpedNoise.DATA_CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("terrain_height"), TerrainHeight.DATA_CODEC);
+        Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("climate_mask"), ClimateMask.DATA_CODEC);
+        Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("slope_of"), SlopeOf.DATA_CODEC);
+        Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("column_cache"), ColumnCache.DATA_CODEC);
+        Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("soft_cap"), SoftCap.DATA_CODEC);
+        Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("uniform"), Uniform.DATA_CODEC);
+        for (var k : com.realterra.worldgen.density.archetype.Landform.Kind.values())
+            Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id(k.id), com.realterra.worldgen.density.archetype.Landform.mapCodec(k));
     }
 }

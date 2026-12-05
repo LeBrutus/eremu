@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.tags.TagKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.ChunkPos;
@@ -36,6 +37,7 @@ import java.util.concurrent.locks.LockSupport;
  *   -Drealterra.selftest=RADIUS_CHUNKS      generate (2R+1)^2 chunks around each centre, scan them, write report, stop server
  *   -Drealterra.selftest.centers=x,z;x,z    block coordinates (default 0,0)
  *   -Drealterra.selftest.maps=SIZE:STEP,..  noise maps to render around 0,0 (default 32768:32,8192:8)
+ *   -Drealterra.selftest.areamap=SIZE:STEP  also a height / biome map around every test area
  *   -Drealterra.selftest.keep=true          keep the server running afterwards
  * Output goes to <world>/realterra-selftest/.
  */
@@ -65,6 +67,7 @@ public final class SelfTest {
         rep.printf("RealTerra self test, seed %d%n", level.getSeed());
         rep.printf("Dimension: minY %d height %d, sea level %d%n", level.getMinBuildHeight(), level.getHeight(), level.getSeaLevel());
 
+        climateStats(level, rep);
         String maps = System.getProperty("realterra.selftest.maps", "32768:32,8192:8");
         for (String m : maps.split(",")) {
             if (m.isBlank()) continue;
@@ -77,6 +80,27 @@ public final class SelfTest {
 
         List<int[]> centers = new ArrayList<>();
         for (String c : System.getProperty("realterra.selftest.centers", "0,0").split(";")) {
+            if (c.trim().startsWith("biome:")) {
+                String id = c.trim().substring(6);
+                int[] f = findBiome(level, id);
+                rep.printf("Biome %s: %s%n", id, f == null ? "not found within 24000 blocks" : "inner point " + f[0] + "," + f[1]);
+                if (f != null) centers.add(f);
+                continue;
+            }
+            if (c.trim().startsWith("peakof:")) {
+                String name = c.trim().substring(7);
+                int[] f = findLandformPeak(level, name);
+                rep.printf("Archetype %s: %s%n", name, f == null ? "no effect found" : "largest effect at " + f[0] + "," + f[1] + " (" + f[2] + " blocks)");
+                if (f != null) centers.add(new int[]{f[0], f[1]});
+                continue;
+            }
+            if (c.trim().startsWith("mask:")) {
+                String name = c.trim().substring(5);
+                int[] f = findMask(level, name);
+                rep.printf("Archetype %s: %s%n", name, f == null ? "mask core not found within 40000 blocks" : "mask core " + f[0] + "," + f[1]);
+                if (f != null) centers.add(f);
+                continue;
+            }
             if (c.trim().equals("peak")) {
                 int[] pk = findPeak(level);
                 rep.printf("Highest base terrain within 6000 blocks: %d,%d (Y %d)%n", pk[0], pk[1], pk[2]);
@@ -101,8 +125,10 @@ public final class SelfTest {
                 futures.clear();
                 for (ChunkPos p : order.subList(i, Math.min(order.size(), i + batch))) futures.add(cache.getChunkFuture(p.x, p.z, ChunkStatus.FULL, true));
                 CompletableFuture<Void> all = CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]));
+                long deadline = System.nanoTime() + 300_000_000_000L;
                 while (!all.isDone()) {
                     if (!cache.pollTask()) LockSupport.parkNanos(200_000);
+                    if (System.nanoTime() > deadline) throw new IllegalStateException("chunk batch did not finish in 5 minutes (generation error? see log)");
                 }
                 cache.tick(() -> true, true);
             }
@@ -110,9 +136,20 @@ public final class SelfTest {
             totalNanos += nanos;
             totalChunks += order.size();
             rep.printf("%nArea around %d,%d: %d chunks in %.1fs (%.1f ms/chunk)%n", c[0], c[1], order.size(), nanos / 1e9, nanos / 1e6 / order.size());
+            rep.printf("  column-cache wirings so far %d; heap used %d MB%n", com.realterra.worldgen.density.ColumnCache.WIRINGS.get(),
+                    (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) >> 20);
             scan(level, order, rep, out, "area_" + c[0] + "_" + c[1], notWhitelisted);
+            String am = System.getProperty("realterra.selftest.areamap", "");
+            if (!am.isBlank()) {
+                String[] p = am.split(":");
+                var res = WorldMaps.render(level, c[0], c[1], Integer.parseInt(p[0]), Integer.parseInt(p[1]), out, "area_" + c[0] + "_" + c[1] + "_map");
+                rep.printf("  map %s around it: height %.0f..%.0f -> %s%n", am, res.minH(), res.maxH(), res.heightPng().getFileName());
+            }
         }
         rep.printf("%nTotal: %d chunks, %.1f ms/chunk%n", totalChunks, totalNanos / 1e6 / Math.max(1, totalChunks));
+        Runtime rt = Runtime.getRuntime();
+        rep.printf("Column caches made by seed wiring: %d (about one set per world expected); heap used %d MB of %d MB%n",
+                com.realterra.worldgen.density.ColumnCache.WIRINGS.get(), (rt.totalMemory() - rt.freeMemory()) >> 20, rt.maxMemory() >> 20);
         rep.printf("Blocks outside #realterra:generation_whitelist: %s%n", notWhitelisted.isEmpty() ? "none" : notWhitelisted);
         rep.close();
         RealTerra.LOGGER.info("Self test written to {}", out.toAbsolutePath());
@@ -152,6 +189,114 @@ public final class SelfTest {
         rep.printf("  one-block steps on grass/sand/snow: %d, smoothed %d (%.1f%%)%n", steps, smoothed, steps == 0 ? 100.0 : 100.0 * smoothed / steps);
     }
 
+    /** Nearest point (spiral search, 96-block grid) whose biome and all 8 neighbours 96 blocks away are the given biome. */
+    /** Spread of the router's climate values over a 262 km grid (256 x 256 points, 1024 blocks apart). */
+    private static void climateStats(ServerLevel level, PrintWriter rep) {
+        var r = level.getChunkSource().randomState().router();
+        DensityFunction[] f = {r.temperature(), r.vegetation(), r.continents(), r.erosion(), r.ridges()};
+        String[] names = {"temperature", "humidity", "continentalness", "erosion", "weirdness"};
+        double[][] v = new double[5][256 * 256];
+        int n = 0;
+        for (int i = 0; i < 256; i++) for (int j = 0; j < 256; j++, n++) {
+            var ctx = new DensityFunction.SinglePointContext((i - 128) * 1024 + 7, 0, (j - 128) * 1024 + 7);
+            for (int k = 0; k < 5; k++) v[k][n] = f[k].compute(ctx);
+        }
+        rep.printf("Climate spread over 262 km (percentiles 5 / 25 / 50 / 75 / 95; std dev):%n");
+        for (int k = 0; k < 5; k++) {
+            double[] a = v[k];
+            java.util.Arrays.sort(a);
+            double mean = java.util.Arrays.stream(a).average().orElse(0), sd = Math.sqrt(java.util.Arrays.stream(a).map(x -> (x - mean) * (x - mean)).average().orElse(0));
+            rep.printf("  %-16s %6.2f %6.2f %6.2f %6.2f %6.2f   sd %.3f%n", names[k], a[a.length * 5 / 100], a[a.length / 4], a[a.length / 2], a[a.length * 3 / 4], a[a.length * 95 / 100], sd);
+        }
+    }
+
+    /** Within 8 km of the archetype's mask core, the point where it changes the height most (a cone summit, a tower). */
+    private static int[] findLandformPeak(ServerLevel level, String name) {
+        int[] core = findMask(level, name);
+        if (core == null) return null;
+        com.realterra.worldgen.density.ClimateMask want = wiredMask(level, name);
+        com.realterra.worldgen.density.archetype.Landform[] lf = new com.realterra.worldgen.density.archetype.Landform[1];
+        level.getChunkSource().randomState().router().finalDensity().mapAll(f -> {
+            if (f instanceof com.realterra.worldgen.density.archetype.Landform l && lf[0] == null) {
+                l.mask().mapAll(g -> { if (g instanceof com.realterra.worldgen.density.ClimateMask cm && cm.slots().equals(want.slots())) lf[0] = l; return g; });
+            }
+            return f;
+        });
+        if (lf[0] == null) return null;
+        int best = 0, bx = core[0], bz = core[1];
+        for (int x = core[0] - 8000; x <= core[0] + 8000; x += 48) for (int z = core[1] - 8000; z <= core[1] + 8000; z += 48) {
+            var ctx = new DensityFunction.SinglePointContext(x, 0, z);
+            if (want.compute(ctx) < 0.05) continue;
+            int d = (int) Math.abs(lf[0].compute(ctx) - lf[0].input().compute(ctx));
+            if (d > best) { best = d; bx = x; bz = z; }
+        }
+        return new int[]{bx, bz, best};
+    }
+
+    private static com.realterra.worldgen.density.ClimateMask wiredMask(ServerLevel level, String name) {
+        var reg = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DENSITY_FUNCTION);
+        var raw = reg.get(net.minecraft.resources.ResourceLocation.parse("realterra:overworld/landform/" + name + "_mask"));
+        return com.realterra.worldgen.placement.WiredMasks.wired(level.getChunkSource().randomState(), raw);
+    }
+
+    /** Core of a landform archetype's climate mask: mask >= 0.9 there and >= 0.6 at 8 neighbours 48 blocks out. */
+    private static int[] findMask(ServerLevel level, String name) {
+        var reg = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DENSITY_FUNCTION);
+        var raw = reg.get(net.minecraft.resources.ResourceLocation.parse("realterra:overworld/landform/" + name + "_mask"));
+        if (raw == null) throw new IllegalArgumentException("no density function realterra:overworld/landform/" + name + "_mask");
+        com.realterra.worldgen.density.ClimateMask[] want = new com.realterra.worldgen.density.ClimateMask[1], wired = new com.realterra.worldgen.density.ClimateMask[1];
+        raw.mapAll(f -> { if (f instanceof com.realterra.worldgen.density.ClimateMask m) want[0] = m; return f; });
+        // the router holds the seed-wired copy; same slot list
+        level.getChunkSource().randomState().router().finalDensity().mapAll(f -> {
+            if (f instanceof com.realterra.worldgen.density.ClimateMask m && want[0] != null && m.slots().equals(want[0].slots())) wired[0] = m;
+            return f;
+        });
+        if (wired[0] == null) throw new IllegalStateException("mask " + name + " not wired into the noise router");
+        var mask = wired[0];
+        java.util.function.BiPredicate<Integer, Integer> at = (x, z) -> mask.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z)) >= 0.6;
+        int step = 96;
+        for (int r = 0; r <= 40000 / step; r++) {
+            for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
+                if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+                int x = dx * step, z = dz * step;
+                if (mask.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z)) < 0.9) continue;
+                boolean inner = true;
+                for (int a = -1; a <= 1 && inner; a++) for (int b = -1; b <= 1 && inner; b++) inner = at.test(x + a * step / 2, z + b * step / 2);
+                if (inner) return new int[]{x, z};
+            }
+        }
+        return null;
+    }
+
+    private static int[] findBiome(ServerLevel level, String id) {
+        var router = level.getChunkSource().randomState().router();
+        var h = WorldMaps.findHeight(router);
+        var src = level.getChunkSource().getGenerator().getBiomeSource();
+        var sampler = level.getChunkSource().randomState().sampler();
+        java.util.function.BiPredicate<Integer, Integer> is = (x, z) -> {
+            int y = Math.max(TerrainConstants.SEA_LEVEL - 40, (int) h.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z)));
+            return src.getNoiseBiome(x >> 2, y >> 2, z >> 2, sampler).unwrapKey().map(k -> k.location().toString().equals(id)).orElse(false);
+        };
+        // land biomes: the centre must also be dry ground, so the renders show the biome rather than its coastal water
+        boolean ocean = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.BIOME)
+                .getHolder(ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, net.minecraft.resources.ResourceLocation.parse(id)))
+                .map(b -> b.is(net.minecraft.tags.BiomeTags.IS_OCEAN)).orElse(false);
+        java.util.function.BiPredicate<Integer, Integer> dry = (x, z) -> ocean
+                || h.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z)) > TerrainConstants.SEA_LEVEL + 3;
+        int step = 96;
+        for (int r = 0; r <= 24000 / step; r++) {
+            for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
+                if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+                int x = dx * step, z = dz * step;
+                if (!is.test(x, z) || !dry.test(x, z)) continue;
+                boolean inner = true;
+                for (int a = -1; a <= 1 && inner; a++) for (int b = -1; b <= 1 && inner; b++) inner = is.test(x + a * step, z + b * step);
+                if (inner) return new int[]{x, z};
+            }
+        }
+        return null;
+    }
+
     private static int[] findPeak(ServerLevel level) {
         var h = WorldMaps.findHeight(level.getChunkSource().randomState().router());
         int[] best = {0, 0, Integer.MIN_VALUE};
@@ -164,6 +309,7 @@ public final class SelfTest {
 
     private static void scan(ServerLevel level, List<ChunkPos> chunks, PrintWriter rep, Path out, String name, Set<ResourceKey<Block>> notWhitelisted) throws Exception {
         Map<Block, Long> counts = new HashMap<>();
+        Map<Block, List<BlockPos>> where = new HashMap<>();
         Map<Block, Long> structureCounts = new HashMap<>();
         List<net.minecraft.world.level.levelgen.structure.BoundingBox> boxes = new ArrayList<>();
         Set<Long> seenStarts = new HashSet<>();
@@ -173,7 +319,7 @@ public final class SelfTest {
                     if (!seenStarts.add(startChunk ^ ((long) ref.getKey().hashCode() << 1))) continue;
                     ChunkPos sp = new ChunkPos(startChunk);
                     var start = level.getChunk(sp.x, sp.z, ChunkStatus.STRUCTURE_STARTS).getStartForStructure(ref.getKey());
-                    if (start != null && start.isValid()) for (var piece : start.getPieces()) boxes.add(piece.getBoundingBox());
+                    if (start != null && start.isValid()) for (var piece : start.getPieces()) boxes.add(piece.getBoundingBox().inflatedBy(2));  // pieces spill a block or two (supports, hay, terrain fitting)
                 }
             }
         }
@@ -205,6 +351,10 @@ public final class SelfTest {
                         for (var b : here) if (b.isInside(bx, by, bz)) { inStructure = true; break; }
                     }
                     (inStructure ? structureCounts : counts).merge(st.getBlock(), 1L, Long::sum);
+                    if (!inStructure && !st.is(GENERATION_WHITELIST)) {
+                        var l = where.computeIfAbsent(st.getBlock(), k -> new ArrayList<>());
+                        if (l.size() < 4) l.add(new BlockPos(p.getMinBlockX() + x, sy + y, p.getMinBlockZ() + z));
+                    }
                 }
             }
             for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
@@ -227,7 +377,9 @@ public final class SelfTest {
             top.setRGB(x, z, (r << 16) | (g << 8) | b);
         }
         ImageIO.write(top, "png", out.resolve(name + "_top.png").toFile());
-        IsoRender.render(level, (minX + maxX) / 2, (minZ + maxZ) / 2, Math.min(w, 160) - 2, out.resolve(name + "_iso.png"));
+        int icx = (minX + maxX) / 2, icz = (minZ + maxZ) / 2, isz = Math.min(w, 160) - 2;
+        IsoRender.render(level, icx, icz, isz, out.resolve(name + "_iso.png"));
+        if (IsoRender.waterFraction(level, icx, icz, isz) > 0.3) IsoRender.render(level, icx, icz, isz, out.resolve(name + "_iso_seabed.png"), true);
         // vertical section through the middle row (x across, y up)
         int midZ = (minZ + maxZ) / 2;
         int y0 = Math.max(level.getMinBuildHeight(), Math.min(minS, TerrainConstants.SEA_LEVEL) - 128), y1 = Math.min(level.getMaxBuildHeight() - 1, maxS + 24);
@@ -258,7 +410,8 @@ public final class SelfTest {
         for (var e : sorted) {
             boolean ok = whitelist.isEmpty() || e.getKey().builtInRegistryHolder().is(GENERATION_WHITELIST);
             if (!ok) notWhitelisted.add(e.getKey().builtInRegistryHolder().key());
-            rep.printf("    %-44s %12d%s%n", BuiltInRegistries.BLOCK.getKey(e.getKey()), e.getValue(), ok ? "" : "   <-- NOT WHITELISTED");
+            rep.printf("    %-44s %12d%s%n", BuiltInRegistries.BLOCK.getKey(e.getKey()), e.getValue(), ok ? "" : "   <-- NOT WHITELISTED at "
+                    + where.getOrDefault(e.getKey(), List.of()).stream().map(q -> q.getX() + "," + q.getY() + "," + q.getZ()).toList());
         }
         rep.flush();
     }

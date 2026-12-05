@@ -1,12 +1,15 @@
 {
   "type": "minecraft:flat_cache",
   "argument": {
-    "type": "realterra:warped_noise",
-    "noise": "realterra:continentalness",
-    "warp_x": "realterra:warp_x",
-    "warp_z": "realterra:warp_z",
-    "xz_scale": 0.25,
-    "warp": 520,
-    "stretch": "terrain"
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:warped_noise",
+      "noise": "realterra:continentalness",
+      "warp_x": "realterra:warp_x",
+      "warp_z": "realterra:warp_z",
+      "xz_scale": 0.25,
+      "warp": 520,
+      "stretch": "terrain"
+    }
   }
 }

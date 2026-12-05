@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:plateau_canyon",
+      "mask": "realterra:overworld/landform/00_plateau_canyon_colorado_plateau_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {},
+      "input": "realterra:overworld/base_height"
+    }
+  }
+}

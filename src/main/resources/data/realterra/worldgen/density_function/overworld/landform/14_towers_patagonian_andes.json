@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:towers",
+      "mask": "realterra:overworld/landform/14_towers_patagonian_andes_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {},
+      "input": "realterra:overworld/landform/13_domes_bungle_bungle_range"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:dunes",
+      "mask": "realterra:overworld/landform/05_dunes_saharan_erg_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {},
+      "input": "realterra:overworld/landform/04_plateau_canyon_exmouth_peninsula"
+    }
+  }
+}

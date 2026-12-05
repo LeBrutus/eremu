@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:dunes",
+      "mask": "realterra:overworld/landform/06_dunes_namib_coast_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "max_height": 50.0,
+        "angle": 1.9,
+        "wavelength": 260.0
+      },
+      "input": "realterra:overworld/landform/05_dunes_saharan_erg"
+    }
+  }
+}

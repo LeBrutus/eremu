@@ -41,6 +41,9 @@ public final class WorldMaps {
         double minH = Double.MAX_VALUE, maxH = -Double.MAX_VALUE;
         Map<String, Integer> counts = new TreeMap<>();
         Map<String, Integer> colors = new HashMap<>();
+        String[][] ids = new String[px][px];
+        @SuppressWarnings("unchecked") java.util.List<Float>[] climate = new java.util.List[5];
+        for (int k = 0; k < 5; k++) climate[k] = new java.util.ArrayList<>();
         for (int i = 0; i < px; i++) {
             for (int j = 0; j < px; j++) {
                 int x = centerX - size / 2 + i * step, z = centerZ - size / 2 + j * step;
@@ -51,8 +54,14 @@ public final class WorldMaps {
                 maxH = Math.max(maxH, height);
                 int qy = Math.max(TerrainConstants.SEA_LEVEL, (int) height) >> 2;
                 Holder<Biome> b = biomes.getNoiseBiome(x >> 2, qy, z >> 2, sampler);
+                if ((i & 3) == 0 && (j & 3) == 0) {
+                    Climate.TargetPoint tp = sampler.sample(x >> 2, qy, z >> 2);
+                    long[] v = {tp.temperature(), tp.humidity(), tp.continentalness(), tp.erosion(), tp.weirdness()};
+                    for (int k = 0; k < 5; k++) climate[k].add(Climate.unquantizeCoord(v[k]));
+                }
                 String id = b.unwrapKey().map(ResourceKey::location).map(Object::toString).orElse("?");
                 counts.merge(id, 1, Integer::sum);
+                ids[i][j] = id;
                 bImg.setRGB(i, j, colors.computeIfAbsent(id, WorldMaps::colorFor));
             }
         }
@@ -69,24 +78,79 @@ public final class WorldMaps {
         Path hp = dir.resolve(name + "_height.png"), bp = dir.resolve(name + "_biome.png"), lp = dir.resolve(name + "_biome_legend.txt");
         ImageIO.write(hImg, "png", hp.toFile());
         ImageIO.write(bImg, "png", bp.toFile());
+        Map<String, List<double[]>> regions = regionSizes(ids, step);
         try (Writer w = Files.newBufferedWriter(lp)) {
             w.write(String.format("center %d,%d size %d step %d blocks/pixel; height range %.0f..%.0f%n", centerX, centerZ, size, step, minH, maxH));
             int total = px * px;
             for (var e : counts.entrySet()) {
                 w.write(String.format("#%06X  %5.1f%%  %s%n", colors.get(e.getKey()) & 0xFFFFFF, 100.0 * e.getValue() / total, e.getKey()));
             }
+            w.write(String.format("%nClimate percentiles over the map (5 / 25 / 50 / 75 / 95 %%):%n"));
+            String[] names = {"temperature", "humidity", "continentalness", "erosion", "weirdness"};
+            for (int k = 0; k < 5; k++) {
+                var l = climate[k];
+                java.util.Collections.sort(l);
+                if (l.isEmpty()) continue;
+                java.util.function.IntFunction<Float> q = pc -> l.get(Math.min(l.size() - 1, l.size() * pc / 100));
+                w.write(String.format("  %-16s %6.2f %6.2f %6.2f %6.2f %6.2f%n", names[k], q.apply(5), q.apply(25), q.apply(50), q.apply(75), q.apply(95)));
+            }
+            w.write(String.format("%nRegion sizes (connected areas not touching the map edge, >= 64 px): count, median and max%n"
+                    + "  'across' = diameter of a circle of equal area; 'extent' = longest bounding-box side, in blocks%n"));
+            for (var e : new TreeMap<>(regions).entrySet()) {
+                List<double[]> l = e.getValue();
+                if (l.isEmpty()) continue;
+                l.sort(Comparator.comparingDouble(a -> a[0]));
+                double[] med = l.get(l.size() / 2), max = l.get(l.size() - 1);
+                w.write(String.format("  %-44s n=%-3d across median %5.0f max %5.0f | extent median %5.0f max %5.0f%n", e.getKey(), l.size(),
+                        med[0], max[0], l.stream().mapToDouble(a -> a[1]).sorted().toArray()[l.size() / 2], l.stream().mapToDouble(a -> a[1]).max().orElse(0)));
+            }
         }
         return new Result(hp, bp, lp, minH, maxH, counts);
     }
 
+    /** Connected same-biome regions: list of {across, extent} in blocks per biome (regions touching the edge skipped). */
+    static Map<String, List<double[]>> regionSizes(String[][] ids, int step) {
+        int n = ids.length;
+        boolean[][] seen = new boolean[n][n];
+        Map<String, List<double[]>> out = new HashMap<>();
+        int[] qx = new int[n * n], qz = new int[n * n];
+        for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) {
+            if (seen[i][j]) continue;
+            String id = ids[i][j];
+            int head = 0, tail = 0, area = 0, x0 = i, x1 = i, z0 = j, z1 = j;
+            boolean edge = false;
+            qx[tail] = i; qz[tail++] = j; seen[i][j] = true;
+            while (head < tail) {
+                int x = qx[head], z = qz[head++];
+                area++;
+                x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z);
+                if (x == 0 || z == 0 || x == n - 1 || z == n - 1) edge = true;
+                int[][] nb = {{x + 1, z}, {x - 1, z}, {x, z + 1}, {x, z - 1}};
+                for (int[] p : nb) {
+                    if (p[0] < 0 || p[1] < 0 || p[0] >= n || p[1] >= n || seen[p[0]][p[1]] || !ids[p[0]][p[1]].equals(id)) continue;
+                    seen[p[0]][p[1]] = true; qx[tail] = p[0]; qz[tail++] = p[1];
+                }
+            }
+            if (edge || area < 64) continue;
+            double across = 2 * Math.sqrt(area / Math.PI) * step, extent = (Math.max(x1 - x0, z1 - z0) + 1) * step;
+            out.computeIfAbsent(id, k -> new ArrayList<>()).add(new double[]{across, extent});
+        }
+        return out;
+    }
+
     /** The seeded realterra:terrain_height (output height) instance inside the router. */
     public static DensityFunction findHeight(NoiseRouter router) {
+        // depth = height / 128 - y / 128, with height = flat_cache(archetype chain over terrain_height). mapAll visits
+        // children first, so the last flat_cache seen is the height itself (the archetype masks inside come earlier).
         DensityFunction[] found = new DensityFunction[1];
+        var flat = net.minecraft.resources.ResourceLocation.withDefaultNamespace("flat_cache");
         router.depth().mapAll(f -> {
-            if (f instanceof TerrainHeight th && th.output() == TerrainHeight.Output.HEIGHT && found[0] == null) found[0] = th;
+            if (!(f instanceof net.minecraft.world.level.levelgen.DensityFunctions.HolderHolder)
+                    && flat.equals(net.minecraft.core.registries.BuiltInRegistries.DENSITY_FUNCTION_TYPE.getKey(f.codec().codec()))) found[0] = f;
+            else if (found[0] == null && f instanceof TerrainHeight th && th.output() == TerrainHeight.Output.HEIGHT) found[0] = th;
             return f;
         });
-        if (found[0] == null) throw new IllegalStateException("realterra:terrain_height not found in noise router");
+        if (found[0] == null) throw new IllegalStateException("terrain height not found in noise router");
         return found[0];
     }
 

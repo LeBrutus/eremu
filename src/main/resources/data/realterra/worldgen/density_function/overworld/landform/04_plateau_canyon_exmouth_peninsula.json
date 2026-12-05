@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:plateau_canyon",
+      "mask": "realterra:overworld/landform/04_plateau_canyon_exmouth_peninsula_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "lift": 40.0,
+        "step": 10.0,
+        "canyon_depth": 50.0
+      },
+      "input": "realterra:overworld/landform/03_plateau_canyon_hamersley_gorges"
+    }
+  }
+}

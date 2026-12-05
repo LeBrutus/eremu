@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "realterra:colorado_plateau",
+    "realterra:great_rift_valley_savanna",
+    "realterra:saharan_erg"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "type": "realterra:gorge_water",
+  "config": {
+    "reach": 10,
+    "min_depth": 18
+  }
+}

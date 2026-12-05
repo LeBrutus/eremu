@@ -22,7 +22,7 @@ public final class TerrainConstants {
     // --- Vertical profile: continentalness -> base height (designed at verticalScale 2.5) ---
     /** Continentalness knots. Below sea level these are absolute; above sea level scaled by verticalScale/2.5. */
     public static final double[] CONT_KNOTS =   {-1.20, -1.00, -0.70, -0.455, -0.30, -0.19, -0.13, -0.11, -0.05, 0.03, 0.30, 0.60, 1.00};
-    public static final double[] CONT_HEIGHTS = { -250,  -240,  -210,   -160,   -70,    10,    46,    58,    66,   72,   96,  118,  135};
+    public static final double[] CONT_HEIGHTS = { -300,  -280,  -235,   -160,   -70,    10,    46,    58,    66,   72,   96,  118,  135};
 
     /** Continentalness where inland relief (hills, mountains) starts and reaches full strength. */
     public static final double INLAND_START = -0.11, INLAND_FULL = 0.12;

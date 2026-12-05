@@ -2,6 +2,7 @@ package com.realterra.debug;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.MapColor;
@@ -14,14 +15,38 @@ import java.nio.file.Path;
 public final class IsoRender {
     private IsoRender() {}
 
+    /** Fraction of columns whose top block is water. */
+    public static double waterFraction(ServerLevel level, int cx, int cz, int size) {
+        int x0 = cx - size / 2, z0 = cz - size / 2, wet = 0;
+        BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
+        for (int i = 0; i < size; i++) for (int j = 0; j < size; j++) {
+            int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, x0 + i, z0 + j) - 1;
+            if (level.getBlockState(mp.set(x0 + i, y, z0 + j)).is(Blocks.WATER)) wet++;
+        }
+        return wet / (double) (size * size);
+    }
+
+    private static boolean drained(BlockState st) {
+        return st.isAir() || st.is(Blocks.WATER) || st.is(Blocks.BUBBLE_COLUMN) || st.is(Blocks.ICE);
+    }
+
     public static void render(ServerLevel level, int cx, int cz, int size, Path file) throws Exception {
+        render(level, cx, cz, size, file, false);
+    }
+
+    /** With drain, water (and sea ice) is left out so the seabed shows; blocks below sea level get a blue tint. */
+    public static void render(ServerLevel level, int cx, int cz, int size, Path file, boolean drain) throws Exception {
         int x0 = cx - size / 2, z0 = cz - size / 2;
         int[][] top = new int[size][size];
         int minY = Integer.MAX_VALUE, maxY = Integer.MIN_VALUE;
+        BlockPos.MutableBlockPos mq = new BlockPos.MutableBlockPos();
         for (int i = 0; i < size; i++) for (int j = 0; j < size; j++) {
-            top[i][j] = level.getHeight(Heightmap.Types.WORLD_SURFACE, x0 + i, z0 + j) - 1;
+            int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, x0 + i, z0 + j) - 1;
+            if (drain) while (y > level.getMinBuildHeight() && drained(level.getBlockState(mq.set(x0 + i, y, z0 + j)))) y--;
+            top[i][j] = y;
             minY = Math.min(minY, top[i][j]); maxY = Math.max(maxY, top[i][j]);
         }
+        int sea = level.getSeaLevel();
         int bottom = Math.max(level.getMinBuildHeight(), minY - 24);
         int S = 2; // pixels per half-block
         int w = size * 2 * S * 2 + 8, h = size * 2 * S + (maxY - bottom + 2) * 2 * S + 8;
@@ -38,10 +63,11 @@ public final class IsoRender {
                 int from = Math.max(bottom, Math.min(te, ts) + 1 - 1);
                 for (int y = from; y <= top[i][j]; y++) {
                     BlockState st = level.getBlockState(mp.set(x, y, z));
-                    if (st.isAir()) continue;
+                    if (st.isAir() || drain && drained(st)) continue;
                     MapColor mc = st.getMapColor(level, mp);
                     int c = mc == MapColor.NONE ? 0x777777 : mc.col;
                     if (!st.getFluidState().isEmpty()) c = blend(c, 0x3355FF, 0.4);
+                    else if (drain && y < sea) c = blend(c, 0x3355FF, Math.min(0.45, 0.12 + (sea - y) / 400.0));
                     int sx = (i - j) * 2 * S + size * 2 * S, sy = (i + j) * S - (y - bottom) * 2 * S + (maxY - bottom) * 2 * S + 4;
                     fill(img, sx, sy, 4 * S, 2 * S, shade(c, 1.0));              // top
                     fill(img, sx, sy + 2 * S, 2 * S, 2 * S, shade(c, 0.78));     // south-west face

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:dunes",
+      "mask": "realterra:overworld/landform/07_dunes_maranhao_dunes_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "min_height": 6.0,
+        "max_height": 30.0,
+        "base_offset": -7.0,
+        "wavelength": 150.0
+      },
+      "input": "realterra:overworld/landform/06_dunes_namib_coast"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "realterra:basalt_columns",
+  "config": {
+    "min_radius": 2,
+    "max_radius": 6,
+    "max_height": 9
+  }
+}

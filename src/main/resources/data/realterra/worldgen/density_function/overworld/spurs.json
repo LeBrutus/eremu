@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:flat_cache",
+  "type": "realterra:column_cache",
   "argument": {
     "type": "realterra:warped_noise",
     "noise": "realterra:spur",

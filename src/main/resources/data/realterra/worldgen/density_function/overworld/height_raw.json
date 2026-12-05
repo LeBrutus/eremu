@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:soft_cap",
+      "input": "realterra:overworld/landform/21_ice_shelf_antarctic_ice_shelf",
+      "knee": 880.0,
+      "limit": 990.0
+    }
+  }
+}

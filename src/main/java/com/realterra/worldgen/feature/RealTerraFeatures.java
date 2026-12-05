@@ -17,10 +17,17 @@ public final class RealTerraFeatures {
 
     public static final Feature<NoneFeatureConfiguration> SLAB_SMOOTHING = new SlabSmoothingFeature();
     public static final Feature<BoulderFeature.Config> BOULDER = new BoulderFeature();
+    public static final Feature<BasaltColumnsFeature.Config> BASALT_COLUMNS = new BasaltColumnsFeature();
+    public static final Feature<NoneFeatureConfiguration> TERRACE_PADDIES = new TerracePaddyFeature();
+    public static final Feature<GorgeWaterFeature.Config> GORGE_WATER = new GorgeWaterFeature();
 
     public static void register() {
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("slab_smoothing"), SLAB_SMOOTHING);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("boulder"), BOULDER);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("basalt_columns"), BASALT_COLUMNS);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("terrace_paddies"), TERRACE_PADDIES);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("gorge_water"), GORGE_WATER);
+        com.realterra.worldgen.placement.LandformMaskFilter.register();
 
         // Slab smoothing runs last in every Overworld biome (vanilla placeholders included).
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
@@ -30,5 +37,12 @@ public final class RealTerraFeatures {
             BiomeModifications.addFeature(BiomeSelectors.foundInOverworld().and(c -> c.getBiomeKey().location().getNamespace().equals("minecraft")),
                     GenerationStep.Decoration.LOCAL_MODIFICATIONS, ResourceKey.create(Registries.PLACED_FEATURE, RealTerra.id(id)));
         }
+        // Landform archetype features follow their archetype's climate mask (realterra:landform_mask), whichever
+        // biome is there, so they are added to every Overworld biome; the generated placed features list them.
+        for (String id : new String[]{"landform/gorge_water", "landform/terrace_paddies"})
+            BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.FLUID_SPRINGS,
+                    ResourceKey.create(Registries.PLACED_FEATURE, RealTerra.id(id)));
+        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.LOCAL_MODIFICATIONS,
+                ResourceKey.create(Registries.PLACED_FEATURE, RealTerra.id("landform/basalt_columns")));
     }
 }

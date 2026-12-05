@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "realterra:abyssal_plain",
+    "realterra:aso_grasslands",
+    "realterra:chukotka_tundra",
+    "realterra:colorado_plateau",
+    "realterra:great_rift_valley_savanna",
+    "realterra:monterey_kelp_forest",
+    "realterra:norwegian_fjords",
+    "realterra:saharan_erg"
+  ]
+}

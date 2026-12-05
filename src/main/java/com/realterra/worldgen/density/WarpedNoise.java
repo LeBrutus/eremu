@@ -43,11 +43,24 @@ public record WarpedNoise(NoiseHolder noise, NoiseHolder warpX, NoiseHolder warp
     ).apply(i, WarpedNoise::new));
     public static final KeyDispatchDataCodec<WarpedNoise> CODEC = KeyDispatchDataCodec.of(DATA_CODEC);
 
+    /** Last warp offsets per thread: every terrain and climate noise is warped by the same two noises at the same point. */
+    private static final ThreadLocal<double[]> LAST = ThreadLocal.withInitial(() -> new double[]{Double.NaN, 0, 0, 0, 0});
+    private static final ThreadLocal<Object[]> LAST_NOISES = ThreadLocal.withInitial(() -> new Object[2]);
+
     public double sample(double x, double z) {
         double f = stretch.factor();
         double s = scale / f;
-        double wx = warpX.getValue(x * s, 0, z * s);
-        double wz = warpZ.getValue(x * s, 0, z * s);
+        double[] last = LAST.get();
+        Object[] ln = LAST_NOISES.get();
+        double wx, wz;
+        if (last[0] == x && last[1] == z && last[2] == s && ln[0] == warpX.noise() && ln[1] == warpZ.noise() && warpX.noise() != null) {
+            wx = last[3]; wz = last[4];
+        } else {
+            wx = warpX.getValue(x * s, 0, z * s);
+            wz = warpZ.getValue(x * s, 0, z * s);
+            last[0] = x; last[1] = z; last[2] = s; last[3] = wx; last[4] = wz;
+            ln[0] = warpX.noise(); ln[1] = warpZ.noise();
+        }
         double w = warp * f;
         return noise.getValue((x + wx * w) * s, 0, (z + wz * w) * s);
     }

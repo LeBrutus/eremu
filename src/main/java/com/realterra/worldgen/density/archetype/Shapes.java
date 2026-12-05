@@ -1,0 +1,247 @@
+package com.realterra.worldgen.density.archetype;
+
+import com.realterra.config.RealTerraConfig;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.levelgen.DensityFunction.FunctionContext;
+
+import static com.realterra.worldgen.density.archetype.Landform.smooth;
+
+/** The archetype shapes. Lengths are in blocks (scaled by horizontalScale), heights by verticalScale/2.5. */
+final class Shapes {
+    private Shapes() {}
+
+    static double hs() { return RealTerraConfig.get().horizontalScale; }
+
+    static double n(Landform f, double x, double z) { return f.noise.getValue(x, 0, z); }
+    static double n2(Landform f, double x, double z) { return f.noise2.getValue(x, 0, z); }
+
+    /** Flat treads, steep risers: the last `riser` fraction of every step rises. */
+    static double terrace(double h, double step, double riser) {
+        double base = Math.floor(h / step) * step;
+        return base + step * smooth(1.0 - riser, 1.0, (h - base) / step);
+    }
+
+    // ---------------------------------------------------------------- layered plateau and canyon
+    static double plateauCanyon(Landform f, FunctionContext c, double h, double m) {
+        if (m <= 0) return h;
+        double x = c.blockX(), z = c.blockZ(), v = Landform.vs(), hs = hs();
+        double mesa = n(f, x / (f.p("mesa_size", 1400) * hs), z / (f.p("mesa_size", 1400) * hs));
+        double tiers = smooth(-0.04, 0.04, mesa) * 0.55 + smooth(0.30, 0.36, mesa) * 0.45;
+        double h1 = h + m * f.p("lift", 130) * v * tiers;
+        double len = f.p("canyon_size", 1100) * hs;
+        double wx = n2(f, x / 2000 + 40, z / 2000) * 250, wz = n2(f, x / 2000, z / 2000 + 40) * 250;
+        double cn = Math.abs(n2(f, (x + wx) / len, (z + wz) / len));
+        double w = f.p("canyon_width", 0.07);
+        double cut = f.p("canyon_depth", 170) * v * (1.0 - smooth(w * 0.3, w, cn));
+        double h2 = Math.max(h1 - m * cut, Math.min(h1, Landform.sea() + 4));
+        double t = terrace(h2, f.p("step", 16) * v, f.p("riser", 0.3));
+        return h2 + m * (t - h2);
+    }
+
+    // ---------------------------------------------------------------- dune field
+    static double dunes(Landform f, FunctionContext c, double h, double m) {
+        if (m <= 0) return h;
+        double x = c.blockX(), z = c.blockZ(), hs = hs();
+        // a dune sea lies on a flat floor: pull the base terrain towards its smooth average first
+        double fl = f.p("flatten", 0.75);
+        if (fl > 0) {
+            double r = 300 * hs;
+            double avg = 0.25 * (f.heightAt(x + r, z) + f.heightAt(x - r, z) + f.heightAt(x, z + r) + f.heightAt(x, z - r));
+            h += m * fl * (avg - h);
+        }
+        double a = f.p("angle", 0.6), lam = f.p("wavelength", 230) * hs;
+        double u = x * Math.cos(a) + z * Math.sin(a), w = -x * Math.sin(a) + z * Math.cos(a);
+        double ph = u / lam + 0.8 * n(f, x / (lam * 4), z / (lam * 4));
+        double s = ph - Math.floor(ph), up = f.p("upwind", 0.72);
+        double prof = s < up ? Math.pow(s / up, 1.3) : (1.0 - s) / (1.0 - up);   // gentle upwind face, steep slip face
+        double amp = Mth.lerp(Mth.clamp(0.5 + 0.6 * n2(f, x / (lam * 6), z / (lam * 6)), 0, 1), f.p("min_height", 10), f.p("max_height", 60));
+        amp *= 0.3 + 0.7 * smooth(-0.35, 0.35, n2(f, u / (lam * 2.2) + 300, w / (lam * 0.9) + 300));   // crescents: crests break up
+        return h + m * (amp * prof * Landform.vs() + f.p("base_offset", 0));
+    }
+
+    // ---------------------------------------------------------------- flooded U-valley (fjords)
+    static double uValley(Landform f, FunctionContext c, double h, double m) {
+        if (m <= 0) return h;
+        double x = c.blockX(), z = c.blockZ(), v = Landform.vs(), hs = hs();
+        double len = f.p("size", 1300) * hs;
+        double wx = n2(f, x / (len * 1.7) + 11, z / (len * 1.7)) * len * 0.35, wz = n2(f, x / (len * 1.7), z / (len * 1.7) + 11) * len * 0.35;
+        double d = Math.abs(n(f, (x + wx) / len, (z + wz) / len));
+        double w = f.p("width", 0.09);
+        double u = 1.0 - Math.pow(smooth(w * 0.45, w, d), 0.7);       // flat floor, steep walls
+        // lift the land between the troughs, tapering out on ground that is already high (walls up to ~500 blocks)
+        double top = Landform.sea() + f.p("max_wall_top", 480) * v;
+        double lift = f.p("lift", 300) * v * (0.75 + 0.25 * n2(f, x / 2400 + 50, z / 2400 + 50));
+        double raised = h + m * Math.max(0, Math.min(lift, top - h));
+        double floor = f.p("floor", -220) + 90 * n2(f, x / 1300 + 90, z / 1300 + 90);
+        return raised + (Math.min(raised, floor) - raised) * u * m;
+    }
+
+    // ---------------------------------------------------------------- volcanic cone
+    static double cones(Landform f, FunctionContext c, double h, double m) {
+        double x = c.blockX(), z = c.blockZ(), v = Landform.vs(), hs = hs();
+        double cell = f.p("cell", 2200) * hs, rad = f.p("radius", 950) * hs, mm = f.p("min_mask", 0.15);
+        long gx = (long) Math.floor(x / cell), gz = (long) Math.floor(z / cell), seed = f.seed();
+        double best = 0;
+        for (long a = gx - 1; a <= gx + 1; a++) for (long b = gz - 1; b <= gz + 1; b++) {
+            if (Cells.rand(seed, a, b, 2) > f.p("chance", 0.7)) continue;
+            // the summit goes to whichever of 9 jittered points in the cell lies deepest in the biome (cached per cell),
+            // so small or patchy biomes still get their cone
+            final long fa = a, fb = b;
+            int pick = (int) f.cell(a, b, 1, () -> {
+                int bi = 0; double bm = -1;
+                for (int k = 0; k < 9; k++) {
+                    double mk = f.maskAt(conePoint(fa, k % 3, Cells.rand(seed, fa, fb, 10 + k), cell), conePoint(fb, k / 3, Cells.rand(seed, fa, fb, 20 + k), cell));
+                    if (mk > bm) { bm = mk; bi = k; }
+                }
+                return bi;
+            });
+            double px = conePoint(a, pick % 3, Cells.rand(seed, a, b, 10 + pick), cell), pz = conePoint(b, pick / 3, Cells.rand(seed, a, b, 20 + pick), cell);
+            double r = Math.sqrt((px - x) * (px - x) + (pz - z) * (pz - z));
+            if (r >= rad) continue;
+            final double fx = px, fz = pz;
+            double mc = f.cell(a, b, 0, () -> f.maskAt(fx, fz));        // the cone belongs to the biome at its summit
+            if (mc < mm) continue;
+            double hi = f.p("height", 600) * v * (0.75 + 0.25 * Cells.rand(seed, a, b, 3)) * smooth(mm, mm + 0.4, mc);
+            double val = hi * Math.pow(1.0 - r / rad, 2.2);              // concave flanks
+            double cr = f.p("crater_radius", 70) * hs;
+            if (r < cr) {
+                double rim = hi * Math.pow(1.0 - cr / rad, 2.2);
+                val = Math.min(val, rim - f.p("crater_depth", 45) * v * (1.0 - (r / cr) * (r / cr)));
+            }
+            best = Math.max(best, val);
+        }
+        return h + best;
+    }
+
+    /** Candidate summit coordinate: sub-cell i (0..2) of grid cell g, jittered by j (0..1). */
+    static double conePoint(long g, int i, double j, double cell) {
+        return (g + (i + 0.25 + 0.5 * j) / 3.0) * cell;
+    }
+
+    // ---------------------------------------------------------------- beehive domes
+    static double domes(Landform f, FunctionContext c, double h, double m) {
+        if (m <= 0) return h;
+        double x = c.blockX(), z = c.blockZ(), hs = hs();
+        double cluster = smooth(f.p("cluster_lo", -0.15), f.p("cluster_hi", 0.15), n(f, x / (450 * hs), z / (450 * hs)));
+        if (cluster <= 0) return h;
+        double cell = f.p("cell", 56) * hs;
+        Cells.Hit hit = Cells.nearest(f.seed(), x, z, cell, 0.9, new Cells.Hit());
+        double b = (hit.f2 - hit.f1) / 2.0;                            // distance to the cell border
+        double t = Mth.clamp((b - f.p("slot", 2.5)) / (cell * 0.28), 0, 1);
+        double prof = 1.0 - Math.pow(1.0 - t, 3.0);                    // steep sides from the slot, rounded top
+        double hi = Mth.lerp(Cells.rand(f.seed(), hit.ix, hit.iz, 2), f.p("min_height", 30), f.p("max_height", 80)) * Landform.vs();
+        return h + m * cluster * hi * prof;
+    }
+
+    // ---------------------------------------------------------------- granite towers over glacier valleys
+    static double towers(Landform f, FunctionContext c, double h, double m) {
+        if (m <= 0) return h;
+        double x = c.blockX(), z = c.blockZ(), v = Landform.vs(), hs = hs();
+        double cell = f.p("cell", 210) * hs;
+        long gx = (long) Math.floor(x / cell), gz = (long) Math.floor(z / cell), seed = f.seed();
+        double best = 0;
+        for (long a = gx - 1; a <= gx + 1; a++) for (long b = gz - 1; b <= gz + 1; b++) {
+            if (Cells.rand(seed, a, b, 2) > f.p("chance", 0.55)) continue;
+            double px = (a + 0.5 + (Cells.rand(seed, a, b, 0) - 0.5) * 0.8) * cell, pz = (b + 0.5 + (Cells.rand(seed, a, b, 1) - 0.5) * 0.8) * cell;
+            double r = Math.sqrt((px - x) * (px - x) + (pz - z) * (pz - z));
+            double rad = Mth.lerp(Cells.rand(seed, a, b, 3), 45, 110) * hs;
+            if (r >= rad) continue;
+            double hi = Mth.lerp(Cells.rand(seed, a, b, 4), f.p("min_height", 150), f.p("max_height", 420)) * v;
+            best = Math.max(best, hi * Math.pow(1.0 - r / rad, 0.5) * (1.0 - 0.25 * r / rad));
+        }
+        best *= 0.92 + 0.08 * n(f, x / 25, z / 25);
+        double h1 = h + m * best;
+        double s = f.p("glacier_reach", 200) * hs;
+        double avg = 0.25 * (f.heightAt(x + s, z) + f.heightAt(x - s, z) + f.heightAt(x, z + s) + f.heightAt(x, z - s));
+        double ice = avg - f.p("glacier_below", 40) * v;               // valley floors fill up to a smooth ice level
+        return h1 + m * Math.max(0, ice - h1);
+    }
+
+    // ---------------------------------------------------------------- contour terraces
+    static double contourTerraces(Landform f, FunctionContext c, double h, double m) {
+        if (m <= 0 || h < Landform.sea() + 2) return h;
+        double t = terrace(h, f.p("step", 3), f.p("riser", 0.34));
+        return h + m * (t - h);
+    }
+
+    // ---------------------------------------------------------------- gorge
+    static double gorge(Landform f, FunctionContext c, double h, double m) {
+        if (m <= 0) return h;
+        double x = c.blockX(), z = c.blockZ(), hs = hs();
+        double len = f.p("size", 700) * hs;
+        double wx = n2(f, x / (len * 2) + 7, z / (len * 2)) * len * 0.3, wz = n2(f, x / (len * 2), z / (len * 2) + 7) * len * 0.3;
+        double d = Math.abs(n(f, (x + wx) / len, (z + wz) / len));
+        double w = f.p("width", 0.02);
+        if (d >= w) return h;
+        double depth = Mth.lerp(Mth.clamp(0.5 + 0.5 * n2(f, x / 900, z / 900), 0, 1), f.p("min_depth", 30), f.p("max_depth", 120)) * Landform.vs();
+        double cut = depth * (1.0 - smooth(w * 0.55, w, d));
+        cut = Math.min(cut, Math.max(0, h - (Landform.sea() + 1)));
+        return h - m * cut;
+    }
+
+    // ---------------------------------------------------------------- atoll
+    static double atoll(Landform f, FunctionContext c, double h, double m) {
+        if (m <= 0) return h;
+        double x = c.blockX(), z = c.blockZ(), hs = hs(), sea = Landform.sea();
+        double deep = h - f.p("deepen", 90);
+        double target = deep;
+        double cell = f.p("cell", 1500) * hs, wr = f.p("reef_width", 45) * hs;
+        long gx = (long) Math.floor(x / cell), gz = (long) Math.floor(z / cell), seed = f.seed();
+        for (long a = gx - 1; a <= gx + 1; a++) for (long b = gz - 1; b <= gz + 1; b++) {
+            if (Cells.rand(seed, a, b, 2) > f.p("chance", 0.75)) continue;
+            double px = (a + 0.5 + (Cells.rand(seed, a, b, 0) - 0.5) * 0.4) * cell, pz = (b + 0.5 + (Cells.rand(seed, a, b, 1) - 0.5) * 0.4) * cell;
+            double rad = Mth.lerp(Cells.rand(seed, a, b, 3), 220, 420) * hs;
+            // slightly oval, wobbly ring
+            double dx = px - x, dz = pz - z;
+            double r = Math.sqrt(dx * dx * 1.2 + dz * dz * 0.85) * (1.0 + 0.08 * n(f, x / 120, z / 120));
+            if (r > rad + wr + 30) continue;
+            final double fx = px, fz = pz;
+            if (f.cell(a, b, 0, () -> f.maskAt(fx, fz)) < 0.5) continue;
+            double lagoon = sea - f.p("lagoon_depth", 9) + 2 * n2(f, x / 50, z / 50);
+            double reef = sea - 2 + (n2(f, x / 60 + 70, z / 60) > 0.45 ? 4 : 0);   // motu islets break the surface
+            double v;
+            if (r < rad) v = Mth.lerp(smooth(rad - 14, rad, r), lagoon, reef);
+            else if (r < rad + wr) v = reef;
+            else v = Mth.lerp(smooth(rad + wr, rad + wr + 22, r), reef, deep);
+            target = Math.max(target, v);
+        }
+        return h + (target - h) * m;
+    }
+
+    // ---------------------------------------------------------------- ice shelf
+    static double iceShelf(Landform f, FunctionContext c, double h, double m) {
+        if (m <= 0) return h;
+        double x = c.blockX(), z = c.blockZ();
+        double top = Landform.sea() + f.p("height", 40) * Landform.vs() + 1.5 * n(f, x / 80, z / 80);
+        double edge = smooth(0.40, 0.46, m + 0.06 * n2(f, x / 150, z / 150));   // sheer cliff partway into the fade
+        return h + (Math.max(h, top) - h) * edge;
+    }
+
+    // ---------------------------------------------------------------- pillar field (3D: density, not height)
+    static double pillars(Landform f, FunctionContext c, double h, double m) {
+        if (m <= 0) return -1;
+        double x = c.blockX(), y = c.blockY(), z = c.blockZ(), hs = hs(), sea = Landform.sea();
+        double cell = f.p("cell", 64) * hs;
+        Cells.Hit hit = Cells.nearest(f.seed(), x, z, cell, 0.85, new Cells.Hit());
+        long seed = f.seed(), a = hit.ix, b = hit.iz;
+        if (Cells.rand(seed, a, b, 2) > f.p("chance", 0.6) * smooth(0.2, 0.8, m)) return -1;
+        double rad = Mth.lerp(Cells.rand(seed, a, b, 3), f.p("min_radius", 7), f.p("max_radius", 22)) * hs;
+        if (hit.f1 > rad * 1.3 + 2) return -1;
+        final double cx = hit.cx, cz = hit.cz;
+        double base = f.cell(a, b, 1, () -> f.heightAt(cx, cz));
+        if (f.p("sea", 0) > 0) base = Math.max(base, sea);
+        double top = base + Mth.lerp(Math.pow(Cells.rand(seed, a, b, 4), 1.5), f.p("min_height", 40), f.p("max_height", 300)) * Landform.vs();
+        if (y > top || y < base - 4) return -1;
+        double r = rad * (1.0 + 0.12 * f.noise.getValue(x / 9, y / 14, z / 9));
+        if (Cells.rand(seed, a, b, 5) < f.p("round", 0.5) && y > top - rad) {
+            double k = (y - (top - rad)) / rad;
+            r *= Math.sqrt(Math.max(0, 1 - k * k));
+        }
+        double und = f.p("undercut", 0);
+        if (und > 0) {
+            double dy = Math.abs(y - (sea + 1));
+            if (dy < 4) r -= und * (1 - dy / 4);
+        }
+        return Mth.clamp((r - hit.f1) / 1.5, -1, 1);
+    }
+}

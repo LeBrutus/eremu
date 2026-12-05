@@ -13,3 +13,5 @@ accessible field net/minecraft/world/level/levelgen/SurfaceRules$Context surface
 accessible field net/minecraft/world/level/levelgen/SurfaceRules$Context waterHeight I
 accessible field net/minecraft/world/level/levelgen/SurfaceRules$Context lastUpdateXZ J
 accessible field net/minecraft/world/level/levelgen/SurfaceRules$Context lastUpdateY J
+accessible field net/minecraft/world/level/levelgen/SurfaceRules$Context biomeGetter Ljava/util/function/Function;
+accessible field net/minecraft/world/level/levelgen/SurfaceRules$Context biome Ljava/util/function/Supplier;

@@ -7,7 +7,7 @@ Outputs under src/main/resources/data/. Hand-written JSON elsewhere is left alon
 import copy, json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import vanilla, biome_layout
+import vanilla, biome_layout, biomes, archetypes
 from heights import *
 
 RES = os.path.join(vanilla.ROOT, 'src/main/resources/data')
@@ -31,6 +31,7 @@ def mx(a, b): return {'type': 'minecraft:max', 'argument1': a, 'argument2': b}
 def flat(a): return {'type': 'minecraft:flat_cache', 'argument': a}
 def c2d(a): return {'type': 'minecraft:cache_2d', 'argument': a}
 def once(a): return {'type': 'minecraft:cache_once', 'argument': a}
+def cc(a): return {'type': 'realterra:column_cache', 'argument': a}   # per-thread (x, z) cache, any context
 def interp(a): return {'type': 'minecraft:interpolated', 'argument': a}
 def noise(n, xz=1.0, y=1.0): return {'type': 'minecraft:noise', 'noise': n, 'xz_scale': xz, 'y_scale': y}
 def ygrad(y0, y1, v0, v1): return {'type': 'minecraft:y_clamped_gradient', 'from_y': y0, 'to_y': y1, 'from_value': v0, 'to_value': v1}
@@ -62,12 +63,16 @@ NOISES = {
     'spur': (-7, [1, 0.6, 0.3]),
     # climate: spec starting values (vanilla -10 / -8)
     'temperature': (-13, [1.5, 0, 1, 0, 0, 0]),
-    'humidity': (-11, [1, 1, 0, 0, 0, 0]),
+    'humidity': (-12, [1, 1, 0, 0, 0, 0]),
     'warp_x': (-10, [1, 0.5, 0.25]),
     'warp_z': (-10, [1, 0.5, 0.25]),
     'terrain_detail': (-5, [1, 0.6, 0.3]),
     'cliff_streaks': (-4, [1, 1, 0.5]),
     'strata_offset': (-8, [1, 1]),
+    'dither': (-4, [1, 1, 0.5]),
+    # landform archetypes: sampled at coordinates already divided by the feature size
+    'landform_a': (0, [1, 0.5, 0.25]),
+    'landform_b': (0, [1, 0.5]),
 }
 
 
@@ -78,23 +83,52 @@ def noises():
 
 # ---------------------------------------------------------------- density functions
 TERRAIN_WARP, CLIMATE_WARP = 520, 260
+# standard deviation of the raw climate noises (measured by the self test's climate spread over 262 km)
+CLIMATE_SIGMA = {'temperature': 0.35, 'humidity': 0.22}
+
+
+def uniform(a, sigma): return {'type': 'realterra:uniform', 'input': a, 'sigma': sigma}
 
 
 def density_functions():
     df = {}
-    df['continents'] = flat(warped('realterra:continentalness', 'terrain', TERRAIN_WARP))
-    df['erosion'] = flat(warped('realterra:erosion', 'terrain', TERRAIN_WARP))
-    df['ridges'] = flat(warped('realterra:ridge', 'terrain', TERRAIN_WARP))
-    df['spurs'] = flat(warped('realterra:spur', 'terrain', TERRAIN_WARP / 2))
-    df['temperature'] = flat(warped('realterra:temperature', 'climate', CLIMATE_WARP))
-    df['humidity'] = flat(warped('realterra:humidity', 'climate', CLIMATE_WARP))
+    df['continents'] = flat(cc(warped('realterra:continentalness', 'terrain', TERRAIN_WARP)))
+    df['erosion'] = flat(cc(warped('realterra:erosion', 'terrain', TERRAIN_WARP)))
+    df['ridges'] = flat(cc(warped('realterra:ridge', 'terrain', TERRAIN_WARP)))
+    df['spurs'] = cc(warped('realterra:spur', 'terrain', TERRAIN_WARP / 2))   # 2D-only inputs: no eager flat_cache
+    # climate: spread evenly over -1..1 (normal CDF), so equal-width climate bands cover equal areas
+    df['temperature'] = c2d(cc(uniform(warped('realterra:temperature', 'climate', CLIMATE_WARP), CLIMATE_SIGMA['temperature'])))
+    df['humidity'] = c2d(cc(uniform(warped('realterra:humidity', 'climate', CLIMATE_WARP), CLIMATE_SIGMA['humidity'])))
     th = lambda out: {'type': 'realterra:terrain_height', 'continents': RT + 'continents', 'erosion': RT + 'erosion',
                       'ridges': RT + 'ridges', 'spurs': RT + 'spurs', 'output': out}
-    df['height'] = flat(c2d(th('height')))
-    df['steepness'] = flat(c2d(th('steepness')))
+    df['base_height'] = c2d(cc(th('height')))
+    # landform archetypes chained onto the base height; each fades with its own climate mask
+    slots = resolved_layout()
+    h, pillars = RT + 'base_height', []
+    for i, (kind, bs, params, opts) in enumerate(archetypes.INSTANCES):
+        name = 'landform/%02d_%s_%s' % (i, kind, bs[0])
+        df[name + '_mask'] = c2d(cc(archetypes.mask_json(slots, bs, opts, RT)))   # no flat_cache: it fills eagerly per NoiseChunk
+        f = {'type': 'realterra:' + kind, 'mask': RT + name + '_mask', 'noise': 'realterra:landform_a',
+             'noise2': 'realterra:landform_b', 'params': {k: float(v) for k, v in params.items()}}
+        if kind in archetypes.THREE_D:
+            pillars.append(dict(f, input=RT + 'height'))
+        else:
+            df[name] = c2d(cc(dict(f, input=h)))
+            h = RT + name
+    # stacked landforms (a cone on a high plateau) bend smoothly below the build limit
+    df['height_raw'] = c2d(cc({'type': 'realterra:soft_cap', 'input': h, 'knee': float(MAX_Y - 144), 'limit': float(MAX_Y - 34)}))
+    archetype_features(slots)
+    df['height'] = flat(RT + 'height_raw')
+    df['steepness'] = flat(c2d(cc({'type': 'realterra:slope_of', 'input': RT + 'height_raw', 'step': 4, 'full': 1.5})))
     df['y'] = ygrad(MIN_Y, MAX_Y, MIN_Y, MAX_Y)
     # positive = solid; 1.0 per DENSITY_SCALE blocks below the base surface
     df['base_density'] = add(mul(RT + 'height', 1.0 / DENSITY_SCALE), mul(RT + 'y', -1.0 / DENSITY_SCALE))
+    # 3D pillar fields: solid inside a pillar whatever the height says; applied after the caves (final_density),
+    # so cave noise does not riddle the columns
+    df['pillars'] = None
+    for p in pillars:
+        df['pillars'] = p if df['pillars'] is None else mx(df['pillars'], p)
+    if df['pillars'] is None: del df['pillars']
     df['depth'] = add(mul(RT + 'height', 1.0 / 128), mul(RT + 'y', -1.0 / 128))
     # 3D detail: low everywhere, strong on steep ground -> overhangs and cliff texture in the shape itself
     df['detail'] = mul(noise('realterra:terrain_detail', 1.0, 0.35), add(0.05, mul(0.6, RT + 'steepness')))
@@ -112,6 +146,29 @@ def density_functions():
         write('realterra/worldgen/density_function/overworld/%s.json' % k, v)
 
 
+def archetype_features(slots):
+    """Masks for biomes whose archetype is a feature only (basalt columns), then the placed archetype features."""
+    P, C = 'realterra/worldgen/placed_feature/landform/', 'realterra/worldgen/configured_feature/landform/'
+    gate = lambda biomes, kind, mn: {'type': 'realterra:landform_mask', 'min': mn, 'masks': archetypes.mask_ids(biomes, kind)}
+    bs, kind = archetypes.FEATURES['gorge_water']
+    write(C + 'gorge_water.json', {'type': 'realterra:gorge_water', 'config': {'reach': 10, 'min_depth': 18}})
+    write(P + 'gorge_water.json', {'feature': 'realterra:landform/gorge_water', 'placement': [gate(bs, kind, 0.3)]})
+    bs, kind = archetypes.FEATURES['terrace_paddies']
+    write(C + 'terrace_paddies.json', {'type': 'realterra:terrace_paddies', 'config': {}})
+    write(P + 'terrace_paddies.json', {'feature': 'realterra:landform/terrace_paddies', 'placement': [gate(bs, kind, 0.6)]})
+    # basalt columns: own masks (South Iceland Coast also has a pillar mask, Takachiho a gorge mask; either works)
+    bs, _ = archetypes.FEATURES['basalt_columns']
+    write(C + 'basalt_columns.json', {'type': 'realterra:basalt_columns', 'config': {'min_radius': 2, 'max_radius': 6, 'max_height': 9}})
+    near = lambda dx, dz: {'type': 'minecraft:solid', 'offset': [dx, 4, dz]}
+    write(P + 'basalt_columns.json', {'feature': 'realterra:landform/basalt_columns', 'placement': [
+        {'type': 'minecraft:count', 'count': 4}, {'type': 'minecraft:in_square'},
+        {'type': 'minecraft:heightmap', 'heightmap': 'OCEAN_FLOOR_WG'}, gate(bs, None, 0.5),
+        # on beaches (sand or gravel underfoot near sea level) or at the foot of a cliff
+        {'type': 'minecraft:block_predicate_filter', 'predicate': {'type': 'minecraft:any_of', 'predicates': [
+            {'type': 'minecraft:matching_blocks', 'offset': [0, -1, 0], 'blocks': ['minecraft:sand', 'minecraft:gravel', 'realterra:black_sand']},
+            near(3, 0), near(-3, 0), near(0, 3), near(0, -3)]}}]})
+
+
 def final_density():
     V = 'minecraft:overworld/caves/'
     sloped = RT + 'sloped'
@@ -123,6 +180,8 @@ def final_density():
     caves = choice(sloped, -1000000.0, 1.5625, mn(sloped, mul(5.0, V + 'entrances')), underground)
     # well above the surface: skip all cave noise
     shaped = choice(RT + 'base_density', -1000000.0, -1.5, RT + 'base_density', caves)
+    if archetypes.INSTANCES and any(k in archetypes.THREE_D for k, *_ in archetypes.INSTANCES):
+        shaped = mx(shaped, RT + 'pillars')
     faded = add(0.1171875, mul(ygrad(MIN_Y, MIN_Y + 24, 0.0, 1.0),
                                add(-0.1171875, add(-0.078125, mul(ygrad(MAX_Y - 24, MAX_Y - 8, 1.0, 0.0), add(0.078125, shaped))))))
     return mn({'type': 'minecraft:squeeze', 'argument': mul(0.64, interp({'type': 'minecraft:blend_density', 'argument': faded}))},
@@ -163,8 +222,12 @@ def surface_rule():
         cond(nthresh('minecraft:gravel', 0.35, 1.0e6), block('minecraft:tuff')),
         cond(nthresh('minecraft:gravel', -1.0e6, -0.45), block('minecraft:basalt', {'axis': 'y'})),
         block('minecraft:deepslate', {'axis': 'y'})))))
-    s['sequence'].insert(1, deep_floor)
-    s['sequence'].insert(2, placeholder_cliffs())
+    # built biomes first (their own sea floors included), then the generic deep floor, then placeholders and vanilla
+    for i, r in enumerate(biomes.surface_rules()):
+        s['sequence'].insert(1 + i, r)
+    n = len(biomes.BIOMES)
+    s['sequence'].insert(1 + n, deep_floor)
+    s['sequence'].insert(2 + n, placeholder_cliffs())
     return s
 
 
@@ -194,9 +257,42 @@ def noise_settings():
 def rng(r): return r if isinstance(r, (int, float)) else [r[0], r[1]]
 
 
+def box_minus(a, b, dims='THCEW'):
+    """Parts of slot a outside slot b (both dicts of (lo, hi) ranges), as a list of slots."""
+    if any(a[k][1] <= b[k][0] or b[k][1] <= a[k][0] for k in dims):
+        return [a]
+    out, rest = [], dict(a)
+    for k in dims:
+        lo, hi = rest[k]
+        if lo < b[k][0]: out.append(dict(rest, **{k: (lo, b[k][0])}))
+        if b[k][1] < hi: out.append(dict(rest, **{k: (b[k][1], hi)}))
+        rest[k] = (max(lo, b[k][0]), min(hi, b[k][1]))
+    return out
+
+
+def resolved_layout():
+    """Surface slots listed later win where they overlap earlier ones (vanilla's R-tree picks arbitrarily among
+    zero-distance ties, which would hide rare overlays), so each earlier slot loses the parts later slots claim."""
+    slots = biome_layout.layout()
+    out, claimed = [], []
+    for sl in reversed(slots):
+        if sl['depth'] is not None:
+            out.append(sl); continue
+        parts = [sl]
+        for c in claimed:
+            parts = [q for p in parts for q in box_minus(p, c)]
+        out += [p for p in parts if all(p[k][1] - p[k][0] > 1e-6 for k in 'THCEW')]
+        claimed.append(sl)
+    return list(reversed(out))
+
+
 def biome_source():
     out = []
-    for sl in biome_layout.layout():
+    for sl in resolved_layout():
+        bid = sl['biome']
+        if ':' not in bid:
+            bid = 'realterra:' + bid if bid in biomes.BIOMES else biome_layout.STAND_IN[bid]
+        sl = dict(sl, biome=bid)
         depths = [sl['depth']] if sl['depth'] is not None else [0.0, 1.0]
         for d in depths:
             out.append({'biome': sl['biome'], 'parameters': {
@@ -269,5 +365,5 @@ def carvers():
 
 
 if __name__ == '__main__':
-    dimension_type(); noises(); features.generate(write); density_functions(); noise_settings(); world_presets(); ores(); carvers()
+    dimension_type(); noises(); features.generate(write); biomes.generate(write); density_functions(); noise_settings(); world_presets(); ores(); carvers()
     print('wrote %d files' % len(written))

@@ -1,0 +1,77 @@
+{
+  "feature": "realterra:landform/basalt_columns",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 4
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "realterra:landform_mask",
+      "min": 0.5,
+      "masks": [
+        "realterra:overworld/landform/17_gorge_takachiho_gorge_mask",
+        "realterra:overworld/landform/25_pillars_south_iceland_coast_mask"
+      ]
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:any_of",
+        "predicates": [
+          {
+            "type": "minecraft:matching_blocks",
+            "offset": [
+              0,
+              -1,
+              0
+            ],
+            "blocks": [
+              "minecraft:sand",
+              "minecraft:gravel",
+              "realterra:black_sand"
+            ]
+          },
+          {
+            "type": "minecraft:solid",
+            "offset": [
+              3,
+              4,
+              0
+            ]
+          },
+          {
+            "type": "minecraft:solid",
+            "offset": [
+              -3,
+              4,
+              0
+            ]
+          },
+          {
+            "type": "minecraft:solid",
+            "offset": [
+              0,
+              4,
+              3
+            ]
+          },
+          {
+            "type": "minecraft:solid",
+            "offset": [
+              0,
+              4,
+              -3
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

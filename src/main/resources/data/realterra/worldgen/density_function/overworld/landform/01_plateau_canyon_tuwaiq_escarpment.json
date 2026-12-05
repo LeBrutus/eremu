@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:plateau_canyon",
+      "mask": "realterra:overworld/landform/01_plateau_canyon_tuwaiq_escarpment_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "lift": 160.0,
+        "mesa_size": 3200.0,
+        "canyon_depth": 60.0,
+        "step": 24.0
+      },
+      "input": "realterra:overworld/landform/00_plateau_canyon_colorado_plateau"
+    }
+  }
+}
