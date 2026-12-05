@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "realterra:block/mangrove_bark_slab"
+    },
+    "type=top": {
+      "model": "realterra:block/mangrove_bark_slab_top"
+    },
+    "type=double": {
+      "model": "minecraft:block/mangrove_wood"
+    }
+  }
+}

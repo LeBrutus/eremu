@@ -118,6 +118,40 @@ public final class SelfTest {
         RealTerra.LOGGER.info("Self test written to {}", out.toAbsolutePath());
     }
 
+    /** One-block steps on grass, sand and snow: how many are left without a slab or snow layer. */
+    private static void stepCheck(ServerLevel level, int minX, int minZ, int w, int d, PrintWriter rep) {
+        int[][] g = new int[w][d];
+        BlockState[][] top = new BlockState[w][d];
+        BlockState[][] above = new BlockState[w][d];
+        BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
+        for (int x = 0; x < w; x++) for (int z = 0; z < d; z++) {
+            int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, minX + x, minZ + z) - 1;
+            g[x][z] = Integer.MIN_VALUE;
+            for (int k = 0; k < 40; k++, y--) {
+                BlockState s = level.getBlockState(mp.set(minX + x, y, minZ + z));
+                if (s.isAir() || !s.getFluidState().isEmpty() || s.is(net.minecraft.tags.BlockTags.LEAVES) || s.is(net.minecraft.tags.BlockTags.LOGS)
+                        || !s.isCollisionShapeFullBlock(level, mp)) continue;
+                g[x][z] = y; top[x][z] = s; above[x][z] = level.getBlockState(mp.set(minX + x, y + 1, minZ + z));
+                break;
+            }
+        }
+        int steps = 0, smoothed = 0;
+        for (int x = 1; x < w - 1; x++) for (int z = 1; z < d - 1; z++) {
+            if (g[x][z] == Integer.MIN_VALUE) continue;
+            BlockState t = top[x][z];
+            boolean soft = t.is(Blocks.GRASS_BLOCK) || t.is(net.minecraft.tags.BlockTags.SAND) || t.is(Blocks.SNOW_BLOCK);
+            if (!soft) continue;
+            BlockState a = above[x][z];
+            if (!(a.isAir() || a.is(Blocks.SNOW) || a.is(net.minecraft.tags.BlockTags.SLABS))) continue;
+            int y = g[x][z];
+            if (g[x - 1][z] == y + 1 || g[x + 1][z] == y + 1 || g[x][z - 1] == y + 1 || g[x][z + 1] == y + 1) {
+                steps++;
+                if (a.is(Blocks.SNOW) || a.is(net.minecraft.tags.BlockTags.SLABS)) smoothed++;
+            }
+        }
+        rep.printf("  one-block steps on grass/sand/snow: %d, smoothed %d (%.1f%%)%n", steps, smoothed, steps == 0 ? 100.0 : 100.0 * smoothed / steps);
+    }
+
     private static int[] findPeak(ServerLevel level) {
         var h = WorldMaps.findHeight(level.getChunkSource().randomState().router());
         int[] best = {0, 0, Integer.MIN_VALUE};
@@ -130,6 +164,19 @@ public final class SelfTest {
 
     private static void scan(ServerLevel level, List<ChunkPos> chunks, PrintWriter rep, Path out, String name, Set<ResourceKey<Block>> notWhitelisted) throws Exception {
         Map<Block, Long> counts = new HashMap<>();
+        Map<Block, Long> structureCounts = new HashMap<>();
+        List<net.minecraft.world.level.levelgen.structure.BoundingBox> boxes = new ArrayList<>();
+        Set<Long> seenStarts = new HashSet<>();
+        for (ChunkPos p : chunks) {
+            for (var ref : level.getChunk(p.x, p.z).getAllReferences().entrySet()) {
+                for (long startChunk : ref.getValue()) {
+                    if (!seenStarts.add(startChunk ^ ((long) ref.getKey().hashCode() << 1))) continue;
+                    ChunkPos sp = new ChunkPos(startChunk);
+                    var start = level.getChunk(sp.x, sp.z, ChunkStatus.STRUCTURE_STARTS).getStartForStructure(ref.getKey());
+                    if (start != null && start.isValid()) for (var piece : start.getPieces()) boxes.add(piece.getBoundingBox());
+                }
+            }
+        }
         int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
         for (ChunkPos p : chunks) {
             minX = Math.min(minX, p.getMinBlockX()); minZ = Math.min(minZ, p.getMinBlockZ());
@@ -142,11 +189,22 @@ public final class SelfTest {
         BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
         for (ChunkPos p : chunks) {
             ChunkAccess ch = level.getChunk(p.x, p.z);
-            for (LevelChunkSection s : ch.getSections()) {
+            LevelChunkSection[] secs = ch.getSections();
+            for (int si = 0; si < secs.length; si++) {
+                LevelChunkSection s = secs[si];
                 if (s.hasOnlyAir()) continue;
+                int sy = level.getSectionYFromSectionIndex(si) << 4;
+                var secBox = new net.minecraft.world.level.levelgen.structure.BoundingBox(p.getMinBlockX(), sy, p.getMinBlockZ(), p.getMaxBlockX(), sy + 15, p.getMaxBlockZ());
+                List<net.minecraft.world.level.levelgen.structure.BoundingBox> here = boxes.stream().filter(b -> b.intersects(secBox)).toList();
                 for (int x = 0; x < 16; x++) for (int y = 0; y < 16; y++) for (int z = 0; z < 16; z++) {
                     BlockState st = s.getBlockState(x, y, z);
-                    if (!st.isAir()) counts.merge(st.getBlock(), 1L, Long::sum);
+                    if (st.isAir()) continue;
+                    boolean inStructure = false;
+                    if (!here.isEmpty()) {
+                        int bx = p.getMinBlockX() + x, by = sy + y, bz = p.getMinBlockZ() + z;
+                        for (var b : here) if (b.isInside(bx, by, bz)) { inStructure = true; break; }
+                    }
+                    (inStructure ? structureCounts : counts).merge(st.getBlock(), 1L, Long::sum);
                 }
             }
             for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
@@ -169,6 +227,7 @@ public final class SelfTest {
             top.setRGB(x, z, (r << 16) | (g << 8) | b);
         }
         ImageIO.write(top, "png", out.resolve(name + "_top.png").toFile());
+        IsoRender.render(level, (minX + maxX) / 2, (minZ + maxZ) / 2, Math.min(w, 160) - 2, out.resolve(name + "_iso.png"));
         // vertical section through the middle row (x across, y up)
         int midZ = (minZ + maxZ) / 2;
         int y0 = Math.max(level.getMinBuildHeight(), Math.min(minS, TerrainConstants.SEA_LEVEL) - 128), y1 = Math.min(level.getMaxBuildHeight() - 1, maxS + 24);
@@ -188,6 +247,11 @@ public final class SelfTest {
         ImageIO.write(sec, "png", out.resolve(name + "_section_z" + midZ + "_y" + y0 + "-" + y1 + ".png").toFile());
 
         rep.printf("  surface Y range %d..%d; bedrock at floor in %d/%d columns%n", minS, maxS, bedrockOk, bedrockOk + bedrockBad);
+        stepCheck(level, minX, minZ, w, d, rep);
+        if (!structureCounts.isEmpty()) {
+            rep.printf("  blocks inside structure pieces (not terrain, not checked): %d kinds, %d blocks%n", structureCounts.size(),
+                    structureCounts.values().stream().mapToLong(Long::longValue).sum());
+        }
         var whitelist = BuiltInRegistries.BLOCK.getTag(GENERATION_WHITELIST);
         List<Map.Entry<Block, Long>> sorted = new ArrayList<>(counts.entrySet());
         sorted.sort(Map.Entry.<Block, Long>comparingByValue().reversed());

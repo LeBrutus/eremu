@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "realterra:block/black_sand_slab"
+    },
+    "type=top": {
+      "model": "realterra:block/black_sand_slab_top"
+    },
+    "type=double": {
+      "model": "realterra:block/black_sand"
+    }
+  }
+}

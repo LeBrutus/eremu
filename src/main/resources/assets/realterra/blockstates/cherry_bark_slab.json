@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "realterra:block/cherry_bark_slab"
+    },
+    "type=top": {
+      "model": "realterra:block/cherry_bark_slab_top"
+    },
+    "type=double": {
+      "model": "minecraft:block/cherry_wood"
+    }
+  }
+}

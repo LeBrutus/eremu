@@ -11,6 +11,7 @@
     "main": ["com.realterra.RealTerra"],
     "client": ["com.realterra.RealTerraClient"]
   },
+  "accessWidener": "realterra.accesswidener",
   "mixins": [
     "realterra.mixins.json",
     {"config": "realterra.client.mixins.json", "environment": "client"}

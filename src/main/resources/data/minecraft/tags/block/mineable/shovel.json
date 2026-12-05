@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "realterra:black_sand",
+    "realterra:black_sand_slab",
+    "realterra:coarse_dirt_slab",
+    "realterra:dirt_slab",
+    "realterra:grass_slab",
+    "realterra:gravel_slab",
+    "realterra:mud_slab",
+    "realterra:podzol_slab",
+    "realterra:red_sand_slab",
+    "realterra:rooted_dirt_slab",
+    "realterra:sand_slab",
+    "realterra:white_sand",
+    "realterra:white_sand_slab"
+  ]
+}

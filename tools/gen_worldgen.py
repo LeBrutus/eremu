@@ -66,6 +66,8 @@ NOISES = {
     'warp_x': (-10, [1, 0.5, 0.25]),
     'warp_z': (-10, [1, 0.5, 0.25]),
     'terrain_detail': (-5, [1, 0.6, 0.3]),
+    'cliff_streaks': (-4, [1, 1, 0.5]),
+    'strata_offset': (-8, [1, 1]),
 }
 
 
@@ -128,19 +130,22 @@ def final_density():
 
 
 # ---------------------------------------------------------------- surface rule
-def block(name, props=None):
-    st = {'Name': name}
-    if props: st['Properties'] = props
-    return {'type': 'minecraft:block', 'result_state': st}
+from surface import *
+import features
 
 
-def cond(c, then): return {'type': 'minecraft:condition', 'if_true': c, 'then_run': then}
-def seq(*rules): return {'type': 'minecraft:sequence', 'sequence': list(rules)}
-def NOT(c): return {'type': 'minecraft:not', 'invert': c}
-def y_above(y, mult=0, add_sd=False): return {'type': 'minecraft:y_above', 'anchor': {'absolute': y}, 'surface_depth_multiplier': mult, 'add_stone_depth': add_sd}
-def water(off=-1, mult=0, add_sd=False): return {'type': 'minecraft:water', 'offset': off, 'surface_depth_multiplier': mult, 'add_stone_depth': add_sd}
-def floor(offset=0, add_sd=True): return {'type': 'minecraft:stone_depth', 'offset': offset, 'surface_type': 'floor', 'add_surface_depth': add_sd, 'secondary_depth_range': 0}
-def nthresh(n, lo, hi): return {'type': 'minecraft:noise_threshold', 'noise': n, 'min_threshold': lo, 'max_threshold': hi}
+def placeholder_cliffs():
+    """Phase 2 test painting on the vanilla placeholder biomes; replaced per biome from Phase 3."""
+    generic = palette([('minecraft:stone', 5), ('minecraft:andesite', 2), ('minecraft:tuff', 1), ('minecraft:cobblestone', 1)])
+    mountain = strata([('minecraft:stone', 7), ('minecraft:andesite', 3), ('minecraft:stone', 4), ('minecraft:tuff', 2),
+                       ('minecraft:diorite', 2), ('minecraft:stone', 5), ('minecraft:granite', 2)], amplitude=14.0)
+    wet = ['minecraft:dark_forest', 'minecraft:jungle', 'minecraft:sparse_jungle', 'minecraft:old_growth_spruce_taiga', 'minecraft:taiga']
+    mountains = ['minecraft:stony_peaks', 'minecraft:jagged_peaks', 'minecraft:frozen_peaks', 'minecraft:snowy_slopes', 'minecraft:grove', 'minecraft:meadow']
+    skip = ['minecraft:badlands', 'minecraft:wooded_badlands', 'minecraft:desert']
+    return cond(NOT(biome(*skip)), seq(
+        cond(biome(*wet), seq(*cliff_rules(generic, wet=True))),
+        cond(biome(*mountains), seq(*cliff_rules(mountain))),
+        seq(*cliff_rules(generic))))
 
 
 def surface_rule():
@@ -159,6 +164,7 @@ def surface_rule():
         cond(nthresh('minecraft:gravel', -1.0e6, -0.45), block('minecraft:basalt', {'axis': 'y'})),
         block('minecraft:deepslate', {'axis': 'y'})))))
     s['sequence'].insert(1, deep_floor)
+    s['sequence'].insert(2, placeholder_cliffs())
     return s
 
 
@@ -263,5 +269,5 @@ def carvers():
 
 
 if __name__ == '__main__':
-    dimension_type(); noises(); density_functions(); noise_settings(); world_presets(); ores(); carvers()
+    dimension_type(); noises(); features.generate(write); density_functions(); noise_settings(); world_presets(); ores(); carvers()
     print('wrote %d files' % len(written))

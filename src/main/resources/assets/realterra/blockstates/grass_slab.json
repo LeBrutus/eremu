@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "snowy=false,type=bottom": {
+      "model": "realterra:block/grass_slab"
+    },
+    "snowy=false,type=top": {
+      "model": "realterra:block/grass_slab_top"
+    },
+    "snowy=false,type=double": {
+      "model": "minecraft:block/grass_block"
+    },
+    "snowy=true,type=bottom": {
+      "model": "realterra:block/grass_slab_snowy"
+    },
+    "snowy=true,type=top": {
+      "model": "realterra:block/grass_slab_top_snowy"
+    },
+    "snowy=true,type=double": {
+      "model": "minecraft:block/grass_block_snow"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "realterra:block/dark_oak_bark_slab"
+    },
+    "type=top": {
+      "model": "realterra:block/dark_oak_bark_slab_top"
+    },
+    "type=double": {
+      "model": "minecraft:block/dark_oak_wood"
+    }
+  }
+}

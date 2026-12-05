@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "realterra:basalt_slab",
+    "realterra:black_terracotta_slab",
+    "realterra:brown_terracotta_slab",
+    "realterra:calcite_slab",
+    "realterra:deepslate_slab",
+    "realterra:dripstone_slab",
+    "realterra:light_blue_terracotta_slab",
+    "realterra:orange_terracotta_slab",
+    "realterra:packed_ice_slab",
+    "realterra:red_terracotta_slab",
+    "realterra:smooth_basalt_slab",
+    "realterra:terracotta_slab",
+    "realterra:white_terracotta_slab",
+    "realterra:yellow_terracotta_slab"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "realterra:blocks/white_sand",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "realterra:white_sand"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

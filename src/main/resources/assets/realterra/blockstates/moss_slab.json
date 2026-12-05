@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "realterra:block/moss_slab"
+    },
+    "type=top": {
+      "model": "realterra:block/moss_slab_top"
+    },
+    "type=double": {
+      "model": "minecraft:block/moss_block"
+    }
+  }
+}

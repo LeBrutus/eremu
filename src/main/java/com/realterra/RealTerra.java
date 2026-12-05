@@ -31,6 +31,9 @@ public final class RealTerra implements ModInitializer {
     public void onInitialize() {
         RealTerraConfig.load();
         RealTerraDensityFunctions.register();
+        com.realterra.block.RealTerraBlocks.register();
+        com.realterra.worldgen.surface.RealTerraSurfaceRules.register();
+        com.realterra.worldgen.feature.RealTerraFeatures.register();
         CommandRegistrationCallback.EVENT.register((d, ctx, env) -> RealTerraCommands.register(d));
         SelfTest.init();
         warnAboutConflicts();

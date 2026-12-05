@@ -1,0 +1,251 @@
+RealTerra self test, seed 12345
+Dimension: minY -512 height 1536, sea level 63
+Noise map 8192:16: base height -135..923 (2.5s) -> noise_8192_height.png
+    minecraft:beach                                  25405
+    minecraft:cold_ocean                             13825
+    minecraft:dark_forest                            1298
+    minecraft:forest                                 22885
+    minecraft:frozen_peaks                           5986
+    minecraft:jagged_peaks                           10965
+    minecraft:meadow                                 62722
+    minecraft:ocean                                  5894
+    minecraft:old_growth_spruce_taiga                7617
+    minecraft:plains                                 6
+    minecraft:snowy_slopes                           36466
+    minecraft:stony_peaks                            31344
+    minecraft:stony_shore                            4731
+    minecraft:taiga                                  33000
+Highest base terrain within 6000 blocks: 792,3312 (Y 922)
+
+Area around 0,0: 169 chunks in 45.1s (267.1 ms/chunk)
+  surface Y range 147..296; bedrock at floor in 43264/43264 columns
+  one-block steps on grass/sand/snow: 7745, smoothed 7646 (98.7%)
+  blocks inside structure pieces (not terrain, not checked): 57 kinds, 4317 blocks
+    minecraft:deepslate                              17937926
+    minecraft:stone                                   7099834
+    minecraft:tuff                                    1609610
+    minecraft:gravel                                   438802
+    minecraft:dirt                                     234382
+    minecraft:andesite                                 214976
+    minecraft:diorite                                  209321
+    minecraft:granite                                  202473
+    minecraft:sculk                                    173680
+    minecraft:bedrock                                  108128
+    minecraft:sculk_vein                                72417
+    minecraft:coal_ore                                  71612
+    minecraft:deepslate_redstone_ore                    50442
+    minecraft:deepslate_iron_ore                        45395
+    minecraft:copper_ore                                32895
+    minecraft:grass_block                               31690
+    minecraft:deepslate_diamond_ore                     28827
+    minecraft:deepslate_gold_ore                        27334
+    minecraft:water                                     23245
+    minecraft:deepslate_lapis_ore                       18212
+    minecraft:deepslate_copper_ore                      15389
+    minecraft:iron_ore                                  15233
+    minecraft:lava                                      13579
+    realterra:grass_slab                                 7841
+    minecraft:short_grass                                6106
+    minecraft:smooth_basalt                              5292
+    minecraft:stone_slab                                 5053
+    minecraft:calcite                                    4289
+    minecraft:amethyst_block                             3286
+    minecraft:infested_stone                             2532
+    minecraft:emerald_ore                                1766
+    minecraft:lapis_ore                                  1669
+    minecraft:dandelion                                  1624
+    minecraft:redstone_ore                               1102
+    minecraft:andesite_slab                               980
+    minecraft:tall_grass                                  925
+    minecraft:cobblestone                                 711
+    minecraft:glow_lichen                                 701
+    minecraft:netherrack                                  632   <-- NOT WHITELISTED
+    minecraft:tuff_slab                                   617
+    minecraft:granite_slab                                613
+    minecraft:diorite_slab                                602
+    minecraft:sculk_sensor                                449
+    minecraft:azure_bluet                                 312
+    minecraft:budding_amethyst                            303
+    minecraft:mossy_cobblestone                           269
+    minecraft:moss_block                                  267
+    realterra:gravel_slab                                 263
+    minecraft:gold_ore                                    202
+    realterra:dirt_slab                                   181
+    minecraft:sculk_catalyst                              179
+    minecraft:cobblestone_slab                            130
+    minecraft:raw_iron_block                               92
+    minecraft:magma_block                                  59
+    minecraft:sculk_shrieker                               54
+    minecraft:deepslate_coal_ore                           45
+    minecraft:poppy                                        40
+    minecraft:seagrass                                     30
+    minecraft:diamond_ore                                  26
+    minecraft:rooted_dirt                                  24
+    minecraft:tall_seagrass                                18
+    minecraft:amethyst_cluster                             16
+    minecraft:large_amethyst_bud                           14
+    minecraft:small_amethyst_bud                           13
+    minecraft:coarse_dirt                                  12
+    minecraft:medium_amethyst_bud                          11
+    realterra:moss_slab                                    10
+    minecraft:cornflower                                    3
+    minecraft:mossy_cobblestone_slab                        2
+    realterra:coarse_dirt_slab                              2
+    minecraft:deepslate_emerald_ore                         1
+    minecraft:chest                                         1   <-- NOT WHITELISTED
+    minecraft:spawner                                       1   <-- NOT WHITELISTED
+
+Area around 792,3312: 169 chunks in 65.9s (390.0 ms/chunk)
+  surface Y range 598..929; bedrock at floor in 43264/43264 columns
+  one-block steps on grass/sand/snow: 0, smoothed 0 (100.0%)
+  blocks inside structure pieces (not terrain, not checked): 66 kinds, 25353 blocks
+    minecraft:stone                                  33219825
+    minecraft:deepslate                              17784812
+    minecraft:tuff                                    1580241
+    minecraft:gravel                                   873778
+    minecraft:coal_ore                                 487810
+    minecraft:iron_ore                                 275875
+    minecraft:andesite                                 254671
+    minecraft:diorite                                  245302
+    minecraft:granite                                  242413
+    minecraft:dirt                                     232723
+    minecraft:sculk                                    183997
+    minecraft:bedrock                                  108131
+    minecraft:sculk_vein                                76047
+    minecraft:deepslate_redstone_ore                    49550
+    minecraft:deepslate_iron_ore                        39568
+    minecraft:snow                                      39153
+    minecraft:copper_ore                                34886
+    minecraft:deepslate_diamond_ore                     28677
+    minecraft:deepslate_gold_ore                        27022
+    minecraft:deepslate_lapis_ore                       17961
+    minecraft:deepslate_copper_ore                      15211
+    minecraft:water                                     14563
+    minecraft:lava                                       5849
+    minecraft:smooth_basalt                              3027
+    minecraft:calcite                                    2756
+    minecraft:amethyst_block                             2255
+    minecraft:lapis_ore                                  1913
+    minecraft:emerald_ore                                1472
+    minecraft:ice                                        1046
+    minecraft:redstone_ore                                956
+    minecraft:cobblestone                                 866
+    minecraft:stone_slab                                  822
+    minecraft:glow_lichen                                 712
+    minecraft:sculk_sensor                                554
+    minecraft:mud                                         532
+    minecraft:mossy_cobblestone                           309
+    minecraft:gold_ore                                    292
+    minecraft:sculk_catalyst                              217
+    minecraft:budding_amethyst                            214
+    minecraft:moss_block                                  194
+    minecraft:andesite_slab                               178
+    minecraft:deepslate_coal_ore                          115
+    minecraft:tuff_slab                                   106
+    minecraft:granite_slab                                 96
+    minecraft:diorite_slab                                 92
+    minecraft:tall_seagrass                                72
+    minecraft:seagrass                                     45
+    minecraft:sculk_shrieker                               43
+    minecraft:diamond_ore                                  39
+    realterra:gravel_slab                                  21
+    minecraft:medium_amethyst_bud                          16
+    minecraft:small_amethyst_bud                           13
+    minecraft:large_amethyst_bud                           10
+    minecraft:chest                                         7   <-- NOT WHITELISTED
+    minecraft:raw_iron_block                                6
+    minecraft:spawner                                       4   <-- NOT WHITELISTED
+    minecraft:amethyst_cluster                              4
+    minecraft:deepslate_emerald_ore                         2
+    minecraft:short_grass                                   1
+    realterra:moss_slab                                     1
+
+Area around -2600,1400: 169 chunks in 49.7s (294.0 ms/chunk)
+  surface Y range 62..94; bedrock at floor in 43264/43264 columns
+  one-block steps on grass/sand/snow: 4346, smoothed 4337 (99.8%)
+  blocks inside structure pieces (not terrain, not checked): 1 kinds, 4 blocks
+    minecraft:deepslate                              16991271
+    minecraft:stone                                   2012630
+    minecraft:tuff                                    1502584
+    minecraft:gravel                                   379658
+    minecraft:water                                    212510
+    minecraft:andesite                                 183894
+    minecraft:diorite                                  170403
+    minecraft:granite                                  167572
+    minecraft:sculk                                    130859
+    minecraft:bedrock                                  108167
+    minecraft:sculk_vein                                57619
+    minecraft:dirt                                      56285
+    minecraft:deepslate_redstone_ore                    45505
+    minecraft:sand                                      41385
+    minecraft:snow_block                                39347
+    minecraft:deepslate_iron_ore                        39079
+    minecraft:clay                                      31898
+    minecraft:deepslate_diamond_ore                     26844
+    minecraft:deepslate_gold_ore                        25890
+    minecraft:sandstone                                 20280
+    minecraft:copper_ore                                19319
+    minecraft:deepslate_lapis_ore                       17607
+    minecraft:lava                                      15458
+    minecraft:deepslate_copper_ore                      14921
+    minecraft:ice                                       13366
+    minecraft:snow                                      12600
+    minecraft:mud                                        9777
+    minecraft:coal_ore                                   7083
+    minecraft:packed_ice                                 6612
+    minecraft:smooth_basalt                              6007
+    minecraft:basalt                                     5669
+    minecraft:iron_ore                                   5411
+    minecraft:calcite                                    5041
+    minecraft:infested_deepslate                         4214
+    minecraft:infested_stone                             4016
+    minecraft:amethyst_block                             3946
+    minecraft:moss_block                                 2313
+    minecraft:tall_seagrass                              2096
+    minecraft:lapis_ore                                  1562
+    minecraft:seagrass                                   1072
+    minecraft:powder_snow                                 958
+    minecraft:redstone_ore                                910
+    minecraft:rooted_dirt                                 744
+    minecraft:cobblestone                                 694
+    minecraft:glow_lichen                                 647
+    minecraft:budding_amethyst                            383
+    minecraft:sculk_sensor                                372
+    minecraft:emerald_ore                                 277
+    minecraft:gold_ore                                    254
+    minecraft:mossy_cobblestone                           250
+    minecraft:short_grass                                 225
+    minecraft:cave_vines_plant                            215
+    minecraft:sculk_catalyst                              167
+    minecraft:deepslate_emerald_ore                       153
+    minecraft:cave_vines                                  128
+    minecraft:moss_carpet                                 125
+    minecraft:tall_grass                                  100
+    realterra:packed_ice_slab                              95
+    minecraft:azalea                                       47
+    minecraft:sculk_shrieker                               46
+    minecraft:azalea_leaves                                44
+    minecraft:magma_block                                  30
+    minecraft:raw_copper_block                             28
+    minecraft:flowering_azalea_leaves                      22
+    minecraft:medium_amethyst_bud                          19
+    minecraft:coarse_dirt                                  19
+    minecraft:amethyst_cluster                             19
+    minecraft:large_amethyst_bud                           18
+    minecraft:small_amethyst_bud                           15
+    minecraft:diamond_ore                                  15
+    minecraft:flowering_azalea                             11
+    minecraft:vine                                         10
+    minecraft:big_dripleaf_stem                             7
+    minecraft:big_dripleaf                                  7
+    minecraft:hanging_roots                                 6
+    minecraft:oak_log                                       6
+    minecraft:chest                                         5   <-- NOT WHITELISTED
+    minecraft:spore_blossom                                 4
+    minecraft:small_dripleaf                                4
+    minecraft:spawner                                       3   <-- NOT WHITELISTED
+    minecraft:stone_slab                                    1
+    minecraft:andesite_slab                                 1
+
+Total: 507 chunks, 317.0 ms/chunk
+Blocks outside #realterra:generation_whitelist: [ResourceKey[minecraft:block / minecraft:chest], ResourceKey[minecraft:block / minecraft:netherrack], ResourceKey[minecraft:block / minecraft:spawner]]

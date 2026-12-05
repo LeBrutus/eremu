@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "realterra:acacia_bark_slab",
+    "realterra:birch_bark_slab",
+    "realterra:cherry_bark_slab",
+    "realterra:dark_oak_bark_slab",
+    "realterra:jungle_bark_slab",
+    "realterra:mangrove_bark_slab",
+    "realterra:oak_bark_slab",
+    "realterra:spruce_bark_slab"
+  ]
+}

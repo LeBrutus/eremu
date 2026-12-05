@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "realterra:block/black_sand",
+    "top": "realterra:block/black_sand",
+    "side": "realterra:block/black_sand"
+  }
+}

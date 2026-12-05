@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "realterra:block/acacia_bark_slab"
+    },
+    "type=top": {
+      "model": "realterra:block/acacia_bark_slab_top"
+    },
+    "type=double": {
+      "model": "minecraft:block/acacia_wood"
+    }
+  }
+}

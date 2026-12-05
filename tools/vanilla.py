@@ -29,3 +29,7 @@ def names(prefix):
 
 def asset_bytes(path):
     return _jar().read('assets/minecraft/%s' % path)
+
+
+def data_asset(path):
+    return json.loads(asset_bytes(path))

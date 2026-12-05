@@ -1,0 +1,232 @@
+{
+  "sands": [
+    {
+      "id": "black_sand",
+      "dust": 2829102
+    },
+    {
+      "id": "white_sand",
+      "dust": 15328988
+    }
+  ],
+  "slabs": [
+    {
+      "id": "grass_slab",
+      "base": "minecraft:grass_block",
+      "behaviour": "grass"
+    },
+    {
+      "id": "dirt_slab",
+      "base": "minecraft:dirt",
+      "behaviour": "plain"
+    },
+    {
+      "id": "coarse_dirt_slab",
+      "base": "minecraft:coarse_dirt",
+      "behaviour": "coarse_dirt"
+    },
+    {
+      "id": "rooted_dirt_slab",
+      "base": "minecraft:rooted_dirt",
+      "behaviour": "rooted_dirt"
+    },
+    {
+      "id": "podzol_slab",
+      "base": "minecraft:podzol",
+      "behaviour": "plain"
+    },
+    {
+      "id": "mud_slab",
+      "base": "minecraft:mud",
+      "behaviour": "plain"
+    },
+    {
+      "id": "moss_slab",
+      "base": "minecraft:moss_block",
+      "behaviour": "plain"
+    },
+    {
+      "id": "gravel_slab",
+      "base": "minecraft:gravel",
+      "behaviour": "nofall"
+    },
+    {
+      "id": "sand_slab",
+      "base": "minecraft:sand",
+      "behaviour": "nofall"
+    },
+    {
+      "id": "red_sand_slab",
+      "base": "minecraft:red_sand",
+      "behaviour": "nofall"
+    },
+    {
+      "id": "black_sand_slab",
+      "base": "realterra:black_sand",
+      "behaviour": "nofall"
+    },
+    {
+      "id": "white_sand_slab",
+      "base": "realterra:white_sand",
+      "behaviour": "nofall"
+    },
+    {
+      "id": "calcite_slab",
+      "base": "minecraft:calcite",
+      "behaviour": "plain"
+    },
+    {
+      "id": "deepslate_slab",
+      "base": "minecraft:deepslate",
+      "behaviour": "plain"
+    },
+    {
+      "id": "basalt_slab",
+      "base": "minecraft:basalt",
+      "behaviour": "plain"
+    },
+    {
+      "id": "smooth_basalt_slab",
+      "base": "minecraft:smooth_basalt",
+      "behaviour": "plain"
+    },
+    {
+      "id": "dripstone_slab",
+      "base": "minecraft:dripstone_block",
+      "behaviour": "plain"
+    },
+    {
+      "id": "packed_ice_slab",
+      "base": "minecraft:packed_ice",
+      "behaviour": "silk_only"
+    },
+    {
+      "id": "terracotta_slab",
+      "base": "minecraft:terracotta",
+      "behaviour": "plain"
+    },
+    {
+      "id": "red_terracotta_slab",
+      "base": "minecraft:red_terracotta",
+      "behaviour": "plain"
+    },
+    {
+      "id": "orange_terracotta_slab",
+      "base": "minecraft:orange_terracotta",
+      "behaviour": "plain"
+    },
+    {
+      "id": "yellow_terracotta_slab",
+      "base": "minecraft:yellow_terracotta",
+      "behaviour": "plain"
+    },
+    {
+      "id": "white_terracotta_slab",
+      "base": "minecraft:white_terracotta",
+      "behaviour": "plain"
+    },
+    {
+      "id": "brown_terracotta_slab",
+      "base": "minecraft:brown_terracotta",
+      "behaviour": "plain"
+    },
+    {
+      "id": "black_terracotta_slab",
+      "base": "minecraft:black_terracotta",
+      "behaviour": "plain"
+    },
+    {
+      "id": "light_blue_terracotta_slab",
+      "base": "minecraft:light_blue_terracotta",
+      "behaviour": "plain"
+    },
+    {
+      "id": "oak_bark_slab",
+      "base": "minecraft:oak_wood",
+      "behaviour": "wood"
+    },
+    {
+      "id": "spruce_bark_slab",
+      "base": "minecraft:spruce_wood",
+      "behaviour": "wood"
+    },
+    {
+      "id": "birch_bark_slab",
+      "base": "minecraft:birch_wood",
+      "behaviour": "wood"
+    },
+    {
+      "id": "jungle_bark_slab",
+      "base": "minecraft:jungle_wood",
+      "behaviour": "wood"
+    },
+    {
+      "id": "acacia_bark_slab",
+      "base": "minecraft:acacia_wood",
+      "behaviour": "wood"
+    },
+    {
+      "id": "dark_oak_bark_slab",
+      "base": "minecraft:dark_oak_wood",
+      "behaviour": "wood"
+    },
+    {
+      "id": "mangrove_bark_slab",
+      "base": "minecraft:mangrove_wood",
+      "behaviour": "wood"
+    },
+    {
+      "id": "cherry_bark_slab",
+      "base": "minecraft:cherry_wood",
+      "behaviour": "wood"
+    }
+  ],
+  "slab_map": {
+    "minecraft:stone": "minecraft:stone_slab",
+    "minecraft:cobblestone": "minecraft:cobblestone_slab",
+    "minecraft:mossy_cobblestone": "minecraft:mossy_cobblestone_slab",
+    "minecraft:andesite": "minecraft:andesite_slab",
+    "minecraft:diorite": "minecraft:diorite_slab",
+    "minecraft:granite": "minecraft:granite_slab",
+    "minecraft:tuff": "minecraft:tuff_slab",
+    "minecraft:blackstone": "minecraft:blackstone_slab",
+    "minecraft:sandstone": "minecraft:sandstone_slab",
+    "minecraft:red_sandstone": "minecraft:red_sandstone_slab",
+    "minecraft:grass_block": "realterra:grass_slab",
+    "minecraft:dirt": "realterra:dirt_slab",
+    "minecraft:coarse_dirt": "realterra:coarse_dirt_slab",
+    "minecraft:rooted_dirt": "realterra:rooted_dirt_slab",
+    "minecraft:podzol": "realterra:podzol_slab",
+    "minecraft:mud": "realterra:mud_slab",
+    "minecraft:moss_block": "realterra:moss_slab",
+    "minecraft:gravel": "realterra:gravel_slab",
+    "minecraft:sand": "realterra:sand_slab",
+    "minecraft:red_sand": "realterra:red_sand_slab",
+    "realterra:black_sand": "realterra:black_sand_slab",
+    "realterra:white_sand": "realterra:white_sand_slab",
+    "minecraft:calcite": "realterra:calcite_slab",
+    "minecraft:deepslate": "realterra:deepslate_slab",
+    "minecraft:basalt": "realterra:basalt_slab",
+    "minecraft:smooth_basalt": "realterra:smooth_basalt_slab",
+    "minecraft:dripstone_block": "realterra:dripstone_slab",
+    "minecraft:packed_ice": "realterra:packed_ice_slab",
+    "minecraft:terracotta": "realterra:terracotta_slab",
+    "minecraft:red_terracotta": "realterra:red_terracotta_slab",
+    "minecraft:orange_terracotta": "realterra:orange_terracotta_slab",
+    "minecraft:yellow_terracotta": "realterra:yellow_terracotta_slab",
+    "minecraft:white_terracotta": "realterra:white_terracotta_slab",
+    "minecraft:brown_terracotta": "realterra:brown_terracotta_slab",
+    "minecraft:black_terracotta": "realterra:black_terracotta_slab",
+    "minecraft:light_blue_terracotta": "realterra:light_blue_terracotta_slab",
+    "minecraft:oak_wood": "realterra:oak_bark_slab",
+    "minecraft:spruce_wood": "realterra:spruce_bark_slab",
+    "minecraft:birch_wood": "realterra:birch_bark_slab",
+    "minecraft:jungle_wood": "realterra:jungle_bark_slab",
+    "minecraft:acacia_wood": "realterra:acacia_bark_slab",
+    "minecraft:dark_oak_wood": "realterra:dark_oak_bark_slab",
+    "minecraft:mangrove_wood": "realterra:mangrove_bark_slab",
+    "minecraft:cherry_wood": "realterra:cherry_bark_slab",
+    "minecraft:dirt_path": "realterra:dirt_slab",
+    "minecraft:mycelium": "realterra:dirt_slab"
+  }
+}

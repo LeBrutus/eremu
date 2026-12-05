@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "realterra:block/smooth_basalt_slab"
+    },
+    "type=top": {
+      "model": "realterra:block/smooth_basalt_slab_top"
+    },
+    "type=double": {
+      "model": "minecraft:block/smooth_basalt"
+    }
+  }
+}
