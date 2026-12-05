@@ -319,7 +319,14 @@ public final class SelfTest {
                     if (!seenStarts.add(startChunk ^ ((long) ref.getKey().hashCode() << 1))) continue;
                     ChunkPos sp = new ChunkPos(startChunk);
                     var start = level.getChunk(sp.x, sp.z, ChunkStatus.STRUCTURE_STARTS).getStartForStructure(ref.getKey());
-                    if (start != null && start.isValid()) for (var piece : start.getPieces()) boxes.add(piece.getBoundingBox().inflatedBy(2));  // pieces spill a block or two (supports, hay, terrain fitting)
+                    if (start != null && start.isValid()) for (var piece : start.getPieces()) {
+                        // pieces spill outside their boxes: supports, hay and terrain fitting a few blocks down (villages
+                        // on slopes), mineshaft chains hanging up to the cave or rock ceiling above a corridor
+                        var b = piece.getBoundingBox();
+                        boolean shaft = ref.getKey().type() == net.minecraft.world.level.levelgen.structure.StructureType.MINESHAFT;
+                        boxes.add(new net.minecraft.world.level.levelgen.structure.BoundingBox(b.minX() - 2, b.minY() - 8, b.minZ() - 2,
+                                b.maxX() + 2, b.maxY() + (shaft ? 16 : 2), b.maxZ() + 2));
+                    }
                 }
             }
         }
