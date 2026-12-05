@@ -1,0 +1,82 @@
+center 0,0 size 65536 step 64 blocks/pixel; height range -289..950
+#44FB7B    0.3%  minecraft:badlands
+#46948A    2.3%  minecraft:beach
+#FE66E4    4.6%  minecraft:birch_forest
+#4A81B5    0.3%  minecraft:deep_cold_ocean
+#1157A6    3.7%  minecraft:deep_frozen_ocean
+#0E57C8    0.0%  minecraft:deep_lukewarm_ocean
+#266AA2    0.0%  minecraft:deep_ocean
+#BC5F1F    0.1%  minecraft:desert
+#94D51D    0.1%  minecraft:eroded_badlands
+#93D86F    6.7%  minecraft:flower_forest
+#5869B4    2.4%  minecraft:forest
+#8A903D    2.3%  minecraft:frozen_peaks
+#C1559D    4.8%  minecraft:grove
+#50F2E0    0.3%  minecraft:ice_spikes
+#31F483    0.2%  minecraft:jagged_peaks
+#6160C9    3.3%  minecraft:lukewarm_ocean
+#519E70    0.3%  minecraft:mangrove_swamp
+#7AB4EE    3.6%  minecraft:meadow
+#D65627    0.1%  minecraft:old_growth_pine_taiga
+#099095    0.6%  minecraft:old_growth_spruce_taiga
+#53E0B7    0.6%  minecraft:plains
+#8F793E    4.6%  minecraft:savanna
+#5FEC75    0.3%  minecraft:savanna_plateau
+#D87B6D    0.0%  minecraft:snowy_beach
+#3344B9    5.7%  minecraft:snowy_plains
+#8211D3    1.8%  minecraft:snowy_slopes
+#9C4430    0.2%  minecraft:sparse_jungle
+#13E81E    0.6%  minecraft:stony_shore
+#BF9859    2.8%  minecraft:taiga
+#4F6899    6.8%  minecraft:warm_ocean
+#44D2DE    3.4%  minecraft:windswept_gravelly_hills
+#F651B8    3.4%  minecraft:wooded_badlands
+#363CA1    4.5%  realterra:abyssal_plain
+#703AA0    6.8%  realterra:aso_grasslands
+#3256A2    2.2%  realterra:chukotka_tundra
+#67D2BC    2.7%  realterra:colorado_plateau
+#5C7AE0    5.9%  realterra:great_rift_valley_savanna
+#3698FB   11.4%  realterra:monterey_kelp_forest
+#29669B    0.5%  realterra:norwegian_fjords
+#27990D    0.1%  realterra:saharan_erg
+
+Region sizes (connected areas not touching the map edge, >= 64 px): count, median and max
+  'across' = diameter of a circle of equal area; 'extent' = longest bounding-box side, in blocks
+  minecraft:badlands                           n=5   across median  1034 max  1987 | extent median  1600 max  2368
+  minecraft:beach                              n=22  across median  1767 max  3995 | extent median  3392 max  7552
+  minecraft:birch_forest                       n=24  across median  1532 max  6418 | extent median  2048 max  9792
+  minecraft:deep_cold_ocean                    n=17  across median   839 max  1249 | extent median  2048 max  3136
+  minecraft:deep_frozen_ocean                  n=6   across median  3503 max 12403 | extent median  5376 max 16064
+  minecraft:deep_ocean                         n=1   across median  1300 max  1300 | extent median  2368 max  2368
+  minecraft:desert                             n=1   across median  1686 max  1686 | extent median  3136 max  3136
+  minecraft:eroded_badlands                    n=1   across median  1372 max  1372 | extent median  2304 max  2304
+  minecraft:flower_forest                      n=31  across median  2345 max  6069 | extent median  4224 max 12352
+  minecraft:forest                             n=38  across median  1026 max  4078 | extent median  1728 max  7680
+  minecraft:frozen_peaks                       n=12  across median  2133 max  5121 | extent median  2816 max  9472
+  minecraft:grove                              n=42  across median  1640 max  6099 | extent median  2496 max 12416
+  minecraft:ice_spikes                         n=1   across median  3787 max  3787 | extent median  5504 max  5504
+  minecraft:jagged_peaks                       n=2   across median  2991 max  2991 | extent median  4608 max  4608
+  minecraft:lukewarm_ocean                     n=18  across median  2269 max  4758 | extent median  3584 max  7552
+  minecraft:mangrove_swamp                     n=7   across median  1322 max  2440 | extent median  2112 max  4224
+  minecraft:meadow                             n=33  across median  1455 max  5170 | extent median  2240 max  8768
+  minecraft:old_growth_pine_taiga              n=2   across median  1589 max  1589 | extent median  4480 max  4480
+  minecraft:old_growth_spruce_taiga            n=16  across median  1093 max  2219 | extent median  1600 max  4160
+  minecraft:plains                             n=2   across median  5216 max  5216 | extent median  9728 max  9728
+  minecraft:savanna                            n=51  across median  1419 max  4436 | extent median  2432 max  9344
+  minecraft:savanna_plateau                    n=3   across median  1189 max  3663 | extent median  2048 max  4736
+  minecraft:snowy_plains                       n=5   across median  2231 max  4542 | extent median  4800 max  9920
+  minecraft:snowy_slopes                       n=22  across median  1422 max  3532 | extent median  1920 max  5952
+  minecraft:sparse_jungle                      n=5   across median  1158 max  2048 | extent median  1600 max  3456
+  minecraft:stony_shore                        n=17  across median  1042 max  1909 | extent median  1920 max  6016
+  minecraft:taiga                              n=12  across median  1265 max  6176 | extent median  1920 max 12032
+  minecraft:warm_ocean                         n=8   across median  3933 max  7538 | extent median  5952 max 14016
+  minecraft:windswept_gravelly_hills           n=18  across median  1936 max  5538 | extent median  2944 max 12160
+  minecraft:wooded_badlands                    n=16  across median  1841 max  8884 | extent median  2496 max 14208
+  realterra:abyssal_plain                      n=21  across median  1962 max  8182 | extent median  2560 max 12672
+  realterra:aso_grasslands                     n=19  across median  1424 max 12964 | extent median  2432 max 22336
+  realterra:chukotka_tundra                    n=9   across median  1612 max  6428 | extent median  2368 max 11392
+  realterra:colorado_plateau                   n=6   across median  1559 max  6308 | extent median  2112 max 10816
+  realterra:great_rift_valley_savanna          n=18  across median  2561 max  8759 | extent median  4672 max 15296
+  realterra:monterey_kelp_forest               n=24  across median  2091 max 13776 | extent median  2752 max 36032
+  realterra:norwegian_fjords                   n=10  across median  1211 max  2544 | extent median  2112 max  3840
+  realterra:saharan_erg                        n=1   across median  1882 max  1882 | extent median  2432 max  2432
