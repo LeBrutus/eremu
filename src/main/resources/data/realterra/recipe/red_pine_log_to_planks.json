@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "item": "realterra:red_pine_log"
+    }
+  ],
+  "result": {
+    "id": "minecraft:acacia_planks",
+    "count": 4
+  }
+}

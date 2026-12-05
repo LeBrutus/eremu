@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "realterra:block/pampas_grass_bottom"
+    },
+    "half=upper": {
+      "model": "realterra:block/pampas_grass_top"
+    }
+  }
+}

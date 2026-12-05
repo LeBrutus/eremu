@@ -1,6 +1,14 @@
 {
   "replace": false,
   "values": [
-    "realterra:moss_slab"
+    "realterra:autumn_gold_leaves",
+    "realterra:autumn_orange_leaves",
+    "realterra:autumn_red_leaves",
+    "realterra:dragons_blood_leaves",
+    "realterra:ginkgo_leaves",
+    "realterra:japanese_maple_leaves",
+    "realterra:larch_leaves",
+    "realterra:moss_slab",
+    "realterra:white_blossom_leaves"
   ]
 }

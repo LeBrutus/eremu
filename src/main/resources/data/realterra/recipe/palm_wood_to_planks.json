@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "item": "realterra:palm_wood"
+    }
+  ],
+  "result": {
+    "id": "minecraft:jungle_planks",
+    "count": 4
+  }
+}

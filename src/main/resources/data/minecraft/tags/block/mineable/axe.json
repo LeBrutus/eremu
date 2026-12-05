@@ -2,12 +2,27 @@
   "replace": false,
   "values": [
     "realterra:acacia_bark_slab",
+    "realterra:baobab_bark_slab",
+    "realterra:baobab_log",
+    "realterra:baobab_wood",
     "realterra:birch_bark_slab",
     "realterra:cherry_bark_slab",
     "realterra:dark_oak_bark_slab",
+    "realterra:dragons_blood_bark_slab",
+    "realterra:dragons_blood_log",
+    "realterra:dragons_blood_wood",
     "realterra:jungle_bark_slab",
     "realterra:mangrove_bark_slab",
     "realterra:oak_bark_slab",
+    "realterra:palm_bark_slab",
+    "realterra:palm_log",
+    "realterra:palm_wood",
+    "realterra:red_pine_bark_slab",
+    "realterra:red_pine_log",
+    "realterra:red_pine_wood",
+    "realterra:redwood_bark_slab",
+    "realterra:redwood_log",
+    "realterra:redwood_wood",
     "realterra:spruce_bark_slab"
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "realterra:block/palm_log",
+    "side": "realterra:block/palm_log"
+  }
+}

@@ -38,6 +38,13 @@ public final class RealTerraBlocks {
 
     public static Block GRASS_SLAB, DIRT_SLAB;
     public static SnowSlabBlock SNOW_SLAB;
+    public static final List<Block> LOGS = new ArrayList<>(), LEAVES = new ArrayList<>(), PLANTS = new ArrayList<>(), FALLEN_LEAVES = new ArrayList<>();
+
+    public static Block get(String id) {
+        Block b = BLOCKS.get(RealTerra.id(id));
+        if (b == null) throw new IllegalArgumentException("no realterra block " + id);
+        return b;
+    }
 
     public static void register() {
         JsonObject root;
@@ -49,6 +56,15 @@ public final class RealTerraBlocks {
         for (var e : root.getAsJsonArray("sands")) {
             JsonObject o = e.getAsJsonObject();
             add(o.get("id").getAsString(), new ColoredFallingBlock(new ColorRGBA(o.get("dust").getAsInt()), BlockBehaviour.Properties.ofFullCopy(Blocks.SAND)));
+        }
+        for (var e : root.getAsJsonArray("woods")) {
+            String w = e.getAsString();
+            for (String k : new String[]{"_log", "_wood"}) {
+                Block b = new net.minecraft.world.level.block.RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_LOG));
+                add(w + k, b);
+                FlammableBlockRegistry.getDefaultInstance().add(b, 5, 5);
+                LOGS.add(b);
+            }
         }
         for (var e : root.getAsJsonArray("slabs")) {
             JsonObject o = e.getAsJsonObject();
@@ -66,6 +82,37 @@ public final class RealTerraBlocks {
         for (var e : root.getAsJsonArray("snow_slab_bases")) snowBases.add(e.getAsString());
         SNOW_SLAB = SnowSlabBlock.create(BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.SNOW).strength(0.3f).sound(net.minecraft.world.level.block.SoundType.SNOW), snowBases);
         add("snow_slab", SNOW_SLAB);
+        WhiteBlossomLeavesBlock.PETALS = net.fabricmc.fabric.api.particle.v1.FabricParticleTypes.simple();
+        Registry.register(BuiltInRegistries.PARTICLE_TYPE, RealTerra.id("white_blossom_petals"), WhiteBlossomLeavesBlock.PETALS);
+        for (var e : root.getAsJsonArray("leaves")) {
+            JsonObject o = e.getAsJsonObject();
+            var props = BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES);
+            Block b = o.get("kind").getAsString().equals("white_blossom") ? new WhiteBlossomLeavesBlock(props) : new net.minecraft.world.level.block.LeavesBlock(props);
+            add(o.get("id").getAsString(), b);
+            FlammableBlockRegistry.getDefaultInstance().add(b, 30, 60);
+            LEAVES.add(b);
+        }
+        for (var e : root.getAsJsonArray("plants")) {
+            JsonObject o = e.getAsJsonObject();
+            String id = o.get("id").getAsString();
+            Block b = switch (o.get("kind").getAsString()) {
+                case "tall" -> new net.minecraft.world.level.block.DoublePlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TALL_GRASS));
+                case "flower" -> new net.minecraft.world.level.block.FlowerBlock(net.minecraft.world.effect.MobEffects.WEAKNESS, 9, BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY));
+                case "rice" -> new RicePlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT).sound(net.minecraft.world.level.block.SoundType.GRASS));
+                default -> new net.minecraft.world.level.block.DeadBushBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DEAD_BUSH)
+                        .mapColor(net.minecraft.world.level.material.MapColor.PLANT));
+            };
+            add(id, b);
+            FlammableBlockRegistry.getDefaultInstance().add(b, 60, 100);
+            PLANTS.add(b);
+        }
+        for (var e : root.getAsJsonArray("fallen_leaves")) {
+            Block b = new net.minecraft.world.level.block.CarpetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_CARPET)
+                    .sound(net.minecraft.world.level.block.SoundType.AZALEA_LEAVES).noOcclusion());
+            add(e.getAsString(), b);
+            FlammableBlockRegistry.getDefaultInstance().add(b, 30, 60);
+            FALLEN_LEAVES.add(b);
+        }
         GRASS_SLAB = BLOCKS.get(RealTerra.id("grass_slab"));
         DIRT_SLAB = BLOCKS.get(RealTerra.id("dirt_slab"));
         for (var e : root.getAsJsonObject("slab_map").entrySet()) SLAB_MAP_IDS.put(e.getKey(), e.getValue().getAsString());

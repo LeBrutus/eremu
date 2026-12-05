@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "realterra:block/redwood_wood"
+    },
+    "axis=z": {
+      "model": "realterra:block/redwood_wood",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "realterra:block/redwood_wood",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

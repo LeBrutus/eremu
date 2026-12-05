@@ -5,6 +5,51 @@ The mod's block table: single source for assets (tools/gen_assets.py) and Java r
 TERRACOTTA_COLOURS = ['red', 'orange', 'yellow', 'white', 'brown', 'black', 'light_blue']
 VANILLA_WOODS = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry']
 
+# New woods (spec "Wood"): id, vanilla log the art is recoloured from, (dark, light) RGB, planks they craft into,
+# ringed (palm: horizontal bark rings). Each gets a log, a wood block (bark on all faces) and a bark slab.
+NEW_WOODS = [
+    ('redwood', 'spruce_log', ((66, 28, 20), (168, 80, 52)), 'mangrove_planks', False),
+    ('baobab', 'acacia_log', ((80, 72, 64), (168, 156, 140)), 'spruce_planks', False),
+    ('dragons_blood', 'acacia_log', ((118, 116, 110), (208, 205, 198)), 'birch_planks', False),
+    ('palm', 'jungle_log', ((72, 60, 46), (156, 136, 104)), 'jungle_planks', True),
+    ('red_pine', 'jungle_log', ((104, 42, 24), (218, 122, 70)), 'acacia_planks', False),
+]
+WOODS = VANILLA_WOODS + [w[0] for w in NEW_WOODS]
+
+# New leaves (spec "Leaves"): id, vanilla leaves the art comes from, (dark, light) RGB, block class.
+# They decay like vanilla leaves and drop nothing (shears or silk touch drop the leaves).
+LEAVES = [
+    ('japanese_maple_leaves', 'oak_leaves', ((86, 8, 12), (208, 40, 34)), 'leaves'),
+    ('ginkgo_leaves', 'oak_leaves', ((150, 108, 10), (252, 214, 72)), 'leaves'),
+    ('white_blossom_leaves', 'cherry_leaves', ((198, 192, 188), (255, 255, 252)), 'white_blossom'),
+    ('dragons_blood_leaves', 'oak_leaves', ((28, 44, 34), (92, 116, 96)), 'leaves'),
+    ('larch_leaves', 'spruce_leaves', ((150, 132, 28), (236, 214, 92)), 'leaves'),
+    ('autumn_red_leaves', 'oak_leaves', ((108, 14, 10), (216, 56, 30)), 'leaves'),
+    ('autumn_orange_leaves', 'oak_leaves', ((150, 58, 10), (246, 142, 40)), 'leaves'),
+    ('autumn_gold_leaves', 'oak_leaves', ((160, 114, 14), (246, 202, 60)), 'leaves'),
+]
+
+# New plants (spec "Plants"): id, kind, textures recoloured {texture: (vanilla source, (dark, light))}.
+# kinds: tall (two-block grass), flower, shrub (on dirt, grass, moss or sand, like a dead bush), rice (two-block,
+# lower half in water, ages 0-3)
+PLANTS = [
+    ('pampas_grass', 'tall', {'bottom': ('tall_grass_bottom', ((96, 104, 58), (182, 186, 124))),
+                              'top': ('tall_grass_top', ((168, 160, 138), (246, 242, 232)))}),
+    ('golden_tall_grass', 'tall', {'bottom': ('tall_grass_bottom', ((132, 100, 30), (226, 190, 86))),
+                                   'top': ('tall_grass_top', ((146, 110, 32), (240, 206, 96)))}),
+    ('red_spider_lily', 'flower', {'flower': ('allium', 'red')}),
+    ('tundra_shrub_rust', 'shrub', {'cross': ('dead_bush', ((88, 38, 18), (176, 92, 44)))}),
+    ('tundra_shrub_red', 'shrub', {'cross': ('dead_bush', ((98, 14, 14), (192, 50, 40)))}),
+    ('spinifex', 'shrub', {'cross': ('short_grass', ((104, 106, 48), (204, 194, 112)))}),
+    ('rice_plant', 'rice', {}),
+]
+
+# Fallen leaves (spec "Ground"): thin carpet layer. id, vanilla leaves, (dark, light) RGB
+FALLEN_LEAVES = [
+    ('fallen_gold_leaves', 'oak_leaves', ((168, 118, 16), (250, 210, 70))),
+    ('fallen_red_leaves', 'oak_leaves', ((112, 16, 12), (214, 58, 32))),
+]
+
 # New full blocks
 SANDS = [
     # id, dust colour (falling particles), recolour: (dark, light) RGB the sand luminance is mapped between
@@ -34,12 +79,13 @@ SLABS = [
     ('packed_ice_slab', 'minecraft:packed_ice', 'silk_only'),
     ('terracotta_slab', 'minecraft:terracotta', 'plain'),
 ] + [('%s_terracotta_slab' % c, 'minecraft:%s_terracotta' % c, 'plain') for c in TERRACOTTA_COLOURS] \
-  + [('%s_bark_slab' % w, 'minecraft:%s_wood' % w, 'wood') for w in VANILLA_WOODS]
+  + [('%s_bark_slab' % w, 'minecraft:%s_wood' % w, 'wood') for w in VANILLA_WOODS] \
+  + [('%s_bark_slab' % w[0], 'realterra:%s_wood' % w[0], 'wood') for w in NEW_WOODS]
 
 TOOL = {  # base block -> mineable tag
     'shovel': ['grass_block', 'dirt', 'coarse_dirt', 'rooted_dirt', 'podzol', 'mud', 'gravel', 'sand', 'red_sand', 'black_sand', 'white_sand'],
     'hoe': ['moss_block'],
-    'axe': ['%s_wood' % w for w in VANILLA_WOODS],
+    'axe': ['%s_wood' % w for w in WOODS],
 }
 
 # Natural-stone vanilla slabs the smoothing pass may use (block -> slab)
@@ -60,6 +106,14 @@ SNOW_SLAB_BASES = [
     'realterra:yellow_terracotta_slab', 'realterra:white_terracotta_slab', 'realterra:brown_terracotta_slab',
     'realterra:black_terracotta_slab', 'realterra:light_blue_terracotta_slab',
 ]
+
+
+def new_block_ids():
+    ids = []
+    for w, *_ in NEW_WOODS:
+        ids += ['%s_log' % w, '%s_wood' % w]
+    ids += [l[0] for l in LEAVES] + [p[0] for p in PLANTS] + [f[0] for f in FALLEN_LEAVES]
+    return ['realterra:' + i for i in ids]
 
 
 def tool_for(base):
@@ -104,5 +158,5 @@ def whitelist():
             'muddy_mangrove_roots', 'mangrove_propagule', 'brown_mushroom', 'red_mushroom', 'brown_mushroom_block',
             'red_mushroom_block', 'mushroom_stem', 'pink_petals', 'pitcher_plant', 'dead_bush', 'fern', 'large_fern',
             'short_grass', 'tall_grass', 'sniffer_egg', 'frogspawn', 'twisting_vines', 'twisting_vines_plant']
-    own = ['realterra:snow_slab'] + ['realterra:' + s for s, _, _ in SLABS] + ['realterra:' + s[0] for s in SANDS]
+    own = ['realterra:snow_slab'] + ['realterra:' + s for s, _, _ in SLABS] + new_block_ids() + ['realterra:' + s[0] for s in SANDS]
     return ['minecraft:' + b for b in rock + loose + under + natural_slabs + life] + tags + own

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "realterra:block/baobab_bark_slab"
+    },
+    "type=top": {
+      "model": "realterra:block/baobab_bark_slab_top"
+    },
+    "type=double": {
+      "model": "realterra:block/baobab_wood"
+    }
+  }
+}

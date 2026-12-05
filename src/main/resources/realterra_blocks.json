@@ -179,6 +179,31 @@
       "id": "cherry_bark_slab",
       "base": "minecraft:cherry_wood",
       "behaviour": "wood"
+    },
+    {
+      "id": "redwood_bark_slab",
+      "base": "realterra:redwood_wood",
+      "behaviour": "wood"
+    },
+    {
+      "id": "baobab_bark_slab",
+      "base": "realterra:baobab_wood",
+      "behaviour": "wood"
+    },
+    {
+      "id": "dragons_blood_bark_slab",
+      "base": "realterra:dragons_blood_wood",
+      "behaviour": "wood"
+    },
+    {
+      "id": "palm_bark_slab",
+      "base": "realterra:palm_wood",
+      "behaviour": "wood"
+    },
+    {
+      "id": "red_pine_bark_slab",
+      "base": "realterra:red_pine_wood",
+      "behaviour": "wood"
     }
   ],
   "slab_map": {
@@ -226,6 +251,11 @@
     "minecraft:dark_oak_wood": "realterra:dark_oak_bark_slab",
     "minecraft:mangrove_wood": "realterra:mangrove_bark_slab",
     "minecraft:cherry_wood": "realterra:cherry_bark_slab",
+    "realterra:redwood_wood": "realterra:redwood_bark_slab",
+    "realterra:baobab_wood": "realterra:baobab_bark_slab",
+    "realterra:dragons_blood_wood": "realterra:dragons_blood_bark_slab",
+    "realterra:palm_wood": "realterra:palm_bark_slab",
+    "realterra:red_pine_wood": "realterra:red_pine_bark_slab",
     "minecraft:dirt_path": "realterra:dirt_slab",
     "minecraft:mycelium": "realterra:dirt_slab"
   },
@@ -266,5 +296,80 @@
     "realterra:brown_terracotta_slab",
     "realterra:black_terracotta_slab",
     "realterra:light_blue_terracotta_slab"
+  ],
+  "woods": [
+    "redwood",
+    "baobab",
+    "dragons_blood",
+    "palm",
+    "red_pine"
+  ],
+  "leaves": [
+    {
+      "id": "japanese_maple_leaves",
+      "kind": "leaves"
+    },
+    {
+      "id": "ginkgo_leaves",
+      "kind": "leaves"
+    },
+    {
+      "id": "white_blossom_leaves",
+      "kind": "white_blossom"
+    },
+    {
+      "id": "dragons_blood_leaves",
+      "kind": "leaves"
+    },
+    {
+      "id": "larch_leaves",
+      "kind": "leaves"
+    },
+    {
+      "id": "autumn_red_leaves",
+      "kind": "leaves"
+    },
+    {
+      "id": "autumn_orange_leaves",
+      "kind": "leaves"
+    },
+    {
+      "id": "autumn_gold_leaves",
+      "kind": "leaves"
+    }
+  ],
+  "plants": [
+    {
+      "id": "pampas_grass",
+      "kind": "tall"
+    },
+    {
+      "id": "golden_tall_grass",
+      "kind": "tall"
+    },
+    {
+      "id": "red_spider_lily",
+      "kind": "flower"
+    },
+    {
+      "id": "tundra_shrub_rust",
+      "kind": "shrub"
+    },
+    {
+      "id": "tundra_shrub_red",
+      "kind": "shrub"
+    },
+    {
+      "id": "spinifex",
+      "kind": "shrub"
+    },
+    {
+      "id": "rice_plant",
+      "kind": "rice"
+    }
+  ],
+  "fallen_leaves": [
+    "fallen_gold_leaves",
+    "fallen_red_leaves"
   ]
 }

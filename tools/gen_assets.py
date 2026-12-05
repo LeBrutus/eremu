@@ -28,7 +28,7 @@ def vanilla_textures(base):
     """(top, side, bottom) texture ids of a vanilla or realterra full block."""
     ns, name = base.split(':')
     if ns == 'realterra':
-        t = 'realterra:block/' + name
+        t = 'realterra:block/' + (name[:-5] + '_log' if name.endswith('_wood') else name)
         return t, t, t
     bs = vanilla.data_asset('blockstates/%s.json' % name)
     v = list(bs['variants'].values())[0]
@@ -159,6 +159,147 @@ def snow_slab_assets():
              'conditions': [{'condition': 'minecraft:match_tool', 'predicate': {'items': '#minecraft:shovels'}}]}]})
 
 
+def tex_dir():
+    d = os.path.join(A, 'textures/block')
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def hue_to_red(src_png):
+    """Flower art: purple/pink petals become spider-lily red, the green stem stays."""
+    import colorsys
+    im = Image.open(io.BytesIO(vanilla.asset_bytes('textures/block/' + src_png))).convert('RGBA')
+    px = im.load()
+    for x in range(im.width):
+        for y in range(im.height):
+            r, g, b, a = px[x, y]
+            if a == 0: continue
+            h, l, sat = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+            if 0.6 < h < 0.98 and sat > 0.15:
+                nr, ng, nb = colorsys.hls_to_rgb(0.995, min(0.62, l * 1.05), min(1.0, sat * 1.3 + 0.2))
+                px[x, y] = (round(nr * 255), round(ng * 255), round(nb * 255), a)
+    return im
+
+
+def block_model(name, parent, textures):
+    write(os.path.join(A, 'models/block', name + '.json'), {'parent': parent, 'textures': textures})
+
+
+def simple_loot(bid, item=None, shears=False):
+    item = item or 'realterra:' + bid
+    entry = {'type': 'minecraft:item', 'name': item}
+    pool = {'rolls': 1, 'bonus_rolls': 0, 'entries': [entry]}
+    if shears:
+        pool['conditions'] = [{'condition': 'minecraft:any_of', 'terms': [
+            {'condition': 'minecraft:match_tool', 'predicate': {'items': 'minecraft:shears'}}, SILK]}]
+    else:
+        pool['conditions'] = [{'condition': 'minecraft:survives_explosion'}]
+    write(os.path.join(D, 'realterra/loot_table/blocks', bid + '.json'), {
+        'type': 'minecraft:block', 'random_sequence': 'realterra:blocks/' + bid, 'pools': [pool]})
+
+
+def wood_assets(w, src, lohi, planks, ringed, lang):
+    side = recolour(src + '.png', *lohi)
+    if ringed:   # palm: dark horizontal rings every 4 pixels
+        px = side.load()
+        for x in range(side.width):
+            for y in range(0, side.height, 4):
+                r, g, b, a = px[x, y]
+                px[x, y] = (r * 3 // 5, g * 3 // 5, b * 3 // 5, a)
+    side.save(os.path.join(tex_dir(), w + '_log.png'))
+    recolour(src + '_top.png', *lohi).save(os.path.join(tex_dir(), w + '_log_top.png'))
+    log, wood = w + '_log', w + '_wood'
+    block_model(log, 'minecraft:block/cube_column', {'end': 'realterra:block/%s_top' % log, 'side': 'realterra:block/' + log})
+    block_model(log + '_horizontal', 'minecraft:block/cube_column_horizontal', {'end': 'realterra:block/%s_top' % log, 'side': 'realterra:block/' + log})
+    block_model(wood, 'minecraft:block/cube_column', {'end': 'realterra:block/' + log, 'side': 'realterra:block/' + log})
+    for b, h in ((log, log + '_horizontal'), (wood, wood)):
+        write(os.path.join(A, 'blockstates', b + '.json'), {'variants': {
+            'axis=y': {'model': 'realterra:block/' + b},
+            'axis=z': {'model': 'realterra:block/' + h, 'x': 90},
+            'axis=x': {'model': 'realterra:block/' + h, 'x': 90, 'y': 90}}})
+        write(os.path.join(A, 'models/item', b + '.json'), {'parent': 'realterra:block/' + b})
+        simple_loot(b)
+        lang['block.realterra.' + b] = title(b).replace('Dragons Blood', "Dragon's Blood")
+        # logs and wood craft into vanilla planks of the nearest colour
+        write(os.path.join(D, 'realterra/recipe', b + '_to_planks.json'), {
+            'type': 'minecraft:crafting_shapeless', 'category': 'building', 'group': 'planks',
+            'ingredients': [{'item': 'realterra:' + b}], 'result': {'id': 'minecraft:' + planks, 'count': 4}})
+
+
+def leaves_assets(lid, src, lohi, lang):
+    recolour(src + '.png', *lohi).save(os.path.join(tex_dir(), lid + '.png'))
+    block_model(lid, 'minecraft:block/leaves', {'all': 'realterra:block/' + lid})
+    write(os.path.join(A, 'blockstates', lid + '.json'), {'variants': {'': {'model': 'realterra:block/' + lid}}})
+    write(os.path.join(A, 'models/item', lid + '.json'), {'parent': 'realterra:block/' + lid})
+    simple_loot(lid, shears=True)
+    lang['block.realterra.' + lid] = title(lid).replace('Dragons Blood', "Dragon's Blood")
+
+
+def petal_particles():
+    """White blossom petals: the cherry petal particle sprites, recoloured white."""
+    d = os.path.join(A, 'textures/particle')
+    os.makedirs(d, exist_ok=True)
+    names = []
+    for i in range(12):
+        im = Image.open(io.BytesIO(vanilla.asset_bytes('textures/particle/cherry_%d.png' % i))).convert('RGBA')
+        px = im.load()
+        for x in range(im.width):
+            for y in range(im.height):
+                r, g, b, a = px[x, y]
+                l = (0.299 * r + 0.587 * g + 0.114 * b) / 255
+                v = round(215 + 40 * l)
+                px[x, y] = (v, v, max(0, v - 6), a)
+        im.save(os.path.join(d, 'white_blossom_%d.png' % i))
+        names.append('realterra:white_blossom_%d' % i)
+    write(os.path.join(A, 'particles/white_blossom_petals.json'), {'textures': names})
+
+
+def plant_assets(pid, kind, texs, lang):
+    t = tex_dir()
+    lang['block.realterra.' + pid] = title(pid)
+    if kind == 'tall':
+        for half in ('bottom', 'top'):
+            src, lohi = texs[half]
+            recolour(src + '.png', *lohi).save(os.path.join(t, '%s_%s.png' % (pid, half)))
+            block_model('%s_%s' % (pid, half), 'minecraft:block/cross', {'cross': 'realterra:block/%s_%s' % (pid, half)})
+        write(os.path.join(A, 'blockstates', pid + '.json'), {'variants': {
+            'half=lower': {'model': 'realterra:block/%s_bottom' % pid}, 'half=upper': {'model': 'realterra:block/%s_top' % pid}}})
+        write(os.path.join(A, 'models/item', pid + '.json'), {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'realterra:block/%s_top' % pid}})
+        simple_loot(pid, shears=True)
+    elif kind in ('flower', 'shrub'):
+        key = 'flower' if kind == 'flower' else 'cross'
+        src, how = texs[key]
+        (hue_to_red(src + '.png') if how == 'red' else recolour(src + '.png', *how)).save(os.path.join(t, pid + '.png'))
+        block_model(pid, 'minecraft:block/cross', {'cross': 'realterra:block/' + pid})
+        write(os.path.join(A, 'blockstates', pid + '.json'), {'variants': {'': {'model': 'realterra:block/' + pid}}})
+        write(os.path.join(A, 'models/item', pid + '.json'), {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'realterra:block/' + pid}})
+        simple_loot(pid, shears=(kind == 'shrub'))
+    elif kind == 'rice':
+        stages = [(1, ((60, 120, 40), (130, 200, 80))), (3, ((60, 124, 36), (140, 206, 84))),
+                  (5, ((96, 128, 36), (184, 206, 92))), (7, ((150, 128, 36), (232, 206, 98)))]
+        variants = {}
+        for age, (stage, lohi) in enumerate(stages):
+            recolour('wheat_stage%d.png' % stage, *lohi).save(os.path.join(t, '%s_stage%d.png' % (pid, age)))
+            recolour('wheat_stage1.png', (44, 100, 34), (110, 176, 70)).save(os.path.join(t, '%s_lower.png' % pid))
+            block_model('%s_stage%d' % (pid, age), 'minecraft:block/crop', {'crop': 'realterra:block/%s_stage%d' % (pid, age)})
+            for wl in ('false', 'true'):
+                variants['age=%d,half=upper,waterlogged=%s' % (age, wl)] = {'model': 'realterra:block/%s_stage%d' % (pid, age)}
+                variants['age=%d,half=lower,waterlogged=%s' % (age, wl)] = {'model': 'realterra:block/%s_lower' % pid}
+        block_model(pid + '_lower', 'minecraft:block/crop', {'crop': 'realterra:block/%s_lower' % pid})
+        write(os.path.join(A, 'blockstates', pid + '.json'), {'variants': variants})
+        write(os.path.join(A, 'models/item', pid + '.json'), {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'realterra:block/%s_stage3' % pid}})
+        simple_loot(pid)
+
+
+def fallen_leaves_assets(fid, src, lohi, lang):
+    recolour(src + '.png', *lohi).save(os.path.join(tex_dir(), fid + '.png'))
+    block_model(fid, 'minecraft:block/carpet', {'wool': 'realterra:block/' + fid})
+    write(os.path.join(A, 'blockstates', fid + '.json'), {'variants': {'': [{'model': 'realterra:block/' + fid, 'y': r} for r in (0, 90, 180, 270)]}})
+    write(os.path.join(A, 'models/item', fid + '.json'), {'parent': 'realterra:block/' + fid})
+    simple_loot(fid)
+    lang['block.realterra.' + fid] = title(fid)
+
+
 def tag(path, values):
     write(os.path.join(D, path + '.json'), {'replace': False, 'values': sorted(set(values))})
 
@@ -175,6 +316,32 @@ def main():
         slab_loot(sid, beh)
         lang['block.realterra.' + sid] = title(sid)
         mine[blocks.tool_for(base)].append('realterra:' + sid)
+    for w, src, lohi, planks, ringed in blocks.NEW_WOODS:
+        wood_assets(w, src, lohi, planks, ringed, lang)
+    for lid, src, lohi, _ in blocks.LEAVES:
+        leaves_assets(lid, src, lohi, lang)
+    petal_particles()
+    for pid, kind, texs in blocks.PLANTS:
+        plant_assets(pid, kind, texs, lang)
+    for fid, src, lohi in blocks.FALLEN_LEAVES:
+        fallen_leaves_assets(fid, src, lohi, lang)
+    logs = ['realterra:%s_%s' % (w[0], k) for w in blocks.NEW_WOODS for k in ('log', 'wood')]
+    leaves = ['realterra:' + l[0] for l in blocks.LEAVES]
+    tag('minecraft/tags/block/logs', logs); tag('minecraft/tags/item/logs', logs)
+    tag('minecraft/tags/block/logs_that_burn', logs); tag('minecraft/tags/item/logs_that_burn', logs)
+    tag('minecraft/tags/block/overworld_natural_logs', ['realterra:%s_log' % w[0] for w in blocks.NEW_WOODS])
+    tag('minecraft/tags/block/leaves', leaves); tag('minecraft/tags/item/leaves', leaves)
+    mine['axe'] += logs
+    mine['hoe'] += leaves
+    plants = [p for p in blocks.PLANTS]
+    tag('minecraft/tags/block/flowers', ['realterra:red_spider_lily'])
+    tag('minecraft/tags/block/small_flowers', ['realterra:red_spider_lily'])
+    tag('minecraft/tags/item/small_flowers', ['realterra:red_spider_lily'])
+    tag('minecraft/tags/block/replaceable_by_trees', ['realterra:' + p[0] for p in plants if p[1] in ('tall', 'shrub', 'flower')]
+        + ['realterra:' + f[0] for f in blocks.FALLEN_LEAVES])
+    tag('minecraft/tags/block/replaceable', ['realterra:' + p[0] for p in plants if p[1] in ('tall', 'shrub')]
+        + ['realterra:' + f[0] for f in blocks.FALLEN_LEAVES])
+    tag('minecraft/tags/block/sword_efficient', ['realterra:' + p[0] for p in plants] + leaves)
     snow_slab_assets()
     lang['block.realterra.snow_slab'] = 'Snow Slab'
     mine['shovel'].append('realterra:snow_slab')
@@ -192,7 +359,11 @@ def main():
         'sands': [{'id': s, 'dust': d} for s, d, _ in blocks.SANDS],
         'slabs': [{'id': s, 'base': b, 'behaviour': beh} for s, b, beh in blocks.SLABS],
         'slab_map': blocks.slab_map(),
-        'snow_slab_bases': blocks.SNOW_SLAB_BASES})
+        'snow_slab_bases': blocks.SNOW_SLAB_BASES,
+        'woods': [w[0] for w in blocks.NEW_WOODS],
+        'leaves': [{'id': l[0], 'kind': l[3]} for l in blocks.LEAVES],
+        'plants': [{'id': p[0], 'kind': p[1]} for p in blocks.PLANTS],
+        'fallen_leaves': [f[0] for f in blocks.FALLEN_LEAVES]})
     print('wrote %d files' % n_written)
 
 

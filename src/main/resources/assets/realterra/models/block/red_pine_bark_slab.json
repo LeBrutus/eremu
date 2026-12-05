@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "realterra:block/red_pine_log",
+    "top": "realterra:block/red_pine_log",
+    "side": "realterra:block/red_pine_log"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "realterra:autumn_gold_leaves",
+    "realterra:autumn_orange_leaves",
+    "realterra:autumn_red_leaves",
+    "realterra:dragons_blood_leaves",
+    "realterra:ginkgo_leaves",
+    "realterra:golden_tall_grass",
+    "realterra:japanese_maple_leaves",
+    "realterra:larch_leaves",
+    "realterra:pampas_grass",
+    "realterra:red_spider_lily",
+    "realterra:rice_plant",
+    "realterra:spinifex",
+    "realterra:tundra_shrub_red",
+    "realterra:tundra_shrub_rust",
+    "realterra:white_blossom_leaves"
+  ]
+}

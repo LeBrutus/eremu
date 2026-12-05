@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "realterra:block/baobab_log",
+    "top": "realterra:block/baobab_log",
+    "side": "realterra:block/baobab_log"
+  }
+}

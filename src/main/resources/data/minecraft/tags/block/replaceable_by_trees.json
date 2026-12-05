@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "realterra:fallen_gold_leaves",
+    "realterra:fallen_red_leaves",
+    "realterra:golden_tall_grass",
+    "realterra:pampas_grass",
+    "realterra:red_spider_lily",
+    "realterra:spinifex",
+    "realterra:tundra_shrub_red",
+    "realterra:tundra_shrub_rust"
+  ]
+}

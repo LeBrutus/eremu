@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "realterra:blocks/rice_plant",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "realterra:rice_plant"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

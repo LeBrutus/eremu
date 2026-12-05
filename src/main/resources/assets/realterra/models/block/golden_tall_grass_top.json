@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "realterra:block/golden_tall_grass_top"
+  }
+}

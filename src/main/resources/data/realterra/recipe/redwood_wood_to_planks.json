@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "item": "realterra:redwood_wood"
+    }
+  ],
+  "result": {
+    "id": "minecraft:mangrove_planks",
+    "count": 4
+  }
+}

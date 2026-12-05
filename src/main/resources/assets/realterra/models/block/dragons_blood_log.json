@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "realterra:block/dragons_blood_log_top",
+    "side": "realterra:block/dragons_blood_log"
+  }
+}

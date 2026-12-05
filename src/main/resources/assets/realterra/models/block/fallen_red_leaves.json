@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/carpet",
+  "textures": {
+    "wool": "realterra:block/fallen_red_leaves"
+  }
+}

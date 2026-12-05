@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "realterra:block/golden_tall_grass_bottom"
+    },
+    "half=upper": {
+      "model": "realterra:block/golden_tall_grass_top"
+    }
+  }
+}
