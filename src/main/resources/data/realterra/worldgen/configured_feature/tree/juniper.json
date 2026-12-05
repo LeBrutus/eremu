@@ -1,0 +1,33 @@
+{
+  "type": "realterra:tree",
+  "config": {
+    "name": "juniper",
+    "style": "shrub",
+    "wood": {
+      "Name": "minecraft:spruce_wood",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "slab": {
+      "Name": "realterra:spruce_bark_slab",
+      "Properties": {
+        "type": "bottom",
+        "waterlogged": "false"
+      }
+    },
+    "leaves": {
+      "Name": "minecraft:dark_oak_leaves",
+      "Properties": {
+        "distance": "1",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "params": {
+      "height_min": 2,
+      "height_max": 4,
+      "crown_radius": 1.8
+    }
+  }
+}

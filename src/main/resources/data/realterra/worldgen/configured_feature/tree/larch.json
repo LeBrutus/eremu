@@ -1,0 +1,36 @@
+{
+  "type": "realterra:tree",
+  "config": {
+    "name": "larch",
+    "style": "conifer",
+    "wood": {
+      "Name": "minecraft:spruce_wood",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "slab": {
+      "Name": "realterra:spruce_bark_slab",
+      "Properties": {
+        "type": "bottom",
+        "waterlogged": "false"
+      }
+    },
+    "leaves": {
+      "Name": "realterra:larch_leaves",
+      "Properties": {
+        "distance": "1",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "params": {
+      "height_min": 12,
+      "height_max": 22,
+      "crown_radius": 3.0,
+      "crown_base": 0.3,
+      "density": 0.55,
+      "tier": 3
+    }
+  }
+}

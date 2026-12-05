@@ -1,0 +1,37 @@
+{
+  "type": "realterra:tree",
+  "config": {
+    "name": "lodgepole_pine",
+    "style": "conifer",
+    "wood": {
+      "Name": "minecraft:spruce_wood",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "slab": {
+      "Name": "realterra:spruce_bark_slab",
+      "Properties": {
+        "type": "bottom",
+        "waterlogged": "false"
+      }
+    },
+    "leaves": {
+      "Name": "minecraft:spruce_leaves",
+      "Properties": {
+        "distance": "1",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "params": {
+      "height_min": 16,
+      "height_max": 26,
+      "crown_radius": 2.2,
+      "crown_base": 0.66,
+      "tier": 0,
+      "cone_power": 0.8,
+      "lean": 2
+    }
+  }
+}

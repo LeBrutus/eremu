@@ -1,0 +1,8 @@
+{
+  "type": "realterra:tree_template",
+  "config": {
+    "species": "coast_redwood",
+    "max_slope": 4,
+    "sand": false
+  }
+}

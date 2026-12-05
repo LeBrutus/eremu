@@ -1,0 +1,8 @@
+{
+  "type": "realterra:tree_template",
+  "config": {
+    "species": "red_pine",
+    "max_slope": 3,
+    "sand": false
+  }
+}

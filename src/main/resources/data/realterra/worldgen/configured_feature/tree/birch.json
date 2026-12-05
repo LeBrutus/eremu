@@ -1,0 +1,39 @@
+{
+  "type": "realterra:tree",
+  "config": {
+    "name": "birch",
+    "style": "broadleaf",
+    "wood": {
+      "Name": "minecraft:birch_wood",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "slab": {
+      "Name": "realterra:birch_bark_slab",
+      "Properties": {
+        "type": "bottom",
+        "waterlogged": "false"
+      }
+    },
+    "leaves": {
+      "Name": "minecraft:birch_leaves",
+      "Properties": {
+        "distance": "1",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "params": {
+      "height_min": 8,
+      "height_max": 13,
+      "crown_base": 0.55,
+      "crown_radius": 2.2,
+      "flatten": 1.0,
+      "branches_min": 2,
+      "branches_max": 3,
+      "branch_angle": 60,
+      "branch_length": 2
+    }
+  }
+}

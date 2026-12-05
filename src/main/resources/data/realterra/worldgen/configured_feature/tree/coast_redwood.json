@@ -1,0 +1,45 @@
+{
+  "type": "realterra:tree",
+  "config": {
+    "name": "coast_redwood",
+    "style": "redwood",
+    "wood": {
+      "Name": "realterra:redwood_wood",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "slab": {
+      "Name": "realterra:redwood_bark_slab",
+      "Properties": {
+        "type": "bottom",
+        "waterlogged": "false"
+      }
+    },
+    "leaves": {
+      "Name": "minecraft:spruce_leaves",
+      "Properties": {
+        "distance": "1",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "params": {
+      "height_min": 45,
+      "height_max": 110,
+      "trunk_min": 4,
+      "trunk_max": 7,
+      "crown_radius": 4,
+      "accent_chance": 0.25,
+      "max_slope": 4
+    },
+    "accent": {
+      "Name": "minecraft:jungle_leaves",
+      "Properties": {
+        "distance": "1",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    }
+  }
+}

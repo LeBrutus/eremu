@@ -1,0 +1,34 @@
+{
+  "type": "realterra:tree",
+  "config": {
+    "name": "umbrella_acacia",
+    "style": "umbrella",
+    "wood": {
+      "Name": "minecraft:acacia_wood",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "slab": {
+      "Name": "realterra:acacia_bark_slab",
+      "Properties": {
+        "type": "bottom",
+        "waterlogged": "false"
+      }
+    },
+    "leaves": {
+      "Name": "minecraft:acacia_leaves",
+      "Properties": {
+        "distance": "1",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "params": {
+      "height_min": 6,
+      "height_max": 10,
+      "crown_radius": 5.5,
+      "lean": 8
+    }
+  }
+}

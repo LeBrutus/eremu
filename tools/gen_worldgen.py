@@ -7,7 +7,7 @@ Outputs under src/main/resources/data/. Hand-written JSON elsewhere is left alon
 import copy, json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import vanilla, biome_layout, biomes, archetypes
+import vanilla, biome_layout, biomes, archetypes, trees
 from heights import *
 
 RES = os.path.join(vanilla.ROOT, 'src/main/resources/data')
@@ -118,6 +118,7 @@ def density_functions():
     # stacked landforms (a cone on a high plateau) bend smoothly below the build limit
     df['height_raw'] = c2d(cc({'type': 'realterra:soft_cap', 'input': h, 'knee': float(MAX_Y - 144), 'limit': float(MAX_Y - 34)}))
     archetype_features(slots)
+    trees.write_all(write)
     df['height'] = flat(RT + 'height_raw')
     df['steepness'] = flat(c2d(cc({'type': 'realterra:slope_of', 'input': RT + 'height_raw', 'step': 4, 'full': 1.5})))
     df['y'] = ygrad(MIN_Y, MAX_Y, MIN_Y, MAX_Y)

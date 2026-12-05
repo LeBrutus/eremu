@@ -1,0 +1,36 @@
+{
+  "type": "realterra:tree",
+  "config": {
+    "name": "jungle_small",
+    "style": "jungle",
+    "wood": {
+      "Name": "minecraft:jungle_wood",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "slab": {
+      "Name": "realterra:jungle_bark_slab",
+      "Properties": {
+        "type": "bottom",
+        "waterlogged": "false"
+      }
+    },
+    "leaves": {
+      "Name": "minecraft:jungle_leaves",
+      "Properties": {
+        "distance": "1",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "params": {
+      "height_min": 9,
+      "height_max": 14,
+      "trunk": 1,
+      "crown_radius": 3.5,
+      "branches_min": 1,
+      "branches_max": 2
+    }
+  }
+}

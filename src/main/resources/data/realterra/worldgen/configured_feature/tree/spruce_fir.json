@@ -1,0 +1,37 @@
+{
+  "type": "realterra:tree",
+  "config": {
+    "name": "spruce_fir",
+    "style": "conifer",
+    "wood": {
+      "Name": "minecraft:spruce_wood",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "slab": {
+      "Name": "realterra:spruce_bark_slab",
+      "Properties": {
+        "type": "bottom",
+        "waterlogged": "false"
+      }
+    },
+    "leaves": {
+      "Name": "minecraft:spruce_leaves",
+      "Properties": {
+        "distance": "1",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "params": {
+      "height_min": 14,
+      "height_max": 28,
+      "crown_radius": 3.6,
+      "crown_base": 0.22,
+      "dead_top": 0.12,
+      "tier": 3,
+      "lean": 3
+    }
+  }
+}

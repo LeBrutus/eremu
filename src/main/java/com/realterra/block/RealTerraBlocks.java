@@ -60,7 +60,7 @@ public final class RealTerraBlocks {
         for (var e : root.getAsJsonArray("woods")) {
             String w = e.getAsString();
             for (String k : new String[]{"_log", "_wood"}) {
-                Block b = new net.minecraft.world.level.block.RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_LOG));
+                Block b = new net.minecraft.world.level.block.RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SPRUCE_WOOD));
                 add(w + k, b);
                 FlammableBlockRegistry.getDefaultInstance().add(b, 5, 5);
                 LOGS.add(b);

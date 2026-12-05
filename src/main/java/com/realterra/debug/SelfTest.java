@@ -67,6 +67,16 @@ public final class SelfTest {
         rep.printf("RealTerra self test, seed %d%n", level.getSeed());
         rep.printf("Dimension: minY %d height %d, sea level %d%n", level.getMinBuildHeight(), level.getHeight(), level.getSeaLevel());
 
+        String trees = System.getProperty("realterra.selftest.trees", "");
+        for (String t : trees.split(";")) {
+            if (t.isBlank()) continue;
+            String[] p = t.split(":");
+            long t0 = System.nanoTime();
+            var list = TreeFactory.run(server, p[0].trim(), p.length > 1 ? Integer.parseInt(p[1].trim()) : 24, 1000L, out.resolve("trees"));
+            int lo = Integer.MAX_VALUE, hi = 0;
+            for (var c : list) { lo = Math.min(lo, c.height()); hi = Math.max(hi, c.height()); }
+            rep.printf("Trees %s: %d candidates, height %d..%d, %.1fs -> trees/%s_sheet.png%n", p[0].trim(), list.size(), lo, hi, (System.nanoTime() - t0) / 1e9, p[0].trim());
+        }
         climateStats(level, rep);
         String maps = System.getProperty("realterra.selftest.maps", "32768:32,8192:8");
         for (String m : maps.split(",")) {
@@ -167,11 +177,12 @@ public final class SelfTest {
             BlockPos top = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, new BlockPos(c[0], 0, c[1]));
             if (level.getBiome(top).value().warmEnoughToRain(top) || !level.getFluidState(top.below()).isEmpty()) continue;
             level.setWeatherParameters(0, 6000, true, false);
+            level.setRainLevel(1.0f);
             String result = "pass";
             BlockState[] slabs = {com.realterra.block.RealTerraBlocks.GRASS_SLAB.defaultBlockState(), Blocks.ANDESITE_SLAB.defaultBlockState()};
             for (int i = 0; i < slabs.length; i++) {
-                BlockPos at = top.offset(2 * i, 0, 0);
-                at = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, at);
+                // the same cold column for each slab in turn; it is restored after each one
+                BlockPos at = top;
                 BlockState before = level.getBlockState(at);
                 level.setBlockAndUpdate(at, slabs[i]);
                 level.tickPrecipitation(at);
@@ -185,6 +196,7 @@ public final class SelfTest {
                 level.setBlockAndUpdate(at, before);
             }
             level.setWeatherParameters(6000, 0, false, false);
+            level.setRainLevel(0f);
             rep.printf("%nSnow slab check at %d,%d,%d: %s%n", top.getX(), top.getY(), top.getZ(), result);
             return;
         }
@@ -360,6 +372,13 @@ public final class SelfTest {
                         // on slopes), mineshaft chains hanging up to the cave or rock ceiling above a corridor
                         var b = piece.getBoundingBox();
                         boolean shaft = ref.getKey().type() == net.minecraft.world.level.levelgen.structure.StructureType.MINESHAFT;
+                        if (ref.getKey().type() == net.minecraft.world.level.levelgen.structure.StructureType.RUINED_PORTAL) {
+                            // ruined portals spread netherrack up to 14 blocks from their centre (±3 in height) and
+                            // drip it up to 9 blocks below the portal
+                            var c = b.getCenter();
+                            boxes.add(new net.minecraft.world.level.levelgen.structure.BoundingBox(c.getX() - 14, b.minY() - 12, c.getZ() - 14,
+                                    c.getX() + 14, b.maxY() + 4, c.getZ() + 14));
+                        } else
                         boxes.add(new net.minecraft.world.level.levelgen.structure.BoundingBox(b.minX() - 2, b.minY() - 8, b.minZ() - 2,
                                 b.maxX() + 2, b.maxY() + (shaft ? 16 : 2), b.maxZ() + 2));
                     }

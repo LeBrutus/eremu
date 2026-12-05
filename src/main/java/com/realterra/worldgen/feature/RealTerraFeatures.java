@@ -21,6 +21,8 @@ public final class RealTerraFeatures {
     public static final Feature<NoneFeatureConfiguration> TERRACE_PADDIES = new TerracePaddyFeature();
     public static final Feature<GorgeWaterFeature.Config> GORGE_WATER = new GorgeWaterFeature();
     public static final Feature<DuneLagoonsFeature.Config> DUNE_LAGOONS = new DuneLagoonsFeature();
+    public static final Feature<com.realterra.worldgen.tree.TreeSpecies> TREE = new com.realterra.worldgen.tree.GeneratedTreeFeature();
+    public static final Feature<com.realterra.worldgen.tree.TemplateTreeFeature.Config> TREE_TEMPLATE = new com.realterra.worldgen.tree.TemplateTreeFeature();
 
     public static void register() {
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("slab_smoothing"), SLAB_SMOOTHING);
@@ -29,6 +31,8 @@ public final class RealTerraFeatures {
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("terrace_paddies"), TERRACE_PADDIES);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("gorge_water"), GORGE_WATER);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("dune_lagoons"), DUNE_LAGOONS);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("tree"), TREE);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("tree_template"), TREE_TEMPLATE);
         com.realterra.worldgen.placement.LandformMaskFilter.register();
 
         // Slab smoothing runs last in every Overworld biome (vanilla placeholders included).

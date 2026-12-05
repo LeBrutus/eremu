@@ -1,0 +1,46 @@
+{
+  "type": "realterra:tree",
+  "config": {
+    "name": "autumn_red",
+    "style": "broadleaf",
+    "wood": {
+      "Name": "minecraft:dark_oak_wood",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "slab": {
+      "Name": "realterra:dark_oak_bark_slab",
+      "Properties": {
+        "type": "bottom",
+        "waterlogged": "false"
+      }
+    },
+    "leaves": {
+      "Name": "realterra:autumn_red_leaves",
+      "Properties": {
+        "distance": "1",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "params": {
+      "height_min": 7,
+      "height_max": 11,
+      "crown_base": 0.4,
+      "crown_radius": 3.4,
+      "flatten": 0.85,
+      "branch_angle": 40,
+      "branch_length": 3,
+      "accent_chance": 0.25
+    },
+    "accent": {
+      "Name": "realterra:autumn_orange_leaves",
+      "Properties": {
+        "distance": "1",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    }
+  }
+}

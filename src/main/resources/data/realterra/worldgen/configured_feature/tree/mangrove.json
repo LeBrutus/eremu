@@ -1,0 +1,34 @@
+{
+  "type": "realterra:tree",
+  "config": {
+    "name": "mangrove",
+    "style": "mangrove",
+    "wood": {
+      "Name": "minecraft:mangrove_wood",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "slab": {
+      "Name": "realterra:mangrove_bark_slab",
+      "Properties": {
+        "type": "bottom",
+        "waterlogged": "false"
+      }
+    },
+    "leaves": {
+      "Name": "minecraft:mangrove_leaves",
+      "Properties": {
+        "distance": "1",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "params": {
+      "height_min": 7,
+      "height_max": 11,
+      "crown_radius": 3.5,
+      "max_water": 3
+    }
+  }
+}

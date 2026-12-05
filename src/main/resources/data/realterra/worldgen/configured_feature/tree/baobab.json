@@ -1,0 +1,45 @@
+{
+  "type": "realterra:tree",
+  "config": {
+    "name": "baobab",
+    "style": "baobab",
+    "wood": {
+      "Name": "realterra:baobab_wood",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "slab": {
+      "Name": "realterra:baobab_bark_slab",
+      "Properties": {
+        "type": "bottom",
+        "waterlogged": "false"
+      }
+    },
+    "leaves": {
+      "Name": "minecraft:jungle_leaves",
+      "Properties": {
+        "distance": "1",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "params": {
+      "height_min": 12,
+      "height_max": 25,
+      "trunk_min": 4,
+      "trunk_max": 8,
+      "accent_chance": 0.3,
+      "max_slope": 3,
+      "sand": 1
+    },
+    "accent": {
+      "Name": "minecraft:oak_leaves",
+      "Properties": {
+        "distance": "1",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "type": "realterra:tree",
+  "config": {
+    "name": "white_blossom",
+    "style": "broadleaf",
+    "wood": {
+      "Name": "minecraft:cherry_wood",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "slab": {
+      "Name": "realterra:cherry_bark_slab",
+      "Properties": {
+        "type": "bottom",
+        "waterlogged": "false"
+      }
+    },
+    "leaves": {
+      "Name": "realterra:white_blossom_leaves",
+      "Properties": {
+        "distance": "1",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "params": {
+      "height_min": 6,
+      "height_max": 9,
+      "lean": 18,
+      "crown_base": 0.4,
+      "crown_radius": 3.4,
+      "flatten": 0.6,
+      "branches_min": 3,
+      "branches_max": 5,
+      "branch_angle": 25,
+      "branch_length": 4.5
+    }
+  }
+}

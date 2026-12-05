@@ -1,0 +1,8 @@
+{
+  "type": "realterra:tree_template",
+  "config": {
+    "species": "coconut_palm",
+    "max_slope": 3,
+    "sand": true
+  }
+}
