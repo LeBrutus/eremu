@@ -29,8 +29,62 @@
                     1.0
                   ],
                   "weirdness": [
+                    0.22,
+                    1.0
+                  ],
+                  "depth": 0.0,
+                  "offset": 0.0
+                }
+              },
+              {
+                "biome": "realterra:polar_ocean",
+                "parameters": {
+                  "temperature": [
                     -1.0,
-                    0.15
+                    -0.62
+                  ],
+                  "humidity": [
+                    -1.0,
+                    1.0
+                  ],
+                  "continentalness": [
+                    -0.455,
+                    -0.13
+                  ],
+                  "erosion": [
+                    -1.0,
+                    1.0
+                  ],
+                  "weirdness": [
+                    0.22,
+                    1.0
+                  ],
+                  "depth": 1.0,
+                  "offset": 0.0
+                }
+              },
+              {
+                "biome": "realterra:polar_ocean",
+                "parameters": {
+                  "temperature": [
+                    -1.0,
+                    -0.62
+                  ],
+                  "humidity": [
+                    -1.0,
+                    1.0
+                  ],
+                  "continentalness": [
+                    -0.455,
+                    -0.13
+                  ],
+                  "erosion": [
+                    -1.0,
+                    1.0
+                  ],
+                  "weirdness": [
+                    -1.0,
+                    -0.22
                   ],
                   "depth": 0.0,
                   "offset": 0.0
@@ -57,7 +111,61 @@
                   ],
                   "weirdness": [
                     -1.0,
-                    0.15
+                    -0.22
+                  ],
+                  "depth": 1.0,
+                  "offset": 0.0
+                }
+              },
+              {
+                "biome": "realterra:polar_ocean",
+                "parameters": {
+                  "temperature": [
+                    -1.0,
+                    -0.62
+                  ],
+                  "humidity": [
+                    -1.0,
+                    1.0
+                  ],
+                  "continentalness": [
+                    -1.2,
+                    -0.455
+                  ],
+                  "erosion": [
+                    -1.0,
+                    1.0
+                  ],
+                  "weirdness": [
+                    0.22,
+                    1.0
+                  ],
+                  "depth": 0.0,
+                  "offset": 0.0
+                }
+              },
+              {
+                "biome": "realterra:polar_ocean",
+                "parameters": {
+                  "temperature": [
+                    -1.0,
+                    -0.62
+                  ],
+                  "humidity": [
+                    -1.0,
+                    1.0
+                  ],
+                  "continentalness": [
+                    -1.2,
+                    -0.455
+                  ],
+                  "erosion": [
+                    -1.0,
+                    1.0
+                  ],
+                  "weirdness": [
+                    0.22,
+                    1.0
                   ],
                   "depth": 1.0,
                   "offset": 0.0
@@ -84,7 +192,7 @@
                   ],
                   "weirdness": [
                     -1.0,
-                    0.15
+                    -0.22
                   ],
                   "depth": 0.0,
                   "offset": 0.0
@@ -111,7 +219,7 @@
                   ],
                   "weirdness": [
                     -1.0,
-                    0.15
+                    -0.22
                   ],
                   "depth": 1.0,
                   "offset": 0.0
@@ -137,8 +245,8 @@
                     1.0
                   ],
                   "weirdness": [
-                    0.15,
-                    1.0
+                    -0.22,
+                    0.22
                   ],
                   "depth": 0.0,
                   "offset": 0.0
@@ -164,8 +272,8 @@
                     1.0
                   ],
                   "weirdness": [
-                    0.15,
-                    1.0
+                    -0.22,
+                    0.22
                   ],
                   "depth": 1.0,
                   "offset": 0.0
@@ -191,8 +299,8 @@
                     1.0
                   ],
                   "weirdness": [
-                    0.15,
-                    1.0
+                    -0.22,
+                    0.22
                   ],
                   "depth": 0.0,
                   "offset": 0.0
@@ -218,8 +326,8 @@
                     1.0
                   ],
                   "weirdness": [
-                    0.15,
-                    1.0
+                    -0.22,
+                    0.22
                   ],
                   "depth": 1.0,
                   "offset": 0.0
@@ -1542,7 +1650,7 @@
                   ],
                   "weirdness": [
                     -1.0,
-                    0.15
+                    1.0
                   ],
                   "depth": 0.0,
                   "offset": 0.0
@@ -1569,60 +1677,6 @@
                   ],
                   "weirdness": [
                     -1.0,
-                    0.15
-                  ],
-                  "depth": 1.0,
-                  "offset": 0.0
-                }
-              },
-              {
-                "biome": "realterra:antarctic_peninsula",
-                "parameters": {
-                  "temperature": [
-                    -1.0,
-                    -0.72
-                  ],
-                  "humidity": [
-                    -1.0,
-                    1.0
-                  ],
-                  "continentalness": [
-                    -0.11,
-                    1.0
-                  ],
-                  "erosion": [
-                    -0.22,
-                    1.0
-                  ],
-                  "weirdness": [
-                    0.15,
-                    1.0
-                  ],
-                  "depth": 0.0,
-                  "offset": 0.0
-                }
-              },
-              {
-                "biome": "realterra:antarctic_peninsula",
-                "parameters": {
-                  "temperature": [
-                    -1.0,
-                    -0.72
-                  ],
-                  "humidity": [
-                    -1.0,
-                    1.0
-                  ],
-                  "continentalness": [
-                    -0.11,
-                    1.0
-                  ],
-                  "erosion": [
-                    -0.22,
-                    1.0
-                  ],
-                  "weirdness": [
-                    0.15,
                     1.0
                   ],
                   "depth": 1.0,
@@ -8814,6 +8868,20 @@
               "pools": "brine_pools",
               "host": "realterra:gulf_of_mexico_brine_pools",
               "biome": "realterra:gulf_of_mexico_brine_pool"
+            },
+            {
+              "kind": "cells",
+              "host": "realterra:antarctic_ice_sheet",
+              "biome": "realterra:antarctic_peninsula",
+              "cell": 2600,
+              "colour": 1
+            },
+            {
+              "kind": "cells",
+              "host": "realterra:antarctic_ice_sheet",
+              "biome": "realterra:antarctic_ice_shelf",
+              "cell": 2600,
+              "colour": 2
             },
             {
               "kind": "shallow",

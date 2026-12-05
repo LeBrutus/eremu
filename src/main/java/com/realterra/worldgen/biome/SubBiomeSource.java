@@ -23,6 +23,9 @@ import java.util.stream.Stream;
  * <ul>
  * <li>{@code pools}: inside a host biome, the patch around each pool of a {@link HotSprings} set (hot springs, brine pools)</li>
  * <li>{@code shallow}: inside a host biome, where the terrain surface is at least {@code min_surface} (atoll lagoons)</li>
+ * <li>{@code cells}: inside a host biome, every warped hexagonal cell of colour {@code colour} (1 or 2; colour 0 keeps
+ * the host). With three colours no two cells of one colour touch, so each patch is one cell, about {@code cell} blocks
+ * across. Splits regions where every climate parameter sits near its extreme (the deep-polar land).</li>
  * <li>{@code layer}: anywhere between {@code min_y} and {@code max_y} at least {@code min_depth} blocks below the surface
  * (the giant cavern layer's cave biome)</li>
  * </ul>
@@ -31,7 +34,7 @@ import java.util.stream.Stream;
 public class SubBiomeSource extends BiomeSource {
 
     public record Rule(String kind, Optional<HolderSet<Biome>> host, Holder<Biome> biome, String pools, int minSurface,
-                       int minY, int maxY, int minDepth) {
+                       int minY, int maxY, int minDepth, int cell, int colour) {
         public static final Codec<Rule> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("kind").forGetter(Rule::kind),
                 RegistryCodecs.homogeneousList(Registries.BIOME).optionalFieldOf("host").forGetter(Rule::host),
@@ -40,7 +43,9 @@ public class SubBiomeSource extends BiomeSource {
                 Codec.INT.optionalFieldOf("min_surface", 0).forGetter(Rule::minSurface),
                 Codec.INT.optionalFieldOf("min_y", 0).forGetter(Rule::minY),
                 Codec.INT.optionalFieldOf("max_y", 0).forGetter(Rule::maxY),
-                Codec.INT.optionalFieldOf("min_depth", 0).forGetter(Rule::minDepth)
+                Codec.INT.optionalFieldOf("min_depth", 0).forGetter(Rule::minDepth),
+                Codec.INT.optionalFieldOf("cell", 2400).forGetter(Rule::cell),
+                Codec.INT.optionalFieldOf("colour", 1).forGetter(Rule::colour)
         ).apply(i, Rule::new));
 
         boolean hosts(Holder<Biome> b) { return host.isEmpty() || host.get().contains(b); }
@@ -81,6 +86,9 @@ public class SubBiomeSource extends BiomeSource {
             switch (r.kind) {
                 case "pools" -> {
                     if (r.hosts(b) && HotSprings.byName(r.pools).poolCovering((qx << 2) + 2, (qz << 2) + 2) != null) return r.biome;
+                }
+                case "cells" -> {
+                    if (r.hosts(b) && HexCells.colour((qx << 2) + 2, (qz << 2) + 2, r.cell) == r.colour) return r.biome;
                 }
                 case "shallow" -> {
                     if (r.hosts(b) && surface(qx, 63 >> 2, qz, sampler) >= r.minSurface) return r.biome;

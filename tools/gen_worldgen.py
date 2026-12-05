@@ -322,6 +322,9 @@ def biome_source():
         {'kind': 'layer', 'biome': 'realterra:son_doong_caverns', 'min_y': -400, 'max_y': -150, 'min_depth': 50},
         {'kind': 'pools', 'pools': 'hot_springs', 'host': 'realterra:rocky_mountain_geyser_basin', 'biome': 'realterra:rocky_mountain_hot_spring'},
         {'kind': 'pools', 'pools': 'brine_pools', 'host': 'realterra:gulf_of_mexico_brine_pools', 'biome': 'realterra:gulf_of_mexico_brine_pool'},
+        # deep-polar land: every climate parameter sits near its extreme there, so cells split it (patch size)
+        {'kind': 'cells', 'host': 'realterra:antarctic_ice_sheet', 'biome': 'realterra:antarctic_peninsula', 'cell': 2600, 'colour': 1},
+        {'kind': 'cells', 'host': 'realterra:antarctic_ice_sheet', 'biome': 'realterra:antarctic_ice_shelf', 'cell': 2600, 'colour': 2},
         {'kind': 'shallow', 'host': 'realterra:maldivian_atolls', 'biome': 'realterra:maldivian_atoll_lagoon', 'min_surface': 40}]}
 
 
