@@ -49,7 +49,7 @@ public abstract class AquiferAirMixin {
 
     @Unique
     private int realterra$computeAirFrom() {
-        if (!(globalFluidPicker instanceof NoiseBasedChunkGeneratorMixin.DeepFluidPicker p)) return Integer.MAX_VALUE;
+        if (!(globalFluidPicker instanceof com.realterra.worldgen.DeepFluidPicker p)) return Integer.MAX_VALUE;
         int max = p.seaLevel();
         // aquifer centres lie in [cell*16, cell*16+9] for the cells this aquifer covers
         int x0 = QuartPos.toBlock(QuartPos.fromBlock(minGridX * 16)), x1 = (minGridX + gridSizeX - 1) * 16 + 9;

@@ -25,11 +25,6 @@ public abstract class NoiseBasedChunkGeneratorMixin {
         int sea = settings.seaLevel();
         Aquifer.FluidStatus water = new Aquifer.FluidStatus(sea, settings.defaultFluid());
         int limit = Math.min(lavaLevel, sea);
-        cir.setReturnValue(new DeepFluidPicker(limit, lava, water, sea));
-    }
-
-    /** RealTerra's global fluid picker; AquiferAirMixin recognises RealTerra worlds by it. */
-    public record DeepFluidPicker(int limit, Aquifer.FluidStatus lava, Aquifer.FluidStatus water, int seaLevel) implements Aquifer.FluidPicker {
-        @Override public Aquifer.FluidStatus computeFluid(int x, int y, int z) { return y < limit ? lava : water; }
+        cir.setReturnValue(new com.realterra.worldgen.DeepFluidPicker(limit, lava, water, sea));
     }
 }
