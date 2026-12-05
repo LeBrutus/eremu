@@ -69,14 +69,14 @@ def slot(biome, T=FULL, H=FULL, C=INLAND, E=FULL, W=FULL, depth=None, offset=0.0
 def layout():
     s = []
     # ------------------------------------------------------------ oceans
-    s.append(slot('polar_ocean', T=POLAR, C=(-1.2, LAND)))
-    s.append(slot('abyssal_plain', T=(-0.45, 1.0), C=DEEP))
+    s.append(slot('polar_ocean', T=(-1.0, -0.62), C=(-1.2, LAND)))     # the coldest seas only; cold seas go to the slots below
+    s.append(slot('abyssal_plain', T=(-0.62, 1.0), C=DEEP))
     # deep ocean (continentalness below -0.455 is about a tenth of the world, mostly -0.47..-0.6): split by ridge noise
-    s.append(slot('mariana_trench', T=(-0.45, 1.0), C=(-1.2, -0.47), W=(-1.0, -0.36)))
+    s.append(slot('mariana_trench', T=(-0.62, 1.0), C=(-1.2, -0.47), W=(-1.0, -0.36)))
     s.append(slot('gulf_of_mexico_brine_pools', T=(0.3, 1.0), C=(-1.2, -0.47), W=(-0.36, -0.14)))
-    s.append(slot('mid_atlantic_ridge', T=(-0.45, 0.3), C=(-1.2, -0.47), W=(-0.09, 0.09)))
+    s.append(slot('mid_atlantic_ridge', T=(-0.62, 0.3), C=(-1.2, -0.47), W=(-0.09, 0.09)))
     s.append(slot('emperor_seamounts', T=(-0.15, 1.0), C=(-1.2, -0.47), W=(0.28, 1.0)))
-    s.append(slot('monterey_kelp_forest', T=(-0.45, 0.2), C=SHELF))
+    s.append(slot('monterey_kelp_forest', T=(-0.62, 0.2), C=SHELF))
     s.append(slot('sargasso_sea', T=HOT, H=(-1.0, 0.0), C=SHELF))
     s.append(slot('coral_triangle_shallows', T=(0.2, 0.62), H=(0.0, 1.0), C=SHELF))
     s.append(slot('great_barrier_reef', T=(0.62, 1.0), H=(0.0, 1.0), C=SHELF, W=(-1.0, 0.3)))

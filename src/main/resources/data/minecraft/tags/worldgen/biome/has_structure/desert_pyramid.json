@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "realterra:najd_rocky_desert",
+    "realterra:namib_coast",
     "realterra:saharan_erg"
   ]
 }

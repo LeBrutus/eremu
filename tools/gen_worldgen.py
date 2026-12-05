@@ -241,7 +241,9 @@ def surface_rule():
         s['sequence'].insert(1 + i, r)
     n = len(biomes.BIOMES)
     s['sequence'].insert(1 + n, deep_floor)
-    s['sequence'].insert(2 + n, placeholder_cliffs())
+    # Fallback cliffs for vanilla surface biomes (none generate now). Gated: its biome test would otherwise look the
+    # biome up for every stone block of the 1536-block column, a fifth of all surface time.
+    s['sequence'].insert(2 + n, cond({'type': 'minecraft:above_preliminary_surface'}, placeholder_cliffs()))
     return s
 
 

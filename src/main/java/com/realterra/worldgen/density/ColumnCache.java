@@ -32,9 +32,18 @@ public final class ColumnCache implements DensityFunction {
      */
     private final AtomicReferenceArray<Entry> table;
 
-    public ColumnCache(DensityFunction argument) { this(argument, new AtomicReferenceArray<>(SIZE)); }
+    /**
+     * True once the argument's noises are bound (made by a seed-wiring pass). Later mapAll passes (NoiseChunk builds one
+     * per chunk and per single-column height query) do not rebind, so they stop here instead of walking the argument:
+     * the argument keeps its plain markers, which compute directly, and this cache does the caching they would.
+     */
+    private final boolean wired;
 
-    private ColumnCache(DensityFunction argument, AtomicReferenceArray<Entry> table) { this.argument = argument; this.table = table; }
+    public ColumnCache(DensityFunction argument) { this(argument, new AtomicReferenceArray<>(SIZE), false); }
+
+    private ColumnCache(DensityFunction argument, AtomicReferenceArray<Entry> table, boolean wired) {
+        this.argument = argument; this.table = table; this.wired = wired;
+    }
 
     public DensityFunction argument() { return argument; }
 
@@ -68,10 +77,11 @@ public final class ColumnCache implements DensityFunction {
 
     @Override
     public DensityFunction mapAll(Visitor v) {
+        if (wired) return v.apply(this);
         RebindWatch w = new RebindWatch(v);
         DensityFunction a = argument.mapAll(w);
         if (w.rebound) WIRINGS.incrementAndGet();
-        return v.apply(new ColumnCache(a, w.rebound ? new AtomicReferenceArray<>(SIZE) : table));
+        return v.apply(new ColumnCache(a, w.rebound ? new AtomicReferenceArray<>(SIZE) : table, w.rebound));
     }
 
     // Equal by argument, so vanilla's wiring and NoiseChunk visitors (which dedup by equals) share one instance, and

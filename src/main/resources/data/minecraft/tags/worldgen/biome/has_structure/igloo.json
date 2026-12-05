@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "realterra:antarctic_ice_sheet",
     "realterra:chukotka_tundra",
     "realterra:siberian_tundra"
   ]

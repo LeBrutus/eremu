@@ -3,6 +3,11 @@
   "values": [
     "realterra:aso_grasslands",
     "realterra:chukotka_tundra",
-    "realterra:norwegian_fjords"
+    "realterra:japanese_ginkgo_forest",
+    "realterra:northern_california_redwoods",
+    "realterra:norwegian_fjords",
+    "realterra:patagonian_forest",
+    "realterra:rocky_mountain_lakes",
+    "realterra:scandinavian_taiga"
   ]
 }

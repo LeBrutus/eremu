@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "realterra:aso_grasslands"
+    "realterra:aso_grasslands",
+    "realterra:hokkaido_volcanic_plain",
+    "realterra:japanese_lily_fields",
+    "realterra:malagasy_highlands",
+    "realterra:patagonian_steppe"
   ]
 }

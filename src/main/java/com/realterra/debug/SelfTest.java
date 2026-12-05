@@ -172,6 +172,8 @@ public final class SelfTest {
             }
         }
         snowSlabCheck(level, centers, rep);
+        String bench = System.getProperty("realterra.selftest.bench", "");
+        if (!bench.isBlank()) benchmark(level.getServer(), bench, rep);
         rep.printf("%nTotal: %d chunks, %.1f ms/chunk%n", totalChunks, totalNanos / 1e6 / Math.max(1, totalChunks));
         Runtime rt = Runtime.getRuntime();
         rep.printf("Column caches made by seed wiring: %d (about one set per world expected); heap used %d MB of %d MB%n",
@@ -366,6 +368,40 @@ public final class SelfTest {
             }
         }
         return null;
+    }
+
+    /** Generates the same chunks in the Overworld and in a plain vanilla generator (realterra:vanilla_benchmark),
+     * area by area on a GRIDxGRID grid spaced SPACING blocks apart, each area (2R+1)^2 chunks; reports both times. */
+    private static void benchmark(net.minecraft.server.MinecraftServer server, String spec, PrintWriter rep) {
+        String[] p = spec.split(":");
+        int grid = Integer.parseInt(p[0]), r = Integer.parseInt(p[1]), spacing = Integer.parseInt(p[2]);
+        ServerLevel ours = server.overworld(), van = server.getLevel(com.realterra.RealTerra.VANILLA_BENCHMARK);
+        if (van == null) { rep.println("Benchmark: vanilla dimension missing"); return; }
+        rep.printf("%nBenchmark: %dx%d areas of %d chunks, %d blocks apart (RealTerra Overworld vs vanilla 1.21.1 generator, same machine)%n",
+                grid, grid, (2 * r + 1) * (2 * r + 1), spacing);
+        long tOurs = 0, tVan = 0; int n = 0;
+        for (int i = 0; i < grid; i++) for (int j = 0; j < grid; j++) {
+            int bx = (i - grid / 2) * spacing + 20000, bz = (j - grid / 2) * spacing + 20000;   // away from the areas tested above
+            long a = genArea(ours, bx >> 4, bz >> 4, r), b = genArea(van, bx >> 4, bz >> 4, r);
+            int cnt = (2 * r + 1) * (2 * r + 1);
+            tOurs += a; tVan += b; n += cnt;
+            rep.printf("  %6d,%6d: RealTerra %.1f ms/chunk, vanilla %.1f ms/chunk, ratio %.2f%n", bx, bz, a / 1e6 / cnt, b / 1e6 / cnt, (double) a / b);
+        }
+        rep.printf("  total %d chunks each: RealTerra %.1f ms/chunk, vanilla %.1f ms/chunk, ratio %.2f (budget 3.0)%n",
+                n, tOurs / 1e6 / n, tVan / 1e6 / n, (double) tOurs / tVan);
+    }
+
+    private static long genArea(ServerLevel level, int cx, int cz, int radius) {
+        ServerChunkCache cache = level.getChunkSource();
+        long t0 = System.nanoTime();
+        List<CompletableFuture<?>> futures = new ArrayList<>();
+        for (int dx = -radius; dx <= radius; dx++) for (int dz = -radius; dz <= radius; dz++)
+            futures.add(cache.getChunkFuture(cx + dx, cz + dz, ChunkStatus.FULL, true));
+        CompletableFuture<Void> all = CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]));
+        while (!all.isDone()) if (!cache.pollTask()) LockSupport.parkNanos(200_000);
+        long t = System.nanoTime() - t0;
+        cache.tick(() -> true, true);
+        return t;
     }
 
     /** Giant cavern layer: open fraction by height over a 4 km square, and a map of the open space at Y -275. */

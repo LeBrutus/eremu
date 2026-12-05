@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "realterra:norwegian_fjords",
+    "realterra:patagonian_forest",
+    "realterra:rocky_mountain_lakes",
     "realterra:scandinavian_taiga"
   ]
 }

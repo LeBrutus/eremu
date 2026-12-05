@@ -596,3 +596,29 @@ biome('son_doong_caverns', base='dripstone_caves', temperature=0.8, downfall=0.4
       veg=['realterra:cavern_spikes', 'realterra:cavern_pointed_dripstone'], small_stones=0,
       tags=['minecraft:is_overworld', 'c:is_cave', 'c:is_underground', 'cobblemon:is_cave', 'minecraft:has_structure/mineshaft',
             'minecraft:has_structure/stronghold'])
+
+
+# =====================================================================================================================
+# Phase 7: vanilla structures in the new biomes (spec "Compatibility": villages, temples, ruins must still place).
+# Villages and outposts go to open, gentle ground of the matching climate; mansions to the darkest forests; buried
+# treasure and beached shipwrecks to the sandy coasts.
+# =====================================================================================================================
+VILLAGE = lambda kind: ['village_' + kind, 'pillager_outpost']
+EXTRA_STRUCTURES = {
+    'patagonian_steppe': VILLAGE('plains'), 'hokkaido_volcanic_plain': VILLAGE('plains'), 'japanese_lily_fields': VILLAGE('plains'),
+    'malagasy_highlands': VILLAGE('plains'),
+    'rocky_mountain_lakes': VILLAGE('taiga') + ['trail_ruins'], 'patagonian_forest': VILLAGE('taiga') + ['trail_ruins'],
+    'scandinavian_taiga': ['pillager_outpost', 'trail_ruins'],
+    'siberian_tundra': VILLAGE('snowy'), 'antarctic_ice_sheet': ['igloo'],
+    'menabe_baobab_plains': VILLAGE('savanna'), 'kimberley_scrubland': VILLAGE('savanna'),
+    'najd_rocky_desert': VILLAGE('desert') + ['desert_pyramid'], 'namib_coast': VILLAGE('desert') + ['desert_pyramid'],
+    'exmouth_peninsula': VILLAGE('desert'),
+    'northern_california_redwoods': ['woodland_mansion', 'trail_ruins'], 'japanese_ginkgo_forest': ['woodland_mansion', 'trail_ruins'],
+    'phang_nga_bay': ['swamp_hut'],
+}
+for _bid in ['socotra_coast', 'maranhao_dunes', 'south_iceland_coast', 'namib_coast', 'exmouth_peninsula', 'maldivian_atoll_lagoon']:
+    EXTRA_STRUCTURES.setdefault(_bid, [])
+    EXTRA_STRUCTURES[_bid] = EXTRA_STRUCTURES[_bid] + ['buried_treasure', 'shipwreck_beached']
+for _bid, _ss in EXTRA_STRUCTURES.items():
+    _t = BIOMES[_bid]['tags']
+    _t += ['minecraft:has_structure/' + s for s in _ss if 'minecraft:has_structure/' + s not in _t]

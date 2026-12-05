@@ -23,6 +23,14 @@ public final class RealTerra implements ModInitializer {
             "regions_unexplored", "william_wythers_overhauled_overworld", "wwoo", "geophilic", "terratonic", "larion",
             "lithosphere", "epic_terrain", "continents", "cristellib", "mr_lithosphere", "dungeons_and_taverns_terrain");
 
+    /** The self test's vanilla timing dimension: this mod's features added to every biome stay out of it. */
+    public static final net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> VANILLA_BENCHMARK =
+            net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, id("vanilla_benchmark"));
+
+    public static boolean isBenchmark(net.minecraft.world.level.WorldGenLevel level) {
+        return level.getLevel().dimension() == VANILLA_BENCHMARK;
+    }
+
     public static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
@@ -42,6 +50,12 @@ public final class RealTerra implements ModInitializer {
                 net.fabricmc.fabric.api.resource.ResourceManagerHelper.registerBuiltinResourcePack(id("sr_banks"), mod,
                         net.minecraft.network.chat.Component.literal("RealTerra river banks"),
                         net.fabricmc.fabric.api.resource.ResourcePackActivationType.ALWAYS_ENABLED));
+        // test runs only: a plain vanilla Overworld generator in its own dimension, to time against (SelfTest bench)
+        if (System.getProperty("realterra.selftest") != null)
+            net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("realterra").ifPresent(mod ->
+                    net.fabricmc.fabric.api.resource.ResourceManagerHelper.registerBuiltinResourcePack(id("selftest_vanilla"), mod,
+                            net.minecraft.network.chat.Component.literal("RealTerra self test vanilla dimension"),
+                            net.fabricmc.fabric.api.resource.ResourcePackActivationType.ALWAYS_ENABLED));
         warnAboutConflicts();
         LOGGER.info("RealTerra loaded. This mod is for NEW worlds only: existing worlds will show seams and broken terrain.");
     }

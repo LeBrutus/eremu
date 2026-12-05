@@ -4,6 +4,7 @@
 #   e.g. tools/selftest.sh 12345 8 "32768:32,8192:8" "0,0;3000,-2000"
 #   env AREAMAP=SIZE:STEP also maps the terrain around every test area (e.g. AREAMAP=3072:6)
 #   env TREES="species:count;..." runs the tree factory for those species (sheets in realterra-selftest/trees)
+#   env BENCH=GRID:R:SPACING times GRIDxGRID areas of (2R+1)^2 chunks against a vanilla generator (e.g. BENCH=3:5:1600)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SEED=${1:-12345}; R=${2:-8}; MAPS=${3:-32768:32,8192:8}; CENTERS=${4:-0,0}
@@ -24,5 +25,5 @@ simulation-distance=4
 sync-chunk-writes=false
 max-tick-time=-1
 P
-./gradlew --no-daemon -q runSelftest -PstRadius="$R" -PstMaps="$MAPS" -PstCenters="$CENTERS" -PstAreaMap="${AREAMAP:-}" -PstTrees="${TREES:-}" 2>&1 | grep -v "Picked up" | tail -n 60
+./gradlew --no-daemon -q runSelftest -PstRadius="$R" -PstMaps="$MAPS" -PstCenters="$CENTERS" -PstAreaMap="${AREAMAP:-}" -PstTrees="${TREES:-}" -PstBench="${BENCH:-}" ${JFR:+-PstJfr="$JFR"} 2>&1 | grep -v "Picked up" | tail -n 60
 echo "---- report: $D/world/realterra-selftest/report.txt"

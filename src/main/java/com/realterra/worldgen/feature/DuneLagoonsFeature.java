@@ -127,6 +127,7 @@ public class DuneLagoonsFeature extends Feature<DuneLagoonsFeature.Config> {
 
     @Override
     public boolean place(FeaturePlaceContext<Config> ctx) {
+        if (com.realterra.RealTerra.isBenchmark(ctx.level())) return false;
         WorldGenLevel level = ctx.level();
         Config c = ctx.config();
         RandomState state = level.getLevel().getChunkSource().randomState();

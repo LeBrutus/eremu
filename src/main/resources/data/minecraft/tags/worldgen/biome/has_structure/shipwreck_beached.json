@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "realterra:exmouth_peninsula",
+    "realterra:maldivian_atoll_lagoon",
+    "realterra:maranhao_dunes",
+    "realterra:namib_coast",
+    "realterra:socotra_coast",
+    "realterra:south_iceland_coast"
+  ]
+}

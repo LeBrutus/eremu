@@ -32,6 +32,7 @@ public class LandformMaskFilter extends PlacementFilter {
 
     @Override
     protected boolean shouldPlace(PlacementContext ctx, RandomSource random, BlockPos pos) {
+        if (com.realterra.RealTerra.isBenchmark(ctx.getLevel())) return false;
         var state = ctx.getLevel().getLevel().getChunkSource().randomState();
         var at = new DensityFunction.SinglePointContext(pos.getX(), 0, pos.getZ());
         for (Holder<DensityFunction> m : masks) if (WiredMasks.wired(state, m.value()).compute(at) >= min) return true;

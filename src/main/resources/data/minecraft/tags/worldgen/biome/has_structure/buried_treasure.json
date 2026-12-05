@@ -1,6 +1,12 @@
 {
   "replace": false,
   "values": [
-    "realterra:monterey_kelp_forest"
+    "realterra:exmouth_peninsula",
+    "realterra:maldivian_atoll_lagoon",
+    "realterra:maranhao_dunes",
+    "realterra:monterey_kelp_forest",
+    "realterra:namib_coast",
+    "realterra:socotra_coast",
+    "realterra:south_iceland_coast"
   ]
 }

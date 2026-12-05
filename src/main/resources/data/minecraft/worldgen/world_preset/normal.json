@@ -14,7 +14,7 @@
                 "parameters": {
                   "temperature": [
                     -1.0,
-                    -0.45
+                    -0.62
                   ],
                   "humidity": [
                     -1.0,
@@ -41,7 +41,7 @@
                 "parameters": {
                   "temperature": [
                     -1.0,
-                    -0.45
+                    -0.62
                   ],
                   "humidity": [
                     -1.0,
@@ -283,7 +283,7 @@
                 "biome": "realterra:abyssal_plain",
                 "parameters": {
                   "temperature": [
-                    -0.45,
+                    -0.62,
                     -0.15
                   ],
                   "humidity": [
@@ -310,7 +310,7 @@
                 "biome": "realterra:abyssal_plain",
                 "parameters": {
                   "temperature": [
-                    -0.45,
+                    -0.62,
                     -0.15
                   ],
                   "humidity": [
@@ -337,7 +337,7 @@
                 "biome": "realterra:abyssal_plain",
                 "parameters": {
                   "temperature": [
-                    -0.45,
+                    -0.62,
                     -0.15
                   ],
                   "humidity": [
@@ -364,7 +364,7 @@
                 "biome": "realterra:abyssal_plain",
                 "parameters": {
                   "temperature": [
-                    -0.45,
+                    -0.62,
                     -0.15
                   ],
                   "humidity": [
@@ -391,7 +391,7 @@
                 "biome": "realterra:abyssal_plain",
                 "parameters": {
                   "temperature": [
-                    -0.45,
+                    -0.62,
                     -0.15
                   ],
                   "humidity": [
@@ -418,7 +418,7 @@
                 "biome": "realterra:abyssal_plain",
                 "parameters": {
                   "temperature": [
-                    -0.45,
+                    -0.62,
                     -0.15
                   ],
                   "humidity": [
@@ -445,7 +445,7 @@
                 "biome": "realterra:mariana_trench",
                 "parameters": {
                   "temperature": [
-                    -0.45,
+                    -0.62,
                     1.0
                   ],
                   "humidity": [
@@ -472,7 +472,7 @@
                 "biome": "realterra:mariana_trench",
                 "parameters": {
                   "temperature": [
-                    -0.45,
+                    -0.62,
                     1.0
                   ],
                   "humidity": [
@@ -553,7 +553,7 @@
                 "biome": "realterra:mid_atlantic_ridge",
                 "parameters": {
                   "temperature": [
-                    -0.45,
+                    -0.62,
                     0.3
                   ],
                   "humidity": [
@@ -580,7 +580,7 @@
                 "biome": "realterra:mid_atlantic_ridge",
                 "parameters": {
                   "temperature": [
-                    -0.45,
+                    -0.62,
                     0.3
                   ],
                   "humidity": [
@@ -661,7 +661,7 @@
                 "biome": "realterra:monterey_kelp_forest",
                 "parameters": {
                   "temperature": [
-                    -0.45,
+                    -0.62,
                     0.2
                   ],
                   "humidity": [
@@ -688,7 +688,7 @@
                 "biome": "realterra:monterey_kelp_forest",
                 "parameters": {
                   "temperature": [
-                    -0.45,
+                    -0.62,
                     0.2
                   ],
                   "humidity": [

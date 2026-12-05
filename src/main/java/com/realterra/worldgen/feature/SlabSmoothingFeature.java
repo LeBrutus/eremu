@@ -32,6 +32,7 @@ public class SlabSmoothingFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
+        if (com.realterra.RealTerra.isBenchmark(ctx.level())) return false;
         if (!RealTerraConfig.get().slabSmoothing) return false;
         WorldGenLevel level = ctx.level();
         ChunkPos cp = new ChunkPos(ctx.origin());

@@ -25,11 +25,13 @@ loom {
             runDir 'run/selftest'
             programArgs '--nogui'
             vmArgs '-Xmx8G'
+            if (project.hasProperty('stJfr')) vmArgs "-XX:StartFlightRecording=filename=${project.findProperty('stJfr')},settings=profile"
             property 'realterra.selftest', (project.findProperty('stRadius') ?: '8').toString()
             property 'realterra.selftest.maps', (project.findProperty('stMaps') ?: '32768:32,8192:8').toString()
             property 'realterra.selftest.centers', (project.findProperty('stCenters') ?: '0,0').toString()
             property 'realterra.selftest.areamap', (project.findProperty('stAreaMap') ?: '').toString()
             property 'realterra.selftest.trees', (project.findProperty('stTrees') ?: '').toString()
+            property 'realterra.selftest.bench', (project.findProperty('stBench') ?: '').toString()
         }
     }
 }

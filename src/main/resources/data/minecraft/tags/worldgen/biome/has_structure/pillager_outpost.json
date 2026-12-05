@@ -3,8 +3,21 @@
   "values": [
     "realterra:aso_grasslands",
     "realterra:chukotka_tundra",
+    "realterra:exmouth_peninsula",
     "realterra:great_rift_valley_savanna",
+    "realterra:hokkaido_volcanic_plain",
+    "realterra:japanese_lily_fields",
+    "realterra:kimberley_scrubland",
+    "realterra:malagasy_highlands",
+    "realterra:menabe_baobab_plains",
+    "realterra:najd_rocky_desert",
+    "realterra:namib_coast",
     "realterra:norwegian_fjords",
-    "realterra:saharan_erg"
+    "realterra:patagonian_forest",
+    "realterra:patagonian_steppe",
+    "realterra:rocky_mountain_lakes",
+    "realterra:saharan_erg",
+    "realterra:scandinavian_taiga",
+    "realterra:siberian_tundra"
   ]
 }
