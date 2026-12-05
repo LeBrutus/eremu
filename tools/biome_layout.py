@@ -69,11 +69,11 @@ def slot(biome, T=FULL, H=FULL, C=INLAND, E=FULL, W=FULL, depth=None, offset=0.0
 def layout():
     s = []
     # ------------------------------------------------------------ oceans
-    # The coldest seas. Temperature sits near its minimum over whole 10-15 km regions, so humidity splits them
-    # (Phase 7, patch size): the wetter part is open abyssal plain and, on the shelf, cold kelp forest.
-    s.append(slot('polar_ocean', T=(-1.0, -0.62), H=(-1.0, 0.2), C=(-1.2, LAND)))
-    s.append(slot('abyssal_plain', T=(-1.0, -0.62), H=(0.2, 1.0), C=(-1.2, -0.455)))
-    s.append(slot('monterey_kelp_forest', T=(-1.0, -0.62), H=(0.2, 1.0), C=(-0.455, LAND)))
+    # The coldest seas. Temperature and humidity sit near their extremes over whole 10-15 km regions, so the ridge
+    # noise splits them (Phase 7, patch size): along its ridges (|W| < 0.22) open abyssal plain, on the shelf cold kelp forest.
+    s.append(slot('polar_ocean', T=(-1.0, -0.62), C=(-1.2, LAND)))
+    s.append(slot('abyssal_plain', T=(-1.0, -0.62), C=(-1.2, -0.455), W=(-0.22, 0.22)))
+    s.append(slot('monterey_kelp_forest', T=(-1.0, -0.62), C=(-0.455, LAND), W=(-0.22, 0.22)))
     s.append(slot('abyssal_plain', T=(-0.62, 1.0), C=DEEP))
     # deep ocean (continentalness below -0.455 is about a tenth of the world, mostly -0.47..-0.6): split by ridge noise
     s.append(slot('mariana_trench', T=(-0.62, 1.0), C=(-1.2, -0.47), W=(-1.0, -0.36)))
@@ -88,9 +88,9 @@ def layout():
     s.append(slot('great_blue_hole', T=(0.62, 0.85), H=(0.1, 0.45), C=(-0.4, -0.2), W=(-0.3, 0.0)))          # rare, in the reef
     # ------------------------------------------------------------ polar
     s.append(slot('antarctic_ice_shelf', T=DEEP_POLAR, C=(LAND, -0.05), E=NOT_MOUNTAIN))
-    s.append(slot('antarctic_ice_sheet', T=DEEP_POLAR, H=(-1.0, 0.1), C=INLAND, E=NOT_MOUNTAIN))
-    # wetter deep-polar land: snow and bare rock of the peninsula (Phase 7, patch size: one 15 km ice sheet otherwise)
-    s.append(slot('antarctic_peninsula', T=DEEP_POLAR, H=(0.1, 1.0), C=INLAND, E=NOT_MOUNTAIN))
+    s.append(slot('antarctic_ice_sheet', T=DEEP_POLAR, C=INLAND, E=NOT_MOUNTAIN))
+    # along the ridge noise: snow and bare rock of the peninsula (Phase 7, patch size: one 15 km ice sheet otherwise)
+    s.append(slot('antarctic_peninsula', T=DEEP_POLAR, C=INLAND, E=NOT_MOUNTAIN, W=(-0.22, 0.22)))
     s.append(slot('antarctic_peninsula', T=POLAR, C=(LAND, 1.0), E=MOUNTAIN))
     s.append(slot('chukotka_tundra', T=TUNDRA_T, H=(-0.25, 1.0), C=(LAND, 0.12), E=NOT_MOUNTAIN))
     s.append(slot('siberian_tundra', T=TUNDRA_T, H=(-1.0, -0.25), C=(LAND, 1.0), E=NOT_MOUNTAIN))
