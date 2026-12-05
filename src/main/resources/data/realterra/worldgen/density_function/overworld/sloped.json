@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:cache_once",
+  "argument": {
+    "type": "minecraft:add",
+    "argument1": "realterra:overworld/base_density",
+    "argument2": "realterra:overworld/detail"
+  }
+}

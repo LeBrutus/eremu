@@ -1,0 +1,54 @@
+package com.realterra;
+
+import com.realterra.config.RealTerraConfig;
+import com.realterra.debug.RealTerraCommands;
+import com.realterra.debug.SelfTest;
+import com.realterra.worldgen.density.RealTerraDensityFunctions;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.resources.ResourceLocation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.List;
+
+public final class RealTerra implements ModInitializer {
+    public static final String MOD_ID = "realterra";
+    public static final Logger LOGGER = LoggerFactory.getLogger("RealTerra");
+
+    /** Other world-generation mods that replace the Overworld; running alongside them is not supported. */
+    private static final List<String> CONFLICTING_WORLDGEN_MODS = List.of(
+            "terralith", "tectonic", "lithostitched", "terrablender", "biomesoplenty", "byg", "oh_the_biomes_weve_gone",
+            "regions_unexplored", "william_wythers_overhauled_overworld", "wwoo", "geophilic", "terratonic", "larion",
+            "lithosphere", "epic_terrain", "continents", "cristellib", "mr_lithosphere", "dungeons_and_taverns_terrain");
+
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    }
+
+    @Override
+    public void onInitialize() {
+        RealTerraConfig.load();
+        RealTerraDensityFunctions.register();
+        CommandRegistrationCallback.EVENT.register((d, ctx, env) -> RealTerraCommands.register(d));
+        SelfTest.init();
+        warnAboutConflicts();
+        LOGGER.info("RealTerra loaded. This mod is for NEW worlds only: existing worlds will show seams and broken terrain.");
+    }
+
+    private static void warnAboutConflicts() {
+        for (String id : CONFLICTING_WORLDGEN_MODS) {
+            if (FabricLoader.getInstance().isModLoaded(id)) {
+                LOGGER.warn("==================================================================");
+                LOGGER.warn("RealTerra: world-generation mod '{}' is installed. Running RealTerra", id);
+                LOGGER.warn("alongside other Overworld generation mods is NOT supported and will");
+                LOGGER.warn("produce broken terrain or crashes. Remove one of them.");
+                LOGGER.warn("==================================================================");
+            }
+        }
+        if (FabricLoader.getInstance().isModLoaded("c2me")) {
+            LOGGER.warn("RealTerra: C2ME detected. Streams Reflowing has had issues with parallel chunk generation; test without it if rivers look wrong.");
+        }
+    }
+}

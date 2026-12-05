@@ -1,0 +1,267 @@
+#!/usr/bin/env python3
+"""
+Generates the mod's worldgen JSON from vanilla 1.21.1 data plus the tables in tools/.
+Run from the repo root:  python3 tools/gen_worldgen.py
+Outputs under src/main/resources/data/. Hand-written JSON elsewhere is left alone.
+"""
+import copy, json, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vanilla, biome_layout
+from heights import *
+
+RES = os.path.join(vanilla.ROOT, 'src/main/resources/data')
+written = []
+
+
+def write(path, obj):
+    full = os.path.join(RES, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, 'w') as f:
+        json.dump(obj, f, indent=2)
+        f.write('\n')
+    written.append(path)
+
+
+# ---------------------------------------------------------------- helpers for density JSON
+def add(a, b): return {'type': 'minecraft:add', 'argument1': a, 'argument2': b}
+def mul(a, b): return {'type': 'minecraft:mul', 'argument1': a, 'argument2': b}
+def mn(a, b): return {'type': 'minecraft:min', 'argument1': a, 'argument2': b}
+def mx(a, b): return {'type': 'minecraft:max', 'argument1': a, 'argument2': b}
+def flat(a): return {'type': 'minecraft:flat_cache', 'argument': a}
+def c2d(a): return {'type': 'minecraft:cache_2d', 'argument': a}
+def once(a): return {'type': 'minecraft:cache_once', 'argument': a}
+def interp(a): return {'type': 'minecraft:interpolated', 'argument': a}
+def noise(n, xz=1.0, y=1.0): return {'type': 'minecraft:noise', 'noise': n, 'xz_scale': xz, 'y_scale': y}
+def ygrad(y0, y1, v0, v1): return {'type': 'minecraft:y_clamped_gradient', 'from_y': y0, 'to_y': y1, 'from_value': v0, 'to_value': v1}
+def choice(inp, lo, hi, a, b): return {'type': 'minecraft:range_choice', 'input': inp, 'min_inclusive': lo, 'max_exclusive': hi, 'when_in_range': a, 'when_out_of_range': b}
+def clamp(a, lo, hi): return {'type': 'minecraft:clamp', 'input': a, 'min': lo, 'max': hi}
+def square(a): return {'type': 'minecraft:square', 'argument': a}
+
+RT = 'realterra:overworld/'
+
+
+def warped(noise_id, stretch, warp):
+    return {'type': 'realterra:warped_noise', 'noise': noise_id, 'warp_x': 'realterra:warp_x', 'warp_z': 'realterra:warp_z',
+            'xz_scale': 0.25, 'warp': warp, 'stretch': stretch}
+
+
+# ---------------------------------------------------------------- dimension type
+def dimension_type():
+    d = vanilla.data('dimension_type/overworld')
+    d.update(min_y=MIN_Y, height=HEIGHT, logical_height=HEIGHT)
+    write('minecraft/dimension_type/overworld.json', d)
+
+
+# ---------------------------------------------------------------- noises
+NOISES = {
+    # terrain: each one or two octaves lower (wider) than vanilla
+    'continentalness': (-12, [1, 1, 2, 2, 2, 1, 1, 1, 1]),
+    'erosion': (-10, [1, 1, 0, 1, 1]),
+    'ridge': (-9, [1, 1, 0.5, 0, 0, 0]),
+    'spur': (-7, [1, 0.6, 0.3]),
+    # climate: spec starting values (vanilla -10 / -8)
+    'temperature': (-13, [1.5, 0, 1, 0, 0, 0]),
+    'humidity': (-11, [1, 1, 0, 0, 0, 0]),
+    'warp_x': (-10, [1, 0.5, 0.25]),
+    'warp_z': (-10, [1, 0.5, 0.25]),
+    'terrain_detail': (-5, [1, 0.6, 0.3]),
+}
+
+
+def noises():
+    for name, (oct_, amps) in NOISES.items():
+        write('realterra/worldgen/noise/%s.json' % name, {'firstOctave': oct_, 'amplitudes': amps})
+
+
+# ---------------------------------------------------------------- density functions
+TERRAIN_WARP, CLIMATE_WARP = 520, 260
+
+
+def density_functions():
+    df = {}
+    df['continents'] = flat(warped('realterra:continentalness', 'terrain', TERRAIN_WARP))
+    df['erosion'] = flat(warped('realterra:erosion', 'terrain', TERRAIN_WARP))
+    df['ridges'] = flat(warped('realterra:ridge', 'terrain', TERRAIN_WARP))
+    df['spurs'] = flat(warped('realterra:spur', 'terrain', TERRAIN_WARP / 2))
+    df['temperature'] = flat(warped('realterra:temperature', 'climate', CLIMATE_WARP))
+    df['humidity'] = flat(warped('realterra:humidity', 'climate', CLIMATE_WARP))
+    th = lambda out: {'type': 'realterra:terrain_height', 'continents': RT + 'continents', 'erosion': RT + 'erosion',
+                      'ridges': RT + 'ridges', 'spurs': RT + 'spurs', 'output': out}
+    df['height'] = flat(c2d(th('height')))
+    df['steepness'] = flat(c2d(th('steepness')))
+    df['y'] = ygrad(MIN_Y, MAX_Y, MIN_Y, MAX_Y)
+    # positive = solid; 1.0 per DENSITY_SCALE blocks below the base surface
+    df['base_density'] = add(mul(RT + 'height', 1.0 / DENSITY_SCALE), mul(RT + 'y', -1.0 / DENSITY_SCALE))
+    df['depth'] = add(mul(RT + 'height', 1.0 / 128), mul(RT + 'y', -1.0 / 128))
+    # 3D detail: low everywhere, strong on steep ground -> overhangs and cliff texture in the shape itself
+    df['detail'] = mul(noise('realterra:terrain_detail', 1.0, 0.35), add(0.05, mul(0.6, RT + 'steepness')))
+    df['sloped'] = once(add(RT + 'base_density', RT + 'detail'))
+
+    # caves: vanilla shapes, stretched over the new depth
+    sp = vanilla.data('worldgen/density_function/overworld/caves/spaghetti_2d')
+    sp_s = json.dumps(sp).replace('"from_y": -64', '"from_y": %d' % MIN_Y).replace('"to_y": 320', '"to_y": %d' % MAX_Y)
+    df['caves/spaghetti_2d'] = json.loads(sp_s)
+    nd = json.dumps(vanilla.data('worldgen/density_function/overworld/caves/noodle'))
+    nd = nd.replace('"min_inclusive": -60.0', '"min_inclusive": %.1f' % (MIN_Y + 4)).replace('"max_exclusive": 321.0', '"max_exclusive": 420.0')
+    df['caves/noodle'] = json.loads(nd)
+
+    for k, v in df.items():
+        write('realterra/worldgen/density_function/overworld/%s.json' % k, v)
+
+
+def final_density():
+    V = 'minecraft:overworld/caves/'
+    sloped = RT + 'sloped'
+    cheese = add(mul(4.0, square(noise('minecraft:cave_layer', 1.0, 8.0))),
+                 add(clamp(add(0.27, noise('minecraft:cave_cheese', 1.0, 0.5)), -1.0, 1.0),
+                     clamp(add(1.5, mul(-0.64, sloped)), 0.0, 0.5)))
+    underground = mx(mn(mn(cheese, V + 'entrances'), add(RT + 'caves/spaghetti_2d', V + 'spaghetti_roughness_function')),
+                     choice(V + 'pillars', -1000000.0, 0.03, -1000000.0, V + 'pillars'))
+    caves = choice(sloped, -1000000.0, 1.5625, mn(sloped, mul(5.0, V + 'entrances')), underground)
+    # well above the surface: skip all cave noise
+    shaped = choice(RT + 'base_density', -1000000.0, -1.5, RT + 'base_density', caves)
+    faded = add(0.1171875, mul(ygrad(MIN_Y, MIN_Y + 24, 0.0, 1.0),
+                               add(-0.1171875, add(-0.078125, mul(ygrad(MAX_Y - 24, MAX_Y - 8, 1.0, 0.0), add(0.078125, shaped))))))
+    return mn({'type': 'minecraft:squeeze', 'argument': mul(0.64, interp({'type': 'minecraft:blend_density', 'argument': faded}))},
+              RT + 'caves/noodle')
+
+
+# ---------------------------------------------------------------- surface rule
+def block(name, props=None):
+    st = {'Name': name}
+    if props: st['Properties'] = props
+    return {'type': 'minecraft:block', 'result_state': st}
+
+
+def cond(c, then): return {'type': 'minecraft:condition', 'if_true': c, 'then_run': then}
+def seq(*rules): return {'type': 'minecraft:sequence', 'sequence': list(rules)}
+def NOT(c): return {'type': 'minecraft:not', 'invert': c}
+def y_above(y, mult=0, add_sd=False): return {'type': 'minecraft:y_above', 'anchor': {'absolute': y}, 'surface_depth_multiplier': mult, 'add_stone_depth': add_sd}
+def water(off=-1, mult=0, add_sd=False): return {'type': 'minecraft:water', 'offset': off, 'surface_depth_multiplier': mult, 'add_stone_depth': add_sd}
+def floor(offset=0, add_sd=True): return {'type': 'minecraft:stone_depth', 'offset': offset, 'surface_type': 'floor', 'add_surface_depth': add_sd, 'secondary_depth_range': 0}
+def nthresh(n, lo, hi): return {'type': 'minecraft:noise_threshold', 'noise': n, 'min_threshold': lo, 'max_threshold': hi}
+
+
+def surface_rule():
+    s = vanilla.data('worldgen/noise_settings/overworld')['surface_rule']
+    txt = json.dumps(s)
+    txt = txt.replace('"false_at_and_above": {"above_bottom": 5}, "random_name": "minecraft:bedrock_floor"',
+                      '"false_at_and_above": {"above_bottom": 4}, "random_name": "minecraft:bedrock_floor"')
+    txt = txt.replace('"false_at_and_above": {"absolute": 8}, "random_name": "minecraft:deepslate", "true_at_and_below": {"absolute": 0}',
+                      '"false_at_and_above": {"absolute": %d}, "random_name": "minecraft:deepslate", "true_at_and_below": {"absolute": %d}' % (DEEPSLATE_TOP, DEEPSLATE_BOTTOM))
+    assert '"absolute": %d}, "random_name": "minecraft:deepslate"' % DEEPSLATE_TOP in txt
+    s = json.loads(txt)
+    # deep sea floor (below Y 0): deepslate, tuff and basalt, never plain stone
+    deep_floor = cond(floor(), cond(NOT(y_above(0)), cond(NOT(water()), seq(
+        cond(nthresh('minecraft:calcite', -0.0125, 0.0125), block('minecraft:tuff')),
+        cond(nthresh('minecraft:gravel', 0.35, 1.0e6), block('minecraft:tuff')),
+        cond(nthresh('minecraft:gravel', -1.0e6, -0.45), block('minecraft:basalt', {'axis': 'y'})),
+        block('minecraft:deepslate', {'axis': 'y'})))))
+    s['sequence'].insert(1, deep_floor)
+    return s
+
+
+def noise_settings():
+    v = vanilla.data('worldgen/noise_settings/overworld')
+    r = v['noise_router']
+    router = {
+        'barrier': r['barrier'], 'fluid_level_floodedness': r['fluid_level_floodedness'],
+        'fluid_level_spread': r['fluid_level_spread'], 'lava': r['lava'],
+        'temperature': RT + 'temperature', 'vegetation': RT + 'humidity',
+        'continents': RT + 'continents', 'erosion': RT + 'erosion', 'depth': RT + 'depth', 'ridges': RT + 'ridges',
+        'initial_density_without_jaggedness': add(0.27, RT + 'base_density'),
+        'final_density': final_density(),
+        'vein_toggle': r['vein_toggle'], 'vein_ridged': r['vein_ridged'], 'vein_gap': r['vein_gap'],
+    }
+    ns = {
+        'sea_level': SEA_LEVEL, 'disable_mob_generation': False, 'aquifers_enabled': True, 'ore_veins_enabled': True,
+        'legacy_random_source': False, 'default_block': {'Name': 'minecraft:stone'},
+        'default_fluid': {'Name': 'minecraft:water', 'Properties': {'level': '0'}},
+        'noise': {'min_y': MIN_Y, 'height': HEIGHT, 'size_horizontal': 1, 'size_vertical': 2},
+        'noise_router': router, 'spawn_target': v['spawn_target'], 'surface_rule': surface_rule(),
+    }
+    write('realterra/worldgen/noise_settings/overworld.json', ns)
+
+
+# ---------------------------------------------------------------- biome source / world presets
+def rng(r): return r if isinstance(r, (int, float)) else [r[0], r[1]]
+
+
+def biome_source():
+    out = []
+    for sl in biome_layout.layout():
+        depths = [sl['depth']] if sl['depth'] is not None else [0.0, 1.0]
+        for d in depths:
+            out.append({'biome': sl['biome'], 'parameters': {
+                'temperature': rng(sl['T']), 'humidity': rng(sl['H']), 'continentalness': rng(sl['C']),
+                'erosion': rng(sl['E']), 'weirdness': rng(sl['W']),
+                'depth': d if isinstance(d, (int, float)) else [d[0], d[1]], 'offset': sl['offset']}})
+    return {'type': 'minecraft:multi_noise', 'biomes': out}
+
+
+def world_presets():
+    src = biome_source()
+    for name in ('normal', 'large_biomes', 'amplified'):
+        p = vanilla.data('worldgen/world_preset/' + name)
+        p['dimensions']['minecraft:overworld']['generator'] = {'type': 'minecraft:noise', 'biome_source': src, 'settings': 'realterra:overworld'}
+        write('minecraft/worldgen/world_preset/%s.json' % name, p)
+
+
+# ---------------------------------------------------------------- ores
+OVERWORLD_ORES = ['ore_andesite_lower', 'ore_andesite_upper', 'ore_diorite_lower', 'ore_diorite_upper', 'ore_granite_lower',
+                  'ore_granite_upper', 'ore_tuff', 'ore_clay', 'ore_coal_lower', 'ore_coal_upper', 'ore_copper', 'ore_copper_large',
+                  'ore_diamond', 'ore_diamond_buried', 'ore_diamond_large', 'ore_diamond_medium', 'ore_dirt', 'ore_emerald',
+                  'ore_gold', 'ore_gold_extra', 'ore_gold_lower', 'ore_gravel', 'ore_infested', 'ore_iron_middle', 'ore_iron_small',
+                  'ore_iron_upper', 'ore_lapis', 'ore_lapis_buried', 'ore_redstone', 'ore_redstone_lower']
+V_MIN, V_TOP = -64, 320
+
+
+def anchor_vanilla(a):
+    if 'absolute' in a: return a['absolute']
+    if 'above_bottom' in a: return V_MIN + a['above_bottom']
+    return V_TOP - 1 - a['below_top']
+
+
+def remap_anchor(a):
+    if 'below_top' in a: return a, MAX_Y - 1 - a['below_top']
+    y = map_vanilla_y(anchor_vanilla(a))
+    return {'absolute': y}, y
+
+
+def ores():
+    for name in OVERWORLD_ORES:
+        pf = vanilla.data('worldgen/placed_feature/' + name)
+        ratio = 1.0
+        for p in pf['placement']:
+            if p['type'] == 'minecraft:height_range':
+                h = p['height']
+                v0, v1 = anchor_vanilla(h['min_inclusive']), anchor_vanilla(h['max_inclusive'])
+                h['min_inclusive'], n0 = remap_anchor(h['min_inclusive'])
+                h['max_inclusive'], n1 = remap_anchor(h['max_inclusive'])
+                old = max(1, min(v1, V_TOP - 1) - max(v0, V_MIN))
+                new = max(1, min(n1, MAX_Y - 1) - max(n0, MIN_Y))
+                ratio = min(8.0, new / old)
+        for p in pf['placement']:
+            if p['type'] == 'minecraft:count':
+                c = p['count']
+                if isinstance(c, int):
+                    p["count"] = min(256, max(1, round(c * ratio)))
+                else:
+                    c['min_inclusive'] = round(c['min_inclusive'] * ratio)
+                    c['max_inclusive'] = max(1, round(c['max_inclusive'] * ratio))
+            elif p['type'] == 'minecraft:rarity_filter':
+                p['chance'] = max(1, round(p['chance'] / ratio))
+        write('minecraft/worldgen/placed_feature/%s.json' % name, pf)
+
+
+def carvers():
+    for name, prob in (('cave', 0.3), ('cave_extra_underground', 0.2), ('canyon', 0.02)):
+        c = vanilla.data('worldgen/configured_carver/' + name)
+        c['config']['probability'] = prob
+        write('minecraft/worldgen/configured_carver/%s.json' % name, c)
+
+
+if __name__ == '__main__':
+    dimension_type(); noises(); density_functions(); noise_settings(); world_presets(); ores(); carvers()
+    print('wrote %d files' % len(written))

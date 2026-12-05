@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:add",
+  "argument1": {
+    "type": "minecraft:mul",
+    "argument1": "realterra:overworld/height",
+    "argument2": 0.03125
+  },
+  "argument2": {
+    "type": "minecraft:mul",
+    "argument1": "realterra:overworld/y",
+    "argument2": -0.03125
+  }
+}

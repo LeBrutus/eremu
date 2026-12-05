@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "realterra:terrain_height",
+      "continents": "realterra:overworld/continents",
+      "erosion": "realterra:overworld/erosion",
+      "ridges": "realterra:overworld/ridges",
+      "spurs": "realterra:overworld/spurs",
+      "output": "height"
+    }
+  }
+}

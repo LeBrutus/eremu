@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:mul",
+  "argument1": {
+    "type": "minecraft:noise",
+    "noise": "realterra:terrain_detail",
+    "xz_scale": 1.0,
+    "y_scale": 0.35
+  },
+  "argument2": {
+    "type": "minecraft:add",
+    "argument1": 0.05,
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": 0.6,
+      "argument2": "realterra:overworld/steepness"
+    }
+  }
+}

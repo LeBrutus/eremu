@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "realterra",
+  "version": "${version}",
+  "name": "RealTerra",
+  "description": "Replaces the Overworld with very large, realistic biomes based on real places, on a Y -512 to 1024 world.",
+  "authors": ["Mothe"],
+  "license": "All Rights Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.realterra.RealTerra"],
+    "client": ["com.realterra.RealTerraClient"]
+  },
+  "mixins": [
+    "realterra.mixins.json",
+    {"config": "realterra.client.mixins.json", "environment": "client"}
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "fabric-api": "*",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "streamsreflowing": ">=2.17.0"
+  },
+  "breaks": {}
+}
