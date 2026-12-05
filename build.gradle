@@ -25,7 +25,7 @@ loom {
             runDir 'run/selftest'
             programArgs '--nogui'
             vmArgs '-Xmx8G'
-            if (project.hasProperty('stJfr')) vmArgs "-XX:StartFlightRecording=filename=${project.findProperty('stJfr')},settings=profile"
+            if (project.hasProperty('stJfr')) vmArgs "-XX:StartFlightRecording=filename=${project.findProperty('stJfr')},settings=profile", "-XX:FlightRecorderOptions=stackdepth=512"
             property 'realterra.selftest', (project.findProperty('stRadius') ?: '8').toString()
             property 'realterra.selftest.maps', (project.findProperty('stMaps') ?: '32768:32,8192:8').toString()
             property 'realterra.selftest.centers', (project.findProperty('stCenters') ?: '0,0').toString()
