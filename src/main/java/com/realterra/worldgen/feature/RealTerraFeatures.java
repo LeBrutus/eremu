@@ -20,6 +20,7 @@ public final class RealTerraFeatures {
     public static final Feature<BasaltColumnsFeature.Config> BASALT_COLUMNS = new BasaltColumnsFeature();
     public static final Feature<NoneFeatureConfiguration> TERRACE_PADDIES = new TerracePaddyFeature();
     public static final Feature<GorgeWaterFeature.Config> GORGE_WATER = new GorgeWaterFeature();
+    public static final Feature<DuneLagoonsFeature.Config> DUNE_LAGOONS = new DuneLagoonsFeature();
 
     public static void register() {
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("slab_smoothing"), SLAB_SMOOTHING);
@@ -27,6 +28,7 @@ public final class RealTerraFeatures {
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("basalt_columns"), BASALT_COLUMNS);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("terrace_paddies"), TERRACE_PADDIES);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("gorge_water"), GORGE_WATER);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("dune_lagoons"), DUNE_LAGOONS);
         com.realterra.worldgen.placement.LandformMaskFilter.register();
 
         // Slab smoothing runs last in every Overworld biome (vanilla placeholders included).
@@ -44,5 +46,8 @@ public final class RealTerraFeatures {
                     ResourceKey.create(Registries.PLACED_FEATURE, RealTerra.id(id)));
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.LOCAL_MODIFICATIONS,
                 ResourceKey.create(Registries.PLACED_FEATURE, RealTerra.id("landform/basalt_columns")));
+        // Interdune lagoons: after terrain, before vegetation and slab smoothing
+        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.LAKES,
+                ResourceKey.create(Registries.PLACED_FEATURE, RealTerra.id("landform/dune_lagoons")));
     }
 }

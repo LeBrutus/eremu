@@ -95,6 +95,7 @@ FEATURES = {
     'gorge_water': (['takachiho_gorge', 'hamersley_gorges', 'icelandic_highlands'], 'gorge'),
     'terrace_paddies': (['northern_thai_rice_terraces', 'mu_cang_chai_terraces'], 'contour_terraces'),
     'basalt_columns': (['south_iceland_coast', 'takachiho_gorge'], None),
+    'dune_lagoons': (['maranhao_dunes'], 'dunes'),
 }
 
 

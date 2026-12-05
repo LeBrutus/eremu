@@ -156,6 +156,10 @@ def archetype_features(slots):
     bs, kind = archetypes.FEATURES['terrace_paddies']
     write(C + 'terrace_paddies.json', {'type': 'realterra:terrace_paddies', 'config': {}})
     write(P + 'terrace_paddies.json', {'feature': 'realterra:landform/terrace_paddies', 'placement': [gate(bs, kind, 0.6)]})
+    # interdune lagoons (Maranhao): water and white sand only, after terrain
+    lag = archetypes.mask_ids(archetypes.FEATURES['dune_lagoons'][0], 'dunes')
+    write(C + 'dune_lagoons.json', {'type': 'realterra:dune_lagoons', 'config': {'mask': lag[0], 'min_mask': 0.3, 'step': 4, 'min_depth': 1}})
+    write(P + 'dune_lagoons.json', {'feature': 'realterra:landform/dune_lagoons', 'placement': []})
     # basalt columns: own masks (South Iceland Coast also has a pillar mask, Takachiho a gorge mask; either works)
     bs, _ = archetypes.FEATURES['basalt_columns']
     write(C + 'basalt_columns.json', {'type': 'realterra:basalt_columns', 'config': {'min_radius': 2, 'max_radius': 6, 'max_height': 9}})

@@ -26,6 +26,15 @@ public final class WiredMasks {
         return m[0];
     }
 
+    private static final Map<RandomState, DensityFunction> HEIGHT = new WeakHashMap<>();
+
+    /** The seed-wired terrain height (2D, before 3D detail and caves) of this world's noise router. */
+    public static DensityFunction height(RandomState state) {
+        synchronized (HEIGHT) {
+            return HEIGHT.computeIfAbsent(state, s -> com.realterra.debug.WorldMaps.findHeight(s.router()));
+        }
+    }
+
     public static ClimateMask wired(RandomState state, DensityFunction unwired) {
         List<ClimateMask.Slot> key = find(unwired).slots();
         Map<List<ClimateMask.Slot>, ClimateMask> byState;

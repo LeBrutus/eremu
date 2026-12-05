@@ -1,0 +1,9 @@
+{
+  "type": "realterra:dune_lagoons",
+  "config": {
+    "mask": "realterra:overworld/landform/07_dunes_maranhao_dunes_mask",
+    "min_mask": 0.3,
+    "step": 4,
+    "min_depth": 1
+  }
+}
