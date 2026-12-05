@@ -6,7 +6,7 @@ writes the overrides into this mod's data, which loads over Streams Reflowing's 
 import json, sys, zipfile, os
 
 SWAP = {'minecraft:packed_mud': 'minecraft:coarse_dirt', 'minecraft:smooth_sandstone': 'minecraft:sandstone'}
-OUT = os.path.join(os.path.dirname(__file__), '..', 'src/main/resources/data/streamsreflowing/streamsreflowing/bank_style')
+OUT = os.path.join(os.path.dirname(__file__), '..', 'src/main/resources/resourcepacks/sr_banks/data/streamsreflowing/streamsreflowing/bank_style')
 
 
 def swap(v):

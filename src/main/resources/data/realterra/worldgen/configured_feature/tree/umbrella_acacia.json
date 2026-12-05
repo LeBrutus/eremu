@@ -28,7 +28,8 @@
       "height_min": 6,
       "height_max": 10,
       "crown_radius": 5.5,
-      "lean": 8
+      "lean": 8,
+      "sand": 1
     }
   }
 }

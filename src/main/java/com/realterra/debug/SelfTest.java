@@ -174,7 +174,9 @@ public final class SelfTest {
     private static void snowSlabCheck(ServerLevel level, List<int[]> centers, PrintWriter rep) {
         var snow = com.realterra.block.RealTerraBlocks.SNOW_SLAB;
         for (int[] c : centers) {
+            level.getChunk(c[0] >> 4, c[1] >> 4);                          // load it: an unloaded chunk reads as the world bottom
             BlockPos top = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, new BlockPos(c[0], 0, c[1]));
+            if (top.getY() <= TerrainConstants.SEA_LEVEL) continue;
             if (level.getBiome(top).value().warmEnoughToRain(top) || !level.getFluidState(top.below()).isEmpty()) continue;
             level.setWeatherParameters(0, 6000, true, false);
             level.setRainLevel(1.0f);
@@ -478,7 +480,7 @@ public final class SelfTest {
         for (var e : sorted) {
             boolean ok = whitelist.isEmpty() || e.getKey().builtInRegistryHolder().is(GENERATION_WHITELIST);
             if (!ok) notWhitelisted.add(e.getKey().builtInRegistryHolder().key());
-            rep.printf("    %-44s %12d%s%n", BuiltInRegistries.BLOCK.getKey(e.getKey()), e.getValue(), ok ? "" : "   <-- NOT WHITELISTED at "
+            rep.printf("    %-44s %12d%s%n", BuiltInRegistries.BLOCK.getKey(e.getKey()), e.getValue(), ok && !where.containsKey(e.getKey()) ? "" : (ok ? "   at " : "   <-- NOT WHITELISTED at ")
                     + where.getOrDefault(e.getKey(), List.of()).stream().map(q -> q.getX() + "," + q.getY() + "," + q.getZ()).toList());
         }
         rep.flush();

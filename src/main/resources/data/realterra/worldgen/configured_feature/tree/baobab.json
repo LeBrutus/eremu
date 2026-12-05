@@ -30,7 +30,7 @@
       "trunk_min": 4,
       "trunk_max": 8,
       "accent_chance": 0.3,
-      "max_slope": 3,
+      "max_slope": 5,
       "sand": 1
     },
     "accent": {

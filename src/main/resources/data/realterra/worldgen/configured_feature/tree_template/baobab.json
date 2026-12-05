@@ -2,7 +2,7 @@
   "type": "realterra:tree_template",
   "config": {
     "species": "baobab",
-    "max_slope": 3,
+    "max_slope": 5,
     "sand": true
   }
 }

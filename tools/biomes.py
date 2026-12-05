@@ -181,6 +181,7 @@ def shared_features(write):
 
 # ------------------------------------------------------------------------------------------- biome JSON
 REMOVE = {'minecraft:spring_water', 'minecraft:spring_lava',  # Streams Reflowing owns surface water; waterfalls are ours
+          'minecraft:lake_lava_surface',  # no lava pools lying about on real-world landscapes (underground ones stay)
           'minecraft:desert_well', 'minecraft:fossil_upper', 'minecraft:fossil_lower'}  # crafted / non-whitelisted blocks
 
 

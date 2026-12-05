@@ -178,7 +178,7 @@ def rock(*entries): return [(B + b if ':' not in b else b, w) for b, w in entrie
 
 
 RT = 'realterra:'
-LAKES, LOCAL = 1, 2   # generation steps (see tools/biomes.py)
+LAKES, LOCAL, TOP = 1, 2, 10   # generation steps (see tools/biomes.py)
 GRASS = B + 'grass_block'
 
 # ---------------------------------------------------------------- polar
@@ -302,12 +302,12 @@ land('rocky_mountain_geyser_basin', 'temperate', ['volcanic', 'plains', 'sparse'
      ground=dict(top=B + 'coarse_dirt', patches=[('minecraft:surface', -0.15, 0.25, B + 'calcite'), ('minecraft:surface', 0.25, 0.5, B + 'white_terracotta'),
                                                ('minecraft:surface', -0.7, -0.35, GRASS)], under=B + 'calcite', underwater=B + 'calcite'),
      cliff=dict(palette=rock(('calcite', 2), ('diorite', 2), ('tuff', 1)), wet=False),
-     veg=[], trees=[('lodgepole_pine', 2, dict(clump=0.25, scale=128))], extra_features=[(LOCAL, 'realterra:hot_spring')],
+     veg=[], trees=[('lodgepole_pine', 2, dict(clump=0.25, scale=128))], extra_features=[(TOP, 'realterra:hot_spring')],
      surface_also=['realterra:rocky_mountain_hot_spring'], montane_rock=B + 'diorite')
 land('rocky_mountain_hot_spring', 'temperate', ['volcanic', 'sparse'], base='meadow', temperature=0.5, downfall=0.4, precipitation=True,
      sky=0x8DB4E8, fog=0xD8DEE2, water=0x1FA9E5, water_fog=0x0B4A6A, grass=0x9AA560, foliage=0x6F8C44,
      ground=BIOMES['rocky_mountain_geyser_basin']['ground'], cliff=BIOMES['rocky_mountain_geyser_basin']['cliff'],
-     veg=[], extra_features=[(LOCAL, 'realterra:hot_spring')], sub_biome=True)
+     veg=[], extra_features=[(TOP, 'realterra:hot_spring')], sub_biome=True)
 land('rocky_mountain_lakes', 'temperate', ['mountain', 'forest', 'taiga'], structures='mountain', base='taiga', temperature=0.4, downfall=0.6,
      precipitation=True, sky=0x7FAEEA, fog=0xC6D6E4, water=0x2F7FD8, water_fog=0x0B2547, grass=0x6E9A52, foliage=0x55803F,
      ground=dict(top=GRASS, patches=[('minecraft:surface', 0.3, 0.6, B + 'podzol')], under=B + 'dirt', underwater=B + 'gravel', beach=B + 'gravel', beach_height=1),
@@ -343,7 +343,7 @@ land('sichuan_travertine_lakes', 'temperate', ['forest', 'wet'], base='forest', 
      ground=dict(top=GRASS, patches=[('minecraft:surface', 0.4, 1e6, B + 'calcite')], under=B + 'dirt', underwater=B + 'calcite'),
      cliff=dict(palette=rock(('calcite', 3), ('diorite', 2)), wet=True),
      veg=['minecraft:patch_grass_forest'], trees=AUTUMN + [('larch', 0.8, dict(clump=0.1, salt=31))],
-     extra_features=[(LAKES, 'realterra:travertine_pools')], fallen_logs=(B + 'dark_oak_log', 6), waterfalls=1.5,
+     extra_features=[(TOP, 'realterra:travertine_pools')], fallen_logs=(B + 'dark_oak_log', 6), waterfalls=1.5,
      boulders=dict(rock=rock(('calcite', 2), ('diorite', 1)), rarity=20), montane_rock=B + 'diorite')
 
 # ---------------------------------------------------------------- arid

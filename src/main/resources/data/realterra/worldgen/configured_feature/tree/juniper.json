@@ -27,7 +27,8 @@
     "params": {
       "height_min": 2,
       "height_max": 4,
-      "crown_radius": 1.8
+      "crown_radius": 1.8,
+      "sand": 1
     }
   }
 }

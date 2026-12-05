@@ -36,6 +36,12 @@ public final class RealTerra implements ModInitializer {
         com.realterra.worldgen.feature.RealTerraFeatures.register();
         CommandRegistrationCallback.EVENT.register((d, ctx, env) -> RealTerraCommands.register(d));
         SelfTest.init();
+        // Streams Reflowing bank styles without crafted blocks (packed mud, smooth sandstone). A built-in pack, not
+        // mod data: mod data packs load before Streams Reflowing's own, so its files would win.
+        net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("realterra").ifPresent(mod ->
+                net.fabricmc.fabric.api.resource.ResourceManagerHelper.registerBuiltinResourcePack(id("sr_banks"), mod,
+                        net.minecraft.network.chat.Component.literal("RealTerra river banks"),
+                        net.fabricmc.fabric.api.resource.ResourcePackActivationType.ALWAYS_ENABLED));
         warnAboutConflicts();
         LOGGER.info("RealTerra loaded. This mod is for NEW worlds only: existing worlds will show seams and broken terrain.");
     }
