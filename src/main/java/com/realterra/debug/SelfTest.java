@@ -283,10 +283,10 @@ public final class SelfTest {
         if (core == null) return null;
         com.realterra.worldgen.density.ClimateMask want = wiredMask(level, name);
         com.realterra.worldgen.density.archetype.Landform[] lf = new com.realterra.worldgen.density.archetype.Landform[1];
-        level.getChunkSource().randomState().router().finalDensity().mapAll(f -> {
+        level.getChunkSource().randomState().router().finalDensity().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
             // several archetypes can share a biome's mask: match the kind named after the index too
             if (f instanceof com.realterra.worldgen.density.archetype.Landform l && lf[0] == null && name.substring(3).startsWith(l.kind().id + "_")) {
-                l.mask().mapAll(g -> { if (g instanceof com.realterra.worldgen.density.ClimateMask cm && cm.slots().equals(want.slots())) lf[0] = l; return g; });
+                l.mask().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) g -> { if (g instanceof com.realterra.worldgen.density.ClimateMask cm && cm.slots().equals(want.slots())) lf[0] = l; return g; });
             }
             return f;
         });
@@ -313,9 +313,9 @@ public final class SelfTest {
         var raw = reg.get(net.minecraft.resources.ResourceLocation.parse("realterra:overworld/landform/" + name + "_mask"));
         if (raw == null) throw new IllegalArgumentException("no density function realterra:overworld/landform/" + name + "_mask");
         com.realterra.worldgen.density.ClimateMask[] want = new com.realterra.worldgen.density.ClimateMask[1], wired = new com.realterra.worldgen.density.ClimateMask[1];
-        raw.mapAll(f -> { if (f instanceof com.realterra.worldgen.density.ClimateMask m) want[0] = m; return f; });
+        raw.mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> { if (f instanceof com.realterra.worldgen.density.ClimateMask m) want[0] = m; return f; });
         // the router holds the seed-wired copy; same slot list
-        level.getChunkSource().randomState().router().finalDensity().mapAll(f -> {
+        level.getChunkSource().randomState().router().finalDensity().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
             if (f instanceof com.realterra.worldgen.density.ClimateMask m && want[0] != null && m.slots().equals(want[0].slots())) wired[0] = m;
             return f;
         });
@@ -407,7 +407,7 @@ public final class SelfTest {
     /** Giant cavern layer: open fraction by height over a 4 km square, and a map of the open space at Y -275. */
     private static void cavernStats(ServerLevel level, java.nio.file.Path out, PrintWriter rep) throws Exception {
         com.realterra.worldgen.density.GiantCaverns[] gc = new com.realterra.worldgen.density.GiantCaverns[1];
-        level.getChunkSource().randomState().router().finalDensity().mapAll(f -> {
+        level.getChunkSource().randomState().router().finalDensity().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
             if (f instanceof com.realterra.worldgen.density.GiantCaverns g && gc[0] == null) gc[0] = g;
             return f;
         });

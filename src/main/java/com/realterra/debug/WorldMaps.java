@@ -144,7 +144,7 @@ public final class WorldMaps {
         // children first, so the last flat_cache seen is the height itself (the archetype masks inside come earlier).
         DensityFunction[] found = new DensityFunction[1];
         var flat = net.minecraft.resources.ResourceLocation.withDefaultNamespace("flat_cache");
-        router.depth().mapAll(f -> {
+        router.depth().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
             if (!(f instanceof net.minecraft.world.level.levelgen.DensityFunctions.HolderHolder)
                     && flat.equals(net.minecraft.core.registries.BuiltInRegistries.DENSITY_FUNCTION_TYPE.getKey(f.codec().codec()))) found[0] = f;
             else if (found[0] == null && f instanceof TerrainHeight th && th.output() == TerrainHeight.Output.HEIGHT) found[0] = th;

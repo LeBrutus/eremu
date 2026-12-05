@@ -21,7 +21,7 @@ public final class WiredMasks {
 
     public static ClimateMask find(DensityFunction unwired) {
         ClimateMask[] m = new ClimateMask[1];
-        unwired.mapAll(f -> { if (f instanceof ClimateMask c) m[0] = c; return f; });
+        unwired.mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> { if (f instanceof ClimateMask c) m[0] = c; return f; });
         if (m[0] == null) throw new IllegalArgumentException("not a realterra:climate_mask: " + unwired);
         return m[0];
     }
@@ -41,7 +41,7 @@ public final class WiredMasks {
         synchronized (CACHE) {
             byState = CACHE.computeIfAbsent(state, s -> {
                 Map<List<ClimateMask.Slot>, ClimateMask> all = new ConcurrentHashMap<>();
-                s.router().finalDensity().mapAll(f -> { if (f instanceof ClimateMask c) all.putIfAbsent(c.slots(), c); return f; });
+                s.router().finalDensity().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> { if (f instanceof ClimateMask c) all.putIfAbsent(c.slots(), c); return f; });
                 return all;
             });
         }
