@@ -14,7 +14,7 @@
                 "parameters": {
                   "temperature": [
                     -1.0,
-                    -0.62
+                    -0.8
                   ],
                   "humidity": [
                     -1.0,
@@ -41,6 +41,411 @@
                 "parameters": {
                   "temperature": [
                     -1.0,
+                    -0.8
+                  ],
+                  "humidity": [
+                    -1.0,
+                    1.0
+                  ],
+                  "continentalness": [
+                    -1.2,
+                    -0.13
+                  ],
+                  "erosion": [
+                    -1.0,
+                    1.0
+                  ],
+                  "weirdness": [
+                    -1.0,
+                    1.0
+                  ],
+                  "depth": 1.0,
+                  "offset": 0.0
+                }
+              },
+              {
+                "biome": "realterra:abyssal_plain",
+                "parameters": {
+                  "temperature": [
+                    -0.15,
+                    0.3
+                  ],
+                  "humidity": [
+                    -1.0,
+                    1.0
+                  ],
+                  "continentalness": [
+                    -1.2,
+                    -0.47
+                  ],
+                  "erosion": [
+                    -1.0,
+                    1.0
+                  ],
+                  "weirdness": [
+                    0.09,
+                    0.28
+                  ],
+                  "depth": 0.0,
+                  "offset": 0.0
+                }
+              },
+              {
+                "biome": "realterra:abyssal_plain",
+                "parameters": {
+                  "temperature": [
+                    -0.15,
+                    0.3
+                  ],
+                  "humidity": [
+                    -1.0,
+                    1.0
+                  ],
+                  "continentalness": [
+                    -1.2,
+                    -0.47
+                  ],
+                  "erosion": [
+                    -1.0,
+                    1.0
+                  ],
+                  "weirdness": [
+                    0.09,
+                    0.28
+                  ],
+                  "depth": 1.0,
+                  "offset": 0.0
+                }
+              },
+              {
+                "biome": "realterra:abyssal_plain",
+                "parameters": {
+                  "temperature": [
+                    -0.15,
+                    0.3
+                  ],
+                  "humidity": [
+                    -1.0,
+                    1.0
+                  ],
+                  "continentalness": [
+                    -1.2,
+                    -0.47
+                  ],
+                  "erosion": [
+                    -1.0,
+                    1.0
+                  ],
+                  "weirdness": [
+                    -0.36,
+                    -0.09
+                  ],
+                  "depth": 0.0,
+                  "offset": 0.0
+                }
+              },
+              {
+                "biome": "realterra:abyssal_plain",
+                "parameters": {
+                  "temperature": [
+                    -0.15,
+                    0.3
+                  ],
+                  "humidity": [
+                    -1.0,
+                    1.0
+                  ],
+                  "continentalness": [
+                    -1.2,
+                    -0.47
+                  ],
+                  "erosion": [
+                    -1.0,
+                    1.0
+                  ],
+                  "weirdness": [
+                    -0.36,
+                    -0.09
+                  ],
+                  "depth": 1.0,
+                  "offset": 0.0
+                }
+              },
+              {
+                "biome": "realterra:abyssal_plain",
+                "parameters": {
+                  "temperature": [
+                    0.3,
+                    1.0
+                  ],
+                  "humidity": [
+                    -1.0,
+                    1.0
+                  ],
+                  "continentalness": [
+                    -1.2,
+                    -0.47
+                  ],
+                  "erosion": [
+                    -1.0,
+                    1.0
+                  ],
+                  "weirdness": [
+                    -0.14,
+                    0.28
+                  ],
+                  "depth": 0.0,
+                  "offset": 0.0
+                }
+              },
+              {
+                "biome": "realterra:abyssal_plain",
+                "parameters": {
+                  "temperature": [
+                    0.3,
+                    1.0
+                  ],
+                  "humidity": [
+                    -1.0,
+                    1.0
+                  ],
+                  "continentalness": [
+                    -1.2,
+                    -0.47
+                  ],
+                  "erosion": [
+                    -1.0,
+                    1.0
+                  ],
+                  "weirdness": [
+                    -0.14,
+                    0.28
+                  ],
+                  "depth": 1.0,
+                  "offset": 0.0
+                }
+              },
+              {
+                "biome": "realterra:abyssal_plain",
+                "parameters": {
+                  "temperature": [
+                    -0.15,
+                    1.0
+                  ],
+                  "humidity": [
+                    -1.0,
+                    1.0
+                  ],
+                  "continentalness": [
+                    -0.47,
+                    -0.455
+                  ],
+                  "erosion": [
+                    -1.0,
+                    1.0
+                  ],
+                  "weirdness": [
+                    -1.0,
+                    1.0
+                  ],
+                  "depth": 0.0,
+                  "offset": 0.0
+                }
+              },
+              {
+                "biome": "realterra:abyssal_plain",
+                "parameters": {
+                  "temperature": [
+                    -0.15,
+                    1.0
+                  ],
+                  "humidity": [
+                    -1.0,
+                    1.0
+                  ],
+                  "continentalness": [
+                    -0.47,
+                    -0.455
+                  ],
+                  "erosion": [
+                    -1.0,
+                    1.0
+                  ],
+                  "weirdness": [
+                    -1.0,
+                    1.0
+                  ],
+                  "depth": 1.0,
+                  "offset": 0.0
+                }
+              },
+              {
+                "biome": "realterra:abyssal_plain",
+                "parameters": {
+                  "temperature": [
+                    -0.62,
+                    -0.15
+                  ],
+                  "humidity": [
+                    -1.0,
+                    1.0
+                  ],
+                  "continentalness": [
+                    -1.2,
+                    -0.47
+                  ],
+                  "erosion": [
+                    -1.0,
+                    1.0
+                  ],
+                  "weirdness": [
+                    0.09,
+                    1.0
+                  ],
+                  "depth": 0.0,
+                  "offset": 0.0
+                }
+              },
+              {
+                "biome": "realterra:abyssal_plain",
+                "parameters": {
+                  "temperature": [
+                    -0.62,
+                    -0.15
+                  ],
+                  "humidity": [
+                    -1.0,
+                    1.0
+                  ],
+                  "continentalness": [
+                    -1.2,
+                    -0.47
+                  ],
+                  "erosion": [
+                    -1.0,
+                    1.0
+                  ],
+                  "weirdness": [
+                    0.09,
+                    1.0
+                  ],
+                  "depth": 1.0,
+                  "offset": 0.0
+                }
+              },
+              {
+                "biome": "realterra:abyssal_plain",
+                "parameters": {
+                  "temperature": [
+                    -0.62,
+                    -0.15
+                  ],
+                  "humidity": [
+                    -1.0,
+                    1.0
+                  ],
+                  "continentalness": [
+                    -1.2,
+                    -0.47
+                  ],
+                  "erosion": [
+                    -1.0,
+                    1.0
+                  ],
+                  "weirdness": [
+                    -0.36,
+                    -0.09
+                  ],
+                  "depth": 0.0,
+                  "offset": 0.0
+                }
+              },
+              {
+                "biome": "realterra:abyssal_plain",
+                "parameters": {
+                  "temperature": [
+                    -0.62,
+                    -0.15
+                  ],
+                  "humidity": [
+                    -1.0,
+                    1.0
+                  ],
+                  "continentalness": [
+                    -1.2,
+                    -0.47
+                  ],
+                  "erosion": [
+                    -1.0,
+                    1.0
+                  ],
+                  "weirdness": [
+                    -0.36,
+                    -0.09
+                  ],
+                  "depth": 1.0,
+                  "offset": 0.0
+                }
+              },
+              {
+                "biome": "realterra:abyssal_plain",
+                "parameters": {
+                  "temperature": [
+                    -0.62,
+                    -0.15
+                  ],
+                  "humidity": [
+                    -1.0,
+                    1.0
+                  ],
+                  "continentalness": [
+                    -0.47,
+                    -0.455
+                  ],
+                  "erosion": [
+                    -1.0,
+                    1.0
+                  ],
+                  "weirdness": [
+                    -1.0,
+                    1.0
+                  ],
+                  "depth": 0.0,
+                  "offset": 0.0
+                }
+              },
+              {
+                "biome": "realterra:abyssal_plain",
+                "parameters": {
+                  "temperature": [
+                    -0.62,
+                    -0.15
+                  ],
+                  "humidity": [
+                    -1.0,
+                    1.0
+                  ],
+                  "continentalness": [
+                    -0.47,
+                    -0.455
+                  ],
+                  "erosion": [
+                    -1.0,
+                    1.0
+                  ],
+                  "weirdness": [
+                    -1.0,
+                    1.0
+                  ],
+                  "depth": 1.0,
+                  "offset": 0.0
+                }
+              },
+              {
+                "biome": "realterra:abyssal_plain",
+                "parameters": {
+                  "temperature": [
+                    -0.8,
                     -0.62
                   ],
                   "humidity": [
@@ -49,195 +454,6 @@
                   ],
                   "continentalness": [
                     -1.2,
-                    -0.13
-                  ],
-                  "erosion": [
-                    -1.0,
-                    1.0
-                  ],
-                  "weirdness": [
-                    -1.0,
-                    1.0
-                  ],
-                  "depth": 1.0,
-                  "offset": 0.0
-                }
-              },
-              {
-                "biome": "realterra:abyssal_plain",
-                "parameters": {
-                  "temperature": [
-                    -0.15,
-                    0.3
-                  ],
-                  "humidity": [
-                    -1.0,
-                    1.0
-                  ],
-                  "continentalness": [
-                    -1.2,
-                    -0.47
-                  ],
-                  "erosion": [
-                    -1.0,
-                    1.0
-                  ],
-                  "weirdness": [
-                    0.09,
-                    0.28
-                  ],
-                  "depth": 0.0,
-                  "offset": 0.0
-                }
-              },
-              {
-                "biome": "realterra:abyssal_plain",
-                "parameters": {
-                  "temperature": [
-                    -0.15,
-                    0.3
-                  ],
-                  "humidity": [
-                    -1.0,
-                    1.0
-                  ],
-                  "continentalness": [
-                    -1.2,
-                    -0.47
-                  ],
-                  "erosion": [
-                    -1.0,
-                    1.0
-                  ],
-                  "weirdness": [
-                    0.09,
-                    0.28
-                  ],
-                  "depth": 1.0,
-                  "offset": 0.0
-                }
-              },
-              {
-                "biome": "realterra:abyssal_plain",
-                "parameters": {
-                  "temperature": [
-                    -0.15,
-                    0.3
-                  ],
-                  "humidity": [
-                    -1.0,
-                    1.0
-                  ],
-                  "continentalness": [
-                    -1.2,
-                    -0.47
-                  ],
-                  "erosion": [
-                    -1.0,
-                    1.0
-                  ],
-                  "weirdness": [
-                    -0.36,
-                    -0.09
-                  ],
-                  "depth": 0.0,
-                  "offset": 0.0
-                }
-              },
-              {
-                "biome": "realterra:abyssal_plain",
-                "parameters": {
-                  "temperature": [
-                    -0.15,
-                    0.3
-                  ],
-                  "humidity": [
-                    -1.0,
-                    1.0
-                  ],
-                  "continentalness": [
-                    -1.2,
-                    -0.47
-                  ],
-                  "erosion": [
-                    -1.0,
-                    1.0
-                  ],
-                  "weirdness": [
-                    -0.36,
-                    -0.09
-                  ],
-                  "depth": 1.0,
-                  "offset": 0.0
-                }
-              },
-              {
-                "biome": "realterra:abyssal_plain",
-                "parameters": {
-                  "temperature": [
-                    0.3,
-                    1.0
-                  ],
-                  "humidity": [
-                    -1.0,
-                    1.0
-                  ],
-                  "continentalness": [
-                    -1.2,
-                    -0.47
-                  ],
-                  "erosion": [
-                    -1.0,
-                    1.0
-                  ],
-                  "weirdness": [
-                    -0.14,
-                    0.28
-                  ],
-                  "depth": 0.0,
-                  "offset": 0.0
-                }
-              },
-              {
-                "biome": "realterra:abyssal_plain",
-                "parameters": {
-                  "temperature": [
-                    0.3,
-                    1.0
-                  ],
-                  "humidity": [
-                    -1.0,
-                    1.0
-                  ],
-                  "continentalness": [
-                    -1.2,
-                    -0.47
-                  ],
-                  "erosion": [
-                    -1.0,
-                    1.0
-                  ],
-                  "weirdness": [
-                    -0.14,
-                    0.28
-                  ],
-                  "depth": 1.0,
-                  "offset": 0.0
-                }
-              },
-              {
-                "biome": "realterra:abyssal_plain",
-                "parameters": {
-                  "temperature": [
-                    -0.15,
-                    1.0
-                  ],
-                  "humidity": [
-                    -1.0,
-                    1.0
-                  ],
-                  "continentalness": [
-                    -0.47,
                     -0.455
                   ],
                   "erosion": [
@@ -256,35 +472,8 @@
                 "biome": "realterra:abyssal_plain",
                 "parameters": {
                   "temperature": [
-                    -0.15,
-                    1.0
-                  ],
-                  "humidity": [
-                    -1.0,
-                    1.0
-                  ],
-                  "continentalness": [
-                    -0.47,
-                    -0.455
-                  ],
-                  "erosion": [
-                    -1.0,
-                    1.0
-                  ],
-                  "weirdness": [
-                    -1.0,
-                    1.0
-                  ],
-                  "depth": 1.0,
-                  "offset": 0.0
-                }
-              },
-              {
-                "biome": "realterra:abyssal_plain",
-                "parameters": {
-                  "temperature": [
-                    -0.62,
-                    -0.15
+                    -0.8,
+                    -0.62
                   ],
                   "humidity": [
                     -1.0,
@@ -292,141 +481,6 @@
                   ],
                   "continentalness": [
                     -1.2,
-                    -0.47
-                  ],
-                  "erosion": [
-                    -1.0,
-                    1.0
-                  ],
-                  "weirdness": [
-                    0.09,
-                    1.0
-                  ],
-                  "depth": 0.0,
-                  "offset": 0.0
-                }
-              },
-              {
-                "biome": "realterra:abyssal_plain",
-                "parameters": {
-                  "temperature": [
-                    -0.62,
-                    -0.15
-                  ],
-                  "humidity": [
-                    -1.0,
-                    1.0
-                  ],
-                  "continentalness": [
-                    -1.2,
-                    -0.47
-                  ],
-                  "erosion": [
-                    -1.0,
-                    1.0
-                  ],
-                  "weirdness": [
-                    0.09,
-                    1.0
-                  ],
-                  "depth": 1.0,
-                  "offset": 0.0
-                }
-              },
-              {
-                "biome": "realterra:abyssal_plain",
-                "parameters": {
-                  "temperature": [
-                    -0.62,
-                    -0.15
-                  ],
-                  "humidity": [
-                    -1.0,
-                    1.0
-                  ],
-                  "continentalness": [
-                    -1.2,
-                    -0.47
-                  ],
-                  "erosion": [
-                    -1.0,
-                    1.0
-                  ],
-                  "weirdness": [
-                    -0.36,
-                    -0.09
-                  ],
-                  "depth": 0.0,
-                  "offset": 0.0
-                }
-              },
-              {
-                "biome": "realterra:abyssal_plain",
-                "parameters": {
-                  "temperature": [
-                    -0.62,
-                    -0.15
-                  ],
-                  "humidity": [
-                    -1.0,
-                    1.0
-                  ],
-                  "continentalness": [
-                    -1.2,
-                    -0.47
-                  ],
-                  "erosion": [
-                    -1.0,
-                    1.0
-                  ],
-                  "weirdness": [
-                    -0.36,
-                    -0.09
-                  ],
-                  "depth": 1.0,
-                  "offset": 0.0
-                }
-              },
-              {
-                "biome": "realterra:abyssal_plain",
-                "parameters": {
-                  "temperature": [
-                    -0.62,
-                    -0.15
-                  ],
-                  "humidity": [
-                    -1.0,
-                    1.0
-                  ],
-                  "continentalness": [
-                    -0.47,
-                    -0.455
-                  ],
-                  "erosion": [
-                    -1.0,
-                    1.0
-                  ],
-                  "weirdness": [
-                    -1.0,
-                    1.0
-                  ],
-                  "depth": 0.0,
-                  "offset": 0.0
-                }
-              },
-              {
-                "biome": "realterra:abyssal_plain",
-                "parameters": {
-                  "temperature": [
-                    -0.62,
-                    -0.15
-                  ],
-                  "humidity": [
-                    -1.0,
-                    1.0
-                  ],
-                  "continentalness": [
-                    -0.47,
                     -0.455
                   ],
                   "erosion": [
@@ -661,7 +715,7 @@
                 "biome": "realterra:monterey_kelp_forest",
                 "parameters": {
                   "temperature": [
-                    -0.62,
+                    -0.8,
                     0.2
                   ],
                   "humidity": [
@@ -688,7 +742,7 @@
                 "biome": "realterra:monterey_kelp_forest",
                 "parameters": {
                   "temperature": [
-                    -0.62,
+                    -0.8,
                     0.2
                   ],
                   "humidity": [
@@ -1310,7 +1364,7 @@
                 "parameters": {
                   "temperature": [
                     -1.0,
-                    -0.72
+                    -0.84
                   ],
                   "humidity": [
                     -1.0,
@@ -1337,7 +1391,7 @@
                 "parameters": {
                   "temperature": [
                     -1.0,
-                    -0.72
+                    -0.84
                   ],
                   "humidity": [
                     -1.0,
@@ -1364,7 +1418,7 @@
                 "parameters": {
                   "temperature": [
                     -1.0,
-                    -0.72
+                    -0.84
                   ],
                   "humidity": [
                     -1.0,
@@ -1391,7 +1445,7 @@
                 "parameters": {
                   "temperature": [
                     -1.0,
-                    -0.72
+                    -0.84
                   ],
                   "humidity": [
                     -1.0,
@@ -1471,7 +1525,7 @@
                 "biome": "realterra:chukotka_tundra",
                 "parameters": {
                   "temperature": [
-                    -0.72,
+                    -0.84,
                     -0.45
                   ],
                   "humidity": [
@@ -1498,7 +1552,7 @@
                 "biome": "realterra:chukotka_tundra",
                 "parameters": {
                   "temperature": [
-                    -0.72,
+                    -0.84,
                     -0.45
                   ],
                   "humidity": [
@@ -1525,7 +1579,7 @@
                 "biome": "realterra:siberian_tundra",
                 "parameters": {
                   "temperature": [
-                    -0.72,
+                    -0.84,
                     -0.45
                   ],
                   "humidity": [
@@ -1552,7 +1606,7 @@
                 "biome": "realterra:siberian_tundra",
                 "parameters": {
                   "temperature": [
-                    -0.72,
+                    -0.84,
                     -0.45
                   ],
                   "humidity": [
@@ -1579,7 +1633,7 @@
                 "biome": "realterra:siberian_tundra",
                 "parameters": {
                   "temperature": [
-                    -0.72,
+                    -0.84,
                     -0.45
                   ],
                   "humidity": [
@@ -1606,7 +1660,7 @@
                 "biome": "realterra:siberian_tundra",
                 "parameters": {
                   "temperature": [
-                    -0.72,
+                    -0.84,
                     -0.45
                   ],
                   "humidity": [
