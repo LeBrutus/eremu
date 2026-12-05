@@ -66,6 +66,11 @@ public final class ColumnCache implements DensityFunction {
     /** Read-only visitor that also descends into wired caches (finding functions in a world's router). */
     public interface Walk extends Visitor {}
 
+    private static boolean isWalk(Visitor v) {
+        while (v instanceof RebindWatch w) v = w.inner;
+        return v instanceof Walk;
+    }
+
     /** Calls `each` on every function in the tree, wired cache arguments included. */
     public static void walk(DensityFunction root, java.util.function.Consumer<DensityFunction> each) {
         root.mapAll((Walk) f -> { each.accept(f); return f; });
@@ -85,7 +90,7 @@ public final class ColumnCache implements DensityFunction {
 
     @Override
     public DensityFunction mapAll(Visitor v) {
-        if (wired && !(v instanceof Walk)) return v.apply(this);
+        if (wired && !isWalk(v)) return v.apply(this);
         RebindWatch w = new RebindWatch(v);
         DensityFunction a = argument.mapAll(w);
         if (w.rebound) WIRINGS.incrementAndGet();
