@@ -1,0 +1,515 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "realterra:blocks/snow_slab",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:stone_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:cobblestone_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:mossy_cobblestone_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "2"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:andesite_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "3"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:diorite_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "4"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:granite_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "5"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:tuff_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "6"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:blackstone_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "7"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:sandstone_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "8"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:red_sandstone_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "9"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:grass_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "10"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:dirt_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "11"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:coarse_dirt_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "12"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:rooted_dirt_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "13"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:podzol_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "14"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:mud_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "15"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:moss_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "16"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:gravel_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "17"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:sand_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "18"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:red_sand_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "19"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:black_sand_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "20"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:white_sand_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "21"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:calcite_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "22"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:deepslate_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "23"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:basalt_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "24"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:smooth_basalt_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "25"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:dripstone_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "26"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:packed_ice_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "27"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:terracotta_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "28"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:red_terracotta_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "29"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:orange_terracotta_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "30"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:yellow_terracotta_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "31"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:white_terracotta_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "32"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:brown_terracotta_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "33"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:black_terracotta_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "34"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "realterra:light_blue_terracotta_slab",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "realterra:snow_slab",
+                  "properties": {
+                    "base": "35"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:snowball",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 2,
+              "add": false
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:match_tool",
+          "predicate": {
+            "items": "#minecraft:shovels"
+          }
+        }
+      ]
+    }
+  ]
+}

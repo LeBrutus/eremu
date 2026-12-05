@@ -140,6 +140,25 @@ def sand_assets(sid, lo, hi):
         'entries': [{'type': 'minecraft:item', 'name': 'realterra:' + sid}], 'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
 
 
+def snow_slab_assets():
+    sid = 'snow_slab'
+    write(os.path.join(A, 'models/block', sid + '.json'), {'parent': 'minecraft:block/slab', 'textures': {
+        'bottom': 'minecraft:block/snow', 'top': 'minecraft:block/snow', 'side': 'minecraft:block/snow'}})
+    write(os.path.join(A, 'blockstates', sid + '.json'), {'multipart': [{'apply': {'model': 'realterra:block/' + sid}}]})
+    write(os.path.join(A, 'models/item', sid + '.json'), {'parent': 'realterra:block/' + sid})
+    # breaking it gives back the slab underneath (the snow itself drops snowballs only with a shovel, like snow layers)
+    entries = [{'type': 'minecraft:item', 'name': b, 'conditions': [
+        {'condition': 'minecraft:block_state_property', 'block': 'realterra:' + sid, 'properties': {'base': str(i)}}]}
+        for i, b in enumerate(blocks.SNOW_SLAB_BASES)]
+    write(os.path.join(D, 'realterra/loot_table/blocks', sid + '.json'), {
+        'type': 'minecraft:block', 'random_sequence': 'realterra:blocks/' + sid, 'pools': [
+            {'rolls': 1, 'bonus_rolls': 0, 'entries': [{'type': 'minecraft:alternatives', 'children': entries}],
+             'conditions': [{'condition': 'minecraft:survives_explosion'}]},
+            {'rolls': 1, 'bonus_rolls': 0, 'entries': [{'type': 'minecraft:item', 'name': 'minecraft:snowball', 'functions': [
+                {'function': 'minecraft:set_count', 'count': 2, 'add': False}]}],
+             'conditions': [{'condition': 'minecraft:match_tool', 'predicate': {'items': '#minecraft:shovels'}}]}]})
+
+
 def tag(path, values):
     write(os.path.join(D, path + '.json'), {'replace': False, 'values': sorted(set(values))})
 
@@ -156,6 +175,9 @@ def main():
         slab_loot(sid, beh)
         lang['block.realterra.' + sid] = title(sid)
         mine[blocks.tool_for(base)].append('realterra:' + sid)
+    snow_slab_assets()
+    lang['block.realterra.snow_slab'] = 'Snow Slab'
+    mine['shovel'].append('realterra:snow_slab')
     for tool, ids in mine.items():
         tag('minecraft/tags/block/mineable/' + tool, ids)
     slabs = ['realterra:' + s for s, _, _ in blocks.SLABS]
@@ -169,7 +191,8 @@ def main():
     write(os.path.join(R, 'realterra_blocks.json'), {
         'sands': [{'id': s, 'dust': d} for s, d, _ in blocks.SANDS],
         'slabs': [{'id': s, 'base': b, 'behaviour': beh} for s, b, beh in blocks.SLABS],
-        'slab_map': blocks.slab_map()})
+        'slab_map': blocks.slab_map(),
+        'snow_slab_bases': blocks.SNOW_SLAB_BASES})
     print('wrote %d files' % n_written)
 
 

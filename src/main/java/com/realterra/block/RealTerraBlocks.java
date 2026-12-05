@@ -37,6 +37,7 @@ public final class RealTerraBlocks {
     private static final Map<String, String> SLAB_MAP_IDS = new HashMap<>();
 
     public static Block GRASS_SLAB, DIRT_SLAB;
+    public static SnowSlabBlock SNOW_SLAB;
 
     public static void register() {
         JsonObject root;
@@ -61,6 +62,10 @@ public final class RealTerraBlocks {
             add(id, slab);
             if (o.get("behaviour").getAsString().equals("wood")) FlammableBlockRegistry.getDefaultInstance().add(slab, 5, 5);
         }
+        List<String> snowBases = new ArrayList<>();
+        for (var e : root.getAsJsonArray("snow_slab_bases")) snowBases.add(e.getAsString());
+        SNOW_SLAB = SnowSlabBlock.create(BlockBehaviour.Properties.of().mapColor(net.minecraft.world.level.material.MapColor.SNOW).strength(0.3f).sound(net.minecraft.world.level.block.SoundType.SNOW), snowBases);
+        add("snow_slab", SNOW_SLAB);
         GRASS_SLAB = BLOCKS.get(RealTerra.id("grass_slab"));
         DIRT_SLAB = BLOCKS.get(RealTerra.id("dirt_slab"));
         for (var e : root.getAsJsonObject("slab_map").entrySet()) SLAB_MAP_IDS.put(e.getKey(), e.getValue().getAsString());

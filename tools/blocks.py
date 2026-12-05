@@ -46,6 +46,22 @@ TOOL = {  # base block -> mineable tag
 VANILLA_SLABS = {b: b + '_slab' for b in ['stone', 'cobblestone', 'mossy_cobblestone', 'andesite', 'diorite', 'granite', 'tuff', 'blackstone', 'sandstone', 'red_sandstone']}
 
 
+# Snow slab: the runtime cap that replaces a smoothing slab when snow falls on it. Its `base` property indexes this
+# list to remember the slab underneath. APPEND ONLY: saved worlds store the index.
+SNOW_SLAB_BASES = [
+    'minecraft:stone_slab', 'minecraft:cobblestone_slab', 'minecraft:mossy_cobblestone_slab', 'minecraft:andesite_slab',
+    'minecraft:diorite_slab', 'minecraft:granite_slab', 'minecraft:tuff_slab', 'minecraft:blackstone_slab',
+    'minecraft:sandstone_slab', 'minecraft:red_sandstone_slab', 'realterra:grass_slab', 'realterra:dirt_slab',
+    'realterra:coarse_dirt_slab', 'realterra:rooted_dirt_slab', 'realterra:podzol_slab', 'realterra:mud_slab',
+    'realterra:moss_slab', 'realterra:gravel_slab', 'realterra:sand_slab', 'realterra:red_sand_slab',
+    'realterra:black_sand_slab', 'realterra:white_sand_slab', 'realterra:calcite_slab', 'realterra:deepslate_slab',
+    'realterra:basalt_slab', 'realterra:smooth_basalt_slab', 'realterra:dripstone_slab', 'realterra:packed_ice_slab',
+    'realterra:terracotta_slab', 'realterra:red_terracotta_slab', 'realterra:orange_terracotta_slab',
+    'realterra:yellow_terracotta_slab', 'realterra:white_terracotta_slab', 'realterra:brown_terracotta_slab',
+    'realterra:black_terracotta_slab', 'realterra:light_blue_terracotta_slab',
+]
+
+
 def tool_for(base):
     name = base.split(':')[1]
     for tool, names in TOOL.items():
@@ -88,5 +104,5 @@ def whitelist():
             'muddy_mangrove_roots', 'mangrove_propagule', 'brown_mushroom', 'red_mushroom', 'brown_mushroom_block',
             'red_mushroom_block', 'mushroom_stem', 'pink_petals', 'pitcher_plant', 'dead_bush', 'fern', 'large_fern',
             'short_grass', 'tall_grass', 'sniffer_egg', 'frogspawn', 'twisting_vines', 'twisting_vines_plant']
-    own = ['realterra:' + s for s, _, _ in SLABS] + ['realterra:' + s[0] for s in SANDS]
+    own = ['realterra:snow_slab'] + ['realterra:' + s for s, _, _ in SLABS] + ['realterra:' + s[0] for s in SANDS]
     return ['minecraft:' + b for b in rock + loose + under + natural_slabs + life] + tags + own

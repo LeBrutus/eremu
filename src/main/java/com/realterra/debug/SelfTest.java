@@ -146,6 +146,7 @@ public final class SelfTest {
                 rep.printf("  map %s around it: height %.0f..%.0f -> %s%n", am, res.minH(), res.maxH(), res.heightPng().getFileName());
             }
         }
+        snowSlabCheck(level, centers, rep);
         rep.printf("%nTotal: %d chunks, %.1f ms/chunk%n", totalChunks, totalNanos / 1e6 / Math.max(1, totalChunks));
         Runtime rt = Runtime.getRuntime();
         rep.printf("Column caches made by seed wiring: %d (about one set per world expected); heap used %d MB of %d MB%n",
@@ -153,6 +154,41 @@ public final class SelfTest {
         rep.printf("Blocks outside #realterra:generation_whitelist: %s%n", notWhitelisted.isEmpty() ? "none" : notWhitelisted);
         rep.close();
         RealTerra.LOGGER.info("Self test written to {}", out.toAbsolutePath());
+    }
+
+    /**
+     * Runtime snow on slabs: in the first cold test area, put a bottom grass slab and a bottom andesite slab on the
+     * surface, let it snow on them through vanilla's precipitation tick, check they became snow slabs that remember
+     * the slab, then melt them back.
+     */
+    private static void snowSlabCheck(ServerLevel level, List<int[]> centers, PrintWriter rep) {
+        var snow = com.realterra.block.RealTerraBlocks.SNOW_SLAB;
+        for (int[] c : centers) {
+            BlockPos top = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, new BlockPos(c[0], 0, c[1]));
+            if (level.getBiome(top).value().warmEnoughToRain(top) || !level.getFluidState(top.below()).isEmpty()) continue;
+            level.setWeatherParameters(0, 6000, true, false);
+            String result = "pass";
+            BlockState[] slabs = {com.realterra.block.RealTerraBlocks.GRASS_SLAB.defaultBlockState(), Blocks.ANDESITE_SLAB.defaultBlockState()};
+            for (int i = 0; i < slabs.length; i++) {
+                BlockPos at = top.offset(2 * i, 0, 0);
+                at = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, at);
+                BlockState before = level.getBlockState(at);
+                level.setBlockAndUpdate(at, slabs[i]);
+                level.tickPrecipitation(at);
+                BlockState now = level.getBlockState(at);
+                if (!now.is(snow)) { result = "FAIL: " + slabs[i].getBlock() + " stayed " + now; }
+                else if (!snow.melted(now).is(slabs[i].getBlock())) { result = "FAIL: melts to " + snow.melted(now); }
+                else {
+                    level.setBlockAndUpdate(at, snow.melted(now));
+                    if (!level.getBlockState(at).is(slabs[i].getBlock())) result = "FAIL: did not turn back";
+                }
+                level.setBlockAndUpdate(at, before);
+            }
+            level.setWeatherParameters(6000, 0, false, false);
+            rep.printf("%nSnow slab check at %d,%d,%d: %s%n", top.getX(), top.getY(), top.getZ(), result);
+            return;
+        }
+        rep.printf("%nSnow slab check: no cold test area, not run%n");
     }
 
     /** One-block steps on grass, sand and snow: how many are left without a slab or snow layer. */

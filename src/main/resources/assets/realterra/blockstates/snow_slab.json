@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "realterra:block/snow_slab"
+      }
+    }
+  ]
+}
