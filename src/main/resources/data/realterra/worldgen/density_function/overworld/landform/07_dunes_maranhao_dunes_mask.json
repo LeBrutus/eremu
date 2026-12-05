@@ -9,7 +9,30 @@
       "continents": "realterra:overworld/continents",
       "erosion": "realterra:overworld/erosion",
       "weirdness": "realterra:overworld/ridges",
-      "slots": [],
+      "slots": [
+        {
+          "t": [
+            0.25,
+            0.55
+          ],
+          "h": [
+            -0.48,
+            -0.2
+          ],
+          "c": [
+            -0.13,
+            0.05
+          ],
+          "e": [
+            0.1,
+            1.0
+          ],
+          "w": [
+            -1.0,
+            1.0
+          ]
+        }
+      ],
       "fade": [
         0.04,
         0.04,

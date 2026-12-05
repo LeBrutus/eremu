@@ -55,7 +55,20 @@ final class Shapes {
         double s = ph - Math.floor(ph), up = f.p("upwind", 0.72);
         double prof = s < up ? Math.pow(s / up, 1.3) : (1.0 - s) / (1.0 - up);   // gentle upwind face, steep slip face
         double amp = Mth.lerp(Mth.clamp(0.5 + 0.6 * n2(f, x / (lam * 6), z / (lam * 6)), 0, 1), f.p("min_height", 10), f.p("max_height", 60));
-        amp *= 0.3 + 0.7 * smooth(-0.35, 0.35, n2(f, u / (lam * 2.2) + 300, w / (lam * 0.9) + 300));   // crescents: crests break up
+        double brk = f.p("breakup", 0.7);
+        amp *= 1.0 - brk + brk * smooth(-0.35, 0.35, n2(f, u / (lam * 2.2) + 300, w / (lam * 0.9) + 300));   // crescents: crests break up
+        double net = f.p("network", 0);
+        if (net > 0) {
+            // barchanoid network (Maranhao): a second, lower ridge set crossing the first closes the interdune hollows
+            double a2 = a + 1.2, lam2 = lam * 1.3;
+            double u2 = x * Math.cos(a2) + z * Math.sin(a2);
+            double s2 = u2 / lam2 + 0.6 * n2(f, x / (lam2 * 4) + 40, z / (lam2 * 4)) ;
+            s2 -= Math.floor(s2);
+            double prof2 = 1.0 - Math.abs(2 * s2 - 1);                    // symmetric cross ridges
+            prof = Math.max(prof, net * Math.pow(prof2, 1.6));
+        }
+        double ff = f.p("flat_floor", 0);                                  // flat interdune floors
+        if (ff > 0) prof = Math.max(0, (prof - ff) / (1 - ff));
         return h + m * (amp * prof * Landform.vs() + f.p("base_offset", 0));
     }
 
@@ -226,15 +239,22 @@ final class Shapes {
         long seed = f.seed(), a = hit.ix, b = hit.iz;
         if (Cells.rand(seed, a, b, 2) > f.p("chance", 0.6) * smooth(0.2, 0.8, m)) return -1;
         double rad = Mth.lerp(Cells.rand(seed, a, b, 3), f.p("min_radius", 7), f.p("max_radius", 22)) * hs;
-        if (hit.f1 > rad * 1.3 + 2) return -1;
+        if (hit.f1 > rad * (1.3 + f.p("flare", 0)) + (f.p("flare", 0) > 0 ? 10 : 2)) return -1;
         final double cx = hit.cx, cz = hit.cz;
         double base = f.cell(a, b, 1, () -> f.heightAt(cx, cz));
         if (f.p("sea", 0) > 0) base = Math.max(base, sea);
         double top = base + Mth.lerp(Math.pow(Cells.rand(seed, a, b, 4), 1.5), f.p("min_height", 40), f.p("max_height", 300)) * Landform.vs();
         if (y > top || y < base - 4) return -1;
         double r = rad * (1.0 + 0.12 * f.noise.getValue(x / 9, y / 14, z / 9));
-        if (Cells.rand(seed, a, b, 5) < f.p("round", 0.5) && y > top - rad) {
-            double k = (y - (top - rad)) / rad;
+        double flare = f.p("flare", 0);                                // karst towers: wider foot, a fillet into the floor
+        if (flare > 0) {
+            double t = Mth.clamp((y - base) / Math.max(1, top - base), 0, 1);
+            r *= 1.0 + flare * (1 - t) * (1 - t);
+            if (y < base + 6) r += (base + 6 - y) * 1.2;
+        }
+        double dome = rad * f.p("dome", 1);
+        if (Cells.rand(seed, a, b, 5) < f.p("round", 0.5) && y > top - dome) {
+            double k = (y - (top - dome)) / dome;
             r *= Math.sqrt(Math.max(0, 1 - k * k));
         }
         double und = f.p("undercut", 0);
@@ -243,5 +263,59 @@ final class Shapes {
             if (dy < 4) r -= und * (1 - dy / 4);
         }
         return Mth.clamp((r - hit.f1) / 1.5, -1, 1);
+    }
+
+    // ---------------------------------------------------------------- flattened valley floors (karst plains)
+    /** Squashes the relief towards a floor {@code floor} blocks above sea level, keeping {@code keep} of it. */
+    static double flatten(Landform f, FunctionContext c, double h, double m) {
+        if (m <= 0 || h < Landform.sea() + 1) return h;
+        double x = c.blockX(), z = c.blockZ();
+        double floor = Landform.sea() + f.p("floor", 6) * Landform.vs() + f.p("relief", 3) * n(f, x / 300, z / 300);
+        double target = Math.max(Landform.sea() + 1, floor + (h - floor) * f.p("keep", 0.2));
+        return h + (target - h) * m;
+    }
+
+    // ---------------------------------------------------------------- sandstone fins and arches (3D)
+    /**
+     * Parallel walls of rock (fins) along one direction per world, broken into segments, with rounded tops and
+     * ends; some segments have an arch (an elliptical hole) cut through them. Density +1 inside rock, -1 outside.
+     */
+    static double fins(Landform f, FunctionContext c, double h, double m) {
+        if (m <= 0.15) return -1;
+        double x = c.blockX(), y = c.blockY(), z = c.blockZ(), hs = hs(), v3 = Landform.vs();
+        long seed = f.seed();
+        double ang = (seed & 1023) / 1024.0 * Math.PI;
+        double ca = Math.cos(ang), sa = Math.sin(ang);
+        double wob = f.p("wobble", 14) * hs;
+        double u = x * ca + z * sa, v = -x * sa + z * ca + wob * n2(f, x / 260, z / 260);
+        double sp = f.p("spacing", 34) * hs, len = f.p("length", 150) * hs;
+        long k = (long) Math.floor(v / sp);
+        double best = -1;
+        for (long kk = k - 1; kk <= k + 1; kk++) {
+            double v0 = (kk + 0.5 + (Cells.rand(seed, kk, 7, 0) - 0.5) * 0.5) * sp;
+            double off = Cells.rand(seed, kk, 7, 1) * len;               // segments of neighbouring fins are staggered
+            long j = (long) Math.floor((u - off) / len);
+            if (Cells.rand(seed, kk, j, 2) > f.p("chance", 0.7) * smooth(0.15, 0.6, m)) continue;
+            double s0 = j * len + off, sl = len * Mth.lerp(Cells.rand(seed, kk, j, 3), 0.45, 0.85);
+            double us = u - s0 - (len - sl) / 2;                           // 0..sl along the segment
+            if (us < -2 || us > sl + 2) continue;
+            double half = Mth.lerp(Cells.rand(seed, kk, j, 4), f.p("min_width", 3), f.p("max_width", 7)) * hs;
+            double tall = Mth.lerp(Cells.rand(seed, kk, j, 5), f.p("min_height", 20), f.p("max_height", 80)) * v3;
+            double ends = Math.min(us, sl - us) / Math.max(4, Math.min(tall, sl / 2));
+            double top = h + tall * Math.sqrt(Mth.clamp(ends, 0, 1)) * (0.94 + 0.06 * n(f, x / 11, z / 11));
+            if (y > top + 1 || y < h - 6) continue;
+            double w = half * (1.0 + 0.15 * f.noise.getValue(x / 7, y / 9, z / 7));
+            double below = top - y;
+            if (below < half) w *= Math.sqrt(Math.max(0, below / half));      // rounded crest
+            double d = (w - Math.abs(v - v0)) / 2.5;                       // soft: the density is interpolated over 4-block cells
+            if (Cells.rand(seed, kk, j, 6) < f.p("arch_chance", 0.35) && tall > 26 * v3) {
+                double ua = sl * Mth.lerp(Cells.rand(seed, kk, j, 7), 0.35, 0.65);
+                double ra = Math.min(sl * 0.3, tall * 0.7), ha = tall * Mth.lerp(Cells.rand(seed, kk, j, 8), 0.45, 0.65);
+                double e = Math.pow((us - ua) / ra, 2) + Math.pow((y - h + 3) / ha, 2);
+                d = Math.min(d, (e - 1) * 3);                              // cut the opening
+            }
+            best = Math.max(best, d);
+        }
+        return Mth.clamp(best, -1, 1);
     }
 }

@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:climate_mask",
+      "temperature": "realterra:overworld/temperature",
+      "humidity": "realterra:overworld/humidity",
+      "continents": "realterra:overworld/continents",
+      "erosion": "realterra:overworld/erosion",
+      "weirdness": "realterra:overworld/ridges",
+      "slots": [
+        {
+          "t": [
+            -0.45,
+            -0.15
+          ],
+          "h": [
+            -0.25,
+            0.2
+          ],
+          "c": [
+            -0.13,
+            -0.05
+          ],
+          "e": [
+            -0.22,
+            1.0
+          ],
+          "w": [
+            -1.0,
+            1.0
+          ]
+        }
+      ],
+      "fade": [
+        0.04,
+        0.04,
+        0.0267,
+        0.05,
+        0.04
+      ]
+    }
+  }
+}

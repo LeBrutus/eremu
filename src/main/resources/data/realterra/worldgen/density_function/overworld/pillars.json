@@ -5,60 +5,92 @@
     "argument1": {
       "type": "minecraft:max",
       "argument1": {
-        "type": "realterra:pillars",
-        "mask": "realterra:overworld/landform/22_pillars_wulingyuan_pillars_mask",
-        "noise": "realterra:landform_a",
-        "noise2": "realterra:landform_b",
-        "params": {
-          "cell": 46.0,
-          "min_radius": 6.0,
-          "max_radius": 15.0,
-          "min_height": 60.0,
-          "max_height": 300.0,
-          "chance": 0.7,
-          "round": 0.3
+        "type": "minecraft:max",
+        "argument1": {
+          "type": "minecraft:max",
+          "argument1": {
+            "type": "realterra:pillars",
+            "mask": "realterra:overworld/landform/22_pillars_wulingyuan_pillars_mask",
+            "noise": "realterra:landform_a",
+            "noise2": "realterra:landform_b",
+            "params": {
+              "cell": 46.0,
+              "min_radius": 6.0,
+              "max_radius": 15.0,
+              "min_height": 60.0,
+              "max_height": 300.0,
+              "chance": 0.7,
+              "round": 0.3
+            },
+            "input": "realterra:overworld/height"
+          },
+          "argument2": {
+            "type": "realterra:pillars",
+            "mask": "realterra:overworld/landform/23_pillars_ha_long_bay_mask",
+            "noise": "realterra:landform_a",
+            "noise2": "realterra:landform_b",
+            "params": {
+              "sea": 1.0,
+              "cell": 120.0,
+              "min_radius": 20.0,
+              "max_radius": 55.0,
+              "min_height": 40.0,
+              "max_height": 120.0,
+              "round": 0.8,
+              "undercut": 3.0
+            },
+            "input": "realterra:overworld/height"
+          }
         },
-        "input": "realterra:overworld/height"
+        "argument2": {
+          "type": "realterra:pillars",
+          "mask": "realterra:overworld/landform/24_pillars_phang_nga_bay_mask",
+          "noise": "realterra:landform_a",
+          "noise2": "realterra:landform_b",
+          "params": {
+            "sea": 1.0,
+            "cell": 140.0,
+            "min_radius": 25.0,
+            "max_radius": 65.0,
+            "min_height": 50.0,
+            "max_height": 180.0,
+            "round": 0.6,
+            "undercut": 3.0
+          },
+          "input": "realterra:overworld/height"
+        }
       },
       "argument2": {
         "type": "realterra:pillars",
-        "mask": "realterra:overworld/landform/23_pillars_ha_long_bay_mask",
+        "mask": "realterra:overworld/landform/26_pillars_guilin_karst_mask",
         "noise": "realterra:landform_a",
         "noise2": "realterra:landform_b",
         "params": {
-          "sea": 1.0,
           "cell": 120.0,
-          "min_radius": 20.0,
-          "max_radius": 55.0,
-          "min_height": 40.0,
-          "max_height": 120.0,
-          "round": 0.8,
-          "undercut": 3.0
+          "min_radius": 16.0,
+          "max_radius": 36.0,
+          "min_height": 60.0,
+          "max_height": 200.0,
+          "chance": 0.55,
+          "round": 1.0,
+          "dome": 0.9,
+          "flare": 0.25
         },
         "input": "realterra:overworld/height"
       }
     },
     "argument2": {
-      "type": "realterra:pillars",
-      "mask": "realterra:overworld/landform/24_pillars_phang_nga_bay_mask",
+      "type": "realterra:fins",
+      "mask": "realterra:overworld/landform/28_fins_moab_red_rock_country_mask",
       "noise": "realterra:landform_a",
       "noise2": "realterra:landform_b",
-      "params": {
-        "sea": 1.0,
-        "cell": 140.0,
-        "min_radius": 25.0,
-        "max_radius": 65.0,
-        "min_height": 50.0,
-        "max_height": 180.0,
-        "round": 0.6,
-        "undercut": 3.0
-      },
+      "params": {},
       "input": "realterra:overworld/height"
     }
   },
   "argument2": {
     "type": "realterra:pillars",
-    "mask": "realterra:overworld/landform/25_pillars_south_iceland_coast_mask",
+    "mask": "realterra:overworld/landform/29_pillars_south_iceland_coast_mask",
     "noise": "realterra:landform_a",
     "noise2": "realterra:landform_b",
     "params": {

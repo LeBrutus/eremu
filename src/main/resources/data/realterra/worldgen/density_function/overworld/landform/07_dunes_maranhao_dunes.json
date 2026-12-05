@@ -10,7 +10,11 @@
       "params": {
         "min_height": 6.0,
         "max_height": 30.0,
-        "wavelength": 150.0
+        "wavelength": 150.0,
+        "network": 0.8,
+        "breakup": 0.0,
+        "flat_floor": 0.3,
+        "flatten": 0.95
       },
       "input": "realterra:overworld/landform/06_dunes_namib_coast"
     }

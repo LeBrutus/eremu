@@ -302,7 +302,10 @@ public final class SelfTest {
         if (wired[0] == null) throw new IllegalStateException("mask " + name + " not wired into the noise router");
         var mask = wired[0];
         java.util.function.BiPredicate<Integer, Integer> at = (x, z) -> mask.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z)) >= 0.6;
+        // prefer a core on dry land (coastal archetypes reach out over the sea), else take the first one
+        var h = WorldMaps.findHeight(level.getChunkSource().randomState().router());
         int step = 96;
+        int[] first = null;
         for (int r = 0; r <= 40000 / step; r++) {
             for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
                 if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
@@ -310,10 +313,12 @@ public final class SelfTest {
                 if (mask.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z)) < 0.9) continue;
                 boolean inner = true;
                 for (int a = -1; a <= 1 && inner; a++) for (int b = -1; b <= 1 && inner; b++) inner = at.test(x + a * step / 2, z + b * step / 2);
-                if (inner) return new int[]{x, z};
+                if (!inner) continue;
+                if (h.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z)) > TerrainConstants.SEA_LEVEL + 3) return new int[]{x, z};
+                if (first == null) first = new int[]{x, z};
             }
         }
-        return null;
+        return first;
     }
 
     private static int[] findBiome(ServerLevel level, String id) {

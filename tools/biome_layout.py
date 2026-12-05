@@ -44,7 +44,8 @@ STAND_IN = {
     # temperate
     'takachiho_gorge': 'minecraft:forest', 'japanese_ginkgo_forest': 'minecraft:birch_forest', 'japanese_lily_fields': 'minecraft:flower_forest',
     'rocky_mountain_geyser_basin': 'minecraft:meadow', 'rocky_mountain_lakes': 'minecraft:grove', 'northern_california_redwoods': 'minecraft:old_growth_spruce_taiga',
-    'wulingyuan_pillars': 'minecraft:dark_forest', 'sichuan_travertine_lakes': 'minecraft:forest',
+    'wulingyuan_pillars': 'minecraft:dark_forest', 'sichuan_travertine_lakes': 'minecraft:forest', 'guilin_karst': 'minecraft:forest',
+    'moab_red_rock_country': 'minecraft:badlands',
     # arid
     'namib_coast': 'minecraft:desert', 'maranhao_dunes': 'minecraft:beach', 'tuwaiq_escarpment': 'minecraft:badlands',
     'najd_rocky_desert': 'minecraft:eroded_badlands', 'hejaz_wadis': 'minecraft:wooded_badlands', 'bungle_bungle_range': 'minecraft:badlands',
@@ -112,13 +113,14 @@ def layout():
     s.append(slot('rocky_mountain_lakes', T=TEMPERATE, H=(0.0, 1.0), C=INLAND, E=(-1.0, -0.45)))
     s.append(slot('rocky_mountain_geyser_basin', T=(-0.05, 0.08), H=(-0.55, -0.35), C=(0.3, 1.0), E=(0.1, 1.0)))   # rare
     s.append(slot('wulingyuan_pillars', T=(0.05, 0.18), H=(0.55, 0.8), C=(0.1, 1.0), E=(-0.5, -0.1)))                # rare
+    s.append(slot('guilin_karst', T=(-0.08, 0.12), H=(0.2, 0.5), C=(-0.08, 0.3), E=(-0.1, 0.5)))                   # rare
     # ------------------------------------------------------------ arid (hot, dry)
     s.append(slot('saharan_erg', T=SAHARA_T, H=(-1.0, -0.5), C=MID_IN, E=(-0.1, 1.0)))
     s.append(slot('namib_coast', T=SAHARA_T, H=(-1.0, -0.5), C=(LAND, 0.03), E=NOT_MOUNTAIN))
     s.append(slot('najd_rocky_desert', T=SAHARA_T, H=(-1.0, -0.5), C=INLAND, E=(-1.0, -0.1)))
     s.append(slot('colorado_plateau', T=SAHARA_T, H=(-0.5, -0.2), C=MID_IN, E=(-0.45, 0.3)))
     s.append(slot('tuwaiq_escarpment', T=SAHARA_T, H=(-0.5, -0.2), C=MID_IN, E=(0.3, 1.0)))
-    s.append(slot('maranhao_dunes', T=(0.3, 0.5), H=(-0.42, -0.25), C=(LAND, -0.05), E=(0.2, 1.0)))              # rare
+    s.append(slot('moab_red_rock_country', T=(0.3, 0.5), H=(-0.45, -0.25), C=(0.1, 1.0), E=(-0.2, 0.25)))         # rare
     s.append(slot('socotra_coast', T=SAHARA_T, H=(-0.5, 0.0), C=(LAND, 0.03), E=NOT_MOUNTAIN))
     s.append(slot('hejaz_wadis', T=SAHARA_T, H=(-0.2, 0.0), C=MID_IN, E=(-1.0, 0.1)))
     s.append(slot('sahel_scrub', T=SAHARA_T, H=(-0.2, 0.0), C=MID_IN, E=(0.1, 1.0)))
@@ -128,6 +130,7 @@ def layout():
     s.append(slot('kimberley_scrubland', T=AUSTRALIA_T, H=(-1.0, -0.35), C=INLAND, E=(0.2, 1.0)))
     s.append(slot('exmouth_peninsula', T=AUSTRALIA_T, H=ARID_H, C=(LAND, 0.03), E=FULL))
     s.append(slot('bungle_bungle_range', T=(0.7, 0.85), H=(-0.3, -0.12), C=(0.15, 1.0), E=(-0.3, 0.1)))           # rare
+    s.append(slot('maranhao_dunes', T=(0.25, 0.55), H=(-0.48, -0.2), C=(LAND, 0.05), E=(0.1, 1.0)))               # rare, after the coast slots it sits in
     # ------------------------------------------------------------ tropical (hot, wet)
     s.append(slot('great_rift_valley_savanna', T=HOT, H=(0.0, 0.35), C=MID_IN, E=NOT_MOUNTAIN))
     s.append(slot('menabe_baobab_plains', T=HOT, H=(0.0, 0.35), C=(LAND, 0.03), E=NOT_MOUNTAIN))

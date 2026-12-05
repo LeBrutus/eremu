@@ -21,7 +21,7 @@ import java.util.Map;
  * <li>{@code noise}, {@code noise2}: world-seeded noises for shape variation (also seed the cell hashes)</li>
  * <li>{@code params}: named numbers; heights above sea level are designed at verticalScale 2.5 and scaled with it</li>
  * </ul>
- * {@link Kind#PILLARS} is 3D: it returns a density (+1 inside a pillar, -1 outside) to combine with max.
+ * {@link Kind#PILLARS} and {@link Kind#FINS} are 3D: they return a density (+1 inside a pillar, -1 outside) to combine with max.
  */
 public final class Landform implements DensityFunction {
 
@@ -36,7 +36,11 @@ public final class Landform implements DensityFunction {
         GORGE("gorge", Shapes::gorge),
         ATOLL("atoll", Shapes::atoll),
         ICE_SHELF("ice_shelf", Shapes::iceShelf),
-        PILLARS("pillars", Shapes::pillars);
+        PILLARS("pillars", Shapes::pillars),
+        FINS("fins", Shapes::fins),
+        FLATTEN("flatten", Shapes::flatten);
+
+        public boolean is3d() { return this == PILLARS || this == FINS; }
 
         public final String id;
         final Shape shape;
@@ -161,8 +165,8 @@ public final class Landform implements DensityFunction {
         return v.apply(new Landform(kind, in, mk, n, n2, params, w.rebound ? newCellCache() : cellCache));
     }
 
-    @Override public double minValue() { return kind == Kind.PILLARS ? -1 : TerrainConstants.MIN_Y; }
-    @Override public double maxValue() { return kind == Kind.PILLARS ? 1 : TerrainConstants.MIN_Y + TerrainConstants.HEIGHT; }
+    @Override public double minValue() { return kind.is3d() ? -1 : TerrainConstants.MIN_Y; }
+    @Override public double maxValue() { return kind.is3d() ? 1 : TerrainConstants.MIN_Y + TerrainConstants.HEIGHT; }
     @Override public KeyDispatchDataCodec<? extends DensityFunction> codec() { return CODECS.get(kind); }
 
     static double smooth(double e0, double e1, double v) {

@@ -17,7 +17,8 @@ INSTANCES = [
     # dune fields (Maranhao's interdune lagoons are a feature after terrain: realterra:dune_lagoons)
     ('dunes', ['saharan_erg'], {}, {}),
     ('dunes', ['namib_coast'], {'max_height': 50, 'angle': 1.9, 'wavelength': 260}, {}),
-    ('dunes', ['maranhao_dunes'], {'min_height': 6, 'max_height': 30, 'wavelength': 150}, {}),
+    ('dunes', ['maranhao_dunes'], {'min_height': 6, 'max_height': 30, 'wavelength': 150, 'network': 0.8,
+                                  'breakup': 0.0, 'flat_floor': 0.3, 'flatten': 0.95}, {}),
     ('dunes', ['socotra_coast'], {'min_height': 5, 'max_height': 25, 'wavelength': 160}, {}),
     # flooded U-valleys; the mask reaches out over the shallow shelf so the troughs open to the sea between skerries
     ('u_valley', ['norwegian_fjords', 'fiordland'], {}, {'c_lo': -0.19}),
@@ -42,10 +43,17 @@ INSTANCES = [
                                   'round': 0.8, 'undercut': 3}, {'c_lo': -0.19}),
     ('pillars', ['phang_nga_bay'], {'sea': 1, 'cell': 140, 'min_radius': 25, 'max_radius': 65, 'min_height': 50, 'max_height': 180,
                                     'round': 0.6, 'undercut': 3}, {'c_lo': -0.19}),
+    # karst towers: valley floors squashed flat first, then rounded towers standing apart on them
+    ('flatten', ['guilin_karst'], {'floor': 5, 'keep': 0.15}, {}),
+    ('pillars', ['guilin_karst'], {'cell': 120, 'min_radius': 16, 'max_radius': 36, 'min_height': 60, 'max_height': 200,
+                                   'chance': 0.55, 'round': 1, 'dome': 0.9, 'flare': 0.25}, {}),
+    # slickrock plateau with sandstone fins and arches (3D)
+    ('plateau_canyon', ['moab_red_rock_country'], {'lift': 50, 'step': 12, 'canyon_depth': 40, 'canyon_width': 0.06}, {}),
+    ('fins', ['moab_red_rock_country'], {}, {}),
     ('pillars', ['south_iceland_coast'], {'sea': 1, 'cell': 170, 'min_radius': 6, 'max_radius': 14, 'min_height': 30,
                                           'max_height': 70, 'chance': 0.2, 'undercut': 2, 'round': 0.2}, {}),
 ]
-THREE_D = {'pillars'}
+THREE_D = {'pillars', 'fins'}
 
 FADE = {'T': 0.04, 'H': 0.04, 'C': 0.03, 'E': 0.05, 'W': 0.04}
 
