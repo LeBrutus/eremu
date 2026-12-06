@@ -74,7 +74,7 @@ public record DitheredBiomeCondition(List<ResourceKey<Biome>> biomes, int radius
         int jz = (int) Math.round(a * Math.max(-1, Math.min(1, 2.2 * n.getValue(ctx.blockZ * 2.0 + 7919, 0, ctx.blockX * 2.0 - 7919))) + scatter(ctx.blockX, ctx.blockZ, 1));
         int y = ColumnHeights.height(ctx.chunk, ctx.blockX, ctx.blockZ);
         Holder<Biome> b;
-        if (source instanceof com.realterra.worldgen.biome.SubBiomeSource sub) b = sub.blockBiome(ctx.blockX + jx, y, ctx.blockZ + jz, sampler);
+        if (source instanceof com.realterra.worldgen.biome.SubBiomeSource sub) b = sub.blockBiome(ctx.blockX + jx, y, ctx.blockZ + jz, ctx.blockX, ctx.blockZ, sampler);
         else if (source != null) b = source.getNoiseBiome((ctx.blockX + jx) >> 2, y >> 2, (ctx.blockZ + jz) >> 2, sampler);
         else b = ctx.biome.get();
         k[0] = key;

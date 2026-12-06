@@ -87,15 +87,24 @@ public class SubBiomeSource extends BiomeSource {
      * dither ground cover themselves, finer than 4x4 squares.
      */
     public Holder<Biome> blockBiome(int x, int y, int z, Climate.Sampler sampler) {
-        return resolve(x >> 2, y >> 2, z >> 2, x, z, true, sampler);
+        return resolve(x >> 2, y >> 2, z >> 2, x, z, true, x, z, sampler);
+    }
+
+    /** blockBiome at (x, z) with land or sea decided at (hx, hz) (see CellBiomeSource). */
+    public Holder<Biome> blockBiome(int x, int y, int z, int hx, int hz, Climate.Sampler sampler) {
+        return resolve(x >> 2, y >> 2, z >> 2, x, z, true, hx, hz, sampler);
     }
 
     private Holder<Biome> resolve(int qx, int qy, int qz, int x, int z, boolean exact, Climate.Sampler sampler) {
+        return resolve(qx, qy, qz, x, z, exact, x, z, sampler);
+    }
+
+    private Holder<Biome> resolve(int qx, int qy, int qz, int x, int z, boolean exact, int hx, int hz, Climate.Sampler sampler) {
         int y = qy << 2;
         for (Rule r : rules) {
             if (r.kind.equals("layer") && y >= r.minY && y <= r.maxY && surface(qx, qy, qz, sampler) - y >= r.minDepth) return r.biome;
         }
-        Holder<Biome> b = exact && parent instanceof CellBiomeSource c ? c.blockBiome(x, y, z, sampler) : parent.getNoiseBiome(qx, qy, qz, sampler);
+        Holder<Biome> b = exact && parent instanceof CellBiomeSource c ? c.blockBiome(x, y, z, hx, hz, sampler) : parent.getNoiseBiome(qx, qy, qz, sampler);
         for (Rule r : rules) {
             switch (r.kind) {
                 case "pools" -> {

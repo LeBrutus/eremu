@@ -97,12 +97,20 @@ public class CellBiomeSource extends BiomeSource {
 
     /** The biome at a block, without the 4x4 border dither (for surface rules, which dither finer themselves). */
     public Holder<Biome> blockBiome(int x, int y, int z, Climate.Sampler sampler) {
-        Holder<Biome> cave = cave(x, y, z, sampler);
+        return blockBiome(x, y, z, x, z, sampler);
+    }
+
+    /**
+     * The biome of the cell at (x, z), with land or sea decided at (hx, hz): a surface rule jittering its lookup
+     * across a coast must not take the ocean's biome for a land column (or the reverse).
+     */
+    public Holder<Biome> blockBiome(int x, int y, int z, int hx, int hz, Climate.Sampler sampler) {
+        Holder<Biome> cave = cave(hx, y, hz, sampler);
         if (cave != null) return cave;
         CellLayout l = layout(sampler);
         Holder<Biome>[] t = table();
         if (l == null) return t[0];
-        double h = l.height.compute(new DensityFunction.SinglePointContext(x, 0, z));
+        double h = l.height.compute(new DensityFunction.SinglePointContext(hx, 0, hz));
         int b = l.biome(x, z, h, 0, new CellLayout.Hit()).biome;
         return t[b < 0 ? 0 : b];
     }

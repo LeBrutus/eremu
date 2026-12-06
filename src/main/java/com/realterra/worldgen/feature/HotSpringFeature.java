@@ -55,8 +55,13 @@ public class HotSpringFeature extends Feature<NoneFeatureConfiguration> {
      * surrounding ground hold the water on every side.
      */
     private static int sitedLevel(WorldGenLevel level, DensityFunction height, HotSprings.Spring s, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> spring) {
-        var src = level.getLevel().getChunkSource().getGenerator().getBiomeSource();
-        var sampler = level.getLevel().getChunkSource().randomState().sampler();
+        return sitedLevel(level.getLevel(), height, s, spring);
+    }
+
+    /** As above, for a server level (the self test asks which springs get built). */
+    public static int sitedLevel(net.minecraft.server.level.ServerLevel server, DensityFunction height, HotSprings.Spring s, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> spring) {
+        var src = server.getChunkSource().getGenerator().getBiomeSource();
+        var sampler = server.getChunkSource().randomState().sampler();
         var basin = com.realterra.RealTerra.id("rocky_mountain_geyser_basin");
         java.util.function.IntBinaryOperator h = (x, z) -> (int) Math.floor(height.compute(new DensityFunction.SinglePointContext(x, 0, z)));
         int centre = h.applyAsInt(s.x(), s.z());

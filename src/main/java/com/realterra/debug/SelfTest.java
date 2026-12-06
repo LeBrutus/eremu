@@ -124,7 +124,7 @@ public final class SelfTest {
             if (c.trim().startsWith("pool:")) {
                 String[] q = c.trim().substring(5).split("=");
                 int[] f = findPool(level, q[0], q[1]);
-                rep.printf("Pool %s: %s%n", q[0], f == null ? "none within 30000 blocks" : "at " + f[0] + "," + f[1] + " radius " + f[2]);
+                rep.printf("Pool %s: %s (springs looked at %d, sited %d)%n", q[0], f == null ? "none within 30000 blocks" : "at " + f[0] + "," + f[1] + " radius " + f[2], poolsSeen, poolsSited);
                 if (f != null) centers.add(new int[]{f[0], f[1]});
                 continue;
             }
@@ -143,6 +143,34 @@ public final class SelfTest {
                     centers.add(new int[]{v.getX(), v.getZ()});
                     from = v.offset(2400, 0, 1200);
                 }
+                continue;
+            }
+            if (c.trim().startsWith("locate:")) {
+                int[] f = LOCATED.get(c.trim().substring(7));
+                rep.printf("Located %s: %s%n", c.trim().substring(7), f == null ? "not found" : f[0] + "," + f[1]);
+                if (f != null) centers.add(f);
+                continue;
+            }
+            if (c.trim().equals("canyonriver")) {
+                // the Colorado canyon river: a column under the river level (Y 79) with canyon floor 8 blocks to both sides
+                var h = WorldMaps.findHeight(level.getChunkSource().randomState().router());
+                var src = level.getChunkSource().getGenerator().getBiomeSource();
+                var sampler = level.getChunkSource().randomState().sampler();
+                java.util.function.BiFunction<Integer, Integer, Double> ht = (x, z) -> h.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z));
+                int[] f = null, o = findBiome(level, "realterra:colorado_plateau");
+                search:
+                for (int r = 0; o != null && r <= 1600; r += 8)
+                    for (int a = o[0] - r; a <= o[0] + r; a += 8) for (int b = o[1] - r; b <= o[1] + r; b += 8) {
+                        if (Math.max(Math.abs(a - o[0]), Math.abs(b - o[1])) != r) continue;
+                        double y = ht.apply(a, b);
+                        if (y > 78.5 || y < 70) continue;
+                        if (!(ht.apply(a + 8, b) > 79.5 && ht.apply(a - 8, b) > 79.5 || ht.apply(a, b + 8) > 79.5 && ht.apply(a, b - 8) > 79.5)) continue;
+                        if (!src.getNoiseBiome(a >> 2, 80 >> 2, b >> 2, sampler).unwrapKey().map(k -> k.location().getPath().equals("colorado_plateau")).orElse(false)) continue;
+                        f = new int[]{a, b};
+                        break search;
+                    }
+                rep.printf("Colorado canyon river: %s%n", f == null ? "none within 1600 blocks of the biome" : "at " + f[0] + "," + f[1]);
+                if (f != null) centers.add(f);
                 continue;
             }
             if (c.trim().equals("bluehole")) {
@@ -234,7 +262,8 @@ public final class SelfTest {
             double ms = (System.nanoTime() - t0) / 1e6;
             worst = Math.max(worst, ms); total += ms;
             if (found == null) missing++;
-            rep.printf("  %-44s %s  %.0f ms%n", e.id, found == null ? "NOT FOUND" : String.format("%6d blocks", (int) Math.sqrt(found.getFirst().distSqr(new net.minecraft.core.BlockPos(0, found.getFirst().getY(), 0)))), ms);
+            rep.printf("  %-44s %s  %.0f ms%n", e.id, found == null ? "NOT FOUND" : String.format("%6d blocks (at %d,%d)", (int) Math.sqrt(found.getFirst().distSqr(new net.minecraft.core.BlockPos(0, found.getFirst().getY(), 0))), found.getFirst().getX(), found.getFirst().getZ()), ms);
+            if (found != null) LOCATED.put(e.id, new int[]{found.getFirst().getX(), found.getFirst().getZ()});
         }
         rep.printf("  not found: %d; slowest %.0f ms, mean %.0f ms%n", missing, worst, total / cfg.biomes.size());
         // same-biome neighbours: neighbouring sample points in different cells of one grid with the same biome
@@ -664,6 +693,9 @@ public final class SelfTest {
     }
 
     /** Nearest pool of a sub-biome pool set (hot_springs, brine_pools) whose centre has the given biome. */
+    static int poolsSeen, poolsSited;
+    static final java.util.Map<String, int[]> LOCATED = new java.util.HashMap<>();
+
     private static int[] findPool(ServerLevel level, String set, String biome) {
         var src = level.getChunkSource().getGenerator().getBiomeSource();
         var sampler = level.getChunkSource().randomState().sampler();
@@ -678,7 +710,16 @@ public final class SelfTest {
                 int y = (int) h.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(s.x(), 0, s.z())) + 2;
                 boolean in = src.getNoiseBiome(s.x() >> 2, y >> 2, s.z() >> 2, sampler).unwrapKey()
                         .map(k -> k.location().toString().equals(biome)).orElse(false);
-                if (in) return new int[]{s.x(), s.z(), s.radius()};
+                if (!in) continue;
+                if (set.equals("hot_springs")) {
+                    // count the springs of the biome and how many pass the feature's site check (flat, own biome all round)
+                    poolsSeen++;
+                    var spring = level.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(ResourceKey.create(Registries.BIOME, net.minecraft.resources.ResourceLocation.parse(biome)));
+                    if (com.realterra.worldgen.feature.HotSpringFeature.sitedLevel(level, com.realterra.worldgen.placement.WiredMasks.height(level.getChunkSource().randomState()), s, spring) == Integer.MIN_VALUE) continue;
+                    poolsSited++;
+                    if (poolsSited < 2) continue;  // the second built spring (the first is often at a basin edge)
+                }
+                return new int[]{s.x(), s.z(), s.radius()};
             }
         return null;
     }

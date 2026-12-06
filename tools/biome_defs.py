@@ -393,7 +393,7 @@ land('socotra_highlands', 'arid', ['plateau', 'sparse', 'magical'], structures='
 land('socotra_coast', 'arid', ['beach', 'sparse'], structures='desert', base='beach', temperature=1.6, downfall=0.2, precipitation=False,
      sky=0x9EC0E6, fog=0xDCD4E4, water=0x2FCFD0, water_fog=0x0D5050,
      # rocky limestone (calcite) and diorite coast: stony ground, outcrops and boulders, white sand only on the beach
-     ground=dict(top=B + 'coarse_dirt', patches=[('minecraft:surface', 0.25, 0.6, B + 'gravel'), ('minecraft:surface', -0.6, -0.3, B + 'calcite'),
+     ground=dict(top=B + 'coarse_dirt', patches=[('minecraft:surface', 0.25, 0.6, B + 'stone'), ('minecraft:surface', -0.6, -0.3, B + 'calcite'),
                                               ('minecraft:surface', 0.6, 1.0, B + 'diorite'), ('minecraft:surface', -0.3, -0.05, RT + 'white_sand')],
                  under=B + 'diorite', underwater=RT + 'white_sand'),
      cliff=dict(palette=rock(('calcite', 3), ('diorite', 3), ('stone', 1)), wet=False, slope=28),
