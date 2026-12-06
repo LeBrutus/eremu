@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "realterra:block/frankincense_log",
+    "top": "realterra:block/frankincense_log",
+    "side": "realterra:block/frankincense_log"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:cell_mask",
+      "noise": "realterra:landform_a",
+      "height": "realterra:overworld/base_height",
+      "biomes": [
+        "realterra:mid_atlantic_ridge"
+      ],
+      "fade": 80.0,
+      "ocean_ramp": 142.8
+    }
+  }
+}

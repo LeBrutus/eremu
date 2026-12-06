@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:plateau_canyon",
+      "mask": "realterra:overworld/landform/40_plateau_canyon_moab_red_rock_country_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "lift": 50.0,
+        "step": 12.0,
+        "canyon_depth": 40.0,
+        "canyon_width": 0.06
+      },
+      "input": "realterra:overworld/landform/38_flatten_guilin_karst"
+    }
+  }
+}

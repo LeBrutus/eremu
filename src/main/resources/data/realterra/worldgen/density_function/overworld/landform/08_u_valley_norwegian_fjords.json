@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:u_valley",
+      "mask": "realterra:overworld/landform/08_u_valley_norwegian_fjords_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {},
+      "input": "realterra:overworld/landform/07_dunes_maranhao_dunes"
+    }
+  }
+}

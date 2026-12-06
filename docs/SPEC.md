@@ -104,31 +104,31 @@ Each archetype is a custom density function (Java, registered as a density funct
 
 ## Biome layout and transitions
 
-Biomes are placed with the multi-noise biome source, with climate noise stretched so main biomes are 2,000–5,000 blocks across, grouped into climate bands so neighbours make sense.
+*Changed in test feedback round 1: cells replace the climate bands.* Biomes are placed on irregular cells, one biome per cell, picked at random by weight. No climate grouping: any biome may sit next to any other, except the same biome. Source: `tools/biome_cells.py` (table) → `realterra_cells.json` → `worldgen/biome/CellLayout.java`.
 
-### Size
+### Cells
 
-- Lower the first octave of temperature and vegetation (humidity) noise by 3–4 octaves versus vanilla. Starting value: −13 for temperature, −11 for humidity; tune until main biomes reach the target size.
-- Rare showcase biomes (Wulingyuan Pillars, Socotra Highlands, Rocky Mountain Geyser Basin, Bungle Bungle Range, Maranhao Dunes) get narrow climate slots, about 800–2,000 blocks across.
-
-### Climate bands
-
-| Band | Temperature | Biomes |
-| --- | --- | --- |
-| Polar | coldest | Antarctic Ice Sheet, Antarctic Ice Shelf, Antarctic Peninsula, Chukotka Tundra, Siberian Tundra |
-| Cold temperate | cold | South Iceland Coast, Icelandic Highlands, Norwegian Fjords, Patagonian Andes, Patagonian Steppe, Fiordland, Southern Alps, Hokkaido Volcanic Plain |
-| Temperate | mild | Aso Grasslands, Takachiho Gorge, Japanese Ginkgo Forest, Japanese Lily Fields, Rocky Mountain Geyser Basin, Rocky Mountain Lakes, Northern California Redwoods, Wulingyuan Pillars, Sichuan Travertine Lakes, Guilin Karst |
-| Arid | hot, dry | Saharan Erg, Namib Coast, Maranhao Dunes, Tuwaiq Escarpment, Najd Rocky Desert, Hejaz Wadis, Colorado Plateau, Moab Red Rock Country, Bungle Bungle Range, Hamersley Gorges, Exmouth Peninsula, Socotra Highlands, Socotra Coast |
-| Tropical | hot, wet | Great Rift Valley Savanna, Menabe Baobab Plains, Malagasy Highlands, Northern Thai Rice Terraces, Mu Cang Chai Terraces, Ha Long Bay, Phang Nga Bay, Maldivian Atolls |
-
-Within each band, humidity, continentalness and erosion pick the biome. Coastal biomes require coastal continentalness; mountain biomes require low erosion.
+- Three jittered grids read through a domain warp, so cell borders are irregular curves: land cells about 300–600 blocks across (spacing 400), ocean cells 500–1,000 (spacing 450), rare cells 150–300 (spacing 200; a few of them replace part of a land or ocean cell).
+- Land and sea come from the continent noise, unchanged by cells: continents 2–5k blocks, oceans 1–3k.
+- **Terrain classes.** Each cell is classified from the base terrain at its centre and a ring around it: coast (touches the sea), lowland, highland (mean base height over Y 190), shelf (some of an ocean cell is shallower than Y −40), deep. Each biome lists the classes it accepts, so fjords and ice shelves land on coasts, mountain biomes on highland, kelp forests and reefs on shelves.
+- **Weighted pick.** Each cell picks among the biomes of its class by weight. Neighbouring cells (exact Voronoi adjacency) never share a biome, and biomes already used nearby are avoided, so every biome appears in every region of a world.
+- **Sea reach.** Coastal biomes whose landform reaches into the sea (fjords, karst bays, ice shelf, South Iceland) keep their cells over the shallow water beside them.
+- **Climate.** The climate sampler reports each biome's own temperature and downfall, blended over 64 blocks across borders (Streams Reflowing reads these).
+- **/locate.** A biome lookup reads one cell and the cheap base height; cave biomes are decided from depth under the base terrain. A /locate takes about 0.2 s.
 
 ### Transitions
 
-1. **Shared terrain.** The base landscape comes from world-wide noise, so it continues across biome borders.
-2. **Fading landforms.** Archetype masks fall to zero over 150–400 blocks at the biome's climate edge. Dunes shrink into rolling sand before steppe begins.
-3. **Surface dithering.** Surface rules blend ground blocks across borders over 32–64 blocks using the same climate values plus a small noise, never a hard line.
-4. **Transition biomes.** In-between biomes fill large gaps, starting with: Sahel Scrub (Saharan Erg to savanna), Scandinavian Taiga (tundra to fjords), Patagonian Forest (steppe to Andes), Kimberley Scrubland (between the Australian biomes). Add more where testing shows abrupt borders.
+1. **Shared terrain.** The base landscape comes from world-wide noise, so it continues across cell borders.
+2. **Fading landforms.** Each archetype's mask is the distance from the cell edge, fading over 80 blocks, so dunes, canyons and peaks shrink to the shared base terrain at every border.
+3. **Biome dither.** Biome cells (4×4 blocks) read the layout at a point jittered by up to 24 blocks, so sky, fog, water and grass colours (which vanilla averages) change gradually.
+4. **Surface dithering.** Surface rules blend ground blocks across borders over 32–64 blocks with a noise-jittered border plus scatter, never a hard line.
+5. **Transition biomes** (Sahel Scrub, Scandinavian Taiga, Patagonian Forest, Kimberley Scrubland) are ordinary cell biomes now.
+
+### Coasts
+
+- Every land-to-sea border gets a beach 4–12 blocks wide (varying along the coast), held 1 block above sea level and rising gently behind (`realterra:shore_shelf` in the terrain, `realterra:shore` in surface rules). The beach block matches the land biome: black sand by South Iceland Coast; white sand by Socotra Coast, Maranhao Dunes and Maldivian Atolls; sand or gravel elsewhere.
+- Cliff coasts keep their walls into the sea: Norwegian Fjords, Fiordland, Ha Long Bay, Phang Nga Bay, Antarctic Ice Shelf, and South Iceland Coast's sea stacks.
+- Landforms fade out before the shore, so dunes never continue into the sea as spits.
 
 ### Altitude zones
 
@@ -179,6 +179,7 @@ A feature in the last generation step reads the surface height grid of each chun
 3. Where the surface is snow, add snow layers (1–7) instead, graded by neighbour height.
    At runtime, vanilla snow layers cannot sit on a bottom slab, so a snow slab block exists: when snow would fall on a smoothing slab it is swapped for a snow slab, and when that snow melts it turns back into the original slab. Worldgen keeps using snow layers in snowy areas.
 4. Skip columns with a plant, tree trunk or water on top. Slabs at or below sea level next to water are waterlogged.
+   Never inside a structure's bounding box (villages): slab smoothing, boulders, trees and the mod's other placed features keep out of every structure start's box plus a margin (`realterra:outside_structures`).
 5. On dunes, place slabs along ridge lines and the steep downwind face.
 
 The matching slab comes from a lookup table of block to slab, using vanilla slabs where they exist and the mod's new slabs otherwise. Blocks with no entry are left unsmoothed.
@@ -222,16 +223,16 @@ There are 43 land biomes plus 4 transition biomes (41 originally, plus Guilin Ka
 | Sichuan Travertine Lakes | Terraced lakes in forested valleys | Grass, calcite lake beds | Calcite, diorite | Autumn mixed forest (red, orange, gold) | Bright turquoise water |
 | Saharan Erg | Huge dune sea | Sand | Sandstone | None | Warm orange haze |
 | Namib Coast | Dunes running into the ocean | Red sand, sand | Red sandstone | None | Cold sea, coastal fog |
-| Maranhao Dunes | White dunes, turquoise interdune pools | White sand | Calcite | Sparse grass at pool edges | Vivid turquoise water |
+| Maranhao Dunes | White dunes 10–40 blocks tall right behind the beach, turquoise lagoons filling the hollows | White sand | Calcite | Sparse grass at pool edges | Vivid turquoise water |
 | Tuwaiq Escarpment | Long layered cliff edges over plains | Sand, coarse dirt, gravel | Orange, yellow, white terracotta bands, sandstone | None | Dusty haze |
 | Najd Rocky Desert | Gravel plains, wind-carved rocks | Gravel, coarse dirt, red sand | Granite, red sandstone | Rare acacia | Dusty haze |
 | Hejaz Wadis | Sandstone towers, dry riverbeds | Sand, coarse dirt | Red sandstone, orange terracotta | Acacias, date palms in wadis | Clear sky |
-| Colorado Plateau | Deep layered canyon, river at the bottom | Red sand, coarse dirt | Red, orange, white, brown terracotta bands | Juniper scrub on rims | Green river water |
+| Colorado Plateau | Deep layered canyons with stepped ledges, a river (ours) at the bottom held at Y 79 | Red sand, coarse dirt; grass banks along the river | Red, orange, white, brown terracotta bands | Juniper and pinyon scrub, dry grass, dead bushes; green strips of grass, ferns and cottonwoods along the river | Green river water |
 | Bungle Bungle Range | Striped beehive domes | Red sand, grass (dry tint) | Orange and black terracotta bands | Spinifex grass, rare fan palms | Hot haze |
 | Hamersley Gorges | Red layered rock, narrow gorges with pools | Red sand, coarse dirt | Red, brown terracotta thin bands, granite | Spinifex, white-trunk eucalyptus | Turquoise pools |
 | Exmouth Peninsula | Pale limestone canyons by a reef coast | Sand, coarse dirt | Calcite, orange terracotta | Scrub | Turquoise reef sea |
 | Socotra Highlands | Dry plateaus and escarpments | Coarse dirt, gravel | Diorite, calcite, stone | Dragon's blood trees | Pale lilac haze |
-| Socotra Coast | White lagoons, pale dunes, rocky slopes | White sand, coarse dirt | Diorite, calcite | Low dry scrub, scattered dragon's blood trees | Turquoise lagoon water |
+| Socotra Coast | Rocky coast: low stepped limestone benches, rounded calcite and diorite outcrops, boulders, white sand beach | Coarse dirt, gravel, calcite, diorite, white sand patches | Calcite, diorite, stone | Dragon's blood trees, small twisted frankincense trees (wood blocks and bark slabs only), cactus clusters, dead bushes, dry grass tufts, low succulent shrubs | Turquoise water |
 | Great Rift Valley Savanna | Flat golden grassland, low ridges | Grass (golden) | Granite, andesite | Umbrella acacias, tall golden grass | Warm haze |
 | Menabe Baobab Plains | Flat red plain | Red dirt (coarse dirt tint), grass | Red sandstone | Baobabs, dry scrub | Warm haze |
 | Malagasy Highlands | Smooth rolling green hills | Grass | Granite | Grass, rare trees in folds | Clear |
@@ -251,7 +252,7 @@ Transition biomes: Sahel Scrub (sparse grass, acacia, sand patches), Scandinavia
 
 ## Ocean biomes
 
-Oceans are large underwater biomes inspired by Subnautica, each 1,500–4,000 blocks across, arranged by depth: shallows near coasts, then shelves, then deep ocean, abyss and trenches. Real-world names throughout.
+Oceans are large underwater biomes inspired by Subnautica, one per ocean cell (500–1,000 blocks across, see Biome layout), chosen by depth class: shelf biomes where the sea is shallow, deep biomes beyond. Real-world names throughout.
 
 | Biome | Floor depth (Y) | Terrain | Life and blocks | Water colour and fog |
 | --- | --- | --- | --- | --- |
@@ -271,11 +272,12 @@ Oceans are large underwater biomes inspired by Subnautica, each 1,500–4,000 bl
 ### Deep ocean systems
 
 - **Darkness:** vanilla water already dims light block by block, so depth is dark without changes. Do not add global lighting.
-- **Bioluminescence:** new glowing blocks (glow kelp, glowing coral, glowing tube worms) at light level 6–10, placed sparingly below Y −50.
+- **Bioluminescence:** new glowing blocks emit light: glow kelp (head and stem) 10, glowing coral blocks and fans 10, glowing tube worms 12 (measured in round 1: light 10 at a kelp, 7 three blocks away). Placed sparingly below Y −50.
+- **Sargassum (Sargasso Sea):** a floating `realterra:sargassum` block (fallen-leaves art in golden brown and olive, lily-pad rules: sits on still water, boats break it) laid at the surface in noise clumps and long drifting lines.
 - **Giant kelp:** a custom feature places kelp columns of any height, up to sea level. Vanilla kelp tops out at about 25 blocks.
 - **Brine pools:** use vanilla water with a sub-biome water colour; the "lake" edge is a raised ring of mussel-bed and tuff. No new fluid.
 - **Underwater fog:** each ocean biome sets `water_fog_color`, darker with depth.
-- **Coasts:** beaches, cliffs and shelves decide coast type by the neighbouring land biome (black sand by South Iceland Coast, white sand by Socotra Coast, sheer walls by Norwegian Fjords).
+- **Coasts:** see Biome layout → Coasts.
 
 ## Water and Streams Reflowing
 
@@ -291,7 +293,8 @@ Streams Reflowing owns rivers and streams; this mod owns every other water body 
 | Hot springs, travertine lakes | This mod | Features with sub-biome water colour |
 | Atoll lagoons | This mod | Part of ocean terrain |
 | Waterfalls on cliff and gorge walls | This mod | Streams Reflowing disables vanilla Overworld springs, so add a waterfall feature: a water source set into a cliff face, at controlled density per biome |
-| Canyon rivers (Colorado Plateau, Hamersley Gorges, Takachiho Gorge) | Shared, to test | First try letting Streams Reflowing route into canyons the terrain cuts. If it doesn't, fill the canyon floor channel with water ourselves and exclude those biomes from Streams Reflowing |
+| Canyon rivers (Colorado Plateau) | This mod | The canyon floor is held at one level (Y 80) with a channel down its middle; `realterra:canyon_river` fills it to Y 79 and greens the banks. Decided from the 2D terrain height, so every chunk agrees and it cannot leak |
+| Gorge water (Hamersley Gorges, Takachiho Gorge, Icelandic Highlands) | This mod | `realterra:gorge_water` on gorge floors |
 
 ### Integration rules
 

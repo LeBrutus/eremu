@@ -1,11 +1,13 @@
 {
   "replace": false,
   "values": [
+    "realterra:dry_grass",
     "realterra:fallen_gold_leaves",
     "realterra:fallen_red_leaves",
     "realterra:golden_tall_grass",
     "realterra:pampas_grass",
     "realterra:spinifex",
+    "realterra:succulent_shrub",
     "realterra:tundra_shrub_red",
     "realterra:tundra_shrub_rust"
   ]

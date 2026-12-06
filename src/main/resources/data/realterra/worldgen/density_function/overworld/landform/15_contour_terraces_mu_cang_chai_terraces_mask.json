@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:cell_mask",
+      "noise": "realterra:landform_a",
+      "height": "realterra:overworld/base_height",
+      "biomes": [
+        "realterra:mu_cang_chai_terraces"
+      ],
+      "fade": 80.0,
+      "land_lo": 63.0,
+      "land_hi": 71.0
+    }
+  }
+}

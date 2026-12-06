@@ -10,7 +10,7 @@ RT = 'realterra:'
 
 
 def wood(w):
-    ns = RT if w in ('redwood', 'baobab', 'dragons_blood', 'palm', 'red_pine') else MC
+    ns = RT if w in ('redwood', 'baobab', 'dragons_blood', 'palm', 'red_pine', 'frankincense') else MC
     return {'Name': ns + w + '_wood', 'Properties': {'axis': 'y'}}
 
 
@@ -43,6 +43,10 @@ SPECIES = {
     'umbrella_acacia': ('umbrella', 'acacia', 'acacia_leaves', None, dict(height_min=6, height_max=10, crown_radius=5.5, lean=8, sand=1)),
     'eucalyptus': ('broadleaf', 'birch', 'jungle_leaves', None, dict(height_min=10, height_max=16, crown_base=0.5, crown_radius=2.4, flatten=0.6, branches_min=3, branches_max=5, branch_angle=50, branch_length=4.5, stack=0.6, density=0.6, lean=6, sand=1)),
     'juniper': ('shrub', 'spruce', 'dark_oak_leaves', None, dict(height_min=2, height_max=4, crown_radius=1.8, sand=1)),
+    # Socotra's frankincense: a small, twisted, sparse tree of pale peeling bark (wood blocks and bark slabs only)
+    'frankincense': ('broadleaf', 'frankincense', 'frankincense_leaves', None, dict(height_min=3, height_max=6, lean=30, wind=0.8, crown_base=0.5, crown_radius=2.4, flatten=0.5, branches_min=2, branches_max=4, branch_angle=55, branch_length=3, density=0.5, sand=1, max_slope=4)),
+    'pinyon': ('shrub', 'spruce', 'spruce_leaves', None, dict(height_min=3, height_max=6, crown_radius=2.4, sand=1)),
+    'cottonwood': ('broadleaf', 'oak', 'oak_leaves', None, dict(height_min=8, height_max=13, crown_base=0.45, crown_radius=3.6, flatten=0.7, branches_min=3, branches_max=5, branch_angle=40, branch_length=4, lean=8, sand=1)),
     'mangrove': ('mangrove', 'mangrove', 'mangrove_leaves', None, dict(height_min=7, height_max=11, crown_radius=3.5, max_water=3)),
     'tropical_jungle': ('jungle', 'jungle', 'jungle_leaves', None, dict(height_min=16, height_max=28, trunk=2, crown_radius=5.5)),
     'jungle_small': ('jungle', 'jungle', 'jungle_leaves', None, dict(height_min=9, height_max=14, trunk=1, crown_radius=3.5, branches_min=1, branches_max=2)),

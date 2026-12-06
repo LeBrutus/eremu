@@ -5,8 +5,8 @@
       "type": "realterra:landform_mask",
       "min": 0.6,
       "masks": [
-        "realterra:overworld/landform/15_contour_terraces_northern_thai_rice_terraces_mask",
-        "realterra:overworld/landform/16_contour_terraces_mu_cang_chai_terraces_mask"
+        "realterra:overworld/landform/14_contour_terraces_northern_thai_rice_terraces_mask",
+        "realterra:overworld/landform/15_contour_terraces_mu_cang_chai_terraces_mask"
       ]
     }
   ]

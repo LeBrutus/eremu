@@ -13,6 +13,7 @@ NEW_WOODS = [
     ('dragons_blood', 'acacia_log', ((118, 116, 110), (208, 205, 198)), 'birch_planks', False),
     ('palm', 'jungle_log', ((72, 60, 46), (156, 136, 104)), 'jungle_planks', True),
     ('red_pine', 'jungle_log', ((104, 42, 24), (218, 122, 70)), 'acacia_planks', False),
+    ('frankincense', 'birch_log', ((128, 116, 96), (222, 212, 186)), 'birch_planks', False),
 ]
 WOODS = VANILLA_WOODS + [w[0] for w in NEW_WOODS]
 
@@ -23,6 +24,7 @@ LEAVES = [
     ('ginkgo_leaves', 'oak_leaves', ((150, 108, 10), (252, 214, 72)), 'leaves'),
     ('white_blossom_leaves', 'cherry_leaves', ((198, 192, 188), (255, 255, 252)), 'white_blossom'),
     ('dragons_blood_leaves', 'oak_leaves', ((28, 44, 34), (92, 116, 96)), 'leaves'),
+    ('frankincense_leaves', 'azalea_leaves', ((58, 78, 36), (150, 170, 92)), 'leaves'),
     ('larch_leaves', 'spruce_leaves', ((150, 132, 28), (236, 214, 92)), 'leaves'),
     ('autumn_red_leaves', 'oak_leaves', ((108, 14, 10), (216, 56, 30)), 'leaves'),
     ('autumn_orange_leaves', 'oak_leaves', ((150, 58, 10), (246, 142, 40)), 'leaves'),
@@ -41,6 +43,8 @@ PLANTS = [
     ('tundra_shrub_rust', 'shrub', {'cross': ('dead_bush', ((88, 38, 18), (176, 92, 44)))}),
     ('tundra_shrub_red', 'shrub', {'cross': ('dead_bush', ((98, 14, 14), (192, 50, 40)))}),
     ('spinifex', 'shrub', {'cross': ('short_grass', ((104, 106, 48), (204, 194, 112)))}),
+    ('dry_grass', 'shrub', {'cross': ('short_grass', ((118, 96, 54), (222, 196, 132)))}),
+    ('succulent_shrub', 'shrub', {'cross': ('sweet_berry_bush_stage1', ((52, 84, 58), (150, 184, 120)))}),
     ('rice_plant', 'rice', {}),
 ]
 

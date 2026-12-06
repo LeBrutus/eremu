@@ -41,6 +41,7 @@ public class SlabSmoothingFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
         for (int i = 0; i < 18; i++) for (int j = 0; j < 18; j++) ground[i][j] = groundY(level, mp, x0 + i, z0 + j);
         int sea = level.getSeaLevel();
+        boolean guard = !com.realterra.worldgen.placement.StructureGuard.boxes(level, cp).isEmpty();
         boolean any = false;
         for (int i = 1; i <= 16; i++) {
             for (int j = 1; j <= 16; j++) {
@@ -53,6 +54,8 @@ public class SlabSmoothingFeature extends Feature<NoneFeatureConfiguration> {
                 int[] nb = {ground[i - 1][j], ground[i + 1][j], ground[i][j - 1], ground[i][j + 1]};
                 for (int n : nb) if (n == g + 1) higher++;
                 if (higher == 0) continue;
+                // never inside a village (or any structure): its paths and floors are meant to be stepped
+                if (guard && com.realterra.worldgen.placement.StructureGuard.near(level, mp.set(x, g + 1, z), 1)) continue;
 
                 if (above.is(Blocks.SNOW)) {
                     int layers = Math.min(7, Math.max(above.getValue(SnowLayerBlock.LAYERS), 1 + 2 * higher));

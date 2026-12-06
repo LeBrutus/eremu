@@ -26239,7 +26239,7 @@
                     "type": "minecraft:condition",
                     "if_true": {
                       "type": "realterra:slope",
-                      "min": 45.0,
+                      "min": 28,
                       "max": 90.0
                     },
                     "then_run": {
@@ -26254,15 +26254,21 @@
                         "entries": [
                           {
                             "state": {
+                              "Name": "minecraft:calcite"
+                            },
+                            "weight": 3
+                          },
+                          {
+                            "state": {
                               "Name": "minecraft:diorite"
                             },
                             "weight": 3
                           },
                           {
                             "state": {
-                              "Name": "minecraft:calcite"
+                              "Name": "minecraft:stone"
                             },
-                            "weight": 2
+                            "weight": 1
                           }
                         ],
                         "noise": "realterra:cliff_streaks",
@@ -26275,7 +26281,7 @@
                     "type": "minecraft:condition",
                     "if_true": {
                       "type": "realterra:slope",
-                      "min": 45.0,
+                      "min": 28,
                       "max": 90.0
                     },
                     "then_run": {
@@ -26299,15 +26305,21 @@
                           "entries": [
                             {
                               "state": {
+                                "Name": "minecraft:calcite"
+                              },
+                              "weight": 3
+                            },
+                            {
+                              "state": {
                                 "Name": "minecraft:diorite"
                               },
                               "weight": 3
                             },
                             {
                               "state": {
-                                "Name": "minecraft:calcite"
+                                "Name": "minecraft:stone"
                               },
-                              "weight": 2
+                              "weight": 1
                             }
                           ],
                           "noise": "realterra:cliff_streaks",
@@ -26323,7 +26335,7 @@
                       "type": "minecraft:not",
                       "invert": {
                         "type": "realterra:slope",
-                        "min": 45.0,
+                        "min": 28,
                         "max": 90.0
                       }
                     },
@@ -26659,20 +26671,65 @@
                                         "if_true": {
                                           "type": "minecraft:noise_threshold",
                                           "noise": "minecraft:surface",
-                                          "min_threshold": 0.3,
+                                          "min_threshold": 0.25,
                                           "max_threshold": 0.6
                                         },
                                         "then_run": {
                                           "type": "minecraft:block",
                                           "result_state": {
-                                            "Name": "minecraft:coarse_dirt"
+                                            "Name": "minecraft:gravel"
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "type": "minecraft:condition",
+                                        "if_true": {
+                                          "type": "minecraft:noise_threshold",
+                                          "noise": "minecraft:surface",
+                                          "min_threshold": -0.6,
+                                          "max_threshold": -0.3
+                                        },
+                                        "then_run": {
+                                          "type": "minecraft:block",
+                                          "result_state": {
+                                            "Name": "minecraft:calcite"
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "type": "minecraft:condition",
+                                        "if_true": {
+                                          "type": "minecraft:noise_threshold",
+                                          "noise": "minecraft:surface",
+                                          "min_threshold": 0.6,
+                                          "max_threshold": 1.0
+                                        },
+                                        "then_run": {
+                                          "type": "minecraft:block",
+                                          "result_state": {
+                                            "Name": "minecraft:diorite"
+                                          }
+                                        }
+                                      },
+                                      {
+                                        "type": "minecraft:condition",
+                                        "if_true": {
+                                          "type": "minecraft:noise_threshold",
+                                          "noise": "minecraft:surface",
+                                          "min_threshold": -0.3,
+                                          "max_threshold": -0.05
+                                        },
+                                        "then_run": {
+                                          "type": "minecraft:block",
+                                          "result_state": {
+                                            "Name": "realterra:white_sand"
                                           }
                                         }
                                       },
                                       {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "realterra:white_sand"
+                                          "Name": "minecraft:coarse_dirt"
                                         }
                                       }
                                     ]
@@ -26699,7 +26756,7 @@
                             "then_run": {
                               "type": "minecraft:block",
                               "result_state": {
-                                "Name": "minecraft:sandstone"
+                                "Name": "minecraft:diorite"
                               }
                             }
                           }
@@ -26747,14 +26804,14 @@
                                   "then_run": {
                                     "type": "minecraft:block",
                                     "result_state": {
-                                      "Name": "realterra:white_sand"
+                                      "Name": "minecraft:sand"
                                     }
                                   }
                                 },
                                 {
                                   "type": "minecraft:block",
                                   "result_state": {
-                                    "Name": "realterra:white_sand"
+                                    "Name": "minecraft:sand"
                                   }
                                 }
                               ]
@@ -26772,7 +26829,7 @@
                             "then_run": {
                               "type": "minecraft:block",
                               "result_state": {
-                                "Name": "realterra:white_sand"
+                                "Name": "minecraft:sand"
                               }
                             }
                           }
@@ -26816,20 +26873,65 @@
                                       "if_true": {
                                         "type": "minecraft:noise_threshold",
                                         "noise": "minecraft:surface",
-                                        "min_threshold": 0.3,
+                                        "min_threshold": 0.25,
                                         "max_threshold": 0.6
                                       },
                                       "then_run": {
                                         "type": "minecraft:block",
                                         "result_state": {
-                                          "Name": "minecraft:coarse_dirt"
+                                          "Name": "minecraft:gravel"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "minecraft:condition",
+                                      "if_true": {
+                                        "type": "minecraft:noise_threshold",
+                                        "noise": "minecraft:surface",
+                                        "min_threshold": -0.6,
+                                        "max_threshold": -0.3
+                                      },
+                                      "then_run": {
+                                        "type": "minecraft:block",
+                                        "result_state": {
+                                          "Name": "minecraft:calcite"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "minecraft:condition",
+                                      "if_true": {
+                                        "type": "minecraft:noise_threshold",
+                                        "noise": "minecraft:surface",
+                                        "min_threshold": 0.6,
+                                        "max_threshold": 1.0
+                                      },
+                                      "then_run": {
+                                        "type": "minecraft:block",
+                                        "result_state": {
+                                          "Name": "minecraft:diorite"
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "type": "minecraft:condition",
+                                      "if_true": {
+                                        "type": "minecraft:noise_threshold",
+                                        "noise": "minecraft:surface",
+                                        "min_threshold": -0.3,
+                                        "max_threshold": -0.05
+                                      },
+                                      "then_run": {
+                                        "type": "minecraft:block",
+                                        "result_state": {
+                                          "Name": "realterra:white_sand"
                                         }
                                       }
                                     },
                                     {
                                       "type": "minecraft:block",
                                       "result_state": {
-                                        "Name": "realterra:white_sand"
+                                        "Name": "minecraft:coarse_dirt"
                                       }
                                     }
                                   ]
@@ -26856,7 +26958,7 @@
                           "then_run": {
                             "type": "minecraft:block",
                             "result_state": {
-                              "Name": "minecraft:sandstone"
+                              "Name": "minecraft:diorite"
                             }
                           }
                         }

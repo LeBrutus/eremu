@@ -27,6 +27,10 @@
     },
     {
       "type": "minecraft:biome"
+    },
+    {
+      "type": "realterra:outside_structures",
+      "margin": 4
     }
   ]
 }

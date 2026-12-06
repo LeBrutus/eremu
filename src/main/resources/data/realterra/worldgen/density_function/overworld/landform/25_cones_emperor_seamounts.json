@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:cones",
+      "mask": "realterra:overworld/landform/25_cones_emperor_seamounts_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "cell": 1300.0,
+        "radius": 520.0,
+        "height": 320.0,
+        "crater_depth": 0.0,
+        "crater_radius": 60.0,
+        "chance": 0.8,
+        "min_mask": 0.3
+      },
+      "input": "realterra:overworld/landform/24_seabed_emperor_seamounts"
+    }
+  }
+}

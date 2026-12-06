@@ -33,9 +33,20 @@ final class Shapes {
         double cn = Math.abs(n2(f, (x + wx) / len, (z + wz) / len));
         double w = f.p("canyon_width", 0.07);
         double cut = f.p("canyon_depth", 170) * v * (1.0 - smooth(w * 0.3, w, cn));
-        double h2 = Math.max(h1 - m * cut, Math.min(h1, Landform.sea() + 4));
+        double floor = Landform.sea() + f.p("floor", 4);
+        double h2 = Math.max(h1 - m * cut, Math.min(h1, floor));
         double t = terrace(h2, f.p("step", 16) * v, f.p("riser", 0.3));
-        return h2 + m * (t - h2);
+        double out = h2 + m * (t - h2);
+        double rd = f.p("river_depth", 0);
+        if (rd > 0 && h2 <= floor + 1e-6 && h1 >= floor + 4) {
+            // a canyon floor held at one level (no terrace step on it), with a river channel down its middle; the
+            // channel is filled by realterra:canyon_river (water level floor - 1). Deep inside the biome only, so it
+            // never runs out across the cell border.
+            double ch = 1.0 - smooth(w * 0.05, w * 0.11, cn);
+            double inner = smooth(0.8, 0.95, m) * smooth(floor + 4, floor + 10, h1);
+            out = floor - rd * ch * inner;
+        }
+        return out;
     }
 
     // ---------------------------------------------------------------- dune field

@@ -1,0 +1,44 @@
+{
+  "type": "realterra:tree",
+  "config": {
+    "name": "frankincense",
+    "style": "broadleaf",
+    "wood": {
+      "Name": "realterra:frankincense_wood",
+      "Properties": {
+        "axis": "y"
+      }
+    },
+    "slab": {
+      "Name": "realterra:frankincense_bark_slab",
+      "Properties": {
+        "type": "bottom",
+        "waterlogged": "false"
+      }
+    },
+    "leaves": {
+      "Name": "realterra:frankincense_leaves",
+      "Properties": {
+        "distance": "1",
+        "persistent": "false",
+        "waterlogged": "false"
+      }
+    },
+    "params": {
+      "height_min": 3,
+      "height_max": 6,
+      "lean": 30,
+      "wind": 0.8,
+      "crown_base": 0.5,
+      "crown_radius": 2.4,
+      "flatten": 0.5,
+      "branches_min": 2,
+      "branches_max": 4,
+      "branch_angle": 55,
+      "branch_length": 3,
+      "density": 0.5,
+      "sand": 1,
+      "max_slope": 4
+    }
+  }
+}

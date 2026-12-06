@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "realterra:block/frankincense_log"
+    },
+    "axis=z": {
+      "model": "realterra:block/frankincense_log_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "realterra:block/frankincense_log_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -204,6 +204,11 @@
       "id": "red_pine_bark_slab",
       "base": "realterra:red_pine_wood",
       "behaviour": "wood"
+    },
+    {
+      "id": "frankincense_bark_slab",
+      "base": "realterra:frankincense_wood",
+      "behaviour": "wood"
     }
   ],
   "slab_map": {
@@ -256,6 +261,7 @@
     "realterra:dragons_blood_wood": "realterra:dragons_blood_bark_slab",
     "realterra:palm_wood": "realterra:palm_bark_slab",
     "realterra:red_pine_wood": "realterra:red_pine_bark_slab",
+    "realterra:frankincense_wood": "realterra:frankincense_bark_slab",
     "minecraft:dirt_path": "realterra:dirt_slab",
     "minecraft:mycelium": "realterra:dirt_slab"
   },
@@ -302,7 +308,8 @@
     "baobab",
     "dragons_blood",
     "palm",
-    "red_pine"
+    "red_pine",
+    "frankincense"
   ],
   "leaves": [
     {
@@ -319,6 +326,10 @@
     },
     {
       "id": "dragons_blood_leaves",
+      "kind": "leaves"
+    },
+    {
+      "id": "frankincense_leaves",
       "kind": "leaves"
     },
     {
@@ -361,6 +372,14 @@
     },
     {
       "id": "spinifex",
+      "kind": "shrub"
+    },
+    {
+      "id": "dry_grass",
+      "kind": "shrub"
+    },
+    {
+      "id": "succulent_shrub",
       "kind": "shrub"
     },
     {

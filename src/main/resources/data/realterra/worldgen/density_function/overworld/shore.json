@@ -4,7 +4,7 @@
     "type": "realterra:column_cache",
     "argument": {
       "type": "realterra:shore_shelf",
-      "input": "realterra:overworld/landform/41_plateau_canyon_moab_red_rock_country",
+      "input": "realterra:overworld/landform/42_plateau_canyon_socotra_coast",
       "sea": "realterra:overworld/base_height",
       "mask": "realterra:overworld/cliff_coast_mask",
       "min_width": 5,

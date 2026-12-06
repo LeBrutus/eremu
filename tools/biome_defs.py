@@ -81,7 +81,14 @@ biome('colorado_plateau', band='arid', base='badlands', temperature=2.0, downfal
       ground=dict(top=B + 'red_sand', top_depth=1, patches=[('minecraft:surface', 0.25, 0.65, B + 'coarse_dirt')], under=B + 'red_sandstone',
                   underwater=B + 'red_sand'),
       cliff=dict(strata=COLORADO_STRATA, wet=False, slope=40),
-      veg=['minecraft:patch_dead_bush_badlands'], trees=[('juniper', 0.6, dict(clump=0.1))],
+      # juniper-pinyon scrub, dry grass and dead bushes on the rims; green strips of grass and cottonwoods along the
+      # canyon river (realterra:canyon_river greens its banks)
+      veg=['minecraft:patch_dead_bush_badlands'],
+      trees=[('juniper', 0.8, dict(clump=0.05)), ('pinyon', 0.5, dict(clump=0.15, salt=29)),
+             ('cottonwood', 1.5, dict(near_water=4))],
+      plants=[('realterra:dry_grass', 4, 24, dict(clump=-0.15, scale=90)),
+              (B + 'short_grass', 6, 32, dict(near_water=4)), (B + 'tall_grass', 3, 16, dict(near_water=3)),
+              (B + 'fern', 2, 12, dict(near_water=3))],
       boulders=dict(rock=[(B + 'red_terracotta', 2), (B + 'orange_terracotta', 2), (B + 'terracotta', 1)], rarity=40), small_stones=0,
       tags=['minecraft:is_overworld', 'minecraft:is_badlands', 'c:is_badlands', 'c:is_hot', 'c:is_hot/overworld', 'c:is_dry', 'c:is_dry/overworld',
             'c:is_plateau', 'cobblemon:is_badlands', 'cobblemon:is_arid', 'cobblemon:is_plateau', 'minecraft:has_structure/mineshaft_mesa',
@@ -385,9 +392,16 @@ land('socotra_highlands', 'arid', ['plateau', 'sparse', 'magical'], structures='
      veg=[], trees=[('dragons_blood', 0.7, dict(clump=-0.1))], boulders=dict(rock=rock(('diorite', 2), ('calcite', 1)), rarity=12), montane_rock=B + 'diorite')
 land('socotra_coast', 'arid', ['beach', 'sparse'], structures='desert', base='beach', temperature=1.6, downfall=0.2, precipitation=False,
      sky=0x9EC0E6, fog=0xDCD4E4, water=0x2FCFD0, water_fog=0x0D5050,
-     ground=dict(top=RT + 'white_sand', patches=[('minecraft:surface', 0.3, 0.6, B + 'coarse_dirt')], under=B + 'sandstone', underwater=RT + 'white_sand'),
-     cliff=dict(palette=rock(('diorite', 3), ('calcite', 2)), wet=False),
-     veg=[], trees=[('dragons_blood', 0.08)], plants=[(RT + 'spinifex', 2, 12, dict(clump=0.1))])
+     # rocky limestone (calcite) and diorite coast: stony ground, outcrops and boulders, white sand only on the beach
+     ground=dict(top=B + 'coarse_dirt', patches=[('minecraft:surface', 0.25, 0.6, B + 'gravel'), ('minecraft:surface', -0.6, -0.3, B + 'calcite'),
+                                              ('minecraft:surface', 0.6, 1.0, B + 'diorite'), ('minecraft:surface', -0.3, -0.05, RT + 'white_sand')],
+                 under=B + 'diorite', underwater=RT + 'white_sand'),
+     cliff=dict(palette=rock(('calcite', 3), ('diorite', 3), ('stone', 1)), wet=False, slope=28),
+     boulders=dict(rock=rock(('calcite', 2), ('diorite', 2), ('stone', 1)), rarity=3, max_size=6), large_rocks=14,
+     veg=['minecraft:patch_dead_bush'],
+     trees=[('dragons_blood', 0.45, dict(clump=-0.2, scale=120)), ('frankincense', 0.9, dict(clump=-0.1, salt=17))],
+     plants=[(B + 'cactus', 1.2, 10, dict(clump=0.2, salt=5, spread=3)), (RT + 'dry_grass', 5, 28, dict(clump=-0.3)),
+             (RT + 'succulent_shrub', 3, 16, dict(clump=-0.1, salt=11)), (RT + 'spinifex', 2, 12, dict(clump=0.1))])
 land('sahel_scrub', 'arid', ['savanna', 'sparse'], extra_structures=['village_savanna'], base='savanna', temperature=1.8, downfall=0.1,
      precipitation=False, sky=0xA9C2E2, fog=0xE6D4AC, water=0x44A0C8, water_fog=0x0C344A, grass=0xC8B45A, foliage=0xA8A050,
      ground=dict(top=GRASS, patches=[('minecraft:surface', 0.2, 0.5, B + 'sand'), ('minecraft:surface', -0.55, -0.3, B + 'coarse_dirt')],
@@ -594,6 +608,8 @@ biome('son_doong_caverns', base='dripstone_caves', temperature=0.8, downfall=0.4
       ground=dict(top=B + 'stone', under=B + 'stone', underwater=None),
       cliff=dict(palette=rock(('stone', 3), ('tuff', 1)), wet=False, scree=False),
       veg=['realterra:cavern_spikes', 'realterra:cavern_pointed_dripstone'], small_stones=0,
+      # vanilla's large dripstone grows to the far roof of a giant cavern and writes outside its chunk window
+      remove=['minecraft:large_dripstone'],
       tags=['minecraft:is_overworld', 'c:is_cave', 'c:is_underground', 'cobblemon:is_cave', 'minecraft:has_structure/mineshaft',
             'minecraft:has_structure/stronghold'])
 

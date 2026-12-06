@@ -43,6 +43,7 @@ public final class RealTerraFeatures {
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("basalt_columns"), BASALT_COLUMNS);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("terrace_paddies"), TERRACE_PADDIES);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("gorge_water"), GORGE_WATER);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("canyon_river"), new CanyonRiverFeature());
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("dune_lagoons"), DUNE_LAGOONS);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("tree"), TREE);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("tree_template"), TREE_TEMPLATE);
@@ -61,6 +62,7 @@ public final class RealTerraFeatures {
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("cavern_spikes"), CAVERN_SPIKES);
         com.realterra.worldgen.placement.LandformMaskFilter.register();
         com.realterra.worldgen.placement.AltitudeFilter.register();
+        com.realterra.worldgen.placement.StructureGuard.register();
         com.realterra.worldgen.placement.NoiseMaskFilter.register();
         com.realterra.worldgen.biome.HotSpringBiomeSource.register();
         com.realterra.worldgen.biome.SubBiomeSource.register();
@@ -80,6 +82,9 @@ public final class RealTerraFeatures {
                     ResourceKey.create(Registries.PLACED_FEATURE, RealTerra.id(id)));
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.LOCAL_MODIFICATIONS,
                 ResourceKey.create(Registries.PLACED_FEATURE, RealTerra.id("landform/basalt_columns")));
+        // The river on Colorado's canyon floors
+        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.LAKES,
+                ResourceKey.create(Registries.PLACED_FEATURE, RealTerra.id("landform/canyon_river")));
         // Interdune lagoons: after terrain, before vegetation and slab smoothing
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.LAKES,
                 ResourceKey.create(Registries.PLACED_FEATURE, RealTerra.id("landform/dune_lagoons")));

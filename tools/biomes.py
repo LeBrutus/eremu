@@ -90,6 +90,8 @@ def biome_features(b, write):
                  {'type': 'realterra:altitude', 'min_y': o.get('min_y', SEA + 1), 'full_below': mont, 'none_above': alp}]
         if 'clump' in o:
             extra.insert(0, clump(o['clump'], o.get('scale', 96), o.get('salt', len(sp))))
+        if 'near_water' in o:
+            extra.append(near_water(o['near_water']))
         cnt, rar = per_chunk(d)
         write(pf + bid + '/tree_%s.json' % sp, features.placed(feat, rarity=rar, count=cnt, extra=extra))
         out[VEGETAL].append('realterra:%s/tree_%s' % (bid, sp))
@@ -102,6 +104,8 @@ def biome_features(b, write):
         extra = [{'type': 'realterra:altitude', 'min_y': o.get('min_y', -2048), 'full_below': alp, 'none_above': niv}]
         if 'clump' in o:
             extra.insert(0, clump(o['clump'], o.get('scale', 64), o.get('salt', i * 7 + 3)))
+        if 'near_water' in o:
+            extra.append(near_water(o['near_water']))
         cnt, rar = per_chunk(d)
         write(pf + bid + '/' + name + '.json', features.placed('realterra:%s/%s' % (bid, name), rarity=rar, count=cnt, extra=extra,
                                                             heightmap='OCEAN_FLOOR_WG' if o.get('on') == 'water' else 'WORLD_SURFACE_WG'))
@@ -154,7 +158,8 @@ def biome_features(b, write):
         write(pf + bid + '/lake.json', {'feature': 'realterra:%s/lake' % bid, 'placement': [
             {'type': 'minecraft:rarity_filter', 'chance': lk['rarity']},  # no in_square: LakeFeature's ice pass reads biomes 31 blocks out
 
-            {'type': 'minecraft:heightmap', 'heightmap': 'WORLD_SURFACE_WG'}, {'type': 'minecraft:biome'}]})
+            {'type': 'minecraft:heightmap', 'heightmap': 'WORLD_SURFACE_WG'}, {'type': 'minecraft:biome'},
+            {'type': 'realterra:outside_structures', 'margin': 16}]})
         out[LAKES].append('realterra:%s/lake' % bid)
     return out
 
@@ -176,6 +181,17 @@ def weighted(entries):
 
 def clump(lo, scale, salt):
     return {'type': 'realterra:noise_mask', 'noise': 'realterra:ground_cover', 'scale': float(scale), 'salt': float(salt), 'min': float(lo)}
+
+
+def near_water(r):
+    """Placement filter: water within about r blocks, level with the ground or 1-2 below it (riverside strips)."""
+    preds = []
+    for d in sorted({2, max(2, r // 2), r}):
+        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            s = d if dx == 0 or dz == 0 else max(1, round(d * 0.7071))
+            for dy in (-1, -2):
+                preds.append({'type': 'minecraft:matching_fluids', 'offset': [dx * s, dy, dz * s], 'fluids': 'minecraft:water'})
+    return {'type': 'minecraft:block_predicate_filter', 'predicate': {'type': 'minecraft:any_of', 'predicates': preds}}
 
 
 def plant_patch(blk, tries, spread, on, states=None):
@@ -200,7 +216,8 @@ def shared_features(write):
     write(cf + 'travertine_pools.json', {'type': 'realterra:travertine_pools', 'config': {}})
     write(pf + 'travertine_pools.json', {'feature': 'realterra:travertine_pools', 'placement': [
         {'type': 'minecraft:rarity_filter', 'chance': 2}, {'type': 'minecraft:heightmap', 'heightmap': 'WORLD_SURFACE_WG'},
-        {'type': 'realterra:altitude', 'min_y': SEA + 2, 'full_below': 420, 'none_above': 421}, {'type': 'minecraft:biome'}]})
+        {'type': 'realterra:altitude', 'min_y': SEA + 2, 'full_below': 420, 'none_above': 421}, {'type': 'minecraft:biome'},
+        {'type': 'realterra:outside_structures', 'margin': 12}]})
     ocean_shared(write)
     for rarity in sorted({b.get('small_stones') for b in BIOMES.values() if b.get('small_stones')}):
         write('realterra/worldgen/placed_feature/small_stones_%d.json' % rarity, {'feature': 'realterra:placeholder_small_stones', 'placement': [
@@ -265,7 +282,8 @@ def biome_json(b, write):
     feats[VEGETAL] += b.get('veg', [])
     for step, fl in biome_features(b, write).items():
         feats[step] += fl
-    feats = [sort_step(i, [f for f in fl if f not in REMOVE]) for i, fl in enumerate(feats)]
+    drop = REMOVE | set(b.get('remove', ()))
+    feats = [sort_step(i, [f for f in fl if f not in drop]) for i, fl in enumerate(feats)]
     effects = {'sky_color': b['sky'], 'fog_color': b['fog'], 'water_color': b['water'], 'water_fog_color': b['water_fog'],
                'mood_sound': base['effects'].get('mood_sound', {'block_search_extent': 8, 'offset': 2.0, 'sound': 'minecraft:ambient.cave', 'tick_delay': 6000})}
     if 'grass' in b: effects['grass_color'] = b['grass']

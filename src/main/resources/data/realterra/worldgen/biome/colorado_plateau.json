@@ -164,7 +164,13 @@
       "minecraft:patch_dead_bush_badlands",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "realterra:colorado_plateau/tree_juniper"
+      "realterra:colorado_plateau/plant_0_dry_grass",
+      "realterra:colorado_plateau/plant_1_short_grass",
+      "realterra:colorado_plateau/plant_2_tall_grass",
+      "realterra:colorado_plateau/plant_3_fern",
+      "realterra:colorado_plateau/tree_cottonwood",
+      "realterra:colorado_plateau/tree_juniper",
+      "realterra:colorado_plateau/tree_pinyon"
     ],
     [
       "minecraft:freeze_top_layer"

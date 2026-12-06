@@ -9,7 +9,8 @@ LAND = -0.13
 # (kind, biomes, params, mask options)
 INSTANCES = [
     # layered plateau and canyon
-    ('plateau_canyon', ['colorado_plateau'], {}, {}),
+    # Colorado: deep stepped canyons with a river held at one level on their floor (realterra:canyon_river)
+    ('plateau_canyon', ['colorado_plateau'], {'lift': 150, 'canyon_depth': 240, 'canyon_width': 0.085, 'floor': 17, 'river_depth': 4}, {}),
     ('plateau_canyon', ['tuwaiq_escarpment'], {'lift': 160, 'mesa_size': 3200, 'canyon_depth': 60, 'step': 24}, {}),
     ('plateau_canyon', ['hejaz_wadis'], {'lift': 60, 'canyon_depth': 70, 'canyon_width': 0.1, 'step': 10}, {}),
     ('plateau_canyon', ['hamersley_gorges'], {'lift': 50, 'step': 12, 'canyon_depth': 0}, {}),
@@ -17,9 +18,10 @@ INSTANCES = [
     # dune fields (Maranhao's interdune lagoons are a feature after terrain: realterra:dune_lagoons)
     ('dunes', ['saharan_erg'], {}, {}),
     ('dunes', ['namib_coast'], {'max_height': 50, 'angle': 1.9, 'wavelength': 260}, {}),
-    ('dunes', ['maranhao_dunes'], {'min_height': 6, 'max_height': 30, 'wavelength': 150, 'network': 0.8,
-                                  'breakup': 0.0, 'flat_floor': 0.3, 'flatten': 0.95}, {}),
-    ('dunes', ['socotra_coast'], {'min_height': 5, 'max_height': 25, 'wavelength': 160}, {}),
+    # Maranhao: tall white dunes (10-40 blocks) right behind the beach (the mask is full from the coast, not 8 blocks
+    # above sea level as for other land), rain-water lagoons in the hollows
+    ('dunes', ['maranhao_dunes'], {'min_height': 14, 'max_height': 40, 'wavelength': 150, 'network': 0.8,
+                                  'breakup': 0.0, 'flat_floor': 0.3, 'flatten': 0.95}, {'land_lo': 62, 'land_hi': 65}),
     # flooded U-valleys; the mask reaches out over the shallow sea (sea_reach) so the troughs open to it between skerries
     ('u_valley', ['norwegian_fjords', 'fiordland'], {}, {}),
     # volcanic cones
@@ -66,6 +68,10 @@ INSTANCES = [
     # slickrock plateau with sandstone fins and arches (3D)
     ('plateau_canyon', ['moab_red_rock_country'], {'lift': 50, 'step': 12, 'canyon_depth': 40, 'canyon_width': 0.06}, {}),
     ('fins', ['moab_red_rock_country'], {}, {}),
+    # Socotra coast: low stepped limestone benches with rounded calcite and diorite outcrops
+    ('plateau_canyon', ['socotra_coast'], {'lift': 40, 'mesa_size': 500, 'step': 7, 'riser': 0.4, 'canyon_depth': 0}, {}),
+    ('pillars', ['socotra_coast'], {'cell': 38, 'min_radius': 3, 'max_radius': 7, 'min_height': 5, 'max_height': 16,
+                                    'chance': 0.3, 'round': 1, 'dome': 0.8}, {}),
     ('pillars', ['south_iceland_coast'], {'sea': 1, 'cell': 170, 'min_radius': 6, 'max_radius': 14, 'min_height': 30,
                                           'max_height': 70, 'chance': 0.2, 'undercut': 2, 'round': 0.2}, {}),
 ]
@@ -93,8 +99,8 @@ def mask_json(biomes, opts, RT):
         m['ocean_ramp'] = float(round(max(20.0, 0.6 * (SEA - min(_floor(b) for b in biomes))), 1))
     else:
         reach = max(biome_cells.sea_reach(b) for b in biomes)
-        m['land_lo'] = float(SEA - reach)
-        m['land_hi'] = float(SEA - reach + (8 if reach == 0 else 12))
+        m['land_lo'] = float(opts.get('land_lo', SEA - reach))
+        m['land_hi'] = float(opts.get('land_hi', SEA - reach + (8 if reach == 0 else 12)))
     return m
 
 
@@ -104,6 +110,7 @@ FEATURES = {
     'terrace_paddies': (['northern_thai_rice_terraces', 'mu_cang_chai_terraces'], 'contour_terraces'),
     'basalt_columns': (['south_iceland_coast', 'takachiho_gorge'], None),
     'dune_lagoons': (['maranhao_dunes'], 'dunes'),
+    'canyon_river': (['colorado_plateau'], 'plateau_canyon'),
 }
 
 

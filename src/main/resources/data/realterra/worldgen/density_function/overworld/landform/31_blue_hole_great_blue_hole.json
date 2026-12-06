@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:blue_hole",
+      "mask": "realterra:overworld/landform/31_blue_hole_great_blue_hole_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "floor": -300.0
+      },
+      "input": "realterra:overworld/landform/30_seabed_great_blue_hole"
+    }
+  }
+}

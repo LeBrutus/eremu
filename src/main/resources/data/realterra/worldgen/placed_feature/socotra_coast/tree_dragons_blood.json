@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "minecraft:rarity_filter",
-      "chance": 12
+      "chance": 2
     },
     {
       "type": "minecraft:in_square"
@@ -11,6 +11,13 @@
     {
       "type": "minecraft:heightmap",
       "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "realterra:noise_mask",
+      "noise": "realterra:ground_cover",
+      "scale": 120.0,
+      "salt": 13.0,
+      "min": -0.2
     },
     {
       "type": "minecraft:surface_water_depth_filter",
@@ -24,6 +31,10 @@
     },
     {
       "type": "minecraft:biome"
+    },
+    {
+      "type": "realterra:outside_structures",
+      "margin": 4
     }
   ]
 }

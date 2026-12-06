@@ -171,6 +171,10 @@ def archetype_features():
     bs, kind = archetypes.FEATURES['gorge_water']
     write(C + 'gorge_water.json', {'type': 'realterra:gorge_water', 'config': {'reach': 10, 'min_depth': 18}})
     write(P + 'gorge_water.json', {'feature': 'realterra:landform/gorge_water', 'placement': [gate(bs, kind, 0.3)]})
+    # Colorado: the river on the canyon floors (archetypes: floor 17 above sea level, water one below it)
+    bs, kind = archetypes.FEATURES['canyon_river']
+    write(C + 'canyon_river.json', {'type': 'realterra:canyon_river', 'config': {'level': 63 + 17 - 1, 'reach': 8}})
+    write(P + 'canyon_river.json', {'feature': 'realterra:landform/canyon_river', 'placement': [gate(bs, kind, 0.5)]})
     bs, kind = archetypes.FEATURES['terrace_paddies']
     write(C + 'terrace_paddies.json', {'type': 'realterra:terrace_paddies', 'config': {}})
     write(P + 'terrace_paddies.json', {'feature': 'realterra:landform/terrace_paddies', 'placement': [gate(bs, kind, 0.6)]})

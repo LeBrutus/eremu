@@ -5,9 +5,9 @@
       "type": "realterra:landform_mask",
       "min": 0.3,
       "masks": [
-        "realterra:overworld/landform/17_gorge_takachiho_gorge_mask",
-        "realterra:overworld/landform/18_gorge_hamersley_gorges_mask",
-        "realterra:overworld/landform/19_gorge_icelandic_highlands_mask"
+        "realterra:overworld/landform/16_gorge_takachiho_gorge_mask",
+        "realterra:overworld/landform/17_gorge_hamersley_gorges_mask",
+        "realterra:overworld/landform/18_gorge_icelandic_highlands_mask"
       ]
     }
   ]

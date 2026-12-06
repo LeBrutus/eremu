@@ -108,7 +108,9 @@
       "minecraft:lake_lava_underground"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "realterra:socotra_coast/boulders",
+      "realterra:socotra_coast/large_rocks"
     ],
     [
       "minecraft:monster_room",
@@ -151,10 +153,15 @@
     [],
     [
       "minecraft:glow_lichen",
+      "minecraft:patch_dead_bush",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "realterra:socotra_coast/plant_0_spinifex",
-      "realterra:socotra_coast/tree_dragons_blood"
+      "realterra:socotra_coast/plant_0_cactus",
+      "realterra:socotra_coast/plant_1_dry_grass",
+      "realterra:socotra_coast/plant_2_succulent_shrub",
+      "realterra:socotra_coast/plant_3_spinifex",
+      "realterra:socotra_coast/tree_dragons_blood",
+      "realterra:socotra_coast/tree_frankincense"
     ],
     [
       "minecraft:freeze_top_layer"

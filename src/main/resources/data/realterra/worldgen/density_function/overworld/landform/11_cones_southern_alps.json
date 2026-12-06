@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:cones",
+      "mask": "realterra:overworld/landform/11_cones_southern_alps_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "chance": 0.25,
+        "height": 500.0,
+        "crater_depth": 25.0
+      },
+      "input": "realterra:overworld/landform/10_cones_icelandic_highlands"
+    }
+  }
+}

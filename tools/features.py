@@ -20,6 +20,8 @@ def placed(feature, rarity=None, count=None, extra=(), heightmap='OCEAN_FLOOR_WG
     p += [{'type': 'minecraft:in_square'}, {'type': 'minecraft:heightmap', 'heightmap': heightmap}]
     p += list(extra)
     p.append({'type': 'minecraft:biome'})
+    # never in a village or other structure (test feedback round 1: villagers buried by boulders and trees)
+    p.append({'type': 'realterra:outside_structures', 'margin': 4})
     return {'feature': feature, 'placement': p}
 
 

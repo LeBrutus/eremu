@@ -1,0 +1,12 @@
+{
+  "feature": "realterra:landform/canyon_river",
+  "placement": [
+    {
+      "type": "realterra:landform_mask",
+      "min": 0.5,
+      "masks": [
+        "realterra:overworld/landform/00_plateau_canyon_colorado_plateau_mask"
+      ]
+    }
+  ]
+}

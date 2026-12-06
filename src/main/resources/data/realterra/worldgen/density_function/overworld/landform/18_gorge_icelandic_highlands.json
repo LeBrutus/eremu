@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:gorge",
+      "mask": "realterra:overworld/landform/18_gorge_icelandic_highlands_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "min_depth": 40.0,
+        "max_depth": 120.0,
+        "size": 900.0
+      },
+      "input": "realterra:overworld/landform/17_gorge_hamersley_gorges"
+    }
+  }
+}

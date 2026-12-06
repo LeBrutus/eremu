@@ -173,6 +173,7 @@ public final class SelfTest {
                     (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) >> 20);
             scan(level, order, rep, out, "area_" + c[0] + "_" + c[1], notWhitelisted);
             glowCheck(level, order, rep);
+            streamCheck(level, order, rep);
             String am = System.getProperty("realterra.selftest.areamap", "");
             if (!am.isBlank()) {
                 String[] p = am.split(":");
@@ -289,6 +290,59 @@ public final class SelfTest {
         for (var e : stats.entrySet())
             rep.printf("  glow %-40s %6d blocks, emits %d, mean block light at it %.1f, 3 blocks away %.1f%n", e.getKey(),
                     e.getValue()[0], e.getValue()[3], e.getValue()[1] / (double) e.getValue()[0], e.getValue()[2] / (double) e.getValue()[0]);
+    }
+
+    /**
+     * Round 1, item 3: streams in an area. Counts columns whose top is water above sea level (sea water fills Y <= 62),
+     * those of them that Streams Reflowing marked as a stream or river biome, and the connected stream channels
+     * (4-connected, at least 24 columns), scaled to 1000x1000 blocks.
+     */
+    private static void streamCheck(ServerLevel level, List<ChunkPos> chunks, PrintWriter rep) {
+        int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
+        for (ChunkPos cp : chunks) { minX = Math.min(minX, cp.getMinBlockX()); minZ = Math.min(minZ, cp.getMinBlockZ()); maxX = Math.max(maxX, cp.getMaxBlockX()); maxZ = Math.max(maxZ, cp.getMaxBlockZ()); }
+        int w = maxX - minX + 1, d = maxZ - minZ + 1;
+        boolean[] stream = new boolean[w * d];
+        long high = 0, marked = 0, land = 0;
+        int sea = level.getSeaLevel();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int x = 0; x < w; x++) for (int z = 0; z < d; z++) {
+            int bx = minX + x, bz = minZ + z;
+            int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, bx, bz) - 1;
+            int floor = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, bx, bz) - 1;
+            if (floor >= sea - 1) land++;
+            if (top < sea - 1 || top == floor) continue;
+            p.set(bx, top, bz);
+            if (!level.getFluidState(p).is(net.minecraft.tags.FluidTags.WATER)) continue;
+            var b = level.getBiome(p);
+            boolean river = b.is(net.minecraft.tags.BiomeTags.IS_RIVER) || b.unwrapKey().map(k -> k.location().getNamespace().equals("streamsreflowing")).orElse(false);
+            if (!river && (b.is(net.minecraft.tags.BiomeTags.IS_OCEAN) || floor < sea - 2 && top <= sea - 1)) continue;   // the sea
+            if (top >= sea) high++;
+            if (river) {
+                marked++;
+                stream[x * d + z] = true;
+            }
+        }
+        int comps = 0;
+        int[] queue = new int[w * d];
+        for (int i = 0; i < stream.length; i++) {
+            if (!stream[i]) continue;
+            int n = 0, head = 0;
+            queue[n++] = i; stream[i] = false;
+            while (head < n) {
+                int c = queue[head++], cx = c / d, cz = c % d;
+                int[][] nb = {{cx + 1, cz}, {cx - 1, cz}, {cx, cz + 1}, {cx, cz - 1}};
+                for (int[] q : nb) {
+                    if (q[0] < 0 || q[1] < 0 || q[0] >= w || q[1] >= d) continue;
+                    int k = q[0] * d + q[1];
+                    if (stream[k]) { stream[k] = false; queue[n++] = k; }
+                }
+            }
+            if (n >= 24) comps++;
+        }
+        double scale = 1e6 / ((double) w * d);
+        rep.printf("  streams: %d of %d columns land; inland water above sea level %d columns; %d columns marked stream/river (any height); %d channels"
+                        + " -> per 1000x1000: %.0f channels, %.0f stream columns%n",
+                land, (long) w * d, high, marked, comps, comps * scale, marked * scale);
     }
 
     private static void sameAt(PrintWriter rep, com.realterra.worldgen.biome.CellLayout l, int g, long[] a, long[] b, int x, int z) {
