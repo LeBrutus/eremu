@@ -376,32 +376,32 @@
     {
       "id": "glow_kelp",
       "kind": "kelp",
-      "light": 6
+      "light": 10
     },
     {
       "id": "glowing_blue_coral_block",
       "kind": "coral_block",
-      "light": 8
+      "light": 10
     },
     {
       "id": "glowing_violet_coral_block",
       "kind": "coral_block",
-      "light": 8
+      "light": 10
     },
     {
       "id": "glowing_blue_coral_fan",
       "kind": "coral_fan",
-      "light": 8
+      "light": 10
     },
     {
       "id": "glowing_violet_coral_fan",
       "kind": "coral_fan",
-      "light": 8
+      "light": 10
     },
     {
       "id": "glowing_tube_worms",
       "kind": "tube",
-      "light": 10
+      "light": 12
     },
     {
       "id": "mussel_bed",
@@ -409,7 +409,7 @@
       "light": 0
     },
     {
-      "id": "sargassum_mat",
+      "id": "sargassum",
       "kind": "mat",
       "light": 0
     }

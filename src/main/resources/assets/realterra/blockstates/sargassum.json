@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realterra:block/sargassum",
+        "y": 0
+      },
+      {
+        "model": "realterra:block/sargassum",
+        "y": 90
+      },
+      {
+        "model": "realterra:block/sargassum",
+        "y": 180
+      },
+      {
+        "model": "realterra:block/sargassum",
+        "y": 270
+      }
+    ]
+  }
+}

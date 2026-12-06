@@ -334,6 +334,10 @@ def ocean_assets(oid, kind, src, lohi, lang):
         simple_loot(oid, shears=True)
     elif kind == 'mat':
         block_model(oid, 'minecraft:block/lily_pad', {'texture': me, 'particle': me})
+        write(os.path.join(A, 'blockstates', oid + '.json'), {'variants': {'': [{'model': me, 'y': r} for r in (0, 90, 180, 270)]}})
+        item_flat(me)
+        simple_loot(oid)
+        return
         item_flat(me)
         simple_loot(oid)
     write(os.path.join(A, 'blockstates', oid + '.json'), {'variants': {'': {'model': me}}})

@@ -40,14 +40,43 @@ public class HotSpringFeature extends Feature<NoneFeatureConfiguration> {
                 HotSprings.Spring s = HotSprings.inCell(i, j);
                 if (s == null || s.x() + s.radius() + 2 < cx || s.x() - s.radius() - 2 > cx + 15
                         || s.z() + s.radius() + 2 < cz || s.z() - s.radius() - 2 > cz + 15) continue;
-                int lv = (int) Math.floor(height.compute(new DensityFunction.SinglePointContext(s.x(), 0, s.z())));
-                // only where the climate made it a spring (the biome source decides, at the pool centre)
-                if (!level.getLevel().getChunkSource().getGenerator().getBiomeSource().getNoiseBiome(s.x() >> 2, lv >> 2, s.z() >> 2,
-                        level.getLevel().getChunkSource().randomState().sampler()).is(spring.get().unwrapKey().get())) continue;
-                if (lv <= com.realterra.worldgen.TerrainConstants.SEA_LEVEL + 1) continue;
+                int lv = sitedLevel(level, height, s, spring.get());
+                if (lv == Integer.MIN_VALUE) continue;
                 any |= build(level, s, lv, cx, cz);
             }
         return any;
+    }
+
+    /**
+     * Water level of a spring, or MIN_VALUE where it must not be built. Decided from the 2D terrain height and the
+     * biome source only, so every chunk the pool spans agrees. A spring needs its own biome (hot spring or geyser
+     * basin) at the centre and all round, beyond the outer rim; flat ground (the 2D height varies by at most 4 blocks
+     * under the pool); and its water level no higher than the ground at its rim, so the terracotta rings and the
+     * surrounding ground hold the water on every side.
+     */
+    private static int sitedLevel(WorldGenLevel level, DensityFunction height, HotSprings.Spring s, net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> spring) {
+        var src = level.getLevel().getChunkSource().getGenerator().getBiomeSource();
+        var sampler = level.getLevel().getChunkSource().randomState().sampler();
+        var basin = com.realterra.RealTerra.id("rocky_mountain_geyser_basin");
+        java.util.function.IntBinaryOperator h = (x, z) -> (int) Math.floor(height.compute(new DensityFunction.SinglePointContext(x, 0, z)));
+        int centre = h.applyAsInt(s.x(), s.z());
+        if (centre <= com.realterra.worldgen.TerrainConstants.SEA_LEVEL + 1) return Integer.MIN_VALUE;
+        if (!src.getNoiseBiome(s.x() >> 2, centre >> 2, s.z() >> 2, sampler).is(spring.unwrapKey().get())) return Integer.MIN_VALUE;
+        int lo = centre, hi = centre, rim = Integer.MAX_VALUE;
+        for (int k = 0; k < 16; k++) {
+            double a = k * Math.PI / 8;
+            for (double f : new double[]{0.5, 1.0}) {
+                int y = h.applyAsInt(s.x() + (int) Math.round(Math.cos(a) * s.radius() * f), s.z() + (int) Math.round(Math.sin(a) * s.radius() * f));
+                lo = Math.min(lo, y); hi = Math.max(hi, y);
+                if (f == 0.5) rim = Math.min(rim, y);
+            }
+            int bx = s.x() + (int) Math.round(Math.cos(a) * (s.radius() + 4)), bz = s.z() + (int) Math.round(Math.sin(a) * (s.radius() + 4));
+            var b = src.getNoiseBiome(bx >> 2, h.applyAsInt(bx, bz) >> 2, bz >> 2, sampler);
+            if (!b.is(spring.unwrapKey().get()) && !b.is(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, basin)))
+                return Integer.MIN_VALUE;
+        }
+        if (hi - lo > 4) return Integer.MIN_VALUE;
+        return Math.min(centre, rim);
     }
 
     private boolean build(WorldGenLevel level, HotSprings.Spring s, int lv, int cx, int cz) {

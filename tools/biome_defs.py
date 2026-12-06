@@ -525,7 +525,7 @@ sea('sargasso_sea', 'lukewarm', False, base='lukewarm_ocean', temperature=0.6,
                 under=B + 'sand', underwater=None),
     cliff=dict(palette=rock(('stone', 3), ('andesite', 1)), wet=False, scree=False),
     veg=['minecraft:seagrass_deep', 'minecraft:seagrass_normal', 'minecraft:seagrass_deep_warm'],
-    plants=[(RT + 'sargassum_mat', 3, 48, dict(clump=0.15, scale=110, spread=9))],
+    sargassum=dict(clump=0.63, line=0.05, density=0.75),
     giant_kelp=[dict(rarity=2, kelp=RT + 'glow_kelp', min_height=5, to_surface=0.0, max_floor=-50)])
 
 sea('emperor_seamounts', 'lukewarm', True, base='deep_lukewarm_ocean', temperature=0.6,

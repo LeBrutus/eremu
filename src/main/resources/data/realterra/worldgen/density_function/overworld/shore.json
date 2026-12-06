@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:shore_shelf",
+      "input": "realterra:overworld/landform/41_plateau_canyon_moab_red_rock_country",
+      "sea": "realterra:overworld/base_height",
+      "mask": "realterra:overworld/cliff_coast_mask",
+      "min_width": 5,
+      "max_width": 12,
+      "reach": 39,
+      "rise": 0.3
+    }
+  }
+}

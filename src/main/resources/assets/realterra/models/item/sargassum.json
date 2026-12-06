@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "realterra:block/sargassum_mat"
+    "layer0": "realterra:block/sargassum"
   }
 }

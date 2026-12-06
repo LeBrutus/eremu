@@ -120,6 +120,13 @@ def density_functions():
         else:
             df[name] = c2d(cc(dict(f, input=h)))
             h = RT + name
+    # beaches: every coast gets a low flat strip 4-12 blocks wide before the land rises, except the cliff coasts
+    df['cliff_coast_mask'] = c2d(cc({'type': 'realterra:cell_mask', 'noise': 'realterra:landform_a', 'height': RT + 'base_height',
+                                     'biomes': ['realterra:' + b for b in sorted(biomes.CLIFF_COASTS)], 'fade': 48.0,
+                                     'land_lo': -200.0, 'land_hi': -190.0}))
+    df['shore'] = c2d(cc({'type': 'realterra:shore_shelf', 'input': h, 'sea': RT + 'base_height', 'mask': RT + 'cliff_coast_mask',
+                          'min_width': 5, 'max_width': 12, 'reach': 39, 'rise': 0.3}))
+    h = RT + 'shore'
     # stacked landforms (a cone on a high plateau) bend smoothly below the build limit
     df['height_raw'] = c2d(cc({'type': 'realterra:soft_cap', 'input': h, 'knee': float(MAX_Y - 144), 'limit': float(MAX_Y - 34)}))
     archetype_features()

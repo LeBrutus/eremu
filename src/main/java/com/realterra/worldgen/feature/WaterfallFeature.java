@@ -67,6 +67,8 @@ public class WaterfallFeature extends Feature<WaterfallFeature.Config> {
                 boolean enclosed = rock(level.getBlockState(src.above())) && rock(level.getBlockState(src.below())) && rock(level.getBlockState(src.relative(d)));
                 for (Direction s : new Direction[]{d.getClockWise(), d.getCounterClockWise()}) enclosed &= rock(level.getBlockState(src.relative(s)));
                 if (!enclosed) continue;
+                // own biome only: the source must be in the biome the feature was placed for
+                if (!level.getBiome(src).equals(level.getBiome(o))) continue;
                 level.setBlock(src, Blocks.WATER.defaultBlockState(), 2);
                 level.scheduleTick(src, Fluids.WATER, 0);
                 return true;

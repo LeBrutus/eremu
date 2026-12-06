@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:cell_mask",
+      "noise": "realterra:landform_a",
+      "height": "realterra:overworld/base_height",
+      "biomes": [
+        "realterra:antarctic_ice_shelf",
+        "realterra:fiordland",
+        "realterra:ha_long_bay",
+        "realterra:norwegian_fjords",
+        "realterra:phang_nga_bay"
+      ],
+      "fade": 48.0,
+      "land_lo": -200.0,
+      "land_hi": -190.0
+    }
+  }
+}

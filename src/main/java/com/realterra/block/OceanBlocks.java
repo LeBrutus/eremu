@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 
 /**
  * Ocean block classes (spec "Ocean"). Glowing coral fans and tube worms reuse vanilla's never-dying coral bases
- * (BaseCoralFanBlock, BaseCoralPlantBlock), the sargassum mat vanilla's lily pad; only glow kelp needs its own pair,
+ * (BaseCoralFanBlock, BaseCoralPlantBlock), the sargassum vanilla's lily pad; only glow kelp needs its own pair,
  * because vanilla kelp names its body and head blocks directly.
  */
 public final class OceanBlocks {

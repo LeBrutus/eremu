@@ -100,6 +100,13 @@ public final class SelfTest {
                 if (f != null) centers.add(f);
                 continue;
             }
+            if (c.trim().startsWith("shore:")) {
+                String id = c.trim().substring(6);
+                int[] f = findShore(level, id);
+                rep.printf("Shore of %s: %s%n%s%n", id, f == null ? "not found within 24000 blocks" : "at " + f[0] + "," + f[1], shoreProfile);
+                if (f != null) centers.add(f);
+                continue;
+            }
             if (c.trim().startsWith("peakof:")) {
                 String name = c.trim().substring(7);
                 int[] f = findLandformPeak(level, name);
@@ -165,6 +172,7 @@ public final class SelfTest {
             rep.printf("  column-cache wirings so far %d; heap used %d MB%n", com.realterra.worldgen.density.ColumnCache.WIRINGS.get(),
                     (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) >> 20);
             scan(level, order, rep, out, "area_" + c[0] + "_" + c[1], notWhitelisted);
+            glowCheck(level, order, rep);
             String am = System.getProperty("realterra.selftest.areamap", "");
             if (!am.isBlank()) {
                 String[] p = am.split(":");
@@ -252,6 +260,35 @@ public final class SelfTest {
         rep.print("  biomes per walk:");
         for (int k = 0; k < 40; k++) if (hist[k] > 0) rep.printf(" %d:%d", k, hist[k]);
         rep.println();
+    }
+
+    /** Glowing blocks (light emission above 0, this mod's): block light at them and 3 blocks away (F3 "block light"). */
+    private static void glowCheck(ServerLevel level, List<ChunkPos> chunks, PrintWriter rep) {
+        java.util.Map<String, long[]> stats = new java.util.TreeMap<>();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (ChunkPos cp : chunks) {
+            var ch = level.getChunk(cp.x, cp.z);
+            for (int si = 0; si < ch.getSections().length; si++) {
+                var sec = ch.getSections()[si];
+                if (sec.hasOnlyAir() || !sec.maybeHas(st -> st.getLightEmission() > 0)) continue;
+                int by = level.getSectionYFromSectionIndex(si) << 4;
+                for (int x = 0; x < 16; x++) for (int y = 0; y < 16; y++) for (int z = 0; z < 16; z++) {
+                    var st = sec.getBlockState(x, y, z);
+                    if (st.getLightEmission() <= 0) continue;
+                    var key = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock());
+                    if (!key.getNamespace().equals("realterra")) continue;
+                    p.set(cp.getMinBlockX() + x, by + y, cp.getMinBlockZ() + z);
+                    long[] a = stats.computeIfAbsent(key.toString(), k -> new long[4]);
+                    a[0]++;
+                    a[1] += level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, p);
+                    a[2] += level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, p.offset(3, 0, 0));
+                    a[3] = st.getLightEmission();
+                }
+            }
+        }
+        for (var e : stats.entrySet())
+            rep.printf("  glow %-40s %6d blocks, emits %d, mean block light at it %.1f, 3 blocks away %.1f%n", e.getKey(),
+                    e.getValue()[0], e.getValue()[3], e.getValue()[1] / (double) e.getValue()[0], e.getValue()[2] / (double) e.getValue()[0]);
     }
 
     private static void sameAt(PrintWriter rep, com.realterra.worldgen.biome.CellLayout l, int g, long[] a, long[] b, int x, int z) {
@@ -441,6 +478,43 @@ public final class SelfTest {
                 boolean inner = true;
                 for (int a = -1; a <= 1 && inner; a++) for (int b = -1; b <= 1 && inner; b++) inner = is.test(x + a * step, z + b * step);
                 if (inner) return new int[]{x, z};
+            }
+        }
+        return null;
+    }
+
+    static String shoreProfile = "";
+
+    /** A shore of a land biome: biome here, terrain 1-4 blocks above sea level, open sea within 32 blocks. */
+    private static int[] findShore(ServerLevel level, String id) {
+        var h = WorldMaps.findHeight(level.getChunkSource().randomState().router());
+        var src = level.getChunkSource().getGenerator().getBiomeSource();
+        var sampler = level.getChunkSource().randomState().sampler();
+        var cells = src instanceof com.realterra.worldgen.biome.SubBiomeSource sb && sb.parent() instanceof com.realterra.worldgen.biome.CellBiomeSource cb ? cb.layout(sampler) : null;
+        var base = cells != null ? cells.height : h;
+        int sea = TerrainConstants.SEA_LEVEL;
+        java.util.function.BiFunction<Integer, Integer, Double> ht = (x, z) -> h.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z));
+        int step = 48;
+        for (int r = 0; r <= 24000 / step; r++) {
+            for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
+                if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+                int x = dx * step, z = dz * step;
+                double b = base.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z));
+                if (b < sea || b > sea + 10) continue;
+                double y = ht.apply(x, z);
+                if (y < sea + 1 || y > sea + 4) continue;
+                if (!src.getNoiseBiome(x >> 2, sea >> 2, z >> 2, sampler).unwrapKey().map(k -> k.location().toString().equals(id)).orElse(false)) continue;
+                for (int[] d : new int[][]{{32, 0}, {-32, 0}, {0, 32}, {0, -32}})
+                    if (ht.apply(x + d[0], z + d[1]) < sea - 3) {
+                        // profile towards the sea: base height / final 2D height every 3 blocks
+                        StringBuilder sb = new StringBuilder("  profile to the sea (base/final):");
+                        for (int k = -24; k <= 36; k += 3) {
+                            int px = x + d[0] * k / 32, pz = z + d[1] * k / 32;
+                            sb.append(String.format(" %d/%d", (int) base.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(px, 0, pz)), (int) (double) ht.apply(px, pz)));
+                        }
+                        shoreProfile = sb.toString();
+                        return new int[]{x, z};
+                    }
             }
         }
         return null;

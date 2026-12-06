@@ -54,14 +54,15 @@ FALLEN_LEAVES = [
 # kinds: kelp (head + glow_kelp_plant body), coral_block, coral_fan (floor fan, never dies), tube (waterlogged cross
 # plant, never dies), rock (full block), mat (floats on water like a lily pad)
 OCEAN = [
-    ('glow_kelp', 'kelp', 'kelp', ((18, 92, 84), (120, 255, 214)), 6),
-    ('glowing_blue_coral_block', 'coral_block', 'tube_coral_block', ((18, 44, 140), (110, 190, 255)), 8),
-    ('glowing_violet_coral_block', 'coral_block', 'bubble_coral_block', ((70, 18, 128), (214, 140, 255)), 8),
-    ('glowing_blue_coral_fan', 'coral_fan', 'tube_coral_fan', ((24, 60, 170), (140, 210, 255)), 8),
-    ('glowing_violet_coral_fan', 'coral_fan', 'bubble_coral_fan', ((88, 24, 150), (226, 160, 255)), 8),
-    ('glowing_tube_worms', 'tube', 'tube_coral', ((150, 20, 26), (255, 236, 226)), 10),
+    ('glow_kelp', 'kelp', 'kelp', ((18, 92, 84), (120, 255, 214)), 10),
+    ('glowing_blue_coral_block', 'coral_block', 'tube_coral_block', ((18, 44, 140), (110, 190, 255)), 10),
+    ('glowing_violet_coral_block', 'coral_block', 'bubble_coral_block', ((70, 18, 128), (214, 140, 255)), 10),
+    ('glowing_blue_coral_fan', 'coral_fan', 'tube_coral_fan', ((24, 60, 170), (140, 210, 255)), 10),
+    ('glowing_violet_coral_fan', 'coral_fan', 'bubble_coral_fan', ((88, 24, 150), (226, 160, 255)), 10),
+    ('glowing_tube_worms', 'tube', 'tube_coral', ((150, 20, 26), (255, 236, 226)), 12),
     ('mussel_bed', 'rock', 'blackstone', ((16, 18, 30), (74, 78, 108)), 0),
-    ('sargassum_mat', 'mat', 'lily_pad', ((92, 62, 14), (214, 168, 64)), 0),
+    # sargassum: a flat floating layer (lily-pad rules) with the fallen-leaves art recoloured golden-brown to olive
+    ('sargassum', 'mat', 'oak_leaves', ((74, 62, 12), (204, 156, 50)), 0),
 ]
 
 # New full blocks

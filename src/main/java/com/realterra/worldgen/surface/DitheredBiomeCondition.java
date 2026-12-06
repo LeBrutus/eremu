@@ -50,6 +50,12 @@ public record DitheredBiomeCondition(List<ResourceKey<Biome>> biomes, int radius
         };
     }
 
+    private static double scatter(int x, int z, int ch) {
+        long h = x * 0x9E3779B97F4A7C15L ^ z * 0xC2B2AE3D27D4EB4FL ^ (ch + 1) * 0x632BE59BD9B4E019L;
+        h ^= h >>> 31; h *= 0xBF58476D1CE4E5B9L; h ^= h >>> 29;
+        return ((h >>> 11) * 0x1.0p-53 - 0.5) * 6;
+    }
+
     /** Per-thread cache: the jittered biome of the current column is shared by every biome rule that asks. */
     private static final ThreadLocal<long[]> CACHE_KEY = ThreadLocal.withInitial(() -> new long[]{Long.MIN_VALUE});
     private static final ThreadLocal<Object[]> CACHE_VAL = ThreadLocal.withInitial(() -> new Object[1]);
@@ -61,12 +67,16 @@ public record DitheredBiomeCondition(List<ResourceKey<Biome>> biomes, int radius
         long[] k = CACHE_KEY.get();
         Object[] v = CACHE_VAL.get();
         if (k[0] == key && v[0] != null) return (Holder<Biome>) v[0];
-        int jx = (int) Math.round(radius * n.getValue(ctx.blockX, 0, ctx.blockZ));
-        int jz = (int) Math.round(radius * n.getValue(ctx.blockZ + 7919, 0, ctx.blockX - 7919));
+        // A patchy jitter: noise with 8-block features, stretched to fill most of +-0.7 radius, plus a little
+        // per-column scatter. Across a border the two ground covers mix in clumps over about 1.4 radius.
+        double a = 0.7 * radius;
+        int jx = (int) Math.round(a * Math.max(-1, Math.min(1, 2.2 * n.getValue(ctx.blockX * 2.0, 0, ctx.blockZ * 2.0))) + scatter(ctx.blockX, ctx.blockZ, 0));
+        int jz = (int) Math.round(a * Math.max(-1, Math.min(1, 2.2 * n.getValue(ctx.blockZ * 2.0 + 7919, 0, ctx.blockX * 2.0 - 7919))) + scatter(ctx.blockX, ctx.blockZ, 1));
         int y = ColumnHeights.height(ctx.chunk, ctx.blockX, ctx.blockZ);
-        Holder<Biome> b = source != null
-                ? source.getNoiseBiome((ctx.blockX + jx) >> 2, y >> 2, (ctx.blockZ + jz) >> 2, sampler)
-                : ctx.biome.get();
+        Holder<Biome> b;
+        if (source instanceof com.realterra.worldgen.biome.SubBiomeSource sub) b = sub.blockBiome(ctx.blockX + jx, y, ctx.blockZ + jz, sampler);
+        else if (source != null) b = source.getNoiseBiome((ctx.blockX + jx) >> 2, y >> 2, (ctx.blockZ + jz) >> 2, sampler);
+        else b = ctx.biome.get();
         k[0] = key;
         v[0] = b;
         return b;

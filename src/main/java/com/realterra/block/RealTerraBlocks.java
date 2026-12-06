@@ -118,24 +118,27 @@ public final class RealTerraBlocks {
             JsonObject o = e.getAsJsonObject();
             String id = o.get("id").getAsString();
             int light = o.get("light").getAsInt();
+            // glowing blocks: light level on every block of the plant, and drawn full-bright like magma
+            java.util.function.UnaryOperator<BlockBehaviour.Properties> glow = pr -> light > 0
+                    ? pr.lightLevel(s -> light).emissiveRendering((st, g, ps) -> true) : pr;
             switch (o.get("kind").getAsString()) {
                 case "kelp" -> {
-                    var props = BlockBehaviour.Properties.ofFullCopy(Blocks.KELP).lightLevel(s -> light);
+                    var props = glow.apply(BlockBehaviour.Properties.ofFullCopy(Blocks.KELP));
                     OceanBlocks.GLOW_KELP = new OceanBlocks.GlowKelp(props);
-                    OceanBlocks.GLOW_KELP_PLANT = new OceanBlocks.GlowKelpPlant(BlockBehaviour.Properties.ofFullCopy(Blocks.KELP_PLANT).lightLevel(s -> light));
+                    OceanBlocks.GLOW_KELP_PLANT = new OceanBlocks.GlowKelpPlant(glow.apply(BlockBehaviour.Properties.ofFullCopy(Blocks.KELP_PLANT)));
                     add(id, OceanBlocks.GLOW_KELP);
                     addBlockOnly(id + "_plant", OceanBlocks.GLOW_KELP_PLANT);
                     OCEAN_CUTOUT.add(OceanBlocks.GLOW_KELP);
                     OCEAN_CUTOUT.add(OceanBlocks.GLOW_KELP_PLANT);
                 }
-                case "coral_block" -> add(id, new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_BLOCK).lightLevel(s -> light)));
+                case "coral_block" -> add(id, new Block(glow.apply(BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_BLOCK))));
                 case "coral_fan" -> {
-                    Block b = new net.minecraft.world.level.block.BaseCoralFanBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_FAN).lightLevel(s -> light));
+                    Block b = new net.minecraft.world.level.block.BaseCoralFanBlock(glow.apply(BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL_FAN)));
                     add(id, b);
                     OCEAN_CUTOUT.add(b);
                 }
                 case "tube" -> {
-                    Block b = new net.minecraft.world.level.block.BaseCoralPlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL).lightLevel(s -> light));
+                    Block b = new net.minecraft.world.level.block.BaseCoralPlantBlock(glow.apply(BlockBehaviour.Properties.ofFullCopy(Blocks.TUBE_CORAL)));
                     add(id, b);
                     OCEAN_CUTOUT.add(b);
                 }

@@ -91,23 +91,40 @@ public class CellBiomeSource extends BiomeSource {
     @Override
     public Holder<Biome> getNoiseBiome(int qx, int qy, int qz, Climate.Sampler sampler) {
         int x = (qx << 2) + 2, y = qy << 2, z = (qz << 2) + 2;
-        // vanilla's cave biomes, 25 blocks or more under the base terrain (the cheap 2D height: /locate samples 24
-        // heights per column, and the full landform chain per column would make it slow)
+        Holder<Biome> cave = cave(x, y, z, sampler);
+        return cave != null ? cave : surfaceBiome(x, z, sampler);
+    }
+
+    /** The biome at a block, without the 4x4 border dither (for surface rules, which dither finer themselves). */
+    public Holder<Biome> blockBiome(int x, int y, int z, Climate.Sampler sampler) {
+        Holder<Biome> cave = cave(x, y, z, sampler);
+        if (cave != null) return cave;
         CellLayout l = layout(sampler);
-        if (l != null) {
-            DensityFunction.SinglePointContext at = new DensityFunction.SinglePointContext(x, y, z);
-            double depth = (l.height.compute(at) - y) / 128.0;
-            if (depth > 0.2) {
-                double e = sampler.erosion().compute(at);
-                if (depth > 1.05 && e < -0.375 && deepDark.isPresent()) return deepDark.get();
-                if (depth < 0.9) {
-                    double c = sampler.continentalness().compute(at);
-                    if (c > 0.8 && dripstone.isPresent()) return dripstone.get();
-                    if (e > 0.62 && lush.isPresent()) return lush.get();
-                }
-            }
+        Holder<Biome>[] t = table();
+        if (l == null) return t[0];
+        double h = l.height.compute(new DensityFunction.SinglePointContext(x, 0, z));
+        int b = l.biome(x, z, h, 0, new CellLayout.Hit()).biome;
+        return t[b < 0 ? 0 : b];
+    }
+
+    /**
+     * Vanilla's cave biomes, 25 blocks or more under the base terrain (the cheap 2D height: /locate samples 24
+     * heights per column, and the full landform chain per column would make it slow). Null above them.
+     */
+    private Holder<Biome> cave(int x, int y, int z, Climate.Sampler sampler) {
+        CellLayout l = layout(sampler);
+        if (l == null) return null;
+        DensityFunction.SinglePointContext at = new DensityFunction.SinglePointContext(x, y, z);
+        double depth = (l.height.compute(at) - y) / 128.0;
+        if (depth <= 0.2) return null;
+        double e = sampler.erosion().compute(at);
+        if (depth > 1.05 && e < -0.375 && deepDark.isPresent()) return deepDark.get();
+        if (depth < 0.9) {
+            double c = sampler.continentalness().compute(at);
+            if (c > 0.8 && dripstone.isPresent()) return dripstone.get();
+            if (e > 0.62 && lush.isPresent()) return lush.get();
         }
-        return surfaceBiome(x, z, sampler);
+        return null;
     }
 
     private record Col(long key, Holder<Biome> biome) {}

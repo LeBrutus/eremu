@@ -67,15 +67,38 @@ public class TravertinePoolsFeature extends Feature<TravertinePoolsFeature.Confi
         BlockState calcite = Blocks.CALCITE.defaultBlockState(), water = Blocks.WATER.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
         BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
         int minX = cx0 - REACH, maxX = cx0 + REACH, minZ = cz0 - REACH, maxZ = cz0 + REACH;
+        int n2 = 2 * REACH + 1;
+        // plan: owner pool per column (-1 none), water or rim, before any block is set
+        int[] own = new int[n2 * n2];
+        double[] dist = new double[n2 * n2];
+        java.util.Arrays.fill(own, -1);
+        var biome = level.getBiome(new BlockPos(cx0, top.applyAsInt(cx0, cz0), cz0));
         for (int bx = minX; bx <= maxX; bx++) for (int bz = minZ; bz <= maxZ; bz++) {
-            int owner = -1;
-            double d = 0;
             for (int i = 0; i < count; i++) {
                 double wob = 1.0 + 0.18 * Math.sin(bx * 0.9 + i * 3.1) * Math.cos(bz * 0.7 - i);
-                d = Math.sqrt((bx - px[i]) * (bx - px[i]) + (bz - pz[i]) * (bz - pz[i])) / wob;
-                if (d <= pr[i] + 1.5) { owner = i; break; }
+                double d = Math.sqrt((bx - px[i]) * (bx - px[i]) + (bz - pz[i]) * (bz - pz[i])) / wob;
+                if (d <= pr[i] + 1.5) { own[(bx - minX) * n2 + bz - minZ] = i; dist[(bx - minX) * n2 + bz - minZ] = d; break; }
             }
+        }
+        // checks: every pool and rim column in this feature's own biome; every water column closed in on all four
+        // sides (water of a pool at the same or a higher level, or a rim or ground at least as high as its water)
+        for (int bx = minX; bx <= maxX; bx++) for (int bz = minZ; bz <= maxZ; bz++) {
+            int k = (bx - minX) * n2 + bz - minZ, o = own[k];
+            if (o < 0) continue;
+            if (!level.getBiome(mp.set(bx, lv[o], bz)).is(biome.unwrapKey().get())) return false;
+            if (dist[k] > pr[o]) continue;
+            for (int[] dv : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                int nx = bx + dv[0], nz = bz + dv[1];
+                if (nx < minX || nx > maxX || nz < minZ || nz > maxZ) return false;
+                int nk = (nx - minX) * n2 + nz - minZ, no = own[nk];
+                boolean held = no >= 0 ? (dist[nk] > pr[no] || lv[no] >= lv[o]) : top.applyAsInt(nx, nz) >= lv[o];
+                if (!held) return false;
+            }
+        }
+        for (int bx = minX; bx <= maxX; bx++) for (int bz = minZ; bz <= maxZ; bz++) {
+            int owner = own[(bx - minX) * n2 + bz - minZ];
             if (owner < 0) continue;
+            double d = dist[(bx - minX) * n2 + bz - minZ];
             int g = top.applyAsInt(bx, bz), l = lv[owner];
             if (d <= pr[owner]) {
                 int depth = 1 + (int) Math.round(2.5 * (1 - d / pr[owner]));

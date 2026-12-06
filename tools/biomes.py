@@ -130,6 +130,13 @@ def biome_features(b, write):
         cnt, rar = per_chunk(1.0 / gl['rarity'])
         write(pf + bid + '/glow_life.json', features.placed('realterra:%s/glow_life' % bid, rarity=rar, count=cnt, heightmap='OCEAN_FLOOR_WG'))
         out[VEGETAL].append('realterra:%s/glow_life' % bid)
+    sg = b.get('sargassum')
+    if sg:
+        # once per chunk: the feature covers the chunk's own columns
+        write(cf + bid + '/sargassum.json', {'type': 'realterra:sargassum', 'config': dict(block='realterra:sargassum', **sg)})
+        write(pf + bid + '/sargassum.json', {'feature': 'realterra:%s/sargassum' % bid, 'placement': [
+            {'type': 'minecraft:heightmap', 'heightmap': 'WORLD_SURFACE_WG'}, {'type': 'minecraft:biome'}]})
+        out[VEGETAL].append('realterra:%s/sargassum' % bid)
     for i, gk in enumerate(b.get('giant_kelp', [])):
         cfg = {'kelp': gk.get('kelp', 'minecraft:kelp'), 'to_surface': gk.get('to_surface', 0.75), 'min_height': gk.get('min_height', 12)}
         if 'max_floor' in gk: cfg['max_floor'] = gk['max_floor']
@@ -309,11 +316,30 @@ def altitude_rules(b):
     return rules
 
 
-def beach_rules(b):
-    """Beach block on ground near sea level (spec: black beaches, white sand shores)."""
+# Coasts with intended cliffs instead of beaches (round 1): their own y-based beach rule only, if any.
+CLIFF_COASTS = {'norwegian_fjords', 'fiordland', 'ha_long_bay', 'phang_nga_bay', 'antarctic_ice_shelf'}
+SANDS = {B + 'sand', B + 'red_sand', 'realterra:white_sand', 'realterra:black_sand'}
+
+
+def shore_block(b):
+    """The beach of a land biome: its own beach block, else its sand, else gravel in cold lands and sand elsewhere."""
     g = b['ground']
-    if 'beach' not in g: return []
-    return [cond(NOT(y_above(SEA + g.get('beach_height', 3), 1)), ground_rules(dict(g, top=g['beach'], patches=[], under=g.get('beach_under', g['beach']))))]
+    if g.get('beach'): return g['beach']
+    if g['top'] in SANDS: return g['top']
+    return B + 'gravel' if b.get('band') in ('polar', 'cold') else B + 'sand'
+
+
+def beach_rules(b):
+    """Beaches. Land biomes: every shore gets a beach 4-12 blocks wide (realterra:shore), of the biome's own sand
+    (black next to South Iceland, white next to Socotra and Maranhao), except the cliff coasts. Ocean biomes and
+    the cliff coasts keep the old rule: their beach block on ground near sea level (atoll islands, bay shores)."""
+    g = b['ground']
+    if b.get('ocean') or b['id'] in CLIFF_COASTS:
+        if 'beach' not in g: return []
+        return [cond(NOT(y_above(SEA + g.get('beach_height', 3), 1)), ground_rules(dict(g, top=g['beach'], patches=[], under=g.get('beach_under', g['beach']))))]
+    sand = shore_block(b)
+    return [cond({'type': 'realterra:shore', 'min_width': 4, 'max_width': 12, 'above': max(3, g.get('beach_height', 3)), 'below': 4},
+                 ground_rules(dict(g, top=sand, patches=[], under=g.get('beach_under', sand), underwater=sand)))]
 
 
 def biome_surface_rule(b):

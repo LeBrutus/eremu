@@ -13,6 +13,7 @@ public final class RealTerraSurfaceRules {
         Registry.register(BuiltInRegistries.MATERIAL_CONDITION, RealTerra.id("near_cliff"), NearCliffCondition.CODEC);
         Registry.register(BuiltInRegistries.MATERIAL_CONDITION, RealTerra.id("dithered_biome"), DitheredBiomeCondition.CODEC);
         Registry.register(BuiltInRegistries.MATERIAL_CONDITION, RealTerra.id("surface_gate"), SurfaceGateCondition.CODEC);
+        Registry.register(BuiltInRegistries.MATERIAL_CONDITION, RealTerra.id("shore"), ShoreCondition.CODEC);
         Registry.register(BuiltInRegistries.MATERIAL_RULE, RealTerra.id("palette"), PaletteRule.CODEC);
         Registry.register(BuiltInRegistries.MATERIAL_RULE, RealTerra.id("strata"), StrataRule.CODEC);
     }

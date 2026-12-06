@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/lily_pad",
-  "textures": {
-    "texture": "realterra:block/sargassum_mat",
-    "particle": "realterra:block/sargassum_mat"
-  }
-}

@@ -72,23 +72,37 @@ public class SubBiomeSource extends BiomeSource {
 
     /** Surface height of column (qx, qz) from the sampler's depth parameter at quart y. */
     private static double surface(int qx, int qy, int qz, Climate.Sampler sampler) {
-        return Climate.unquantizeCoord(sampler.sample(qx, qy, qz).depth()) * 128.0 + (qy << 2);
+        // the depth function alone: sampler.sample would also evaluate every climate function
+        int x = (qx << 2) + 2, y = qy << 2, z = (qz << 2) + 2;
+        return sampler.depth().compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, y, z)) * 128.0 + y;
     }
 
     @Override
     public Holder<Biome> getNoiseBiome(int qx, int qy, int qz, Climate.Sampler sampler) {
+        return resolve(qx, qy, qz, (qx << 2) + 2, (qz << 2) + 2, false, sampler);
+    }
+
+    /**
+     * The biome at a block rather than a 4x4 biome cell, without the cell source's border dither: surface rules
+     * dither ground cover themselves, finer than 4x4 squares.
+     */
+    public Holder<Biome> blockBiome(int x, int y, int z, Climate.Sampler sampler) {
+        return resolve(x >> 2, y >> 2, z >> 2, x, z, true, sampler);
+    }
+
+    private Holder<Biome> resolve(int qx, int qy, int qz, int x, int z, boolean exact, Climate.Sampler sampler) {
         int y = qy << 2;
         for (Rule r : rules) {
             if (r.kind.equals("layer") && y >= r.minY && y <= r.maxY && surface(qx, qy, qz, sampler) - y >= r.minDepth) return r.biome;
         }
-        Holder<Biome> b = parent.getNoiseBiome(qx, qy, qz, sampler);
+        Holder<Biome> b = exact && parent instanceof CellBiomeSource c ? c.blockBiome(x, y, z, sampler) : parent.getNoiseBiome(qx, qy, qz, sampler);
         for (Rule r : rules) {
             switch (r.kind) {
                 case "pools" -> {
-                    if (r.hosts(b) && HotSprings.byName(r.pools).poolCovering((qx << 2) + 2, (qz << 2) + 2) != null) return r.biome;
+                    if (r.hosts(b) && HotSprings.byName(r.pools).poolCovering(x, z) != null) return r.biome;
                 }
                 case "cells" -> {
-                    if (r.hosts(b) && HexCells.colour((qx << 2) + 2, (qz << 2) + 2, r.cell) == r.colour) return r.biome;
+                    if (r.hosts(b) && HexCells.colour(x, z, r.cell) == r.colour) return r.biome;
                 }
                 case "shallow" -> {
                     if (r.hosts(b) && surface(qx, 63 >> 2, qz, sampler) >= r.minSurface) return r.biome;

@@ -26,6 +26,7 @@ public final class RealTerraFeatures {
     public static final Feature<TravertinePoolsFeature.Config> TRAVERTINE_POOLS = new TravertinePoolsFeature();
     public static final Feature<NoneFeatureConfiguration> HOT_SPRING = new HotSpringFeature();
     public static final Feature<GiantKelpFeature.Config> GIANT_KELP = new GiantKelpFeature();
+    public static final Feature<SargassumFeature.Config> SARGASSUM = new SargassumFeature();
     public static final Feature<NoneFeatureConfiguration> VENT = new VentFeature();
     public static final Feature<RockArchFeature.Config> ROCK_ARCH = new RockArchFeature();
     public static final Feature<NoneFeatureConfiguration> BRINE_POOL = new BrinePoolFeature();
@@ -50,6 +51,7 @@ public final class RealTerraFeatures {
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("travertine_pools"), TRAVERTINE_POOLS);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("hot_spring"), HOT_SPRING);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("giant_kelp"), GIANT_KELP);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("sargassum"), SARGASSUM);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("vent"), VENT);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("rock_arch"), ROCK_ARCH);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("brine_pool"), BRINE_POOL);
