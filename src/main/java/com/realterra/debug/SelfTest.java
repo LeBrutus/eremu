@@ -128,6 +128,23 @@ public final class SelfTest {
                 if (f != null) centers.add(new int[]{f[0], f[1]});
                 continue;
             }
+            if (c.trim().startsWith("village")) {
+                // village[:n]: the n nearest villages to the origin (each its own test area)
+                String[] q = c.trim().split(":");
+                int n = q.length > 1 ? Integer.parseInt(q[1]) : 1;
+                BlockPos from = BlockPos.ZERO;
+                for (int k = 0; k < n; k++) {
+                    var found = level.getChunkSource().getGenerator().findNearestMapStructure(level,
+                            level.registryAccess().registryOrThrow(Registries.STRUCTURE).getTag(net.minecraft.tags.StructureTags.VILLAGE).orElseThrow(),
+                            from, 100, false);
+                    if (found == null) { rep.printf("Village %d: none found%n", k + 1); break; }
+                    BlockPos v = found.getFirst();
+                    rep.printf("Village %d: %s at %d,%d%n", k + 1, found.getSecond().unwrapKey().map(r -> r.location().toString()).orElse("?"), v.getX(), v.getZ());
+                    centers.add(new int[]{v.getX(), v.getZ()});
+                    from = v.offset(2400, 0, 1200);
+                }
+                continue;
+            }
             if (c.trim().equals("bluehole")) {
                 int[] f = findBlueHole(level);
                 rep.printf("Great Blue Hole shaft: %s%n", f == null ? "none within 30000 blocks" : "at " + f[0] + "," + f[1] + " radius " + f[2]);
@@ -174,6 +191,7 @@ public final class SelfTest {
             scan(level, order, rep, out, "area_" + c[0] + "_" + c[1], notWhitelisted);
             glowCheck(level, order, rep);
             streamCheck(level, order, rep);
+            villagerCheck(level, order, rep);
             String am = System.getProperty("realterra.selftest.areamap", "");
             if (!am.isBlank()) {
                 String[] p = am.split(":");
@@ -343,6 +361,17 @@ public final class SelfTest {
         rep.printf("  streams: %d of %d columns land; inland water above sea level %d columns; %d columns marked stream/river (any height); %d channels"
                         + " -> per 1000x1000: %.0f channels, %.0f stream columns%n",
                 land, (long) w * d, high, marked, comps, comps * scale, marked * scale);
+    }
+
+    /** Round 1, item 10: villagers buried in blocks (features in village bounding boxes, terrain adaptation). */
+    private static void villagerCheck(ServerLevel level, List<ChunkPos> chunks, PrintWriter rep) {
+        int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
+        for (ChunkPos cp : chunks) { minX = Math.min(minX, cp.getMinBlockX()); minZ = Math.min(minZ, cp.getMinBlockZ()); maxX = Math.max(maxX, cp.getMaxBlockX()); maxZ = Math.max(maxZ, cp.getMaxBlockZ()); }
+        var box = new net.minecraft.world.phys.AABB(minX, level.getMinBuildHeight(), minZ, maxX + 1, level.getMaxBuildHeight(), maxZ + 1);
+        var list = level.getEntities(net.minecraft.world.entity.EntityType.VILLAGER, box, e -> true);
+        List<String> stuck = new ArrayList<>();
+        for (var v : list) if (v.isInWall()) stuck.add(v.blockPosition().toShortString() + " in " + level.getBlockState(BlockPos.containing(v.getEyePosition())).getBlock());
+        if (!list.isEmpty()) rep.printf("  villagers: %d, inside blocks %d %s%n", list.size(), stuck.size(), stuck.size() > 6 ? stuck.subList(0, 6) : stuck);
     }
 
     private static void sameAt(PrintWriter rep, com.realterra.worldgen.biome.CellLayout l, int g, long[] a, long[] b, int x, int z) {
