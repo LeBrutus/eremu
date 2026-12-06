@@ -71,7 +71,7 @@ public final class RealTerraFeatures {
             BiomeModifications.addFeature(BiomeSelectors.foundInOverworld().and(c -> c.getBiomeKey().location().getNamespace().equals("minecraft")),
                     GenerationStep.Decoration.LOCAL_MODIFICATIONS, ResourceKey.create(Registries.PLACED_FEATURE, RealTerra.id(id)));
         }
-        // Landform archetype features follow their archetype's climate mask (realterra:landform_mask), whichever
+        // Landform archetype features follow their archetype's cell mask (realterra:landform_mask), whichever
         // biome is there, so they are added to every Overworld biome; the generated placed features list them.
         for (String id : new String[]{"landform/gorge_water", "landform/terrace_paddies"})
             BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.FLUID_SPRINGS,

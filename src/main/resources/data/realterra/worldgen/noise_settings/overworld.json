@@ -44,8 +44,8 @@
       "xz_scale": 1.0,
       "y_scale": 1.0
     },
-    "temperature": "realterra:overworld/temperature",
-    "vegetation": "realterra:overworld/humidity",
+    "temperature": "realterra:overworld/cell_temperature",
+    "vegetation": "realterra:overworld/cell_humidity",
     "continents": "realterra:overworld/continents",
     "erosion": "realterra:overworld/erosion",
     "depth": "realterra:overworld/depth",

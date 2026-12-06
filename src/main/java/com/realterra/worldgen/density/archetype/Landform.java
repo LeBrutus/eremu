@@ -17,7 +17,7 @@ import java.util.Map;
  * e.g. {@code realterra:dunes}. All share the fields:
  * <ul>
  * <li>{@code input}: the 2D height (blocks) they modify; the 2D kinds return a new height</li>
- * <li>{@code mask}: 0..1 climate mask of the biomes that use the archetype ({@code realterra:climate_mask})</li>
+ * <li>{@code mask}: 0..1 cell mask of the biomes that use the archetype ({@code realterra:cell_mask})</li>
  * <li>{@code noise}, {@code noise2}: world-seeded noises for shape variation (also seed the cell hashes)</li>
  * <li>{@code params}: named numbers; heights above sea level are designed at verticalScale 2.5 and scaled with it</li>
  * </ul>

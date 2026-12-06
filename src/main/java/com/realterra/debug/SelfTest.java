@@ -88,6 +88,7 @@ public final class SelfTest {
             for (var e : res.biomeCounts().entrySet()) rep.printf("    %-48s %d%n", e.getKey(), e.getValue());
         }
 
+        cellChecks(level, rep);
         cavernStats(level, out, rep);
 
         List<int[]> centers = new ArrayList<>();
@@ -181,6 +182,81 @@ public final class SelfTest {
         rep.printf("Blocks outside #realterra:generation_whitelist: %s%n", notWhitelisted.isEmpty() ? "none" : notWhitelisted);
         rep.close();
         RealTerra.LOGGER.info("Self test written to {}", out.toAbsolutePath());
+    }
+
+    /**
+     * Round 1 checks of the cell layout: /locate time and distance for every cell biome (vanilla's /locate search:
+     * radius 6400, step 32), same-biome neighbours, and distinct biomes along 3000-block walks.
+     */
+    private static void cellChecks(ServerLevel level, PrintWriter rep) {
+        var src = level.getChunkSource().getGenerator().getBiomeSource();
+        var sampler = level.getChunkSource().randomState().sampler();
+        var cfg = com.realterra.worldgen.biome.CellLayout.CONFIG;
+        net.minecraft.world.level.biome.BiomeSource inner = src instanceof com.realterra.worldgen.biome.SubBiomeSource s ? s.parent() : src;
+        if (!(inner instanceof com.realterra.worldgen.biome.CellBiomeSource cells)) { rep.println("Cell checks: biome source is not realterra:cells"); return; }
+        var layout = cells.layout(sampler);
+        var reg = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.BIOME);
+        rep.printf("%n/locate biome from 0,0 (radius 6400, step 32):%n");
+        double worst = 0, total = 0;
+        int missing = 0;
+        for (var e : cfg.biomes) {
+            var key = ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, net.minecraft.resources.ResourceLocation.parse(e.id));
+            var holder = reg.getHolderOrThrow(key);
+            long t0 = System.nanoTime();
+            var found = src.findClosestBiome3d(new net.minecraft.core.BlockPos(0, 64, 0), 6400, 32, 64, b -> b.is(key), sampler, level);
+            double ms = (System.nanoTime() - t0) / 1e6;
+            worst = Math.max(worst, ms); total += ms;
+            if (found == null) missing++;
+            rep.printf("  %-44s %s  %.0f ms%n", e.id, found == null ? "NOT FOUND" : String.format("%6d blocks", (int) Math.sqrt(found.getFirst().distSqr(new net.minecraft.core.BlockPos(0, found.getFirst().getY(), 0)))), ms);
+        }
+        rep.printf("  not found: %d; slowest %.0f ms, mean %.0f ms%n", missing, worst, total / cfg.biomes.size());
+        // same-biome neighbours: neighbouring sample points in different cells of one grid with the same biome
+        long pairs = 0, same = 0;
+        int half = 10000, step = 16;
+        for (int g = 0; g < 2; g++) for (int x = -half; x < half; x += step) {
+            long[] prev = null;
+            for (int z = -half; z < half; z += step) {
+                long[] c = layout.cellAt(g, x, z);
+                long[] r = layout.cellAt(g, x + step, z);
+                if (prev != null && (prev[0] != c[0] || prev[1] != c[1])) { pairs++; if (prev[2] == c[2] && same++ < 5) sameAt(rep, layout, g, prev, c, x, z); }
+                if (r[0] != c[0] || r[1] != c[1]) { pairs++; if (r[2] == c[2] && same++ < 5) sameAt(rep, layout, g, r, c, x, z); }
+                prev = c;
+            }
+        }
+        rep.printf("Cell borders sampled over 20000x20000 (land and ocean grids): %d, between two cells of one biome: %d%n", pairs, same);
+        // walks: distinct surface biomes along straight 3000-block walks (sampled every 16 blocks)
+        var rnd = new java.util.Random(level.getSeed());
+        int walks = 4000, under5 = 0, min = Integer.MAX_VALUE;
+        int[] hist = new int[40];
+        java.util.Map<String, Integer> walkIds = new java.util.HashMap<>();
+        for (int w = 0; w < walks; w++) {
+            double x0 = rnd.nextInt(2 * half) - half, z0 = rnd.nextInt(2 * half) - half, a = rnd.nextDouble() * Math.PI * 2;
+            java.util.BitSet seen = new java.util.BitSet();
+            for (int d = 0; d <= 3000; d += 16) {
+                double x = x0 + d * Math.cos(a), z = z0 + d * Math.sin(a);
+                // the biome as the game reports it at the surface (sub-biomes included)
+                int sy = (int) layout.height.compute(new DensityFunction.SinglePointContext((int) x, 0, (int) z));
+                var bh = src.getNoiseBiome(((int) Math.floor(x)) >> 2, Math.max(sy, 63) >> 2, ((int) Math.floor(z)) >> 2, sampler);
+                seen.set(walkIds.computeIfAbsent(bh.unwrapKey().get().location().toString(), k -> walkIds.size()));
+            }
+            int n = seen.cardinality();
+            hist[Math.min(39, n)]++;
+            min = Math.min(min, n);
+            if (n < 5 && under5++ < 6) {
+                StringBuilder sb = new StringBuilder();
+                walkIds.forEach((id, k) -> { if (seen.get(k)) sb.append(' ').append(id.substring(id.indexOf(':') + 1)); });
+                rep.printf("  short walk from %d,%d heading %.0f deg:%s%n", (int) x0, (int) z0, Math.toDegrees(a), sb);
+            }
+        }
+        rep.printf("3000-block walks (%d, random start and direction in 20000x20000): fewest biomes %d, walks with fewer than 5: %d%n", walks, min, under5);
+        rep.print("  biomes per walk:");
+        for (int k = 0; k < 40; k++) if (hist[k] > 0) rep.printf(" %d:%d", k, hist[k]);
+        rep.println();
+    }
+
+    private static void sameAt(PrintWriter rep, com.realterra.worldgen.biome.CellLayout l, int g, long[] a, long[] b, int x, int z) {
+        rep.printf("  same biome across a border at %d,%d grid %d: cells %d,%d and %d,%d (%s), adjacent by test: %s%n", x, z, g, a[0], a[1], b[0], b[1],
+                com.realterra.worldgen.biome.CellLayout.entry((int) a[2]).id, l.adjacent(g, a[0], a[1], b[0], b[1]));
     }
 
     /**
@@ -281,12 +357,12 @@ public final class SelfTest {
     private static int[] findLandformPeak(ServerLevel level, String name) {
         int[] core = findMask(level, name);
         if (core == null) return null;
-        com.realterra.worldgen.density.ClimateMask want = wiredMask(level, name);
+        com.realterra.worldgen.density.CellMask want = wiredMask(level, name);
         com.realterra.worldgen.density.archetype.Landform[] lf = new com.realterra.worldgen.density.archetype.Landform[1];
         level.getChunkSource().randomState().router().finalDensity().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
             // several archetypes can share a biome's mask: match the kind named after the index too
             if (f instanceof com.realterra.worldgen.density.archetype.Landform l && lf[0] == null && name.substring(3).startsWith(l.kind().id + "_")) {
-                l.mask().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) g -> { if (g instanceof com.realterra.worldgen.density.ClimateMask cm && cm.slots().equals(want.slots())) lf[0] = l; return g; });
+                l.mask().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) g -> { if (g instanceof com.realterra.worldgen.density.CellMask cm && cm.key().equals(want.key())) lf[0] = l; return g; });
             }
             return f;
         });
@@ -301,22 +377,22 @@ public final class SelfTest {
         return new int[]{bx, bz, best};
     }
 
-    private static com.realterra.worldgen.density.ClimateMask wiredMask(ServerLevel level, String name) {
+    private static com.realterra.worldgen.density.CellMask wiredMask(ServerLevel level, String name) {
         var reg = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DENSITY_FUNCTION);
         var raw = reg.get(net.minecraft.resources.ResourceLocation.parse("realterra:overworld/landform/" + name + "_mask"));
         return com.realterra.worldgen.placement.WiredMasks.wired(level.getChunkSource().randomState(), raw);
     }
 
-    /** Core of a landform archetype's climate mask: mask >= 0.9 there and >= 0.6 at 8 neighbours 48 blocks out. */
+    /** Core of a landform archetype's cell mask: mask >= 0.9 there and >= 0.6 at 8 neighbours 48 blocks out. */
     private static int[] findMask(ServerLevel level, String name) {
         var reg = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DENSITY_FUNCTION);
         var raw = reg.get(net.minecraft.resources.ResourceLocation.parse("realterra:overworld/landform/" + name + "_mask"));
         if (raw == null) throw new IllegalArgumentException("no density function realterra:overworld/landform/" + name + "_mask");
-        com.realterra.worldgen.density.ClimateMask[] want = new com.realterra.worldgen.density.ClimateMask[1], wired = new com.realterra.worldgen.density.ClimateMask[1];
-        raw.mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> { if (f instanceof com.realterra.worldgen.density.ClimateMask m) want[0] = m; return f; });
+        com.realterra.worldgen.density.CellMask[] want = new com.realterra.worldgen.density.CellMask[1], wired = new com.realterra.worldgen.density.CellMask[1];
+        raw.mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> { if (f instanceof com.realterra.worldgen.density.CellMask m) want[0] = m; return f; });
         // the router holds the seed-wired copy; same slot list
         level.getChunkSource().randomState().router().finalDensity().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
-            if (f instanceof com.realterra.worldgen.density.ClimateMask m && want[0] != null && m.slots().equals(want[0].slots())) wired[0] = m;
+            if (f instanceof com.realterra.worldgen.density.CellMask m && want[0] != null && m.key().equals(want[0].key())) wired[0] = m;
             return f;
         });
         if (wired[0] == null) throw new IllegalStateException("mask " + name + " not wired into the noise router");

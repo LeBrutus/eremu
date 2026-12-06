@@ -1,0 +1,139 @@
+package com.realterra.worldgen.biome;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.realterra.worldgen.density.BiomeCells;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.RegistryCodecs;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.levelgen.DensityFunction;
+
+import java.util.Optional;
+import java.util.stream.Stream;
+
+/**
+ * {@code realterra:cells}: the Overworld's surface biomes from the cell layout ({@link CellLayout}), plus vanilla's
+ * cave biomes deep underground. The layout is reached through the climate sampler: its temperature function is a
+ * {@code realterra:biome_cells}, which carries the world-seeded layout.
+ * <p>
+ * Borders are dithered: each 4x4 biome cell reads the layout at a point jittered by up to {@code dither} blocks, so
+ * across a border the two biomes interleave over about twice that width, and sky, fog, water and grass colours
+ * (which vanilla averages over nearby biome cells) change gradually.
+ */
+public class CellBiomeSource extends BiomeSource {
+
+    public static final MapCodec<CellBiomeSource> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+            RegistryCodecs.homogeneousList(Registries.BIOME).fieldOf("biomes").forGetter(s -> s.biomes),
+            Biome.CODEC.optionalFieldOf("deep_dark").forGetter(s -> s.deepDark),
+            Biome.CODEC.optionalFieldOf("dripstone_caves").forGetter(s -> s.dripstone),
+            Biome.CODEC.optionalFieldOf("lush_caves").forGetter(s -> s.lush),
+            Codec.INT.optionalFieldOf("dither", 24).forGetter(s -> s.dither)
+    ).apply(i, CellBiomeSource::new));
+
+    private final HolderSet<Biome> biomes;
+    private final Optional<Holder<Biome>> deepDark, dripstone, lush;
+    private final int dither;
+    private volatile Holder<Biome>[] byIndex;
+    private volatile Climate.Sampler lastSampler;
+    private volatile CellLayout lastLayout;
+
+    public CellBiomeSource(HolderSet<Biome> biomes, Optional<Holder<Biome>> deepDark, Optional<Holder<Biome>> dripstone,
+                           Optional<Holder<Biome>> lush, int dither) {
+        this.biomes = biomes; this.deepDark = deepDark; this.dripstone = dripstone; this.lush = lush; this.dither = dither;
+    }
+
+    @Override protected MapCodec<? extends BiomeSource> codec() { return CODEC; }
+
+    @Override
+    protected Stream<Holder<Biome>> collectPossibleBiomes() {
+        return Stream.concat(biomes.stream(), Stream.of(deepDark, dripstone, lush).flatMap(Optional::stream)).distinct();
+    }
+
+    @SuppressWarnings("unchecked")
+    private Holder<Biome>[] table() {
+        Holder<Biome>[] t = byIndex;
+        if (t != null) return t;
+        var list = CellLayout.CONFIG.biomes;
+        t = new Holder[list.size()];
+        for (Holder<Biome> h : biomes) {
+            String id = h.unwrapKey().map(k -> k.location().toString()).orElse("");
+            int k = CellLayout.index(id);
+            if (k >= 0) t[k] = h;
+        }
+        for (int k = 0; k < t.length; k++)
+            if (t[k] == null) throw new IllegalStateException("realterra:cells biome list lacks " + list.get(k).id);
+        return byIndex = t;
+    }
+
+    /** The seeded layout behind this sampler (cached; other samplers, such as a substituted one, fall back to the last). */
+    public CellLayout layout(Climate.Sampler sampler) {
+        if (sampler == lastSampler && lastLayout != null) return lastLayout;
+        CellLayout[] found = new CellLayout[1];
+        com.realterra.worldgen.density.ColumnCache.walk(sampler.temperature(), f -> {
+            if (found[0] == null && f instanceof BiomeCells c) found[0] = c.layout();
+        });
+        CellLayout l = found[0] != null ? found[0] : CellLayout.last();
+        if (l != null) { lastLayout = l; lastSampler = sampler; }
+        return l;
+    }
+
+    private static double rnd(long a, long b, long salt) {
+        long h = a * 0x9E3779B97F4A7C15L ^ b * 0xC2B2AE3D27D4EB4FL ^ salt;
+        h ^= h >>> 31; h *= 0xBF58476D1CE4E5B9L; h ^= h >>> 27; h *= 0x94D049BB133111EBL; h ^= h >>> 31;
+        return (h >>> 11) * 0x1.0p-53;
+    }
+
+    @Override
+    public Holder<Biome> getNoiseBiome(int qx, int qy, int qz, Climate.Sampler sampler) {
+        int x = (qx << 2) + 2, y = qy << 2, z = (qz << 2) + 2;
+        // vanilla's cave biomes, 25 blocks or more under the base terrain (the cheap 2D height: /locate samples 24
+        // heights per column, and the full landform chain per column would make it slow)
+        CellLayout l = layout(sampler);
+        if (l != null) {
+            DensityFunction.SinglePointContext at = new DensityFunction.SinglePointContext(x, y, z);
+            double depth = (l.height.compute(at) - y) / 128.0;
+            if (depth > 0.2) {
+                double e = sampler.erosion().compute(at);
+                if (depth > 1.05 && e < -0.375 && deepDark.isPresent()) return deepDark.get();
+                if (depth < 0.9) {
+                    double c = sampler.continentalness().compute(at);
+                    if (c > 0.8 && dripstone.isPresent()) return dripstone.get();
+                    if (e > 0.62 && lush.isPresent()) return lush.get();
+                }
+            }
+        }
+        return surfaceBiome(x, z, sampler);
+    }
+
+    private record Col(long key, Holder<Biome> biome) {}
+    /** Surface biome per 4x4 column: a column is asked once per 4 blocks of height (and /locate asks 24 heights). */
+    private final java.util.concurrent.atomic.AtomicReferenceArray<Col> cols = new java.util.concurrent.atomic.AtomicReferenceArray<>(1 << 14);
+
+    /** The surface biome of column (x, z), dithered. */
+    public Holder<Biome> surfaceBiome(int x, int z, Climate.Sampler sampler) {
+        CellLayout l = layout(sampler);
+        Holder<Biome>[] t = table();
+        if (l == null) return t[0];
+        long key = ((long) (x >> 2) << 32) ^ ((z >> 2) & 0xFFFFFFFFL) ^ l.seed;
+        int idx = (int) ((key * 0x9E3779B97F4A7C15L) >>> 50);
+        Col c = cols.get(idx);
+        if (c != null && c.key == key) return c.biome;
+        Holder<Biome> b = compute(l, t, x, z);
+        cols.set(idx, new Col(key, b));
+        return b;
+    }
+
+    private Holder<Biome> compute(CellLayout l, Holder<Biome>[] t, int x, int z) {
+        double h = l.height.compute(new DensityFunction.SinglePointContext(x, 0, z));
+        long qx = x >> 2, qz = z >> 2;
+        double jx = (rnd(qx, qz, 0x5DEECE66DL) * 2 - 1) * dither, jz = (rnd(qx, qz, 0x2545F491L) * 2 - 1) * dither;
+        // land or sea is decided at the column itself, the cell at the jittered point
+        int b = l.biome(x + jx, z + jz, h, 0, new CellLayout.Hit()).biome;
+        return t[b < 0 ? 0 : b];
+    }
+}

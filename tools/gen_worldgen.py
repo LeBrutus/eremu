@@ -7,7 +7,7 @@ Outputs under src/main/resources/data/. Hand-written JSON elsewhere is left alon
 import copy, json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import vanilla, biome_layout, biomes, archetypes, trees
+import vanilla, biome_layout, biome_cells, biomes, archetypes, trees
 from heights import *
 
 RES = os.path.join(vanilla.ROOT, 'src/main/resources/data')
@@ -57,7 +57,7 @@ def dimension_type():
 # ---------------------------------------------------------------- noises
 NOISES = {
     # terrain: each one or two octaves lower (wider) than vanilla
-    'continentalness': (-12, [1, 1, 2, 2, 2, 1, 1, 1, 1]),
+    'continentalness': (-10, [1, 1, 2, 2, 2, 1, 1]),   # round 1: continents 2-5 km, oceans 1-3 km
     'erosion': (-10, [1, 1, 0, 1, 1]),
     'ridge': (-9, [1, 1, 0.5, 0, 0, 0]),
     'spur': (-7, [1, 0.6, 0.3]),
@@ -105,12 +105,14 @@ def density_functions():
     th = lambda out: {'type': 'realterra:terrain_height', 'continents': RT + 'continents', 'erosion': RT + 'erosion',
                       'ridges': RT + 'ridges', 'spurs': RT + 'spurs', 'output': out}
     df['base_height'] = c2d(cc(th('height')))
+    # cell-based biome placement (tools/biome_cells.py): the climate the cells report, for the router's climate slots
+    for out in ('temperature', 'humidity'):
+        df['cell_' + out] = c2d(cc({'type': 'realterra:biome_cells', 'noise': 'realterra:landform_a', 'height': RT + 'base_height', 'output': out}))
     # landform archetypes chained onto the base height; each fades with its own climate mask
-    slots = resolved_layout()
     h, pillars = RT + 'base_height', []
     for i, (kind, bs, params, opts) in enumerate(archetypes.INSTANCES):
         name = 'landform/%02d_%s_%s' % (i, kind, bs[0])
-        df[name + '_mask'] = c2d(cc(archetypes.mask_json(slots, bs, opts, RT)))   # no flat_cache: it fills eagerly per NoiseChunk
+        df[name + '_mask'] = c2d(cc(archetypes.mask_json(bs, opts, RT)))   # no flat_cache: it fills eagerly per NoiseChunk
         f = {'type': 'realterra:' + kind, 'mask': RT + name + '_mask', 'noise': 'realterra:landform_a',
              'noise2': 'realterra:landform_b', 'params': {k: float(v) for k, v in params.items()}}
         if kind in archetypes.THREE_D:
@@ -120,7 +122,7 @@ def density_functions():
             h = RT + name
     # stacked landforms (a cone on a high plateau) bend smoothly below the build limit
     df['height_raw'] = c2d(cc({'type': 'realterra:soft_cap', 'input': h, 'knee': float(MAX_Y - 144), 'limit': float(MAX_Y - 34)}))
-    archetype_features(slots)
+    archetype_features()
     trees.write_all(write)
     df['height'] = flat(RT + 'height_raw')
     df['steepness'] = flat(c2d(cc({'type': 'realterra:slope_of', 'input': RT + 'height_raw', 'step': 4, 'full': 1.5})))
@@ -155,7 +157,7 @@ def density_functions():
         write('realterra/worldgen/density_function/overworld/%s.json' % k, v)
 
 
-def archetype_features(slots):
+def archetype_features():
     """Masks for biomes whose archetype is a feature only (basalt columns), then the placed archetype features."""
     P, C = 'realterra/worldgen/placed_feature/landform/', 'realterra/worldgen/configured_feature/landform/'
     gate = lambda biomes, kind, mn: {'type': 'realterra:landform_mask', 'min': mn, 'masks': archetypes.mask_ids(biomes, kind)}
@@ -253,7 +255,7 @@ def noise_settings():
     router = {
         'barrier': r['barrier'], 'fluid_level_floodedness': r['fluid_level_floodedness'],
         'fluid_level_spread': r['fluid_level_spread'], 'lava': r['lava'],
-        'temperature': RT + 'temperature', 'vegetation': RT + 'humidity',
+        'temperature': RT + 'cell_temperature', 'vegetation': RT + 'cell_humidity',
         'continents': RT + 'continents', 'erosion': RT + 'erosion', 'depth': RT + 'depth', 'ridges': RT + 'ridges',
         'initial_density_without_jaggedness': add(0.27, RT + 'base_density'),
         'final_density': final_density(),
@@ -303,29 +305,26 @@ def resolved_layout():
 
 
 def biome_source():
-    out = []
-    for sl in resolved_layout():
-        bid = sl['biome']
-        if ':' not in bid:
-            bid = 'realterra:' + bid if bid in biomes.BIOMES else biome_layout.STAND_IN[bid]
-        sl = dict(sl, biome=bid)
-        depths = [sl['depth']] if sl['depth'] is not None else [0.0, 1.0]
-        for d in depths:
-            out.append({'biome': sl['biome'], 'parameters': {
-                'temperature': rng(sl['T']), 'humidity': rng(sl['H']), 'continentalness': rng(sl['C']),
-                'erosion': rng(sl['E']), 'weirdness': rng(sl['W']),
-                'depth': d if isinstance(d, (int, float)) else [d[0], d[1]], 'offset': sl['offset']}})
-    src = {'type': 'minecraft:multi_noise', 'biomes': out}
-    # sub-biomes (realterra:sub_biomes wraps the source): the cave biome of the giant cavern layer; the pools of the
-    # geyser basin and the brine pools; the lagoons inside the Maldivian atolls
+    """realterra:cells (CellBiomeSource): surface biomes from the cell layout of tools/biome_cells.py, vanilla cave
+    biomes deep down; wrapped in realterra:sub_biomes for the small sub-biomes."""
+    import json, os
+    cfg = biome_cells.config(biome_defs_all())
+    with open(os.path.join(os.path.dirname(__file__), '..', 'src/main/resources/realterra_cells.json'), 'w') as f:
+        json.dump(cfg, f, indent=1)
+    src = {'type': 'realterra:cells', 'biomes': [e['id'] for e in cfg['biomes']], 'dither': 24,
+           'deep_dark': 'minecraft:deep_dark', 'dripstone_caves': 'minecraft:dripstone_caves', 'lush_caves': 'minecraft:lush_caves'}
+    # sub-biomes: the cave biome of the giant cavern layer; the pools of the geyser basin and the brine pools; the
+    # lagoons inside the Maldivian atolls
     return {'type': 'realterra:sub_biomes', 'parent': src, 'rules': [
         {'kind': 'layer', 'biome': 'realterra:son_doong_caverns', 'min_y': -400, 'max_y': -150, 'min_depth': 50},
         {'kind': 'pools', 'pools': 'hot_springs', 'host': 'realterra:rocky_mountain_geyser_basin', 'biome': 'realterra:rocky_mountain_hot_spring'},
         {'kind': 'pools', 'pools': 'brine_pools', 'host': 'realterra:gulf_of_mexico_brine_pools', 'biome': 'realterra:gulf_of_mexico_brine_pool'},
-        # deep-polar land: every climate parameter sits near its extreme there, so cells split it (patch size)
-        {'kind': 'cells', 'host': 'realterra:antarctic_ice_sheet', 'biome': 'realterra:antarctic_peninsula', 'cell': 2600, 'colour': 1},
-        {'kind': 'cells', 'host': 'realterra:antarctic_ice_sheet', 'biome': 'realterra:antarctic_ice_shelf', 'cell': 2600, 'colour': 2},
         {'kind': 'shallow', 'host': 'realterra:maldivian_atolls', 'biome': 'realterra:maldivian_atoll_lagoon', 'min_surface': 40}]}
+
+
+def biome_defs_all():
+    import biome_defs
+    return biome_defs.BIOMES
 
 
 def world_presets():

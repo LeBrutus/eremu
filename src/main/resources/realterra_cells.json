@@ -1,0 +1,748 @@
+{
+ "land_spacing": 400,
+ "ocean_spacing": 450,
+ "rare_spacing": 200,
+ "jitter": 0.8,
+ "warp": 0.32,
+ "rare_chance": 0.3,
+ "ocean_rare_chance": 0.15,
+ "highland": 190,
+ "shelf": -40,
+ "biomes": [
+  {
+   "id": "realterra:antarctic_ice_sheet",
+   "weight": 1,
+   "classes": [
+    "lowland",
+    "highland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": -1.0,
+   "humidity": -0.2
+  },
+  {
+   "id": "realterra:antarctic_ice_shelf",
+   "weight": 1,
+   "classes": [
+    "coast"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 30,
+   "temperature": -1.0,
+   "humidity": -0.2
+  },
+  {
+   "id": "realterra:antarctic_peninsula",
+   "weight": 1,
+   "classes": [
+    "highland",
+    "coast"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": -0.852,
+   "humidity": 0.0
+  },
+  {
+   "id": "realterra:siberian_tundra",
+   "weight": 1,
+   "classes": [
+    "lowland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": -0.481,
+   "humidity": -0.2
+  },
+  {
+   "id": "realterra:chukotka_tundra",
+   "weight": 1,
+   "classes": [
+    "coast",
+    "lowland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": -0.333,
+   "humidity": 0.2
+  },
+  {
+   "id": "realterra:south_iceland_coast",
+   "weight": 1,
+   "classes": [
+    "coast"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 12,
+   "temperature": -0.259,
+   "humidity": 0.6
+  },
+  {
+   "id": "realterra:icelandic_highlands",
+   "weight": 1,
+   "classes": [
+    "highland",
+    "lowland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": -0.333,
+   "humidity": 0.4
+  },
+  {
+   "id": "realterra:patagonian_andes",
+   "weight": 1.2,
+   "classes": [
+    "highland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": -0.407,
+   "humidity": 0.0
+  },
+  {
+   "id": "realterra:patagonian_steppe",
+   "weight": 1,
+   "classes": [
+    "lowland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": -0.185,
+   "humidity": -0.6
+  },
+  {
+   "id": "realterra:patagonian_forest",
+   "weight": 1,
+   "classes": [
+    "lowland",
+    "highland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": -0.222,
+   "humidity": 0.7
+  },
+  {
+   "id": "realterra:fiordland",
+   "weight": 1,
+   "classes": [
+    "coast"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 40,
+   "temperature": -0.185,
+   "humidity": 1.0
+  },
+  {
+   "id": "realterra:norwegian_fjords",
+   "weight": 1,
+   "classes": [
+    "coast"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 40,
+   "temperature": -0.296,
+   "humidity": 0.7
+  },
+  {
+   "id": "realterra:southern_alps",
+   "weight": 1.2,
+   "classes": [
+    "highland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": -0.259,
+   "humidity": 0.2
+  },
+  {
+   "id": "realterra:hokkaido_volcanic_plain",
+   "weight": 1,
+   "classes": [
+    "lowland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": -0.185,
+   "humidity": 0.2
+  },
+  {
+   "id": "realterra:scandinavian_taiga",
+   "weight": 1,
+   "classes": [
+    "lowland",
+    "coast"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": -0.296,
+   "humidity": 0.6
+  },
+  {
+   "id": "realterra:aso_grasslands",
+   "weight": 1,
+   "classes": [
+    "lowland",
+    "coast"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 0.037,
+   "humidity": 0.2
+  },
+  {
+   "id": "realterra:takachiho_gorge",
+   "weight": 1,
+   "classes": [
+    "lowland",
+    "highland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 0.037,
+   "humidity": 0.7
+  },
+  {
+   "id": "realterra:japanese_ginkgo_forest",
+   "weight": 1,
+   "classes": [
+    "lowland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 0.037,
+   "humidity": 0.4
+  },
+  {
+   "id": "realterra:japanese_lily_fields",
+   "weight": 1,
+   "classes": [
+    "lowland",
+    "coast"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 0.037,
+   "humidity": 0.6
+  },
+  {
+   "id": "realterra:rocky_mountain_lakes",
+   "weight": 1.2,
+   "classes": [
+    "highland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": -0.185,
+   "humidity": 0.2
+  },
+  {
+   "id": "realterra:northern_california_redwoods",
+   "weight": 1,
+   "classes": [
+    "lowland",
+    "coast"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": -0.037,
+   "humidity": 0.8
+  },
+  {
+   "id": "realterra:sichuan_travertine_lakes",
+   "weight": 1,
+   "classes": [
+    "lowland",
+    "highland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": -0.037,
+   "humidity": 0.6
+  },
+  {
+   "id": "realterra:saharan_erg",
+   "weight": 1,
+   "classes": [
+    "lowland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 1.0,
+   "humidity": -1.0
+  },
+  {
+   "id": "realterra:colorado_plateau",
+   "weight": 1,
+   "classes": [
+    "lowland",
+    "highland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 1.0,
+   "humidity": -1.0
+  },
+  {
+   "id": "realterra:namib_coast",
+   "weight": 1,
+   "classes": [
+    "coast"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 0.704,
+   "humidity": -1.0
+  },
+  {
+   "id": "realterra:tuwaiq_escarpment",
+   "weight": 1,
+   "classes": [
+    "lowland",
+    "highland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 1.0,
+   "humidity": -1.0
+  },
+  {
+   "id": "realterra:najd_rocky_desert",
+   "weight": 1,
+   "classes": [
+    "lowland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 1.0,
+   "humidity": -1.0
+  },
+  {
+   "id": "realterra:hejaz_wadis",
+   "weight": 1,
+   "classes": [
+    "lowland",
+    "highland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 1.0,
+   "humidity": -1.0
+  },
+  {
+   "id": "realterra:hamersley_gorges",
+   "weight": 1,
+   "classes": [
+    "lowland",
+    "highland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 1.0,
+   "humidity": -0.8
+  },
+  {
+   "id": "realterra:exmouth_peninsula",
+   "weight": 1,
+   "classes": [
+    "coast"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 1.0,
+   "humidity": -0.8
+  },
+  {
+   "id": "realterra:socotra_coast",
+   "weight": 1,
+   "classes": [
+    "coast"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 0.704,
+   "humidity": -0.6
+  },
+  {
+   "id": "realterra:sahel_scrub",
+   "weight": 1,
+   "classes": [
+    "lowland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 0.852,
+   "humidity": -0.8
+  },
+  {
+   "id": "realterra:kimberley_scrubland",
+   "weight": 1,
+   "classes": [
+    "lowland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 1.0,
+   "humidity": -0.6
+  },
+  {
+   "id": "realterra:great_rift_valley_savanna",
+   "weight": 1,
+   "classes": [
+    "lowland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 0.852,
+   "humidity": -1.0
+  },
+  {
+   "id": "realterra:menabe_baobab_plains",
+   "weight": 1,
+   "classes": [
+    "coast",
+    "lowland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 0.852,
+   "humidity": -0.4
+  },
+  {
+   "id": "realterra:malagasy_highlands",
+   "weight": 1,
+   "classes": [
+    "highland",
+    "lowland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 0.407,
+   "humidity": 0.4
+  },
+  {
+   "id": "realterra:northern_thai_rice_terraces",
+   "weight": 1,
+   "classes": [
+    "highland",
+    "lowland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 0.407,
+   "humidity": 0.8
+  },
+  {
+   "id": "realterra:mu_cang_chai_terraces",
+   "weight": 1.2,
+   "classes": [
+    "highland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 0.333,
+   "humidity": 0.8
+  },
+  {
+   "id": "realterra:ha_long_bay",
+   "weight": 1,
+   "classes": [
+    "coast"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 50,
+   "temperature": 0.481,
+   "humidity": 0.8
+  },
+  {
+   "id": "realterra:phang_nga_bay",
+   "weight": 1,
+   "classes": [
+    "coast"
+   ],
+   "rare": false,
+   "ocean": false,
+   "sea_reach": 50,
+   "temperature": 0.481,
+   "humidity": 0.8
+  },
+  {
+   "id": "realterra:rocky_mountain_geyser_basin",
+   "weight": 1,
+   "classes": [
+    "lowland",
+    "highland"
+   ],
+   "rare": true,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": -0.111,
+   "humidity": -0.2
+  },
+  {
+   "id": "realterra:wulingyuan_pillars",
+   "weight": 1,
+   "classes": [
+    "lowland",
+    "highland"
+   ],
+   "rare": true,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 0.037,
+   "humidity": 0.8
+  },
+  {
+   "id": "realterra:guilin_karst",
+   "weight": 1,
+   "classes": [
+    "lowland"
+   ],
+   "rare": true,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 0.037,
+   "humidity": 0.6
+  },
+  {
+   "id": "realterra:moab_red_rock_country",
+   "weight": 1,
+   "classes": [
+    "lowland",
+    "highland"
+   ],
+   "rare": true,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 1.0,
+   "humidity": -1.0
+  },
+  {
+   "id": "realterra:socotra_highlands",
+   "weight": 1,
+   "classes": [
+    "highland",
+    "lowland"
+   ],
+   "rare": true,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 0.704,
+   "humidity": -0.6
+  },
+  {
+   "id": "realterra:bungle_bungle_range",
+   "weight": 1,
+   "classes": [
+    "lowland",
+    "highland"
+   ],
+   "rare": true,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 1.0,
+   "humidity": -0.8
+  },
+  {
+   "id": "realterra:maranhao_dunes",
+   "weight": 1.5,
+   "classes": [
+    "coast"
+   ],
+   "rare": true,
+   "ocean": false,
+   "sea_reach": 0,
+   "temperature": 0.556,
+   "humidity": 0.2
+  },
+  {
+   "id": "realterra:monterey_kelp_forest",
+   "weight": 1,
+   "classes": [
+    "shelf"
+   ],
+   "rare": false,
+   "ocean": true,
+   "sea_reach": 0,
+   "temperature": -0.111,
+   "humidity": 0.0
+  },
+  {
+   "id": "realterra:coral_triangle_shallows",
+   "weight": 1,
+   "classes": [
+    "shelf"
+   ],
+   "rare": false,
+   "ocean": true,
+   "sea_reach": 0,
+   "temperature": 0.111,
+   "humidity": 0.0
+  },
+  {
+   "id": "realterra:great_barrier_reef",
+   "weight": 1,
+   "classes": [
+    "shelf"
+   ],
+   "rare": false,
+   "ocean": true,
+   "sea_reach": 0,
+   "temperature": 0.111,
+   "humidity": 0.0
+  },
+  {
+   "id": "realterra:sargasso_sea",
+   "weight": 1,
+   "classes": [
+    "shelf",
+    "deep"
+   ],
+   "rare": false,
+   "ocean": true,
+   "sea_reach": 0,
+   "temperature": -0.037,
+   "humidity": 0.0
+  },
+  {
+   "id": "realterra:maldivian_atolls",
+   "weight": 0.8,
+   "classes": [
+    "deep",
+    "shelf"
+   ],
+   "rare": false,
+   "ocean": true,
+   "sea_reach": 0,
+   "temperature": 0.111,
+   "humidity": 0.0
+  },
+  {
+   "id": "realterra:abyssal_plain",
+   "weight": 1,
+   "classes": [
+    "deep"
+   ],
+   "rare": false,
+   "ocean": true,
+   "sea_reach": 0,
+   "temperature": -0.111,
+   "humidity": 0.0
+  },
+  {
+   "id": "realterra:mariana_trench",
+   "weight": 1,
+   "classes": [
+    "deep"
+   ],
+   "rare": false,
+   "ocean": true,
+   "sea_reach": 0,
+   "temperature": -0.185,
+   "humidity": 0.0
+  },
+  {
+   "id": "realterra:mid_atlantic_ridge",
+   "weight": 1,
+   "classes": [
+    "deep"
+   ],
+   "rare": false,
+   "ocean": true,
+   "sea_reach": 0,
+   "temperature": -0.185,
+   "humidity": 0.0
+  },
+  {
+   "id": "realterra:gulf_of_mexico_brine_pools",
+   "weight": 1,
+   "classes": [
+    "deep"
+   ],
+   "rare": false,
+   "ocean": true,
+   "sea_reach": 0,
+   "temperature": -0.037,
+   "humidity": 0.0
+  },
+  {
+   "id": "realterra:emperor_seamounts",
+   "weight": 1,
+   "classes": [
+    "deep"
+   ],
+   "rare": false,
+   "ocean": true,
+   "sea_reach": 0,
+   "temperature": -0.037,
+   "humidity": 0.0
+  },
+  {
+   "id": "realterra:polar_ocean",
+   "weight": 1,
+   "classes": [
+    "deep",
+    "shelf"
+   ],
+   "rare": false,
+   "ocean": true,
+   "sea_reach": 0,
+   "temperature": -0.852,
+   "humidity": 0.0
+  },
+  {
+   "id": "realterra:great_blue_hole",
+   "weight": 1,
+   "classes": [
+    "shelf",
+    "deep"
+   ],
+   "rare": true,
+   "ocean": true,
+   "sea_reach": 0,
+   "temperature": 0.111,
+   "humidity": 0.0
+  }
+ ]
+}

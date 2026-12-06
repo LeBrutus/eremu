@@ -11,6 +11,8 @@ public final class RealTerraDensityFunctions {
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("warped_noise"), WarpedNoise.DATA_CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("terrain_height"), TerrainHeight.DATA_CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("climate_mask"), ClimateMask.DATA_CODEC);
+        Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("cell_mask"), CellMask.DATA_CODEC);
+        Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("biome_cells"), BiomeCells.DATA_CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("slope_of"), SlopeOf.DATA_CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("column_cache"), ColumnCache.DATA_CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("soft_cap"), SoftCap.DATA_CODEC);

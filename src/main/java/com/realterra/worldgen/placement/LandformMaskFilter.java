@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.placement.PlacementFilter;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 
 /**
- * {@code realterra:landform_mask}: passes where any of the given landform archetype climate masks is at least {@code min}, so an
+ * {@code realterra:landform_mask}: passes where any of the given landform archetype cell masks is at least {@code min}, so an
  * archetype's features follow the same area as its terrain shape, whichever biome is there.
  */
 public class LandformMaskFilter extends PlacementFilter {

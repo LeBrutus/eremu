@@ -106,5 +106,6 @@ public class SubBiomeSource extends BiomeSource {
 
     public static void register() {
         Registry.register(BuiltInRegistries.BIOME_SOURCE, RealTerra.id("sub_biomes"), CODEC);
+        Registry.register(BuiltInRegistries.BIOME_SOURCE, RealTerra.id("cells"), CellBiomeSource.CODEC);
     }
 }

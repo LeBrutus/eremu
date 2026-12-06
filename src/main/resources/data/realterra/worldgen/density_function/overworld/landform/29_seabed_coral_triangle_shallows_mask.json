@@ -3,43 +3,14 @@
   "argument": {
     "type": "realterra:column_cache",
     "argument": {
-      "type": "realterra:climate_mask",
-      "temperature": "realterra:overworld/temperature",
-      "humidity": "realterra:overworld/humidity",
-      "continents": "realterra:overworld/continents",
-      "erosion": "realterra:overworld/erosion",
-      "weirdness": "realterra:overworld/ridges",
-      "slots": [
-        {
-          "t": [
-            0.2,
-            0.62
-          ],
-          "h": [
-            0.0,
-            1.0
-          ],
-          "c": [
-            -0.455,
-            -0.13
-          ],
-          "e": [
-            -1.0,
-            1.0
-          ],
-          "w": [
-            -1.0,
-            1.0
-          ]
-        }
+      "type": "realterra:cell_mask",
+      "noise": "realterra:landform_a",
+      "height": "realterra:overworld/base_height",
+      "biomes": [
+        "realterra:coral_triangle_shallows"
       ],
-      "fade": [
-        0.04,
-        0.04,
-        0.03,
-        0.05,
-        0.04
-      ]
+      "fade": 80.0,
+      "ocean_ramp": 20.0
     }
   }
 }

@@ -1,7 +1,7 @@
 """
 Landform archetypes (spec "Terrain shaping" table): which biomes use which archetype, with what parameters.
 gen_worldgen.py chains the 2D ones onto the base height and max-combines the 3D pillar fields into the density.
-Each instance gets a realterra:climate_mask built from its biomes' climate slots, so it fades out at their edges.
+Each instance gets a realterra:cell_mask of its biomes' cells, so it fades out towards their cell edges.
 Parameters are documented in worldgen/density/archetype/Shapes.java (lengths in blocks, heights at verticalScale 2.5).
 """
 LAND = -0.13
@@ -20,8 +20,8 @@ INSTANCES = [
     ('dunes', ['maranhao_dunes'], {'min_height': 6, 'max_height': 30, 'wavelength': 150, 'network': 0.8,
                                   'breakup': 0.0, 'flat_floor': 0.3, 'flatten': 0.95}, {}),
     ('dunes', ['socotra_coast'], {'min_height': 5, 'max_height': 25, 'wavelength': 160}, {}),
-    # flooded U-valleys; the mask reaches out over the shallow shelf so the troughs open to the sea between skerries
-    ('u_valley', ['norwegian_fjords', 'fiordland'], {}, {'c_lo': -0.19}),
+    # flooded U-valleys; the mask reaches out over the shallow sea (sea_reach) so the troughs open to it between skerries
+    ('u_valley', ['norwegian_fjords', 'fiordland'], {}, {}),
     # volcanic cones
     ('cones', ['hokkaido_volcanic_plain'], {}, {}),
     ('cones', ['icelandic_highlands'], {'chance': 0.35, 'height': 450}, {}),
@@ -56,9 +56,9 @@ INSTANCES = [
     ('pillars', ['wulingyuan_pillars'], {'cell': 46, 'min_radius': 6, 'max_radius': 15, 'min_height': 60, 'max_height': 300,
                                          'chance': 0.7, 'round': 0.3}, {}),
     ('pillars', ['ha_long_bay'], {'sea': 1, 'cell': 120, 'min_radius': 20, 'max_radius': 55, 'min_height': 40, 'max_height': 120,
-                                  'round': 0.8, 'undercut': 3}, {'c_lo': -0.19}),
+                                  'round': 0.8, 'undercut': 3}, {}),
     ('pillars', ['phang_nga_bay'], {'sea': 1, 'cell': 140, 'min_radius': 25, 'max_radius': 65, 'min_height': 50, 'max_height': 180,
-                                    'round': 0.6, 'undercut': 3}, {'c_lo': -0.19}),
+                                    'round': 0.6, 'undercut': 3}, {}),
     # karst towers: valley floors squashed flat first, then rounded towers standing apart on them
     ('flatten', ['guilin_karst'], {'floor': 5, 'keep': 0.15}, {}),
     ('pillars', ['guilin_karst'], {'cell': 120, 'min_radius': 16, 'max_radius': 36, 'min_height': 60, 'max_height': 200,
@@ -71,47 +71,31 @@ INSTANCES = [
 ]
 THREE_D = {'pillars', 'fins'}
 
-FADE = {'T': 0.04, 'H': 0.04, 'C': 0.03, 'E': 0.05, 'W': 0.04}
+SEA = 63
 
 
-def _inside(p, s):
-    return all(s[k][0] < p[k] < s[k][1] for k in 'THCEW')
+def _floor(biome):
+    """Mid floor depth of an ocean biome's seabed instance."""
+    for k, bs, params, opts in INSTANCES:
+        if k == 'seabed' and biome in bs:
+            return (params.get('floor_lo', -100) + params.get('floor_hi', -60)) / 2
+    return 0
 
 
-def mask_slots(slots, biomes, opts):
-    """Slots of the given biomes, with each face that another slot of the set continues across opened up to
-    that slot's far bound (otherwise the mask would dip to 0 along internal seams)."""
-    mine = [dict(s) for s in slots if s['biome'] in biomes and s['depth'] is None]
-    out = []
-    for s in mine:
-        r = {k: list(s[k]) for k in 'THCEW'}
-        for k in 'THCEW':
-            mid = {q: (s[q][0] + s[q][1]) / 2 for q in 'THCEW'}
-            for side, sgn in ((0, -1), (1, 1)):
-                p = dict(mid); p[k] = s[k][side] + sgn * 1e-4
-                for o in mine:
-                    if o is not s and _inside(p, o):
-                        r[k][side] = o[k][side] if sgn > 0 and o[k][1] > r[k][1] or sgn < 0 and o[k][0] < r[k][0] else r[k][side]
-        if 'c_lo' in opts and abs(s['C'][0] - LAND) < 1e-6:
-            r['C'][0] = opts['c_lo']
-        out.append(r)
-    return out
-
-
-def fades(ms):
-    f = []
-    for k in 'THCEW':
-        w = min((s[k][1] - s[k][0]) for s in ms) if ms else 1.0
-        f.append(round(max(0.01, min(FADE[k], w / 3)), 4))
-    return f
-
-
-def mask_json(slots, biomes, opts, RT):
-    ms = mask_slots(slots, biomes, opts)
-    return {'type': 'realterra:climate_mask', 'temperature': RT + 'temperature', 'humidity': RT + 'humidity',
-            'continents': RT + 'continents', 'erosion': RT + 'erosion', 'weirdness': RT + 'ridges',
-            'slots': [{'t': s['T'], 'h': s['H'], 'c': s['C'], 'e': s['E'], 'w': s['W']} for s in ms],
-            'fade': fades(ms)}
+def mask_json(biomes, opts, RT):
+    """realterra:cell_mask of the biomes' cells (CellMask.java). Land biomes fade out towards the sea (to their
+    sea reach); ocean biomes fade in from the shore over a ramp that grows with their floor depth, so a deep floor
+    starts where the base sea floor is already deep instead of as a drop at the beach."""
+    import biome_cells
+    m = {'type': 'realterra:cell_mask', 'noise': 'realterra:landform_a', 'height': RT + 'base_height',
+         'biomes': ['realterra:' + b for b in biomes], 'fade': float(opts.get('fade', 80))}
+    if all(biome_cells.is_ocean(b) for b in biomes):
+        m['ocean_ramp'] = float(round(max(20.0, 0.6 * (SEA - min(_floor(b) for b in biomes))), 1))
+    else:
+        reach = max(biome_cells.sea_reach(b) for b in biomes)
+        m['land_lo'] = float(SEA - reach)
+        m['land_hi'] = float(SEA - reach + (8 if reach == 0 else 12))
+    return m
 
 
 # Archetype features: placed in every Overworld biome (RealTerraFeatures) and gated by the archetype masks.
