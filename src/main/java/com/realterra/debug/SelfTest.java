@@ -500,9 +500,10 @@ public final class SelfTest {
                             var c = b.getCenter();
                             boxes.add(new net.minecraft.world.level.levelgen.structure.BoundingBox(c.getX() - 14, b.minY() - 12, c.getZ() - 14,
                                     c.getX() + 14, b.maxY() + 4, c.getZ() + 14));
-                        } else if (piece instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece) {
-                            // jigsaw pieces (villages, outposts, trail ruins): terrain-matching paths follow each column's
-                            // ground, far outside the box on this world's steeper slopes; exempt the footprint's full column
+                        } else if (piece instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece pe
+                                && pe.getElement().getProjection() == net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.TERRAIN_MATCHING) {
+                            // terrain-matching jigsaw pieces (village paths) follow each column's ground, far outside the
+                            // box on this world's steeper slopes: exempt the footprint's full column
                             boxes.add(new net.minecraft.world.level.levelgen.structure.BoundingBox(b.minX() - 2, level.getMinBuildHeight(), b.minZ() - 2,
                                     b.maxX() + 2, level.getMaxBuildHeight(), b.maxZ() + 2));
                         } else
