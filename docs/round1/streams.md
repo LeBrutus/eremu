@@ -16,7 +16,7 @@ Per area (after): 0,0: 6 channels per 1000x1000 / 15,000 stream columns; 3000,-2
 Findings
 - Plates logging `segs=0 lakes=0` (shape hash `cbf29ce484222325`, the hash of nothing) are plates with almost no land:
   their SR-D0055 land count is under 1,000 of ~37,000 cells. In the old layout many test areas were ocean or coast.
-- SR planned streams in the old build too, but almost none of them ended as water: the old climate router reported
+- SR planned streams in the old build too, but almost none of them ended as water. Likely cause (not proven, SR is closed source): the old climate router reported
   near-dry humidity over most land, and SR keeps only `wetnessDryFloor` (10%) of its water in dry climates. The new
   router reports each biome's own humidity (its downfall), so wet biomes get full streams and deserts few.
 - "SubBiomeSource through a substituted climate sampler" (SR-D0302/0305) is a diagnostic: SR asks the biome source with
