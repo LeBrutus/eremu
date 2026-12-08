@@ -18,14 +18,14 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
  * and cuts a channel down their middle; this fills the channel with still water up to {@code level}.
  * <p>
  * A column is channel if its 2D terrain height is under {@code level} and the terrain {@code reach} blocks away on
- * both sides (along x or along z) is above it. That is decided from the seed-wired 2D height alone, so every chunk
+ * both sides (along x or along z, within {@code reach}) is above it. That is decided from the seed-wired 2D height alone, so every chunk
  * agrees on it, and water is only placed against solid ground or other channel columns: it cannot run out.
  */
 public class CanyonRiverFeature extends Feature<CanyonRiverFeature.Config> {
     public record Config(int level, int reach) implements FeatureConfiguration {
         public static final Codec<Config> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.INT.fieldOf("level").forGetter(Config::level),
-                Codec.intRange(2, 16).optionalFieldOf("reach", 8).forGetter(Config::reach)
+                Codec.intRange(2, 32).optionalFieldOf("reach", 24).forGetter(Config::reach)
         ).apply(i, Config::new));
     }
 
@@ -84,11 +84,17 @@ public class CanyonRiverFeature extends Feature<CanyonRiverFeature.Config> {
         return any;
     }
 
+    /** Under the river level, with ground above it within reach on both sides along x or along z. */
     private static boolean channel(DensityFunction height, int x, int z, int lv, int k) {
         double h = at(height, x, z);   // cheap reject first: most of the land is above the river
         if (h > lv - 0.5) return false;
-        return at(height, x + k, z) > lv + 0.5 && at(height, x - k, z) > lv + 0.5
-                || at(height, x, z + k) > lv + 0.5 && at(height, x, z - k) > lv + 0.5;
+        return bank(height, x, z, 1, 0, lv, k) && bank(height, x, z, -1, 0, lv, k)
+                || bank(height, x, z, 0, 1, lv, k) && bank(height, x, z, 0, -1, lv, k);
+    }
+
+    private static boolean bank(DensityFunction height, int x, int z, int dx, int dz, int lv, int k) {
+        for (int d = 2; d <= k; d += 2) if (at(height, x + dx * d, z + dz * d) > lv + 0.5) return true;
+        return false;
     }
 
     private static double at(DensityFunction f, int x, int z) {

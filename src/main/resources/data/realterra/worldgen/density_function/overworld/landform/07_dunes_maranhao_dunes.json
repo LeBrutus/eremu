@@ -8,13 +8,14 @@
       "noise": "realterra:landform_a",
       "noise2": "realterra:landform_b",
       "params": {
-        "min_height": 14.0,
+        "min_height": 20.0,
         "max_height": 40.0,
-        "wavelength": 150.0,
+        "wavelength": 110.0,
         "network": 0.8,
         "breakup": 0.0,
-        "flat_floor": 0.3,
-        "flatten": 0.95
+        "flat_floor": 0.45,
+        "flatten": 0.95,
+        "level": 4.0
       },
       "input": "realterra:overworld/landform/06_dunes_namib_coast"
     }

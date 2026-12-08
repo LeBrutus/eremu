@@ -10,7 +10,7 @@ LAND = -0.13
 INSTANCES = [
     # layered plateau and canyon
     # Colorado: deep stepped canyons with a river held at one level on their floor (realterra:canyon_river)
-    ('plateau_canyon', ['colorado_plateau'], {'lift': 150, 'canyon_depth': 240, 'canyon_width': 0.085, 'floor': 17, 'river_depth': 4}, {}),
+    ('plateau_canyon', ['colorado_plateau'], {'lift': 150, 'canyon_size': 600, 'canyon_depth': 240, 'canyon_width': 0.13, 'floor': 17, 'river_depth': 4}, {}),
     ('plateau_canyon', ['tuwaiq_escarpment'], {'lift': 160, 'mesa_size': 3200, 'canyon_depth': 60, 'step': 24}, {}),
     ('plateau_canyon', ['hejaz_wadis'], {'lift': 60, 'canyon_depth': 70, 'canyon_width': 0.1, 'step': 10}, {}),
     ('plateau_canyon', ['hamersley_gorges'], {'lift': 50, 'step': 12, 'canyon_depth': 0}, {}),
@@ -20,8 +20,8 @@ INSTANCES = [
     ('dunes', ['namib_coast'], {'max_height': 50, 'angle': 1.9, 'wavelength': 260}, {}),
     # Maranhao: tall white dunes (10-40 blocks) right behind the beach (the mask is full from the coast, not 8 blocks
     # above sea level as for other land), rain-water lagoons in the hollows
-    ('dunes', ['maranhao_dunes'], {'min_height': 14, 'max_height': 40, 'wavelength': 150, 'network': 0.8,
-                                  'breakup': 0.0, 'flat_floor': 0.3, 'flatten': 0.95}, {'land_lo': 62, 'land_hi': 65}),
+    ('dunes', ['maranhao_dunes'], {'min_height': 20, 'max_height': 40, 'wavelength': 110, 'network': 0.8,
+                                  'breakup': 0.0, 'flat_floor': 0.45, 'flatten': 0.95, 'level': 4}, {'land_lo': 62, 'land_hi': 65, 'fade': 40}),
     # flooded U-valleys; the mask reaches out over the shallow sea (sea_reach) so the troughs open to it between skerries
     ('u_valley', ['norwegian_fjords', 'fiordland'], {}, {}),
     # volcanic cones

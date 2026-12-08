@@ -42,7 +42,7 @@ final class Shapes {
             // a canyon floor held at one level (no terrace step on it), with a river channel down its middle; the
             // channel is filled by realterra:canyon_river (water level floor - 1). Deep inside the biome only, so it
             // never runs out across the cell border.
-            double ch = 1.0 - smooth(w * 0.05, w * 0.11, cn);
+            double ch = 1.0 - smooth(w * 0.02, w * 0.05, cn);
             double inner = smooth(0.8, 0.95, m) * smooth(floor + 4, floor + 10, h1);
             out = floor - rd * ch * inner;
         }
@@ -60,6 +60,9 @@ final class Shapes {
             double avg = 0.25 * (f.heightAt(x + r, z) + f.heightAt(x - r, z) + f.heightAt(x, z + r) + f.heightAt(x, z - r));
             h += m * fl * (avg - h);
         }
+        // a coastal dune field (Maranhao) lies on a plain just above the sea, whatever the hills of the base terrain
+        double lv = f.p("level", Double.NaN);
+        if (!Double.isNaN(lv)) h += m * (Landform.sea() + lv - h);
         double a = f.p("angle", 0.6), lam = f.p("wavelength", 230) * hs;
         double u = x * Math.cos(a) + z * Math.sin(a), w = -x * Math.sin(a) + z * Math.cos(a);
         double ph = u / lam + 0.8 * n(f, x / (lam * 4), z / (lam * 4));

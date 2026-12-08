@@ -367,10 +367,11 @@ public final class CellLayout {
             }
         }
         if (!land) {
-            // bays and fjords: a land cell's biome reaches over shallow water beside it
+            // bays and fjords: a land cell's biome reaches over shallow water beside it; every land biome keeps the
+            // first 4 blocks of water depth, so its beach (black sand by South Iceland...) runs on under the water
             Cell l = nearest(LAND, wx, wz);
             Entry le = l.biome >= 0 ? entry(l.biome) : null;
-            int g = le != null && le.sea_reach > 0 && h >= sea - le.sea_reach ? LAND : OCEAN;
+            int g = le != null && h >= sea - Math.max(4, le.sea_reach) ? LAND : OCEAN;
             Cell c = g == LAND ? l : nearest(OCEAN, wx, wz);
             out.biome = c.biome;
             if (limit > 0) { int me = c.biome; edge(g, c, wx, wz, b -> b == me, limit, out); }

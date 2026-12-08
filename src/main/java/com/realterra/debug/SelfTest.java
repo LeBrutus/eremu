@@ -219,6 +219,21 @@ public final class SelfTest {
             scan(level, order, rep, out, "area_" + c[0] + "_" + c[1], notWhitelisted);
             glowCheck(level, order, rep);
             streamCheck(level, order, rep);
+            int[] sd = SHORE_DIRS.get(c[0] + "," + c[1]);
+            if (sd != null) {
+                // the generated beach: top block and biome every 2 blocks towards the sea
+                StringBuilder sb = new StringBuilder("  beach blocks to the sea (three profiles 40 blocks apart along the coast):");
+                for (int side : new int[]{-40, 0, 40})
+                for (int k = -8; k <= 24; k += 2) {
+                    int px = c[0] + sd[0] * k + sd[1] * side, pz = c[1] + sd[1] * k + sd[0] * side;
+                    if (k == -8) sb.append(String.format("%n   profile at %+d:", side));
+                    int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, px, pz) - 1;
+                    BlockPos bp = new BlockPos(px, y, pz);
+                    sb.append(String.format("%n    %+d: y %d %s [%s]", k, y, net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(level.getBlockState(bp).getBlock()).getPath(),
+                            level.getBiome(bp.above()).unwrapKey().map(r -> r.location().getPath()).orElse("?")));
+                }
+                rep.println(sb);
+            }
             villagerCheck(level, order, rep);
             String am = System.getProperty("realterra.selftest.areamap", "");
             if (!am.isBlank()) {
@@ -596,6 +611,7 @@ public final class SelfTest {
     }
 
     static String shoreProfile = "";
+    static final java.util.Map<String, int[]> SHORE_DIRS = new java.util.HashMap<>();
 
     /** A shore of a land biome: biome here, terrain 1-4 blocks above sea level, open sea within 32 blocks. */
     private static int[] findShore(ServerLevel level, String id) {
@@ -625,6 +641,7 @@ public final class SelfTest {
                             sb.append(String.format(" %d/%d", (int) base.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(px, 0, pz)), (int) (double) ht.apply(px, pz)));
                         }
                         shoreProfile = sb.toString();
+                        SHORE_DIRS.put(x + "," + z, new int[]{d[0] / 32, d[1] / 32});
                         return new int[]{x, z};
                     }
             }

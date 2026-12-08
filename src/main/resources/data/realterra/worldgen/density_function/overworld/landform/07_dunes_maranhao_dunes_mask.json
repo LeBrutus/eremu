@@ -9,7 +9,7 @@
       "biomes": [
         "realterra:maranhao_dunes"
       ],
-      "fade": 80.0,
+      "fade": 40.0,
       "land_lo": 62.0,
       "land_hi": 65.0
     }

@@ -43,7 +43,10 @@ public record ShoreShelf(DensityFunction input, DensityFunction sea, DensityFunc
         for (int r = 3; r <= reach && d < 0; r += 3) {
             for (int[] v : DIRS) {
                 int s = v[0] != 0 && v[1] != 0 ? (int) Math.round(r * 0.7071) : r;
-                if (this.sea.compute(new SinglePointContext(x + v[0] * s, 0, z + v[1] * s)) < sea - 1) { d = r; break; }
+                int px = x + v[0] * s, pz = z + v[1] * s;
+                // open sea by the cheap base height, confirmed on the shaped terrain (a dune field or a raised
+                // landform on a low base is land, not sea)
+                if (this.sea.compute(new SinglePointContext(px, 0, pz)) < sea - 1 && shaped(px, pz) < sea - 1) { d = r; break; }
             }
         }
         if (d < 0) return h;
@@ -58,6 +61,25 @@ public record ShoreShelf(DensityFunction input, DensityFunction sea, DensityFunc
         double w = fade * (1 - m);
         return h - (h - allowed) * w;
     }
+
+    /** Shaped terrain height on a 4-block lattice, cached per thread (ring samples of nearby columns repeat). */
+    private double shaped(int x, int z) {
+        int qx = x >> 2, qz = z >> 2;
+        long key = ((long) qx << 32) ^ (qz & 0xFFFFFFFFL);
+        Lattice c = LATTICE.get();
+        int i = (int) ((key * 0x9E3779B97F4A7C15L) >>> 52);
+        if (c.owner[i] == this && c.keys[i] == key) return c.vals[i];
+        double v = input.compute(new SinglePointContext(qx << 2, 0, qz << 2));
+        c.owner[i] = this; c.keys[i] = key; c.vals[i] = v;
+        return v;
+    }
+
+    private static final class Lattice {
+        final Object[] owner = new Object[4096];
+        final long[] keys = new long[4096];
+        final double[] vals = new double[4096];
+    }
+    private static final ThreadLocal<Lattice> LATTICE = ThreadLocal.withInitial(Lattice::new);
 
     private static double smooth(double t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
 

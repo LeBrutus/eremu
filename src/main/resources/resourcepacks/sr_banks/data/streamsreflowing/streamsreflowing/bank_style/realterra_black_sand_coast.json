@@ -1,0 +1,36 @@
+{
+  "_about": "RealTerra: river mouths and deltas on the South Iceland coast keep its black sand (the c:is_beach style lays mud and yellow sand).",
+  "biomes": [
+    "realterra:south_iceland_coast"
+  ],
+  "wander_across": 1.5,
+  "wander_along": 3,
+  "shore_reach": 0.5,
+  "bed": {
+    "block": [
+      "realterra:black_sand",
+      "realterra:black_sand",
+      "minecraft:gravel"
+    ],
+    "pattern": "blobs",
+    "blob_size": 4
+  },
+  "waterline": {
+    "reach": 12,
+    "block": "realterra:black_sand",
+    "pattern": "clumps",
+    "blob_size": 2
+  },
+  "bank": {
+    "reach": 30,
+    "block": "streamsreflowing:chameleon",
+    "pattern": "clumps",
+    "blob_size": 2
+  },
+  "top_bank": {
+    "reach": 30,
+    "block": "streamsreflowing:chameleon",
+    "pattern": "clumps",
+    "blob_size": 2
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "_about": "RealTerra: white sand coasts keep white sand at river mouths and deltas.",
+  "biomes": [
+    "realterra:socotra_coast",
+    "realterra:maranhao_dunes",
+    "realterra:maldivian_atolls"
+  ],
+  "wander_across": 1.5,
+  "wander_along": 3,
+  "shore_reach": 0.5,
+  "bed": {
+    "block": [
+      "realterra:white_sand",
+      "realterra:white_sand",
+      "minecraft:gravel"
+    ],
+    "pattern": "blobs",
+    "blob_size": 4
+  },
+  "waterline": {
+    "reach": 12,
+    "block": "realterra:white_sand",
+    "pattern": "clumps",
+    "blob_size": 2
+  },
+  "bank": {
+    "reach": 30,
+    "block": "streamsreflowing:chameleon",
+    "pattern": "clumps",
+    "blob_size": 2
+  },
+  "top_bank": {
+    "reach": 30,
+    "block": "streamsreflowing:chameleon",
+    "pattern": "clumps",
+    "blob_size": 2
+  }
+}
