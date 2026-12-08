@@ -1,0 +1,76 @@
+center 0,0 size 60000 step 96 blocks/pixel; height range -489..990
+#1AA7A2    0.1%  minecraft:deep_dark
+#56A71A    0.0%  minecraft:dripstone_caves
+#79B15F    0.0%  minecraft:lush_caves
+#363CA1    2.3%  realterra:abyssal_plain
+#2A9AB5    1.8%  realterra:antarctic_ice_sheet
+#EFA17C    1.4%  realterra:antarctic_ice_shelf
+#BF9C4D    1.4%  realterra:antarctic_peninsula
+#703AA0    2.1%  realterra:aso_grasslands
+#3C7399    0.6%  realterra:bungle_bungle_range
+#3256A2    1.9%  realterra:chukotka_tundra
+#67D2BC    1.8%  realterra:colorado_plateau
+#6B85D5    3.9%  realterra:coral_triangle_shallows
+#343BBC    2.1%  realterra:emperor_seamounts
+#A6FC82    1.0%  realterra:exmouth_peninsula
+#CC578A    1.5%  realterra:fiordland
+#E33276    3.8%  realterra:great_barrier_reef
+#4ACB50    1.5%  realterra:great_blue_hole
+#5C7AE0    1.4%  realterra:great_rift_valley_savanna
+#BD902A    0.5%  realterra:guilin_karst
+#3D1AC7    0.1%  realterra:gulf_of_mexico_brine_pool
+#1CFE8A    2.2%  realterra:gulf_of_mexico_brine_pools
+#BA0D32    1.5%  realterra:ha_long_bay
+#5776BC    1.8%  realterra:hamersley_gorges
+#7B2493    1.7%  realterra:hejaz_wadis
+#E3777B    1.3%  realterra:hokkaido_volcanic_plain
+#11B74E    1.7%  realterra:icelandic_highlands
+#2C9F97    1.4%  realterra:japanese_ginkgo_forest
+#E0E90F    2.0%  realterra:japanese_lily_fields
+#B71BFF    1.3%  realterra:kimberley_scrubland
+#70BAF4    1.7%  realterra:malagasy_highlands
+#DE361F    0.3%  realterra:maldivian_atoll_lagoon
+#44A72A    4.2%  realterra:maldivian_atolls
+#62D735    0.7%  realterra:maranhao_dunes
+#2F67F0    2.1%  realterra:mariana_trench
+#58A4A1    2.0%  realterra:menabe_baobab_plains
+#504492    2.3%  realterra:mid_atlantic_ridge
+#4B10B2    0.6%  realterra:moab_red_rock_country
+#3698FB    3.8%  realterra:monterey_kelp_forest
+#7FC36A    0.6%  realterra:mu_cang_chai_terraces
+#672FD8    1.3%  realterra:najd_rocky_desert
+#34F610    1.0%  realterra:namib_coast
+#B160AF    1.8%  realterra:northern_california_redwoods
+#23B9D5    1.7%  realterra:northern_thai_rice_terraces
+#29669B    1.4%  realterra:norwegian_fjords
+#55EEA3    0.6%  realterra:patagonian_andes
+#C255A0    1.6%  realterra:patagonian_forest
+#FEA127    1.3%  realterra:patagonian_steppe
+#F783FC    1.5%  realterra:phang_nga_bay
+#0E1EA9    4.8%  realterra:polar_ocean
+#A95C9B    0.6%  realterra:rocky_mountain_geyser_basin
+#4DE23E    0.0%  realterra:rocky_mountain_hot_spring
+#FE3787    0.6%  realterra:rocky_mountain_lakes
+#27990D    1.4%  realterra:saharan_erg
+#3F9DB7    1.4%  realterra:sahel_scrub
+#6CA3E0    4.8%  realterra:sargasso_sea
+#5BE371    1.9%  realterra:scandinavian_taiga
+#56F69E    1.4%  realterra:siberian_tundra
+#B50E40    1.7%  realterra:sichuan_travertine_lakes
+#994B86    0.9%  realterra:socotra_coast
+#D971DB    0.5%  realterra:socotra_highlands
+#10A195    1.1%  realterra:south_iceland_coast
+#F2E77F    0.6%  realterra:southern_alps
+#DBAF61    1.7%  realterra:takachiho_gorge
+#6E55CB    1.8%  realterra:tuwaiq_escarpment
+#CE3C1A    0.6%  realterra:wulingyuan_pillars
+
+Climate percentiles over the map (5 / 25 / 50 / 75 / 95 %):
+  temperature       -0.83  -0.19   0.02   0.40   1.00
+  humidity          -1.00  -0.19   0.00   0.21   0.78
+  continentalness   -0.61  -0.25  -0.01   0.24   0.61
+  erosion           -0.54  -0.24  -0.01   0.21   0.50
+  weirdness         -0.44  -0.19  -0.01   0.16   0.41
+
+Region sizes (connected areas not touching the map edge, >= 64 px): count, median and max
+  'across' = diameter of a circle of equal area; 'extent' = longest bounding-box side, in blocks
