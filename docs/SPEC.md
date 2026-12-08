@@ -119,7 +119,7 @@ Each archetype is a custom density function (Java, registered as a density funct
 ### Transitions
 
 1. **Shared terrain.** The base landscape comes from world-wide noise, so it continues across cell borders.
-2. **Fading landforms.** Each archetype's mask is the distance from the cell edge, fading over 80 blocks, so dunes, canyons and peaks shrink to the shared base terrain at every border.
+2. **Fading landforms.** Each archetype's mask is the distance from the cell edge, fading over 80 blocks, so dunes, canyons and peaks shrink to the shared base terrain at every border. Rare biomes with small cells fade over 40 blocks instead (Maranhao Dunes), so their landform reaches full size.
 3. **Biome dither.** Biome cells (4×4 blocks) read the layout at a point jittered by up to 24 blocks, so sky, fog, water and grass colours (which vanilla averages) change gradually.
 4. **Surface dithering.** Surface rules blend ground blocks across borders over 32–64 blocks with a noise-jittered border plus scatter, never a hard line.
 5. **Transition biomes** (Sahel Scrub, Scandinavian Taiga, Patagonian Forest, Kimberley Scrubland) are ordinary cell biomes now.
@@ -129,6 +129,8 @@ Each archetype is a custom density function (Java, registered as a density funct
 - Every land-to-sea border gets a beach 4–12 blocks wide (varying along the coast), held 1 block above sea level and rising gently behind (`realterra:shore_shelf` in the terrain, `realterra:shore` in surface rules). The beach block matches the land biome: black sand by South Iceland Coast; white sand by Socotra Coast, Maranhao Dunes and Maldivian Atolls; sand or gravel elsewhere.
 - Cliff coasts keep their walls into the sea: Norwegian Fjords, Fiordland, Ha Long Bay, Phang Nga Bay, Antarctic Ice Shelf, and South Iceland Coast's sea stacks.
 - Landforms fade out before the shore, so dunes never continue into the sea as spits.
+- Streams Reflowing paints its river mouths and deltas with bank styles. The mod ships styles for its sand coasts: black sand for South Iceland Coast, white sand for Socotra Coast, Maranhao Dunes and Maldivian Atolls (`resourcepacks/sr_banks`).
+- Every land biome keeps the first 4 blocks of water depth beside its coast, so its beach block continues under the water.
 
 ### Altitude zones
 

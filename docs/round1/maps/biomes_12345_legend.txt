@@ -5,16 +5,16 @@ center 0,0 size 20480 step 40 blocks/pixel; height range -490..990
 #363CA1    2.0%  realterra:abyssal_plain
 #2A9AB5    1.7%  realterra:antarctic_ice_sheet
 #EFA17C    1.0%  realterra:antarctic_ice_shelf
-#BF9C4D    1.4%  realterra:antarctic_peninsula
-#703AA0    1.6%  realterra:aso_grasslands
+#BF9C4D    1.5%  realterra:antarctic_peninsula
+#703AA0    1.7%  realterra:aso_grasslands
 #3C7399    0.6%  realterra:bungle_bungle_range
-#3256A2    1.7%  realterra:chukotka_tundra
+#3256A2    1.8%  realterra:chukotka_tundra
 #67D2BC    1.8%  realterra:colorado_plateau
-#6B85D5    4.1%  realterra:coral_triangle_shallows
+#6B85D5    3.8%  realterra:coral_triangle_shallows
 #343BBC    2.2%  realterra:emperor_seamounts
-#A6FC82    0.8%  realterra:exmouth_peninsula
+#A6FC82    1.0%  realterra:exmouth_peninsula
 #CC578A    1.3%  realterra:fiordland
-#E33276    3.9%  realterra:great_barrier_reef
+#E33276    3.6%  realterra:great_barrier_reef
 #4ACB50    1.6%  realterra:great_blue_hole
 #5C7AE0    1.4%  realterra:great_rift_valley_savanna
 #BD902A    0.5%  realterra:guilin_karst
@@ -26,103 +26,103 @@ center 0,0 size 20480 step 40 blocks/pixel; height range -490..990
 #E3777B    1.4%  realterra:hokkaido_volcanic_plain
 #11B74E    1.8%  realterra:icelandic_highlands
 #2C9F97    1.4%  realterra:japanese_ginkgo_forest
-#E0E90F    1.9%  realterra:japanese_lily_fields
-#B71BFF    1.2%  realterra:kimberley_scrubland
+#E0E90F    2.1%  realterra:japanese_lily_fields
+#B71BFF    1.3%  realterra:kimberley_scrubland
 #70BAF4    1.8%  realterra:malagasy_highlands
-#DE361F    0.7%  realterra:maldivian_atoll_lagoon
+#DE361F    0.3%  realterra:maldivian_atoll_lagoon
 #44A72A    4.0%  realterra:maldivian_atolls
 #62D735    0.6%  realterra:maranhao_dunes
 #2F67F0    1.9%  realterra:mariana_trench
-#58A4A1    1.8%  realterra:menabe_baobab_plains
+#58A4A1    2.0%  realterra:menabe_baobab_plains
 #504492    2.0%  realterra:mid_atlantic_ridge
 #4B10B2    0.5%  realterra:moab_red_rock_country
-#3698FB    4.7%  realterra:monterey_kelp_forest
+#3698FB    4.4%  realterra:monterey_kelp_forest
 #7FC36A    0.6%  realterra:mu_cang_chai_terraces
 #672FD8    1.0%  realterra:najd_rocky_desert
-#34F610    0.8%  realterra:namib_coast
-#B160AF    1.9%  realterra:northern_california_redwoods
+#34F610    0.9%  realterra:namib_coast
+#B160AF    2.0%  realterra:northern_california_redwoods
 #23B9D5    1.7%  realterra:northern_thai_rice_terraces
 #29669B    1.3%  realterra:norwegian_fjords
 #55EEA3    0.6%  realterra:patagonian_andes
 #C255A0    2.0%  realterra:patagonian_forest
 #FEA127    1.6%  realterra:patagonian_steppe
 #F783FC    1.5%  realterra:phang_nga_bay
-#0E1EA9    5.1%  realterra:polar_ocean
+#0E1EA9    4.9%  realterra:polar_ocean
 #A95C9B    0.5%  realterra:rocky_mountain_geyser_basin
 #4DE23E    0.0%  realterra:rocky_mountain_hot_spring
 #FE3787    0.6%  realterra:rocky_mountain_lakes
 #27990D    1.6%  realterra:saharan_erg
 #3F9DB7    1.5%  realterra:sahel_scrub
-#6CA3E0    5.2%  realterra:sargasso_sea
-#5BE371    1.8%  realterra:scandinavian_taiga
+#6CA3E0    4.9%  realterra:sargasso_sea
+#5BE371    1.9%  realterra:scandinavian_taiga
 #56F69E    1.2%  realterra:siberian_tundra
 #B50E40    1.9%  realterra:sichuan_travertine_lakes
-#994B86    0.9%  realterra:socotra_coast
+#994B86    1.1%  realterra:socotra_coast
 #D971DB    0.5%  realterra:socotra_highlands
 #10A195    1.2%  realterra:south_iceland_coast
 #F2E77F    0.6%  realterra:southern_alps
 #DBAF61    1.9%  realterra:takachiho_gorge
-#6E55CB    1.9%  realterra:tuwaiq_escarpment
+#6E55CB    2.0%  realterra:tuwaiq_escarpment
 #CE3C1A    0.6%  realterra:wulingyuan_pillars
 
 Climate percentiles over the map (5 / 25 / 50 / 75 / 95 %):
-  temperature       -0.79  -0.18   0.02   0.37   1.00
-  humidity          -1.00  -0.13   0.00   0.22   0.77
+  temperature       -0.78  -0.18   0.02   0.40   1.00
+  humidity          -1.00  -0.18   0.00   0.26   0.77
   continentalness   -0.59  -0.24  -0.00   0.24   0.55
   erosion           -0.49  -0.18   0.04   0.25   0.54
   weirdness         -0.48  -0.17   0.02   0.21   0.49
 
 Region sizes (connected areas not touching the map edge, >= 64 px): count, median and max
   'across' = diameter of a circle of equal area; 'extent' = longest bounding-box side, in blocks
-  realterra:abyssal_plain                      n=39  across median   478 max   635 | extent median   640 max   840
+  realterra:abyssal_plain                      n=39  across median   478 max   632 | extent median   640 max   840
   realterra:antarctic_ice_sheet                n=39  across median   447 max   553 | extent median   560 max   720
   realterra:antarctic_ice_shelf                n=17  across median   414 max   538 | extent median   520 max   760
-  realterra:antarctic_peninsula                n=20  across median   447 max   509 | extent median   600 max   720
-  realterra:aso_grasslands                     n=27  across median   423 max   543 | extent median   560 max   720
+  realterra:antarctic_peninsula                n=26  across median   438 max   534 | extent median   600 max   720
+  realterra:aso_grasslands                     n=31  across median   423 max   543 | extent median   560 max   720
   realterra:bungle_bungle_range                n=1   across median   378 max   378 | extent median   440 max   440
-  realterra:chukotka_tundra                    n=32  across median   421 max   560 | extent median   560 max   760
-  realterra:colorado_plateau                   n=39  across median   435 max   555 | extent median   560 max   720
-  realterra:coral_triangle_shallows            n=72  across median   460 max   629 | extent median   600 max   840
+  realterra:chukotka_tundra                    n=33  across median   419 max   560 | extent median   560 max   760
+  realterra:colorado_plateau                   n=39  across median   433 max   555 | extent median   560 max   720
+  realterra:coral_triangle_shallows            n=68  across median   460 max   629 | extent median   600 max   840
   realterra:emperor_seamounts                  n=42  across median   494 max   671 | extent median   640 max   760
-  realterra:exmouth_peninsula                  n=13  across median   399 max   492 | extent median   560 max   640
+  realterra:exmouth_peninsula                  n=16  across median   428 max   521 | extent median   560 max   640
   realterra:fiordland                          n=25  across median   396 max   532 | extent median   560 max   680
-  realterra:great_barrier_reef                 n=73  across median   438 max   630 | extent median   600 max   840
+  realterra:great_barrier_reef                 n=68  across median   433 max   630 | extent median   600 max   840
   realterra:great_rift_valley_savanna          n=35  across median   445 max   558 | extent median   560 max   800
-  realterra:gulf_of_mexico_brine_pools         n=38  across median   509 max   666 | extent median   680 max   800
+  realterra:gulf_of_mexico_brine_pools         n=38  across median   509 max   651 | extent median   680 max   800
   realterra:ha_long_bay                        n=26  across median   421 max   522 | extent median   560 max   720
-  realterra:hamersley_gorges                   n=39  across median   433 max   551 | extent median   560 max   640
+  realterra:hamersley_gorges                   n=40  across median   433 max   551 | extent median   560 max   640
   realterra:hejaz_wadis                        n=32  across median   440 max   549 | extent median   560 max   720
-  realterra:hokkaido_volcanic_plain            n=31  across median   458 max   549 | extent median   560 max   720
-  realterra:icelandic_highlands                n=42  across median   447 max   588 | extent median   600 max   720
+  realterra:hokkaido_volcanic_plain            n=31  across median   460 max   549 | extent median   560 max   720
+  realterra:icelandic_highlands                n=42  across median   449 max   588 | extent median   600 max   720
   realterra:japanese_ginkgo_forest             n=31  across median   411 max   574 | extent median   560 max   760
-  realterra:japanese_lily_fields               n=37  across median   431 max   574 | extent median   600 max   720
-  realterra:kimberley_scrubland                n=29  across median   438 max   528 | extent median   560 max   680
-  realterra:malagasy_highlands                 n=38  across median   447 max   569 | extent median   600 max   720
+  realterra:japanese_lily_fields               n=42  across median   433 max   576 | extent median   600 max   720
+  realterra:kimberley_scrubland                n=29  across median   440 max   528 | extent median   560 max   680
+  realterra:malagasy_highlands                 n=39  across median   442 max   569 | extent median   600 max   720
   realterra:maldivian_atolls                   n=73  across median   449 max   627 | extent median   600 max   800
   realterra:mariana_trench                     n=37  across median   484 max   612 | extent median   640 max   760
-  realterra:menabe_baobab_plains               n=29  across median   440 max   543 | extent median   600 max   720
+  realterra:menabe_baobab_plains               n=38  across median   435 max   547 | extent median   560 max   720
   realterra:mid_atlantic_ridge                 n=38  across median   492 max   643 | extent median   640 max   800
-  realterra:monterey_kelp_forest               n=85  across median   460 max   617 | extent median   600 max   800
+  realterra:monterey_kelp_forest               n=81  across median   462 max   617 | extent median   600 max   800
   realterra:mu_cang_chai_terraces              n=14  across median   447 max   551 | extent median   520 max   680
-  realterra:najd_rocky_desert                  n=23  across median   442 max   509 | extent median   560 max   760
-  realterra:namib_coast                        n=11  across median   399 max   503 | extent median   520 max   640
-  realterra:northern_california_redwoods       n=35  across median   442 max   597 | extent median   600 max   760
+  realterra:najd_rocky_desert                  n=24  across median   445 max   511 | extent median   560 max   760
+  realterra:namib_coast                        n=15  across median   401 max   513 | extent median   520 max   640
+  realterra:northern_california_redwoods       n=37  across median   449 max   597 | extent median   600 max   760
   realterra:northern_thai_rice_terraces        n=38  across median   431 max   587 | extent median   560 max   720
   realterra:norwegian_fjords                   n=24  across median   421 max   547 | extent median   520 max   680
   realterra:patagonian_andes                   n=12  across median   484 max   505 | extent median   600 max   720
-  realterra:patagonian_forest                  n=45  across median   426 max   562 | extent median   560 max   720
-  realterra:patagonian_steppe                  n=36  across median   428 max   604 | extent median   560 max   760
+  realterra:patagonian_forest                  n=46  across median   426 max   562 | extent median   560 max   720
+  realterra:patagonian_steppe                  n=36  across median   433 max   604 | extent median   560 max   760
   realterra:phang_nga_bay                      n=28  across median   421 max   576 | extent median   560 max   680
-  realterra:polar_ocean                        n=99  across median   442 max   668 | extent median   600 max   880
+  realterra:polar_ocean                        n=93  across median   442 max   662 | extent median   600 max   880
   realterra:rocky_mountain_lakes               n=12  across median   451 max   562 | extent median   600 max   760
   realterra:saharan_erg                        n=33  across median   449 max   549 | extent median   600 max   760
-  realterra:sahel_scrub                        n=31  across median   458 max   611 | extent median   600 max   800
-  realterra:sargasso_sea                       n=96  across median   458 max   622 | extent median   600 max   920
-  realterra:scandinavian_taiga                 n=30  across median   431 max   573 | extent median   600 max   760
-  realterra:siberian_tundra                    n=25  across median   442 max   578 | extent median   560 max   680
-  realterra:sichuan_travertine_lakes           n=38  across median   449 max   588 | extent median   600 max   760
-  realterra:socotra_coast                      n=14  across median   426 max   488 | extent median   560 max   720
+  realterra:sahel_scrub                        n=32  across median   458 max   612 | extent median   600 max   800
+  realterra:sargasso_sea                       n=89  across median   462 max   622 | extent median   600 max   920
+  realterra:scandinavian_taiga                 n=35  across median   426 max   573 | extent median   560 max   760
+  realterra:siberian_tundra                    n=25  across median   447 max   578 | extent median   560 max   680
+  realterra:sichuan_travertine_lakes           n=40  across median   447 max   588 | extent median   600 max   760
+  realterra:socotra_coast                      n=14  across median   458 max   503 | extent median   560 max   720
   realterra:south_iceland_coast                n=24  across median   421 max   486 | extent median   560 max   720
   realterra:southern_alps                      n=14  across median   447 max   515 | extent median   600 max   680
-  realterra:takachiho_gorge                    n=43  across median   442 max   556 | extent median   600 max   760
+  realterra:takachiho_gorge                    n=45  across median   440 max   556 | extent median   560 max   760
   realterra:tuwaiq_escarpment                  n=42  across median   454 max   595 | extent median   560 max   800

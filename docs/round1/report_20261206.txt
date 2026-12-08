@@ -1,0 +1,208 @@
+RealTerra self test, seed 20261206
+Dimension: minY -512 height 1536, sea level 63
+Climate spread over 262 km (percentiles 5 / 25 / 50 / 75 / 95; std dev):
+  temperature       -0.81  -0.19   0.02   0.40   1.00   sd 0.475
+  humidity          -1.00  -0.16   0.00   0.24   0.78   sd 0.472
+  continentalness   -0.59  -0.24   0.00   0.25   0.59   sd 0.359
+  erosion           -0.51  -0.22  -0.00   0.21   0.52   sd 0.313
+  weirdness         -0.43  -0.18   0.00   0.18   0.42   sd 0.259
+Noise map 20480:40: base height -484..967 (34.0s) -> noise_20480_height.png
+    minecraft:deep_dark                              120
+    minecraft:dripstone_caves                        87
+    minecraft:lush_caves                             3
+    realterra:abyssal_plain                          5214
+    realterra:antarctic_ice_sheet                    5012
+    realterra:antarctic_ice_shelf                    3921
+    realterra:antarctic_peninsula                    2634
+    realterra:aso_grasslands                         5877
+    realterra:bungle_bungle_range                    1470
+    realterra:chukotka_tundra                        4765
+    realterra:colorado_plateau                       5001
+    realterra:coral_triangle_shallows                10048
+    realterra:emperor_seamounts                      4209
+    realterra:exmouth_peninsula                      2572
+    realterra:fiordland                              4460
+    realterra:great_barrier_reef                     10671
+    realterra:great_blue_hole                        3730
+    realterra:great_rift_valley_savanna              3895
+    realterra:guilin_karst                           1676
+    realterra:gulf_of_mexico_brine_pool              132
+    realterra:gulf_of_mexico_brine_pools             4959
+    realterra:ha_long_bay                            4564
+    realterra:hamersley_gorges                       4496
+    realterra:hejaz_wadis                            4388
+    realterra:hokkaido_volcanic_plain                4416
+    realterra:icelandic_highlands                    3274
+    realterra:japanese_ginkgo_forest                 4132
+    realterra:japanese_lily_fields                   5550
+    realterra:kimberley_scrubland                    3881
+    realterra:malagasy_highlands                     4569
+    realterra:maldivian_atoll_lagoon                 1642
+    realterra:maldivian_atolls                       10654
+    realterra:maranhao_dunes                         1587
+    realterra:mariana_trench                         4043
+    realterra:menabe_baobab_plains                   4802
+    realterra:mid_atlantic_ridge                     5741
+    realterra:moab_red_rock_country                  1863
+    realterra:monterey_kelp_forest                   10121
+    realterra:mu_cang_chai_terraces                  1177
+    realterra:najd_rocky_desert                      4672
+    realterra:namib_coast                            2406
+    realterra:northern_california_redwoods           4537
+    realterra:northern_thai_rice_terraces            4512
+    realterra:norwegian_fjords                       3225
+    realterra:patagonian_andes                       1434
+    realterra:patagonian_forest                      4499
+    realterra:patagonian_steppe                      3352
+    realterra:phang_nga_bay                          4417
+    realterra:polar_ocean                            12322
+    realterra:rocky_mountain_geyser_basin            1855
+    realterra:rocky_mountain_hot_spring              102
+    realterra:rocky_mountain_lakes                   1306
+    realterra:saharan_erg                            3994
+    realterra:sahel_scrub                            4014
+    realterra:sargasso_sea                           11158
+    realterra:scandinavian_taiga                     5148
+    realterra:siberian_tundra                        3700
+    realterra:sichuan_travertine_lakes               5212
+    realterra:socotra_coast                          2128
+    realterra:socotra_highlands                      1522
+    realterra:south_iceland_coast                    2492
+    realterra:southern_alps                          1612
+    realterra:takachiho_gorge                        4539
+    realterra:tuwaiq_escarpment                      4862
+    realterra:wulingyuan_pillars                     1768
+
+/locate biome from 0,0 (radius 6400, step 32):
+  realterra:antarctic_ice_sheet                   614 blocks (at 384,480)  97 ms
+  realterra:antarctic_ice_shelf                  1484 blocks (at 1184,896)  394 ms
+  realterra:antarctic_peninsula                   861 blocks (at 640,576)  106 ms
+  realterra:siberian_tundra                       800 blocks (at -640,-480)  44 ms
+  realterra:chukotka_tundra                      1417 blocks (at -1248,672)  345 ms
+  realterra:south_iceland_coast                  1832 blocks (at 1312,1280)  472 ms
+  realterra:icelandic_highlands                   579 blocks (at 64,576)  89 ms
+  realterra:patagonian_andes                      839 blocks (at 800,-256)  116 ms
+  realterra:patagonian_steppe                      32 blocks (at 32,0)  0 ms
+  realterra:patagonian_forest                     770 blocks (at -64,768)  110 ms
+  realterra:fiordland                            1570 blocks (at 1568,96)  735 ms
+  realterra:norwegian_fjords                     2692 blocks (at 1920,1888)  1488 ms
+  realterra:southern_alps                         543 blocks (at -384,384)  50 ms
+  realterra:hokkaido_volcanic_plain              1472 blocks (at 992,1088)  343 ms
+  realterra:scandinavian_taiga                   1038 blocks (at 576,864)  199 ms
+  realterra:aso_grasslands                       1434 blocks (at 896,1120)  275 ms
+  realterra:takachiho_gorge                      1265 blocks (at 352,1216)  379 ms
+  realterra:japanese_ginkgo_forest                973 blocks (at -960,160)  242 ms
+  realterra:japanese_lily_fields                  675 blocks (at 672,64)  94 ms
+  realterra:rocky_mountain_lakes                  458 blocks (at -192,416)  4 ms
+  realterra:northern_california_redwoods         2559 blocks (at 1888,-1728)  1257 ms
+  realterra:sichuan_travertine_lakes              160 blocks (at 128,-96)  2 ms
+  realterra:saharan_erg                          1869 blocks (at 1472,-1152)  725 ms
+  realterra:colorado_plateau                       45 blocks (at -32,-32)  0 ms
+  realterra:namib_coast                          1846 blocks (at -864,1632)  941 ms
+  realterra:tuwaiq_escarpment                     430 blocks (at -320,-288)  23 ms
+  realterra:najd_rocky_desert                    2065 blocks (at 448,2016)  1676 ms
+  realterra:hejaz_wadis                          1176 blocks (at 832,-832)  248 ms
+  realterra:hamersley_gorges                      409 blocks (at 256,320)  8 ms
+  realterra:exmouth_peninsula                    2029 blocks (at -1600,1248)  839 ms
+  realterra:socotra_coast                        3012 blocks (at -1536,2592)  3154 ms
+  realterra:sahel_scrub                           724 blocks (at -512,-512)  109 ms
+  realterra:kimberley_scrubland                   435 blocks (at -128,-416)  4 ms
+  realterra:great_rift_valley_savanna             286 blocks (at 256,128)  0 ms
+  realterra:menabe_baobab_plains                  257 blocks (at 256,32)  0 ms
+  realterra:malagasy_highlands                   1295 blocks (at -1088,-704)  300 ms
+  realterra:northern_thai_rice_terraces             0 blocks (at 0,0)  0 ms
+  realterra:mu_cang_chai_terraces                 566 blocks (at -384,416)  29 ms
+  realterra:ha_long_bay                          1088 blocks (at 960,512)  199 ms
+  realterra:phang_nga_bay                        1900 blocks (at -1344,1344)  500 ms
+  realterra:rocky_mountain_geyser_basin           659 blocks (at -608,-256)  110 ms
+  realterra:wulingyuan_pillars                    763 blocks (at -416,-640)  51 ms
+  realterra:guilin_karst                          135 blocks (at 96,96)  0 ms
+  realterra:moab_red_rock_country                1403 blocks (at -1280,-576)  393 ms
+  realterra:socotra_highlands                     930 blocks (at -416,832)  199 ms
+  realterra:bungle_bungle_range                   160 blocks (at -160,0)  2 ms
+  realterra:maranhao_dunes                       1231 blocks (at 1088,576)  234 ms
+  realterra:monterey_kelp_forest                 1431 blocks (at 1408,256)  563 ms
+  realterra:coral_triangle_shallows              1945 blocks (at -1376,1376)  585 ms
+  realterra:great_barrier_reef                   1745 blocks (at 1568,768)  846 ms
+  realterra:sargasso_sea                         1506 blocks (at 1472,320)  734 ms
+  realterra:maldivian_atolls                     2004 blocks (at -832,1824)  1326 ms
+  realterra:abyssal_plain                        3151 blocks (at -2368,2080)  2640 ms
+  realterra:mariana_trench                       4549 blocks (at 3136,3296)  5441 ms
+  realterra:mid_atlantic_ridge                   2183 blocks (at -1376,1696)  1160 ms
+  realterra:gulf_of_mexico_brine_pools           2328 blocks (at -2272,512)  2360 ms
+  realterra:emperor_seamounts                    1893 blocks (at 1632,960)  1058 ms
+  realterra:polar_ocean                          1872 blocks (at -1568,1024)  921 ms
+  realterra:great_blue_hole                      1961 blocks (at -1088,1632)  948 ms
+  not found: 0; slowest 5441 ms, mean 596 ms
+Cell borders sampled over 20000x20000 (land and ocean grids): 328128, between two cells of one biome: 0
+3000-block walks (4000, random start and direction in 20000x20000): fewest biomes 5, walks with fewer than 5: 0
+  biomes per walk: 5:1 6:22 7:60 8:129 9:245 10:331 11:606 12:714 13:692 14:545 15:319 16:193 17:93 18:39 19:8 20:3
+Giant cavern layer, open fraction over 4096x4096 blocks: Y-380 0% Y-350 23% Y-300 33% Y-275 30% Y-250 26% Y-200 17% Y-170 0%
+
+Area around 0,0: 9 chunks in 3.9s (435.0 ms/chunk)
+  column-cache wirings so far 5178; heap used 509 MB
+  surface Y range 154..193; bedrock at floor in 2304/2304 columns
+  one-block steps on grass/sand/snow: 104, smoothed 104 (100.0%)
+    minecraft:deepslate                                976209
+    minecraft:stone                                    322107
+    minecraft:tuff                                      84427
+    minecraft:gravel                                    25872
+    minecraft:dirt                                      13387
+    minecraft:andesite                                  13116
+    minecraft:granite                                   12324
+    minecraft:diorite                                    9351
+    minecraft:bedrock                                    5750
+    minecraft:dripstone_block                            4409
+    minecraft:coal_ore                                   2814
+    minecraft:deepslate_redstone_ore                     2798
+    minecraft:copper_ore                                 2304
+    minecraft:deepslate_iron_ore                         2187
+    minecraft:grass_block                                1702
+    minecraft:deepslate_diamond_ore                      1564
+    minecraft:water                                      1505
+    minecraft:deepslate_gold_ore                         1455
+    minecraft:pointed_dripstone                          1083
+    minecraft:jungle_leaves                              1012
+    minecraft:deepslate_lapis_ore                        1007
+    minecraft:red_sandstone                               997
+    minecraft:deepslate_copper_ore                        761
+    minecraft:short_grass                                 682
+    minecraft:iron_ore                                    449
+    minecraft:mud                                         299
+    minecraft:jungle_wood                                 283
+    minecraft:coarse_dirt                                 249
+    minecraft:gold_ore                                    222
+    minecraft:red_terracotta                              195
+    minecraft:fern                                        191
+    realterra:grass_slab                                  115
+    realterra:golden_tall_grass                           106
+    minecraft:lapis_ore                                    96
+    minecraft:brown_terracotta                             75
+    minecraft:redstone_ore                                 59
+    minecraft:glow_lichen                                  42
+    minecraft:red_sand                                     34
+    minecraft:white_terracotta                             31
+    minecraft:stone_slab                                   27
+    realterra:red_terracotta_slab                          26
+    minecraft:light_gray_terracotta                        23
+    realterra:coarse_dirt_slab                             19
+    minecraft:dead_bush                                    15
+    minecraft:raw_copper_block                             11
+    realterra:brown_terracotta_slab                         9
+    realterra:dry_grass                                     8
+    realterra:red_sand_slab                                 7
+    minecraft:orange_terracotta                             6
+    realterra:jungle_bark_slab                              5
+    minecraft:diamond_ore                                   4
+    realterra:white_terracotta_slab                         4
+    minecraft:mossy_cobblestone                             3
+    minecraft:moss_block                                    1
+    realterra:moss_slab                                     1
+    minecraft:mossy_cobblestone_slab                        1
+  streams: 2304 of 2304 columns land; inland water above sea level 0 columns; 0 columns marked stream/river (any height); 0 channels -> per 1000x1000: 0 channels, 0 stream columns
+
+Snow slab check: no cold test area, not run
+
+Total: 9 chunks, 435.0 ms/chunk
+Column caches made by seed wiring: 5178 (about one set per world expected); heap used 559 MB of 8192 MB
+Blocks outside #realterra:generation_whitelist: none
