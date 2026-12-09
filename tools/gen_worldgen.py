@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """
 Generates the mod's worldgen JSON from vanilla 1.21.1 data plus the tables in tools/.
@@ -57,7 +58,7 @@ def dimension_type():
 # ---------------------------------------------------------------- noises
 NOISES = {
     # terrain: each one or two octaves lower (wider) than vanilla
-    'continentalness': (-10, [1, 1, 2, 2, 2, 1, 1]),   # round 1: continents 2-5 km, oceans 1-3 km
+    'continentalness': (-12, [1, 0.9, 0.7, 0.5, 0.35, 0.22, 0.14]),   # round 2: continents 10-25 km (Part B 1.1)
     'erosion': (-10, [1, 1, 0, 1, 1]),
     'ridge': (-9, [1, 1, 0.5, 0, 0, 0]),
     'spur': (-7, [1, 0.6, 0.3]),
@@ -86,6 +87,8 @@ def noises():
 
 # ---------------------------------------------------------------- density functions
 TERRAIN_WARP, CLIMATE_WARP = 520, 260
+# round 2: lowers continentalness so land is ~40% and splits into separate 10-25 km continents (was ~68%, one supercontinent)
+CONTINENT_SHIFT = -0.19
 # standard deviation of the raw climate noises (measured by the self test's climate spread over 262 km)
 CLIMATE_SIGMA = {'temperature': 0.35, 'humidity': 0.22}
 
@@ -95,7 +98,7 @@ def uniform(a, sigma): return {'type': 'realterra:uniform', 'input': a, 'sigma':
 
 def density_functions():
     df = {}
-    df['continents'] = flat(cc(warped('realterra:continentalness', 'terrain', TERRAIN_WARP)))
+    df['continents'] = flat(cc(add(CONTINENT_SHIFT, warped('realterra:continentalness', 'terrain', TERRAIN_WARP))))
     df['erosion'] = flat(cc(warped('realterra:erosion', 'terrain', TERRAIN_WARP)))
     df['ridges'] = flat(cc(warped('realterra:ridge', 'terrain', TERRAIN_WARP)))
     df['spurs'] = cc(warped('realterra:spur', 'terrain', TERRAIN_WARP / 2))   # 2D-only inputs: no eager flat_cache
@@ -195,6 +198,29 @@ def archetype_features():
             near(3, 0), near(-3, 0), near(0, 3), near(0, -3)]}}]})
 
 
+SEAL_DEPTH = 12   # blocks of rock kept over noise caves (Part B 1.3)
+
+
+# Round-1 final density without the cave seal; `RT_NOSEAL=1 python3 tools/gen_worldgen.py` builds it for A/B checks.
+def _old_final():
+    V = 'minecraft:overworld/caves/'
+    sloped = RT + 'sloped'
+    cheese = add(mul(4.0, square(noise('minecraft:cave_layer', 1.0, 8.0))),
+                 add(clamp(add(0.27, noise('minecraft:cave_cheese', 1.0, 0.5)), -1.0, 1.0),
+                     clamp(add(1.5, mul(-0.64, sloped)), 0.0, 0.5)))
+    underground = mx(mn(mn(cheese, V + 'entrances'), add(RT + 'caves/spaghetti_2d', V + 'spaghetti_roughness_function')),
+                     choice(V + 'pillars', -1000000.0, 0.03, -1000000.0, V + 'pillars'))
+    caves = choice(sloped, -1000000.0, 1.5625, mn(sloped, mul(5.0, V + 'entrances')), underground)
+    shaped = choice(RT + 'base_density', -1000000.0, -1.5, RT + 'base_density', caves)
+    shaped = mn(shaped, RT + 'caverns')
+    if archetypes.INSTANCES and any(k in archetypes.THREE_D for k, *_ in archetypes.INSTANCES):
+        shaped = mx(shaped, RT + 'pillars')
+    faded = add(0.1171875, mul(ygrad(MIN_Y, MIN_Y + 24, 0.0, 1.0),
+                               add(-0.1171875, add(-0.078125, mul(ygrad(MAX_Y - 24, MAX_Y - 8, 1.0, 0.0), add(0.078125, shaped))))))
+    return mn({'type': 'minecraft:squeeze', 'argument': mul(0.64, interp({'type': 'minecraft:blend_density', 'argument': faded}))},
+              RT + 'caves/noodle')
+
+
 def final_density():
     V = 'minecraft:overworld/caves/'
     sloped = RT + 'sloped'
@@ -204,15 +230,28 @@ def final_density():
     underground = mx(mn(mn(cheese, V + 'entrances'), add(RT + 'caves/spaghetti_2d', V + 'spaghetti_roughness_function')),
                      choice(V + 'pillars', -1000000.0, 0.03, -1000000.0, V + 'pillars'))
     caves = choice(sloped, -1000000.0, 1.5625, mn(sloped, mul(5.0, V + 'entrances')), underground)
+    # Round 2 (Part B 1.3): a protected envelope under the surface. Positive (solid) above
+    #   y_top = height - SEAL_DEPTH - 36 * steepness
+    # i.e. 12 blocks under flat ground and up to 48 under steep ground, where a cliff face is only a few blocks away
+    # sideways. min(sloped, env) never fills air above the terrain. Entrances stay open on hillsides only
+    # (steepness above 0.4), never on flat ground; noodles and the giant caverns are sealed the same way (the
+    # caverns 60 blocks deeper).
+    env = lambda depth: add(mul(0.25, RT + 'y'), mul(-0.25, add(RT + 'height', add(mul(-36.0, RT + 'steepness'), -float(depth)))))
+    near_surface = choice(sloped, -1000000.0, 1.5625, -1000000.0, env(SEAL_DEPTH))
+    seal = {'type': 'minecraft:cache_once', 'argument': choice(RT + 'steepness', 0.4, 1000.0, near_surface, env(SEAL_DEPTH))}
+    # deep inside the sealed envelope the cave noises cannot matter: skip them
+    if os.environ.get('RT_NOSEAL'): return _old_final()
+    caves = choice(seal, 0.5, 1000000.0, mn(sloped, seal), mx(caves, mn(sloped, seal)))
     # well above the surface: skip all cave noise
     shaped = choice(RT + 'base_density', -1000000.0, -1.5, RT + 'base_density', caves)
-    shaped = mn(shaped, RT + 'caverns')
+    cav_env = {'type': 'minecraft:cache_once', 'argument': env(SEAL_DEPTH + 60)}
+    shaped = choice(cav_env, 0.5, 1000000.0, shaped, mn(shaped, mx(RT + 'caverns', cav_env)))
     if archetypes.INSTANCES and any(k in archetypes.THREE_D for k, *_ in archetypes.INSTANCES):
         shaped = mx(shaped, RT + 'pillars')
     faded = add(0.1171875, mul(ygrad(MIN_Y, MIN_Y + 24, 0.0, 1.0),
                                add(-0.1171875, add(-0.078125, mul(ygrad(MAX_Y - 24, MAX_Y - 8, 1.0, 0.0), add(0.078125, shaped))))))
     return mn({'type': 'minecraft:squeeze', 'argument': mul(0.64, interp({'type': 'minecraft:blend_density', 'argument': faded}))},
-              RT + 'caves/noodle')
+              choice(env(SEAL_DEPTH), 0.5, 1000000.0, 1000000.0, mx(RT + 'caves/noodle', env(SEAL_DEPTH))))
 
 
 # ---------------------------------------------------------------- surface rule

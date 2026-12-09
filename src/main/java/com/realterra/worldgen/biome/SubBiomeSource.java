@@ -63,6 +63,17 @@ public class SubBiomeSource extends BiomeSource {
 
     public BiomeSource parent() { return parent; }
 
+    /** /locate: the cell layout's fast search for the parent's biomes, vanilla's search for the sub-biomes. */
+    @Override
+    public com.mojang.datafixers.util.Pair<net.minecraft.core.BlockPos, Holder<Biome>> findClosestBiome3d(net.minecraft.core.BlockPos origin,
+            int radius, int hStep, int vStep, java.util.function.Predicate<Holder<Biome>> want, Climate.Sampler sampler, net.minecraft.world.level.LevelReader level) {
+        if (parent instanceof CellBiomeSource cells) {
+            var f = cells.locate(origin, want, sampler);
+            if (f != null) return f;
+        }
+        return super.findClosestBiome3d(origin, radius, hStep, vStep, want, sampler, level);
+    }
+
     @Override protected MapCodec<? extends BiomeSource> codec() { return CODEC; }
 
     @Override

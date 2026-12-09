@@ -1,0 +1,61 @@
+[00:03:09] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0066 50 50 32 595 banded CPU
+[00:03:10] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0067 on 438 1510 29
+[00:03:10] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0055 PlateKey[cx=28, cz=26] 0 0 0 1033 971060 940
+[00:03:10] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0056 PlateKey[cx=28, cz=26] 1033 0 0 1033 0
+[00:03:10] [streamsreflowing-prefetch/INFO] (StreamsReflowing) [SR-NETHASH] plate PlateKey[cx=28, cz=26] segs=0 lakes=0 shape=cbf29ce484222325
+[00:03:11] [Worker-Main-4/INFO] (StreamsReflowing) SR-D0065 98 98 16 32 interpolated false false
+[00:03:11] [Worker-Main-4/INFO] (StreamsReflowing) SR-D0066 50 50 32 496 banded CPU
+[00:03:12] [Worker-Main-4/INFO] (StreamsReflowing) SR-D0067 on 359 1250 29
+[00:03:12] [Worker-Main-4/INFO] (StreamsReflowing) SR-D0055 PlateKey[cx=27, cz=25] 0 0 0 766 701700 916
+[00:03:12] [Worker-Main-4/INFO] (StreamsReflowing) SR-D0056 PlateKey[cx=27, cz=25] 855 0 89 766 10
+[00:03:12] [Worker-Main-4/INFO] (StreamsReflowing) [SR-NETHASH] plate PlateKey[cx=27, cz=25] segs=0 lakes=0 shape=cbf29ce484222325
+[00:03:15] [Worker-Main-4/INFO] (StreamsReflowing) SR-D0065 97 98 16 32 interpolated false false
+[00:03:15] [Worker-Main-4/INFO] (StreamsReflowing) SR-D0066 50 50 32 712 banded CPU
+[00:03:15] [Worker-Main-4/INFO] (StreamsReflowing) SR-D0067 on 28 1851 2
+[00:03:16] [Worker-Main-4/INFO] (StreamsReflowing) SR-D0055 PlateKey[cx=28, cz=25] 0 0 0 3210 3057110 952
+[00:03:16] [Worker-Main-4/INFO] (StreamsReflowing) SR-D0056 PlateKey[cx=28, cz=25] 5234 0 2917 2317 55
+[00:03:16] [Worker-Main-4/INFO] (StreamsReflowing) [SR-NETHASH] plate PlateKey[cx=28, cz=25] segs=2022 lakes=1 shape=d11cca0128fd3b18
+[00:03:37] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0065 97 98 16 32 interpolated false false
+[00:03:37] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0066 50 50 32 658 banded CPU
+[00:03:37] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0067 on 336 1706 20
+[00:03:39] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0055 PlateKey[cx=27, cz=28] 0 0 0 6208 5847735 941
+[00:03:39] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0056 PlateKey[cx=27, cz=28] 14945 0 11497 3448 76
+[00:03:39] [streamsreflowing-prefetch/INFO] (StreamsReflowing) [SR-NETHASH] plate PlateKey[cx=27, cz=28] segs=2408 lakes=2 shape=c52318472436ab3f
+[00:03:40] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0065 97 97 16 32 interpolated false false
+[00:03:40] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0066 50 50 32 596 banded CPU
+[00:03:40] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0067 on 205 1535 13
+[00:03:42] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0055 PlateKey[cx=27, cz=27] 0 0 0 6744 6253333 927
+[00:03:42] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0056 PlateKey[cx=27, cz=27] 17813 0 14188 3625 79
+[00:03:42] [Worker-Main-1/INFO] (StreamsReflowing) [SR-NETHASH] plate PlateKey[cx=27, cz=27] segs=2429 lakes=2 shape=112964af0e2efe6c
+[00:03:42] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0065 97 97 16 32 interpolated false false
+[00:03:42] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0066 50 50 32 758 banded CPU
+[00:03:43] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0067 on 505 1975 26
+[00:03:43] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0055 PlateKey[cx=28, cz=27] 0 0 0 3831 3617541 944
+[00:03:43] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0056 PlateKey[cx=28, cz=27] 8633 0 6360 2273 73
+[00:03:43] [Worker-Main-1/INFO] (StreamsReflowing) [SR-NETHASH] plate PlateKey[cx=28, cz=27] segs=0 lakes=1 shape=0e6ab5ffa97c858b
+[00:03:43] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0065 97 97 16 32 interpolated false false
+[00:03:43] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0066 50 50 32 647 banded CPU
+[00:03:44] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0067 on 288 1668 17
+[00:03:45] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0055 PlateKey[cx=28, cz=28] 0 0 0 4362 4062928 931
+[00:03:45] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0056 PlateKey[cx=28, cz=28] 10407 0 8018 2389 77
+[00:03:45] [Worker-Main-1/INFO] (StreamsReflowing) [SR-NETHASH] plate PlateKey[cx=28, cz=28] segs=1046 lakes=1 shape=aec186ef67ec3617
+[00:03:49] [Worker-Main-4/INFO] (StreamsReflowing) SR-D0065 99 97 16 32 interpolated false false
+[00:03:49] [Worker-Main-4/INFO] (StreamsReflowing) SR-D0066 51 50 32 734 banded CPU
+[00:03:49] [Worker-Main-4/INFO] (StreamsReflowing) SR-D0067 on 420 1910 22
+[00:03:51] [Worker-Main-4/INFO] (StreamsReflowing) SR-D0055 PlateKey[cx=27, cz=29] 0 0 0 4508 4251628 943
+[00:03:51] [Worker-Main-4/INFO] (StreamsReflowing) SR-D0056 PlateKey[cx=27, cz=29] 5682 0 1256 4428 22
+[00:03:51] [Worker-Main-4/INFO] (StreamsReflowing) [SR-NETHASH] plate PlateKey[cx=27, cz=29] segs=255 lakes=1 shape=3d9ca9e38ed56c31
+[00:04:16] [Server thread/INFO] (RealTerra) Self test written to /home/user/rt-dev/run/selftest/./world/./realterra-selftest
+[00:04:16] [Server thread/INFO] (Minecraft) Stopping server
+[00:04:16] [Server thread/INFO] (Minecraft) Saving players
+[00:04:16] [Server thread/INFO] (Minecraft) Saving worlds
+[00:04:19] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[00:04:19] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/realterra:vanilla_benchmark
+[00:04:19] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[00:04:19] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[00:04:19] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[00:04:19] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (vanilla_benchmark): All chunks are saved
+[00:04:19] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[00:04:19] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[00:04:19] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+---- report: run/selftest/world/realterra-selftest/report.txt

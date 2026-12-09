@@ -135,6 +135,40 @@ public class CellBiomeSource extends BiomeSource {
         return null;
     }
 
+    /**
+     * Fast /locate (Round 2: biomes are 2,000-4,000 blocks across, so vanilla's 6,400-block grid search misses most of
+     * them): walk the cells nearest first and test points in and around each matching one. Up to 40,000 blocks.
+     * Null if none found (the caller then runs vanilla's search).
+     */
+    public com.mojang.datafixers.util.Pair<net.minecraft.core.BlockPos, Holder<Biome>> locate(net.minecraft.core.BlockPos origin,
+            java.util.function.Predicate<Holder<Biome>> want, Climate.Sampler sampler) {
+        CellLayout l = layout(sampler);
+        if (l == null) return null;
+        Holder<Biome>[] t = table();
+        var cands = l.locateCandidates(origin.getX(), origin.getZ(), 40000, b -> want.test(t[b]));
+        double step = l.landSpacing() * 0.12;
+        for (double[] c : cands) {
+            for (int k = 0; k < 25; k++) {
+                // a spiral of points around the candidate (a land cell's site may lie in the sea, and the reverse)
+                double a = k * 2.39996, r = step * Math.sqrt(k);
+                int x = (int) Math.floor(c[0] + r * Math.cos(a)), z = (int) Math.floor(c[1] + r * Math.sin(a));
+                Holder<Biome> b = surfaceBiome(x, z, sampler);
+                if (want.test(b)) {
+                    int y = (int) Math.max(63, l.height.compute(new DensityFunction.SinglePointContext(x, 0, z)));
+                    return com.mojang.datafixers.util.Pair.of(new net.minecraft.core.BlockPos(x, y, z), b);
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public com.mojang.datafixers.util.Pair<net.minecraft.core.BlockPos, Holder<Biome>> findClosestBiome3d(net.minecraft.core.BlockPos origin,
+            int radius, int hStep, int vStep, java.util.function.Predicate<Holder<Biome>> want, Climate.Sampler sampler, net.minecraft.world.level.LevelReader level) {
+        var f = locate(origin, want, sampler);
+        return f != null ? f : super.findClosestBiome3d(origin, radius, hStep, vStep, want, sampler, level);
+    }
+
     private record Col(long key, Holder<Biome> biome) {}
     /** Surface biome per 4x4 column: a column is asked once per 4 blocks of height (and /locate asks 24 heights). */
     private final java.util.concurrent.atomic.AtomicReferenceArray<Col> cols = new java.util.concurrent.atomic.AtomicReferenceArray<>(1 << 14);

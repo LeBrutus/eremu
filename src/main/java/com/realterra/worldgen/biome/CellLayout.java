@@ -44,7 +44,12 @@ public final class CellLayout {
         public double sea_reach;
         /** Climate parameters (-1..1) reported for the biome to the climate sampler (Streams Reflowing reads wetness). */
         public double temperature, humidity;
-        transient int mask;
+        /** Round 2: climate bands the biome may take a cell in (polar, cold, temperate, arid, tropical). */
+        public List<String> bands = List.of();
+        public boolean australian;
+        /** Transition biomes: the two sides whose shared border carries the strip (band names, biome ids, @groups). */
+        public List<List<String>> transition;
+        transient int mask, bandMask;
     }
 
     public static final class Config {
@@ -55,6 +60,12 @@ public final class CellLayout {
         public double highland = 190;
         /** An ocean cell is shelf if any probe's base height is above this. */
         public double shelf = 0;
+        /** Climate field: blocks between band changes, wavelengths of the temperature and humidity noises. */
+        public double climate_scale = 22, climate_wavelength = 60000, humidity_wavelength = 22000, humidity_scale = 5, tropical_fraction = 0.45;
+        public List<Double> band_widths = List.of(0.75, 1.2, 1.2, 1.6);
+        /** Width of the transition biome strips centred on a band border. */
+        public double transition_width = 420;
+        public List<String> bands = List.of("polar", "cold", "temperate", "arid", "tropical");
         public List<Entry> biomes = new ArrayList<>();
     }
 
@@ -72,6 +83,9 @@ public final class CellLayout {
                     default -> throw new IllegalArgumentException("unknown cell class " + s);
                 };
                 e.mask = m;
+                int bm = 0;
+                for (String b : e.bands) bm |= 1 << c.bands.indexOf(b);
+                e.bandMask = bm;
             }
             return c;
         } catch (java.io.IOException ex) {
@@ -103,24 +117,31 @@ public final class CellLayout {
         return l;
     }
 
-    /** The most recently used layout (fallback for callers that cannot reach the noise router). */
-    public static CellLayout last() { return last; }
+    /**
+     * Fallback for callers that cannot reach the noise router (a substituted climate sampler): the layout, but only
+     * while exactly one world seed is in use, so one world never borrows another's layout. Null otherwise.
+     */
+    public static CellLayout last() { return BY_SEED.size() == 1 ? last : null; }
 
     static final int LAND = 0, OCEAN = 1, FINE = 2;
+    /** Whether the round 1 fine grid of rare cells is in use (round 2: rare biomes are full cells). */
+    static final boolean RARE_GRID = CONFIG.rare_chance > 0 || CONFIG.ocean_rare_chance > 0;
     private static final int CACHE = 1 << 16;
 
     public final long seed;
     public final DensityFunction height;
     private final double[] spacing;
     private final AtomicReferenceArray<Cell>[] cells;
-    /** Pools of main (non-rare) biome indices per class bit, with cumulative weights. */
-    private final int[][] pool = new int[32][];
-    private final double[][] poolWeight = new double[32][];
-    private final int[][] rarePool = new int[32][];
-    private final double[][] rareWeight = new double[32][];
+    /** Pools of biome indices per climate band and class bit, with cumulative weights (rare biomes included, light). */
+    private final int[][][] pool = new int[5][32][];
+    private final double[][][] poolWeight = new double[5][32][];
+    private final int[][] bandAll = new int[5][], bandOceanAll = new int[5][];
     private final int[] landAll, oceanAll;
+    /** Transition biome per pair of main biomes (-1 none), [a * n + b]. */
+    private final int[] transition;
+    private final int nBiomes;
 
-    record Cell(long i, long j, double x, double z, int cls, int biome) {}
+    record Cell(long i, long j, double x, double z, int cls, int biome, int band) {}
 
     @SuppressWarnings("unchecked")
     private CellLayout(long seed, DensityFunction height) {
@@ -129,32 +150,147 @@ public final class CellLayout {
         Config c = CONFIG;
         spacing = new double[]{c.land_spacing, c.ocean_spacing, c.rare_spacing};
         cells = new AtomicReferenceArray[]{new AtomicReferenceArray<Cell>(CACHE), new AtomicReferenceArray<Cell>(CACHE), new AtomicReferenceArray<Cell>(CACHE)};
-        for (int bit : new int[]{COAST, LOWLAND, HIGHLAND, SHELF, DEEP}) {
-            buildPool(bit, false);
-            buildPool(bit, true);
+        for (int band = 0; band < 5; band++) {
+            for (int bit : new int[]{COAST, LOWLAND, HIGHLAND, SHELF, DEEP}) buildPool(band, bit);
+            List<Integer> la = new ArrayList<>(), oa = new ArrayList<>();
+            for (int i = 0; i < c.biomes.size(); i++) {
+                Entry e = c.biomes.get(i);
+                if (e.mask == 0 || e.weight <= 0 || (e.bandMask & (1 << band)) == 0) continue;
+                (e.ocean ? oa : la).add(i);
+            }
+            bandAll[band] = la.stream().mapToInt(Integer::intValue).toArray();
+            bandOceanAll[band] = oa.stream().mapToInt(Integer::intValue).toArray();
         }
         List<Integer> la = new ArrayList<>(), oa = new ArrayList<>();
         for (int i = 0; i < c.biomes.size(); i++) {
             Entry e = c.biomes.get(i);
-            if (e.rare || e.mask == 0) continue;
+            if (e.mask == 0) continue;
             (e.ocean ? oa : la).add(i);
         }
         landAll = la.stream().mapToInt(Integer::intValue).toArray();
         oceanAll = oa.stream().mapToInt(Integer::intValue).toArray();
+        nBiomes = c.biomes.size();
+        transition = new int[nBiomes * nBiomes];
+        java.util.Arrays.fill(transition, -1);
+        for (int t = 0; t < nBiomes; t++) {
+            Entry te = c.biomes.get(t);
+            if (te.transition == null) continue;
+            for (int a = 0; a < nBiomes; a++) for (int b = 0; b < nBiomes; b++) {
+                if (a == b) continue;
+                Entry ea = c.biomes.get(a), eb = c.biomes.get(b);
+                if (ea.ocean || eb.ocean || ea.mask == 0 || eb.mask == 0) continue;
+                if (matches(ea, te.transition.get(0)) && matches(eb, te.transition.get(1))
+                        || matches(eb, te.transition.get(0)) && matches(ea, te.transition.get(1))) transition[a * nBiomes + b] = t;
+            }
+        }
     }
 
-    private void buildPool(int bit, boolean rare) {
+    /** Whether a biome belongs to one side of a transition rule: band names, biome ids or @groups. */
+    private static boolean matches(Entry e, List<String> side) {
+        for (String s : side) {
+            if (s.equals("@australian") ? e.australian
+                    : s.equals("@arid_not_australian") ? !e.australian && e.bands.contains("arid")
+                    : s.indexOf(':') < 0 && !s.startsWith("@") && CONFIG.bands.contains(s) ? e.bands.contains(s)
+                    : e.id.equals(s.contains(":") ? s : "realterra:" + s)) return true;
+        }
+        return false;
+    }
+
+    /** The transition biome on the border of biomes a and b, or -1. */
+    public int transitionBetween(int a, int b) {
+        return a < 0 || b < 0 ? -1 : transition[a * nBiomes + b];
+    }
+
+    private void buildPool(int band, int bit) {
         List<Integer> ids = new ArrayList<>();
         for (int i = 0; i < CONFIG.biomes.size(); i++) {
             Entry e = CONFIG.biomes.get(i);
-            if (e.rare == rare && (e.mask & bit) != 0 && e.weight > 0) ids.add(i);
+            if ((e.mask & bit) != 0 && e.weight > 0 && (e.bandMask & (1 << band)) != 0) ids.add(i);
         }
         int[] a = ids.stream().mapToInt(Integer::intValue).toArray();
         double[] w = new double[a.length];
         double s = 0;
         for (int k = 0; k < a.length; k++) { s += CONFIG.biomes.get(a[k]).weight; w[k] = s; }
-        if (rare) { rarePool[bit] = a; rareWeight[bit] = w; } else { pool[bit] = a; poolWeight[bit] = w; }
+        pool[band][bit] = a; poolWeight[band][bit] = w;
     }
+
+    // ---------------------------------------------------------------- climate field
+    private double fbm(double x, double z, double wl, int ch) {
+        return (vnoise(x, z, wl, ch) + 0.5 * vnoise(x + 31337, z - 7771, wl / 2, ch) + 0.25 * vnoise(x - 9001, z + 4243, wl / 4, ch)) / 1.75;
+    }
+
+    /**
+     * Climate band at a point (0 polar, 1 cold, 2 temperate, 3 arid, 4 tropical): a smooth noise scaled and folded
+     * into the sequence polar, cold, temperate, hot, temperate, cold, polar..., so neighbouring regions differ by at
+     * most one band; hot splits into arid and tropical by a second (humidity) noise.
+     */
+    public int bandAt(double x, double z) {
+        Config c = CONFIG;
+        double u = c.climate_scale * fbm(x, z, c.climate_wavelength, 60);
+        double period = 0;
+        for (double w : c.band_widths) period += w;
+        double v = Math.floorMod((long) Math.floor(u * 1e6), (long) Math.round(2 * period * 1e6)) / 1e6;
+        if (v > period) v = 2 * period - v;
+        int band = 0;
+        double acc = 0;
+        for (int k = 0; k < c.band_widths.size(); k++) {
+            acc += c.band_widths.get(k);
+            if (v < acc || k == c.band_widths.size() - 1) { band = k; break; }
+        }
+        if (band == 3) {
+            // humidity folded like temperature, so arid and tropical alternate on every seed (an unfolded field left
+            // one seed with 4% tropical land)
+            double hv = c.humidity_scale * fbm(x, z, c.humidity_wavelength, 61);
+            double f = Math.floorMod((long) Math.floor(hv * 1e6), 2_000_000L) / 1e6;
+            if (f > 1) f = 2 - f;
+            if (f < c.tropical_fraction) band = 4;
+        }
+        return band;
+    }
+
+    /** Climate band (0..4) of the land or ocean cell at a block, by its base height h. */
+    public int bandAtPoint(double x, double z, double h) {
+        return nearest(h >= TerrainConstants.SEA_LEVEL ? LAND : OCEAN, warpX(x, z), warpZ(x, z)).band;
+    }
+
+    /**
+     * Candidate points for /locate, nearest first: the (unwarped) sites of land and ocean cells within `radius` of
+     * (x, z) whose biome, or the transition strip on one of their borders, satisfies `want`; points around each site
+     * are tried by the caller. Each entry {x, z}.
+     */
+    public java.util.List<double[]> locateCandidates(double x, double z, double radius, java.util.function.IntPredicate want) {
+        java.util.List<double[]> out = new java.util.ArrayList<>();
+        for (int g = LAND; g <= OCEAN; g++) {
+            double s = spacing[g];
+            long ci = (long) Math.floor(x / s), cj = (long) Math.floor(z / s);
+            int rr = (int) Math.ceil(radius / s) + 1;
+            for (long i = ci - rr; i <= ci + rr; i++) for (long j = cj - rr; j <= cj + rr; j++) {
+                Cell c = cell(g, i, j);
+                double ux = c.x - (warpX(c.x, c.z) - c.x), uz = c.z - (warpZ(c.x, c.z) - c.z);
+                if (c.biome >= 0 && want.test(c.biome)) out.add(new double[]{ux, uz, Math.hypot(ux - x, uz - z)});
+                if (g != LAND) continue;
+                // transition strips: the middle of a border with a neighbour across which one runs
+                for (long a = i - 1; a <= i + 1; a++) for (long b = j - 1; b <= j + 1; b++) {
+                    if (a == i && b == j) continue;
+                    Cell o = cell(g, a, b);
+                    int t = transitionBetween(c.biome, o.biome);
+                    if (t < 0 || !want.test(t) || !adjacent(g, i, j, a, b)) continue;
+                    double mx = (c.x + o.x) / 2, mz = (c.z + o.z) / 2;
+                    double vx = mx - (warpX(mx, mz) - mx), vz = mz - (warpZ(mx, mz) - mz);
+                    out.add(new double[]{vx, vz, Math.hypot(vx - x, vz - z)});
+                }
+            }
+        }
+        out.removeIf(p -> p[2] > radius);
+        out.sort(java.util.Comparator.comparingDouble(p -> p[2]));
+        return out;
+    }
+
+    /** Spacing of the land cells (blocks). */
+    public double landSpacing() { return spacing[LAND]; }
+
+    /** Band of a cell. */
+    public int band(int g, long i, long j) { return cell(g, i, j).band; }
 
     // ---------------------------------------------------------------- geometry
     private double rand(long a, long b, int channel) { return Cells.rand(seed, a, b, channel); }
@@ -215,19 +351,9 @@ public final class CellLayout {
 
     private Cell build(int g, long i, long j) {
         double x = siteX(g, i, j), z = siteZ(g, i, j);
-        if (g == FINE) {
-            // rare cells only on an even sub-grid: two rare cells never touch
-            if (Math.floorMod(i, 2) != 0 || Math.floorMod(j, 2) != 0) return new Cell(i, j, x, z, 0, -1);
-            double ux = x - (warpX(x, z) - x), uz = z - (warpZ(x, z) - z);
-            boolean land = baseHeight(ux, uz) >= TerrainConstants.SEA_LEVEL + 2;
-            double roll = rand(i, j, 40);
-            if (roll >= (land ? CONFIG.rare_chance : CONFIG.ocean_rare_chance)) return new Cell(i, j, x, z, 0, -1);
-            int cls = land ? classify(LAND, x, z) : classify(OCEAN, x, z);
-            int[] p = rarePool[cls];
-            if (p == null || p.length == 0) return new Cell(i, j, x, z, cls, -1);
-            return new Cell(i, j, x, z, cls, pick(p, rareWeight[cls], rand(i, j, 41)));
-        }
+        if (g == FINE) return new Cell(i, j, x, z, 0, -1, 0);   // round 1 rare grid: unused (rare biomes are full cells)
         int cls = classify(g, x, z);
+        int band = bandAt(x, z);
         // Cells ranked below this one (5x5 colouring of the grid) have chosen first. Avoid the biomes of those that
         // share a border with it (exact Voronoi test), and where possible those of the others nearby too, so a
         // biome seldom repeats one cell apart.
@@ -239,20 +365,24 @@ public final class CellLayout {
             int ob = cell(g, a, b).biome;
             if (adjacent(g, i, j, a, b)) taken[n++] = ob; else near[m++] = ob;
         }
-        int[] p = pool[cls];
-        double[] w = poolWeight[cls];
+        int[] p = pool[band][cls];
+        double[] w = poolWeight[band][cls];
         for (int roll = 0; roll < 32 && p.length > 0; roll++) {
-            int b = pick(p, w, rand(i, j, 50 + roll));
-            if (!contains(taken, n, b) && (roll >= 16 || !contains(near, m, b))) return new Cell(i, j, x, z, cls, b);
+            int bb = pick(p, w, rand(i, j, 50 + roll));
+            if (!contains(taken, n, bb) && (roll >= 16 || !contains(near, m, bb))) return new Cell(i, j, x, z, cls, bb, band);
         }
-        for (int b : p) if (!contains(taken, n, b)) return new Cell(i, j, x, z, cls, b);
+        for (int bb : p) if (!contains(taken, n, bb)) return new Cell(i, j, x, z, cls, bb, band);
+        // nothing of this class in the band (or all taken by neighbours): any biome of the band, then any at all
+        for (int[] all : new int[][]{g == OCEAN ? bandOceanAll[band] : bandAll[band], g == OCEAN ? oceanAll : landAll}) {
+            if (all.length == 0) continue;
+            int start = (int) (rand(i, j, 49) * all.length);
+            for (int k = 0; k < all.length; k++) {
+                int bb = all[(start + k) % all.length];
+                if (!contains(taken, n, bb)) return new Cell(i, j, x, z, cls, bb, band);
+            }
+        }
         int[] all = g == OCEAN ? oceanAll : landAll;
-        int start = (int) (rand(i, j, 49) * all.length);
-        for (int k = 0; k < all.length; k++) {
-            int b = all[(start + k) % all.length];
-            if (!contains(taken, n, b)) return new Cell(i, j, x, z, cls, b);
-        }
-        return new Cell(i, j, x, z, cls, all[start]);
+        return new Cell(i, j, x, z, cls, all[(int) (rand(i, j, 49) * all.length)], band);
     }
 
     private static int rank(long i, long j) { return (int) (Math.floorMod(i, 5) * 5 + Math.floorMod(j, 5)); }
@@ -328,7 +458,12 @@ public final class CellLayout {
      * (Voronoi bisector distance), and that site's biome. Stops looking beyond `limit`.
      */
     private void edge(int g, Cell c, double wx, double wz, java.util.function.IntPredicate same, double limit, Hit out) {
-        double s = spacing[g];
+        edge(g, c, wx, wz, same, limit, out, null);
+    }
+
+    /** As above; a border where `strip` says a transition strip lies is moved that far into the cell. */
+    private void edge(int g, Cell c, double wx, double wz, java.util.function.IntPredicate same, double limit, Hit out,
+                      java.util.function.IntPredicate strip) {
         double dc = (c.x - wx) * (c.x - wx) + (c.z - wz) * (c.z - wz);
         for (long a = c.i - 2; a <= c.i + 2; a++) for (long b = c.j - 2; b <= c.j + 2; b++) {
             if (a == c.i && b == c.j) continue;
@@ -339,8 +474,30 @@ public final class CellLayout {
             if (d >= out.edge || d >= limit) continue;
             int ob = cell(g, a, b).biome;
             if (same.test(ob)) continue;
+            if (strip != null && g == LAND && strip.test(ob)) {
+                d -= CONFIG.transition_width / 2;
+                if (d >= out.edge) continue;
+            }
             out.edge = Math.max(0, d);
             out.other = ob;
+        }
+    }
+
+    /** Biome of land cell c at (wx, wz): its own, or a transition biome within half the strip width of its border. */
+    private void landHit(Cell c, double wx, double wz, double limit, Hit out) {
+        double half = CONFIG.transition_width / 2;
+        int me = c.biome;
+        Hit t = new Hit();
+        edge(LAND, c, wx, wz, b -> b == me, Math.max(limit, 0) + half, t);
+        int tr = t.other >= 0 ? transitionBetween(me, t.other) : -1;
+        if (tr >= 0 && t.edge < half) {
+            out.biome = tr;
+            if (limit > 0) { out.edge = half - t.edge; out.other = me; }   // the strip runs on across the border
+            return;
+        }
+        out.biome = me;
+        if (limit > 0 && t.other >= 0) {
+            if (tr >= 0) { out.edge = t.edge - half; out.other = tr; } else { out.edge = t.edge; out.other = t.other; }
         }
     }
 
@@ -353,8 +510,8 @@ public final class CellLayout {
         double wx = warpX(x, z), wz = warpZ(x, z);
         double sea = TerrainConstants.SEA_LEVEL;
         boolean land = h >= sea;
-        Cell f = nearest(FINE, wx, wz);
-        if (f.biome >= 0) {
+        Cell f = RARE_GRID ? nearest(FINE, wx, wz) : null;
+        if (f != null && f.biome >= 0) {
             Entry e = entry(f.biome);
             if (e.ocean ? !land : (land || h >= sea - e.sea_reach)) {
                 out.biome = f.biome; out.rare = true;
@@ -372,15 +529,16 @@ public final class CellLayout {
             Cell l = nearest(LAND, wx, wz);
             Entry le = l.biome >= 0 ? entry(l.biome) : null;
             int g = le != null && h >= sea - Math.max(4, le.sea_reach) ? LAND : OCEAN;
-            Cell c = g == LAND ? l : nearest(OCEAN, wx, wz);
-            out.biome = c.biome;
-            if (limit > 0) { int me = c.biome; edge(g, c, wx, wz, b -> b == me, limit, out); }
+            if (g == LAND) landHit(l, wx, wz, limit, out);
+            else {
+                Cell c = nearest(OCEAN, wx, wz);
+                out.biome = c.biome;
+                if (limit > 0) { int me = c.biome; edge(g, c, wx, wz, b -> b == me, limit, out); }
+            }
         } else {
-            Cell c = nearest(LAND, wx, wz);
-            out.biome = c.biome;
-            if (limit > 0) { int me = c.biome; edge(LAND, c, wx, wz, b -> b == me, limit, out); }
+            landHit(nearest(LAND, wx, wz), wx, wz, limit, out);
         }
-        if (limit > 0) rareEdge(wx, wz, out.biome, limit, out);
+        if (limit > 0 && RARE_GRID) rareEdge(wx, wz, out.biome, limit, out);
         return out;
     }
 
@@ -413,7 +571,7 @@ public final class CellLayout {
      */
     public double membership(double x, double z, double h, java.util.BitSet set, double fade) {
         Probe p = probe(x, z);
-        boolean fineIn = p.fine.biome >= 0 && set.get(p.fine.biome);
+        boolean fineIn = p.fine != null && p.fine.biome >= 0 && set.get(p.fine.biome);
         if (!fineIn && !set.get(p.land.biome) && !set.get(p.ocean.biome)) return 0;   // the usual case: not here
         double wx = p.wx, wz = p.wz;
         Hit out = new Hit();
@@ -428,7 +586,12 @@ public final class CellLayout {
             Cell c = g == LAND ? p.land : p.ocean;
             if (!set.get(c.biome)) continue;
             out.edge = Double.MAX_VALUE;
-            edge(g, c, wx, wz, b -> set.get(b), fade, out);
+            // a transition strip (not in the set) on the border takes its width out of the cell
+            int me = c.biome;
+            edge(g, c, wx, wz, b -> set.get(b), fade + CONFIG.transition_width / 2, out, ob -> {
+                int t = transitionBetween(me, ob);
+                return t >= 0 && !set.get(t);
+            });
             // rare cells of other biomes cut in (only where they would show: over land for land rares)
             double e = out.edge;
             Hit r = new Hit();
@@ -455,14 +618,14 @@ public final class CellLayout {
         if (p.x == ix && p.z == iz && p.owner == this) return p;
         p.x = ix; p.z = iz; p.owner = this;
         p.wx = warpX(ix, iz); p.wz = warpZ(ix, iz);
-        p.fine = nearest(FINE, p.wx, p.wz);
+        p.fine = RARE_GRID ? nearest(FINE, p.wx, p.wz) : null;
         p.land = nearest(LAND, p.wx, p.wz);
         p.ocean = nearest(OCEAN, p.wx, p.wz);
         return p;
     }
 
     private void rareEdgeSet(double wx, double wz, java.util.BitSet set, double limit, Hit out, boolean shows) {
-        if (!shows) return;
+        if (!shows || !RARE_GRID) return;
         Cell f = nearest(FINE, wx, wz);
         double df = (f.x - wx) * (f.x - wx) + (f.z - wz) * (f.z - wz);
         for (long a = f.i - 2; a <= f.i + 2; a++) for (long b = f.j - 2; b <= f.j + 2; b++) {

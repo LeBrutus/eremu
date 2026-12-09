@@ -86,6 +86,9 @@ public final class SelfTest {
             var res = WorldMaps.render(level, 0, 0, Integer.parseInt(p[0]), Integer.parseInt(p[1]), out, "noise_" + p[0]);
             rep.printf("Noise map %s: base height %.0f..%.0f (%.1fs) -> %s%n", m, res.minH(), res.maxH(), (System.nanoTime() - t0) / 1e9, res.heightPng().getFileName());
             for (var e : res.biomeCounts().entrySet()) rep.printf("    %-48s %d%n", e.getKey(), e.getValue());
+            StringBuilder absent = new StringBuilder();
+            for (var e : com.realterra.worldgen.biome.CellLayout.CONFIG.biomes) if (!res.biomeCounts().containsKey(e.id)) absent.append(' ').append(e.id);
+            rep.printf("  biomes absent from this map:%s%n", absent.length() == 0 ? " none" : absent);
         }
 
         cellChecks(level, rep);
@@ -219,6 +222,8 @@ public final class SelfTest {
             scan(level, order, rep, out, "area_" + c[0] + "_" + c[1], notWhitelisted);
             glowCheck(level, order, rep);
             streamCheck(level, order, rep);
+            double[] co = caveOpenings(level, cx, cz, radius);
+            rep.printf("  cave openings: %.0f sky-lit cave voxels, %.0f columns, %.1f entrances per km^2%n", co[0], co[1], co[2]);
             int[] sd = SHORE_DIRS.get(c[0] + "," + c[1]);
             if (sd != null) {
                 // the generated beach: top block and biome every 2 blocks towards the sea
@@ -295,34 +300,61 @@ public final class SelfTest {
             }
         }
         rep.printf("Cell borders sampled over 20000x20000 (land and ocean grids): %d, between two cells of one biome: %d%n", pairs, same);
-        // walks: distinct surface biomes along straight 3000-block walks (sampled every 16 blocks)
+        // Round 2 (Part B 1.1, A9): 25,000-block transects at many origins and angles over 60k x 60k, ocean and
+        // polar included: how many climate bands each crosses
         var rnd = new java.util.Random(level.getSeed());
-        int walks = 4000, under5 = 0, min = Integer.MAX_VALUE;
-        int[] hist = new int[40];
-        java.util.Map<String, Integer> walkIds = new java.util.HashMap<>();
-        for (int w = 0; w < walks; w++) {
-            double x0 = rnd.nextInt(2 * half) - half, z0 = rnd.nextInt(2 * half) - half, a = rnd.nextDouble() * Math.PI * 2;
-            java.util.BitSet seen = new java.util.BitSet();
-            for (int d = 0; d <= 3000; d += 16) {
+        int transects = 2000, three = 0;
+        int[] hist = new int[6];
+        for (int w = 0; w < transects; w++) {
+            double x0 = rnd.nextInt(60000) - 30000, z0 = rnd.nextInt(60000) - 30000, a = rnd.nextDouble() * Math.PI * 2;
+            int seen = 0;
+            for (int d = 0; d <= 25000; d += 200) {
                 double x = x0 + d * Math.cos(a), z = z0 + d * Math.sin(a);
-                // the biome as the game reports it at the surface (sub-biomes included)
-                int sy = (int) layout.height.compute(new DensityFunction.SinglePointContext((int) x, 0, (int) z));
-                var bh = src.getNoiseBiome(((int) Math.floor(x)) >> 2, Math.max(sy, 63) >> 2, ((int) Math.floor(z)) >> 2, sampler);
-                seen.set(walkIds.computeIfAbsent(bh.unwrapKey().get().location().toString(), k -> walkIds.size()));
+                double h = layout.height.compute(new DensityFunction.SinglePointContext((int) x, 0, (int) z));
+                seen |= 1 << layout.bandAtPoint(x, z, h);
             }
-            int n = seen.cardinality();
-            hist[Math.min(39, n)]++;
-            min = Math.min(min, n);
-            if (n < 5 && under5++ < 6) {
-                StringBuilder sb = new StringBuilder();
-                walkIds.forEach((id, k) -> { if (seen.get(k)) sb.append(' ').append(id.substring(id.indexOf(':') + 1)); });
-                rep.printf("  short walk from %d,%d heading %.0f deg:%s%n", (int) x0, (int) z0, Math.toDegrees(a), sb);
-            }
+            int n = Integer.bitCount(seen);
+            hist[n]++;
+            if (n >= 3) three++;
         }
-        rep.printf("3000-block walks (%d, random start and direction in 20000x20000): fewest biomes %d, walks with fewer than 5: %d%n", walks, min, under5);
-        rep.print("  biomes per walk:");
-        for (int k = 0; k < 40; k++) if (hist[k] > 0) rep.printf(" %d:%d", k, hist[k]);
-        rep.println();
+        rep.printf("25000-block transects (%d, random start in 60000x60000, random angle): crossing 3+ climate bands %.1f%%; bands crossed 1:%d 2:%d 3:%d 4:%d 5:%d%n",
+                transects, 100.0 * three / transects, hist[1], hist[2], hist[3], hist[4], hist[5]);
+        // band map and continent sizes (60k x 60k, 96 blocks per pixel)
+        try {
+            int size = 60000, bstep = 96, px = size / bstep;
+            var img = new java.awt.image.BufferedImage(px, px, java.awt.image.BufferedImage.TYPE_INT_RGB);
+            int[] colors = {0xE8F4FF, 0x5C8FA8, 0x5FA85C, 0xD9A55B, 0x2E7D32};
+            String[][] land = new String[px][px];
+            long[] bandCount = new long[5];
+            for (int i = 0; i < px; i++) for (int j = 0; j < px; j++) {
+                int x = -size / 2 + i * bstep, z = -size / 2 + j * bstep;
+                double h = layout.height.compute(new DensityFunction.SinglePointContext(x, 0, z));
+                int band = layout.bandAtPoint(x, z, h);
+                boolean isLand = h >= 63;
+                if (isLand) bandCount[band]++;
+                int c = colors[band];
+                if (!isLand) c = ((c >> 16 & 255) / 3 << 16) | ((c >> 8 & 255) / 3 << 8) | ((c & 255) / 2 + 60);
+                img.setRGB(i, j, c);
+                land[i][j] = isLand ? "land" : "sea";
+            }
+            javax.imageio.ImageIO.write(img, "png", level.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
+                    .resolve("realterra-selftest").resolve("bands_60000.png").toFile());
+            long tot = java.util.Arrays.stream(bandCount).sum();
+            rep.printf("Land by climate band over 60000x60000: polar %.0f%%, cold %.0f%%, temperate %.0f%%, arid %.0f%%, tropical %.0f%% -> bands_60000.png%n",
+                    100.0 * bandCount[0] / tot, 100.0 * bandCount[1] / tot, 100.0 * bandCount[2] / tot, 100.0 * bandCount[3] / tot, 100.0 * bandCount[4] / tot);
+            var regions = WorldMaps.regionSizes(land, bstep);
+            for (String k : new String[]{"land", "sea"}) {
+                var l = regions.getOrDefault(k, new ArrayList<>());
+                l.sort(java.util.Comparator.comparingDouble(v -> v[0]));
+                // the biggest few (continents / oceans), as equivalent diameters
+                StringBuilder sb = new StringBuilder();
+                for (int q = Math.max(0, l.size() - 8); q < l.size(); q++) sb.append(String.format(" %.0f", l.get(q)[0]));
+                long big = l.stream().filter(v -> v[0] >= 2000).count();
+                rep.printf("  %s regions not touching the map edge: %d (%d of 2000+ blocks across); largest (equal-area diameter):%s%n", k, l.size(), big, sb);
+            }
+        } catch (java.io.IOException ex) {
+            rep.println("band map failed: " + ex);
+        }
     }
 
     /** Glowing blocks (light emission above 0, this mod's): block light at them and 3 blocks away (F3 "block light"). */
@@ -659,15 +691,68 @@ public final class SelfTest {
         rep.printf("%nBenchmark: %dx%d areas of %d chunks, %d blocks apart (RealTerra Overworld vs vanilla 1.21.1 generator, same machine)%n",
                 grid, grid, (2 * r + 1) * (2 * r + 1), spacing);
         long tOurs = 0, tVan = 0; int n = 0;
+        double[] caveOurs = new double[3], caveVan = new double[3];
         for (int i = 0; i < grid; i++) for (int j = 0; j < grid; j++) {
             int bx = (i - grid / 2) * spacing + 20000, bz = (j - grid / 2) * spacing + 20000;   // away from the areas tested above
             long a = genArea(ours, bx >> 4, bz >> 4, r), b = genArea(van, bx >> 4, bz >> 4, r);
             int cnt = (2 * r + 1) * (2 * r + 1);
             tOurs += a; tVan += b; n += cnt;
             rep.printf("  %6d,%6d: RealTerra %.1f ms/chunk, vanilla %.1f ms/chunk, ratio %.2f%n", bx, bz, a / 1e6 / cnt, b / 1e6 / cnt, (double) a / b);
+            double[] co = caveOpenings(ours, bx >> 4, bz >> 4, r), cv = caveOpenings(van, bx >> 4, bz >> 4, r);
+            for (int q = 0; q < 3; q++) { caveOurs[q] += co[q]; caveVan[q] += cv[q]; }
         }
         rep.printf("  total %d chunks each: RealTerra %.1f ms/chunk, vanilla %.1f ms/chunk, ratio %.2f (budget 3.0)%n",
                 n, tOurs / 1e6 / n, tVan / 1e6 / n, (double) tOurs / tVan);
+        int areas = grid * grid;
+        rep.printf("  cave openings (sky-lit air 8+ below the surface within 4 blocks), mean per km^2: RealTerra %.0f voxels, %.0f columns, %.1f entrances; vanilla %.0f voxels, %.0f columns, %.1f entrances%n",
+                caveOurs[0] / areas, caveOurs[1] / areas, caveOurs[2] / areas, caveVan[0] / areas, caveVan[1] / areas, caveVan[2] / areas);
+    }
+
+    /**
+     * Cave openings (Part B 1.3): sky-lit air under the local ground surface (2+ blocks below the lowest surface of
+     * the 5x5 columns around), which is where a cave or shaft opens to the sky. Returns {sky-lit cave voxels, columns
+     * with any} per km^2. The same measure runs on the vanilla areas of the benchmark.
+     */
+    /**
+     * Cave openings: air with sky light at least 8 blocks below the lowest surface within 4 blocks sideways (so
+     * overhangs and cliff faces do not count), down 64 blocks. Returns per km^2: {voxels, columns, entrances}, where
+     * an entrance is a 4-connected patch of such columns.
+     */
+    static double[] caveOpenings(ServerLevel level, int cx, int cz, int radius) {
+        final int R = 4, D = 8;
+        int x0 = (cx - radius) << 4, z0 = (cz - radius) << 4, w = (2 * radius + 1) << 4;
+        int[][] top = new int[w][w];
+        for (int i = 0; i < w; i++) for (int j = 0; j < w; j++)
+            top[i][j] = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x0 + i, z0 + j);
+        long voxels = 0, cols = 0;
+        boolean[][] open = new boolean[w][w];
+        var pos = new BlockPos.MutableBlockPos();
+        for (int i = R; i < w - R; i++) for (int j = R; j < w - R; j++) {
+            int low = Integer.MAX_VALUE;
+            for (int a = -R; a <= R; a++) for (int b = -R; b <= R; b++) low = Math.min(low, top[i + a][j + b]);
+            boolean any = false;
+            for (int y = low - D; y > low - 64 && y > level.getMinBuildHeight(); y--) {
+                pos.set(x0 + i, y, z0 + j);
+                var st = level.getBlockState(pos);
+                if (!st.isAir()) continue;
+                if (level.getBrightness(net.minecraft.world.level.LightLayer.SKY, pos) > 0) { voxels++; any = true; }
+            }
+            if (any) { cols++; open[i][j] = true; }
+        }
+        long patches = 0;
+        int[] stack = new int[w * w];
+        for (int i = 0; i < w; i++) for (int j = 0; j < w; j++) {
+            if (!open[i][j]) continue;
+            patches++;
+            int sp = 0; stack[sp++] = i * w + j; open[i][j] = false;
+            while (sp > 0) {
+                int c = stack[--sp], ci = c / w, cj = c % w;
+                int[][] nb = {{ci + 1, cj}, {ci - 1, cj}, {ci, cj + 1}, {ci, cj - 1}};
+                for (int[] n : nb) if (n[0] >= 0 && n[0] < w && n[1] >= 0 && n[1] < w && open[n[0]][n[1]]) { open[n[0]][n[1]] = false; stack[sp++] = n[0] * w + n[1]; }
+            }
+        }
+        double km2 = (w - 2 * R) * (double) (w - 2 * R) / 1e6;
+        return new double[]{voxels / km2, cols / km2, patches / km2};
     }
 
     private static long genArea(ServerLevel level, int cx, int cz, int radius) {
