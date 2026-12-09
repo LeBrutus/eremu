@@ -268,6 +268,7 @@ public final class SelfTest {
             }
         }
         snowSlabCheck(level, centers, rep);
+        baseHeightCheck(level, centers, rep);
         slabSeatCheck(level, rep);
         templateCheck(level, out, rep);
         String bench = System.getProperty("realterra.selftest.bench", "");
@@ -285,6 +286,37 @@ public final class SelfTest {
      * Round 1 checks of the cell layout: /locate time and distance for every cell biome (vanilla's /locate search:
      * radius 6400, step 32), same-biome neighbours, and distinct biomes along 3000-block walks.
      */
+    /** B10: the fast getBaseHeight start (BaseHeightScanMixin) must give the same heights as the full top-down scan. */
+    private static void baseHeightCheck(ServerLevel level, List<int[]> centers, PrintWriter rep) {
+        var gen = level.getChunkSource().getGenerator();
+        var rs = level.getChunkSource().randomState();
+        var h = com.realterra.worldgen.placement.WiredMasks.heightOrNull(rs);
+        if (h == null) { rep.println("Base height fast scan: not a RealTerra router"); return; }
+        int n = 0, bad = 0; double over = -1e9; String worst = "";
+        long tFast = 0, tFull = 0;
+        java.util.Random r = new java.util.Random(77);
+        for (int[] c : centers) for (int k = 0; k < 300; k++) {
+            int x = c[0] + r.nextInt(1200) - 600, z = c[1] + r.nextInt(1200) - 600;
+            for (var type : new net.minecraft.world.level.levelgen.Heightmap.Types[]{
+                    net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG}) {
+                long t0 = System.nanoTime();
+                int fast = gen.getBaseHeight(x, z, type, level, rs);
+                long t1 = System.nanoTime();
+                com.realterra.mixin.BaseHeightScanMixin.FULL_SCAN.set(true);
+                int full;
+                try { full = gen.getBaseHeight(x, z, type, level, rs); }
+                finally { com.realterra.mixin.BaseHeightScanMixin.FULL_SCAN.set(false); }
+                long t2 = System.nanoTime();
+                tFast += t1 - t0; tFull += t2 - t1; n++;
+                double est = Math.max(h.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z)), level.getSeaLevel());
+                if (full - est > over) { over = full - est; worst = x + "," + z; }
+                if (fast != full) { bad++; if (bad <= 5) rep.printf("  base height mismatch at %d,%d %s: fast %d, full %d (2D estimate %.1f)%n", x, z, type, fast, full, est); }
+            }
+        }
+        rep.printf("Base height fast scan (B10): %d queries, %d mismatches; highest ground above max(2D height, sea) %.1f blocks at %s (margin %d); time fast %.3f ms, full %.3f ms per query%n",
+                n, bad, over, worst, com.realterra.mixin.BaseHeightScanMixin.MARGIN, tFast / 1e6 / n, tFull / 1e6 / n);
+    }
+
     private static void cellChecks(ServerLevel level, PrintWriter rep) {
         var src = level.getChunkSource().getGenerator().getBiomeSource();
         var sampler = level.getChunkSource().randomState().sampler();

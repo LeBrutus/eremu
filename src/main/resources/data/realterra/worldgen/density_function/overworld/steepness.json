@@ -9,7 +9,8 @@
         "input": "realterra:overworld/height_raw",
         "step": 4,
         "full": 1.5
-      }
+      },
+      "tiled": true
     }
   }
 }

@@ -16,6 +16,7 @@
           "output": "height"
         }
       }
-    }
+    },
+    "tiled": true
   }
 }

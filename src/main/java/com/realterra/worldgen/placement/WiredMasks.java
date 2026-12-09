@@ -77,9 +77,31 @@ public final class WiredMasks {
 
     /** The seed-wired terrain height (2D, before 3D detail and caves) of this world's noise router. */
     public static DensityFunction height(RandomState state) {
+        DensityFunction h = heightOrNull(state);
+        if (h == null) throw new IllegalStateException("terrain height not found in noise router");
+        return h;
+    }
+
+    private record Last(RandomState state, DensityFunction height) {}
+    private static volatile Last last;
+    private static final DensityFunction NONE = net.minecraft.world.level.levelgen.DensityFunctions.zero();
+
+    /**
+     * B10: the wired height, or null for a router that is not RealTerra's (other dimensions, vanilla presets). The last
+     * answer is kept in a volatile field, so the hot path (surface rules, height queries on many threads) takes no lock.
+     */
+    public static DensityFunction heightOrNull(RandomState state) {
+        Last l = last;
+        if (l != null && l.state == state) return l.height == NONE ? null : l.height;
+        DensityFunction h;
         synchronized (HEIGHT) {
-            return HEIGHT.computeIfAbsent(state, s -> com.realterra.debug.WorldMaps.findHeight(s.router()));
+            h = HEIGHT.computeIfAbsent(state, s -> {
+                try { return com.realterra.debug.WorldMaps.findHeight(s.router()); }
+                catch (IllegalStateException e) { return NONE; }
+            });
         }
+        last = new Last(state, h);
+        return h == NONE ? null : h;
     }
 
     public static CellMask wired(RandomState state, DensityFunction unwired) {

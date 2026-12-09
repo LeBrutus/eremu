@@ -15,7 +15,8 @@ import java.util.concurrent.atomic.AtomicReferenceArray;
  */
 public final class ColumnCache implements DensityFunction {
     public static final MapCodec<ColumnCache> DATA_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            DensityFunction.HOLDER_HELPER_CODEC.fieldOf("argument").forGetter(ColumnCache::argument)
+            DensityFunction.HOLDER_HELPER_CODEC.fieldOf("argument").forGetter(ColumnCache::argument),
+            com.mojang.serialization.Codec.BOOL.optionalFieldOf("tiled", false).forGetter(ColumnCache::tiled)
     ).apply(i, ColumnCache::new));
     public static final KeyDispatchDataCodec<ColumnCache> CODEC = KeyDispatchDataCodec.of(DATA_CODEC);
 
@@ -39,13 +40,43 @@ public final class ColumnCache implements DensityFunction {
      */
     private final boolean wired;
 
-    public ColumnCache(DensityFunction argument) { this(argument, new AtomicReferenceArray<>(SIZE), false); }
+    /**
+     * B10: large tiled store instead of the small direct-mapped table, for the few functions that whole-region samplers
+     * sweep (Streams Reflowing reads the terrain every 4 blocks over 768-block watersheds; the slope reads 4
+     * neighbours per column): tiles of 32 x 32 columns, filled lazily, shared by all threads of one world.
+     */
+    private final boolean tiled;
+    private final Tiles tiles;
 
-    private ColumnCache(DensityFunction argument, AtomicReferenceArray<Entry> table, boolean wired) {
-        this.argument = argument; this.table = table; this.wired = wired;
+    public ColumnCache(DensityFunction argument) { this(argument, false); }
+
+    public ColumnCache(DensityFunction argument, boolean tiled) {
+        this(argument, new AtomicReferenceArray<>(tiled ? 1 : SIZE), false, tiled, tiled ? new Tiles() : null);
+    }
+
+    private ColumnCache(DensityFunction argument, AtomicReferenceArray<Entry> table, boolean wired, boolean tiled, Tiles tiles) {
+        this.argument = argument; this.table = table; this.wired = wired; this.tiled = tiled; this.tiles = tiles;
     }
 
     public DensityFunction argument() { return argument; }
+    public boolean tiled() { return tiled; }
+
+    /** Tiles of 32 x 32 column values (NaN = not computed yet); the whole store is dropped past MAX tiles. */
+    static final class Tiles {
+        static final int T = 32, MAX = 3072;           // 3072 tiles x 8 KB = 24 MB per tiled function at most
+        final java.util.concurrent.ConcurrentHashMap<Long, double[]> map = new java.util.concurrent.ConcurrentHashMap<>();
+
+        double[] tile(int tx, int tz) {
+            long k = ((long) tx << 32) | (tz & 0xFFFFFFFFL);
+            double[] t = map.get(k);
+            if (t != null) return t;
+            if (map.size() > MAX) map.clear();
+            t = new double[T * T];
+            java.util.Arrays.fill(t, Double.NaN);
+            double[] prev = map.putIfAbsent(k, t);
+            return prev != null ? prev : t;
+        }
+    }
 
     /**
      * Visitor wrapper that notes whether a mapAll pass rebinds any noise. RandomState does (seed wiring); NoiseChunk,
@@ -79,6 +110,16 @@ public final class ColumnCache implements DensityFunction {
     @Override
     public double compute(FunctionContext ctx) {
         int x = ctx.blockX(), z = ctx.blockZ();
+        if (tiles != null) {
+            int tx = x >> 5, tz = z >> 5;
+            double[] t = tiles.tile(tx, tz);
+            int i = ((x & 31) << 5) | (z & 31);
+            double v = t[i];
+            if (v == v) return v;                       // not NaN: computed (values are deterministic, races are benign)
+            v = argument.compute(ctx);
+            t[i] = v;
+            return v;
+        }
         long key = ((long) x << 32) | (z & 0xFFFFFFFFL);
         int idx = (int) ((key * 0x9E3779B97F4A7C15L) >>> (64 - BITS)) & MASK;
         Entry e = table.get(idx);
@@ -94,14 +135,15 @@ public final class ColumnCache implements DensityFunction {
         RebindWatch w = new RebindWatch(v);
         DensityFunction a = argument.mapAll(w);
         if (w.rebound) WIRINGS.incrementAndGet();
-        return v.apply(new ColumnCache(a, w.rebound ? new AtomicReferenceArray<>(SIZE) : table, w.rebound));
+        return v.apply(new ColumnCache(a, w.rebound ? new AtomicReferenceArray<>(tiled ? 1 : SIZE) : table, w.rebound, tiled,
+                tiled ? (w.rebound ? new Tiles() : tiles) : null));
     }
 
     // Equal by argument, so vanilla's wiring and NoiseChunk visitors (which dedup by equals) share one instance, and
     // one cache, for every reference to the same function. The hash is cached: the trees are deep.
     private int hash;
 
-    @Override public boolean equals(Object o) { return o == this || o instanceof ColumnCache c && c.argument.equals(argument); }
+    @Override public boolean equals(Object o) { return o == this || o instanceof ColumnCache c && c.tiled == tiled && c.argument.equals(argument); }
 
     @Override
     public int hashCode() {
