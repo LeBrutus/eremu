@@ -493,22 +493,6 @@
    "australian": true
   },
   {
-   "id": "realterra:socotra_coast",
-   "weight": 0.6,
-   "classes": [
-    "coast"
-   ],
-   "rare": false,
-   "ocean": false,
-   "bands": [
-    "arid"
-   ],
-   "sea_reach": 0,
-   "temperature": 0.704,
-   "humidity": -0.6,
-   "australian": false
-  },
-  {
    "id": "realterra:great_rift_valley_savanna",
    "weight": 1,
    "classes": [
@@ -692,23 +676,6 @@
    "australian": false
   },
   {
-   "id": "realterra:socotra_highlands",
-   "weight": 0.45,
-   "classes": [
-    "highland",
-    "lowland"
-   ],
-   "rare": true,
-   "ocean": false,
-   "bands": [
-    "arid"
-   ],
-   "sea_reach": 0,
-   "temperature": 0.704,
-   "humidity": -0.6,
-   "australian": false
-  },
-  {
    "id": "realterra:bungle_bungle_range",
    "weight": 0.45,
    "classes": [
@@ -739,6 +706,73 @@
    "sea_reach": 0,
    "temperature": 0.556,
    "humidity": 0.2,
+   "australian": false
+  },
+  {
+   "id": "realterra:socotra_coast",
+   "weight": 0,
+   "classes": [
+    "coast"
+   ],
+   "rare": false,
+   "ocean": false,
+   "bands": [
+    "arid"
+   ],
+   "sea_reach": 0,
+   "temperature": 0.704,
+   "humidity": -0.6,
+   "australian": false
+  },
+  {
+   "id": "realterra:socotra_highlands",
+   "weight": 0,
+   "classes": [
+    "highland",
+    "lowland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "bands": [
+    "arid"
+   ],
+   "sea_reach": 0,
+   "temperature": 0.704,
+   "humidity": -0.6,
+   "australian": false
+  },
+  {
+   "id": "realterra:azores_volcanic_islands",
+   "weight": 0,
+   "classes": [
+    "coast",
+    "highland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "bands": [
+    "temperate"
+   ],
+   "sea_reach": 0,
+   "temperature": 0.037,
+   "humidity": 0.7,
+   "australian": false
+  },
+  {
+   "id": "realterra:aeolian_volcanic_islands",
+   "weight": 0,
+   "classes": [
+    "coast",
+    "highland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "bands": [
+    "arid"
+   ],
+   "sea_reach": 0,
+   "temperature": 0.407,
+   "humidity": -0.4,
    "australian": false
   },
   {

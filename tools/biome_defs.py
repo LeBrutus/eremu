@@ -403,6 +403,27 @@ land('socotra_coast', 'arid', ['beach', 'sparse'], structures='desert', base='be
      trees=[('dragons_blood', 0.45, dict(clump=-0.2, scale=120)), ('frankincense', 0.9, dict(clump=-0.1, salt=17))],
      plants=[(B + 'cactus', 1.2, 10, dict(clump=0.2, salt=5, spread=3)), (RT + 'dry_grass', 5, 28, dict(clump=-0.3)),
              (RT + 'succulent_shrub', 3, 16, dict(clump=-0.1, salt=11)), (RT + 'spinifex', 2, 12, dict(clump=0.1))])
+# round 2 island biomes (Part B 1.10): placed only by the island system (IslandField)
+land('azores_volcanic_islands', 'temperate', ['volcanic', 'coast', 'wet'], base='meadow', temperature=0.7, downfall=0.85, precipitation=True,
+     sky=0x86AEE0, fog=0xC4D2DC, water=0x2E6FD0, water_fog=0x0A2448, grass=0x5FA848, foliage=0x4E9A3C,
+     # green eroded volcano: grass, moss and podzol; black sand and pebbles at the coast; basalt and tuff sea cliffs
+     ground=dict(top=GRASS, patches=[('minecraft:surface', 0.3, 0.6, B + 'moss_block'), ('minecraft:surface', -0.6, -0.35, B + 'podzol')],
+                 under=B + 'dirt', underwater=RT + 'black_sand', beach=RT + 'black_sand', beach_height=3),
+     cliff=dict(palette=rock(('basalt', 3), ('tuff', 2), ('blackstone', 1)), wet=True, slope=38),
+     veg=['minecraft:patch_large_fern', 'minecraft:patch_grass_forest'], waterfalls=1.5,
+     trees=[('japanese_cedar', 0.6, dict(clump=0.25))],
+     plants=[(B + 'moss_carpet', 3, 20, dict(clump=0.1)), (B + 'fern', 6, 32, dict(clump=-0.2, salt=3))],
+     boulders=dict(rock=rock(('basalt', 2), ('tuff', 1)), rarity=14, moss=True), montane_rock=B + 'tuff')
+land('aeolian_volcanic_islands', 'arid', ['volcanic', 'coast', 'sparse'], base='stony_shore', temperature=1.2, downfall=0.3, precipitation=True,
+     sky=0x9CB8E4, fog=0xD6D2CC, water=0x2A62C8, water_fog=0x0A2044, grass=0xA4A458, foliage=0x8C9448,
+     # young dark cone: black sand, basalt and gravel high up, coarse dirt and sparse grass low down, pale tuff patches
+     ground=dict(top=B + 'coarse_dirt', patches=[('minecraft:surface', 0.15, 0.55, GRASS), ('minecraft:surface', -0.55, -0.3, B + 'tuff'),
+                                              ('minecraft:surface', 0.7, 1.0, B + 'calcite')],
+                 under=B + 'basalt', underwater=RT + 'black_sand', beach=RT + 'black_sand', beach_height=3),
+     cliff=dict(palette=rock(('basalt', 3), ('blackstone', 2), ('smooth_basalt', 1), ('tuff', 1)), wet=False, slope=30),
+     veg=['minecraft:patch_dead_bush'], montane_rock=B + 'basalt',
+     plants=[(RT + 'dry_grass', 4, 24, dict(clump=-0.2))],
+     boulders=dict(rock=rock(('basalt', 2), ('blackstone', 1)), rarity=10))
 land('sahel_scrub', 'arid', ['savanna', 'sparse'], extra_structures=['village_savanna'], base='savanna', temperature=1.8, downfall=0.1,
      precipitation=False, sky=0xA9C2E2, fog=0xE6D4AC, water=0x44A0C8, water_fog=0x0C344A, grass=0xC8B45A, foliage=0xA8A050,
      ground=dict(top=GRASS, patches=[('minecraft:surface', 0.2, 0.5, B + 'sand'), ('minecraft:surface', -0.55, -0.3, B + 'coarse_dirt')],

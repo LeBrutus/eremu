@@ -78,7 +78,6 @@ LAND = {
     'colorado_plateau': ([L, H], 1, {'band': ARID}),
     'hamersley_gorges': ([L, H], 1, {'band': ARID, 'australian': True}),
     'exmouth_peninsula': ([C], 1, {'band': ARID, 'australian': True}),
-    'socotra_coast': ([C], 0.6, {'band': ARID}),
     # tropical
     'great_rift_valley_savanna': ([L], 1, {'band': TROPICAL}),
     'menabe_baobab_plains': ([C, L], 1, {'band': TROPICAL}),
@@ -94,9 +93,16 @@ RARE_LAND = {
     'wulingyuan_pillars': ([L, H], RARE_W, {'band': TEMPERATE}),
     'guilin_karst': ([L, C], RARE_W, {'band': TEMPERATE, 'new': True}),
     'moab_red_rock_country': ([L, H], RARE_W, {'band': ARID, 'new': True}),
-    'socotra_highlands': ([H, L], RARE_W, {'band': ARID}),
     'bungle_bungle_range': ([L, H], RARE_W, {'band': ARID, 'australian': True}),
     'maranhao_dunes': ([C], RARE_W * 1.5, {'band': ARID}),
+}
+
+# island biomes (Part B 1.10): placed only by the island system (IslandField), never as cells (weight 0)
+ISLAND = {
+    'socotra_coast': ([C], 0, {'band': ARID}),
+    'socotra_highlands': ([H, L], 0, {'band': ARID}),
+    'azores_volcanic_islands': ([C, H], 0, {'band': TEMPERATE}),
+    'aeolian_volcanic_islands': ([C, H], 0, {'band': ARID}),
 }
 
 # transition biomes: strips along band (or biome) borders, never cells of their own
@@ -137,7 +143,7 @@ def climate(defn):
 
 def entries(defs):
     out = []
-    for table, rare, ocean in ((LAND, False, False), (RARE_LAND, True, False), (OCEAN, False, True), (RARE_OCEAN, True, True)):
+    for table, rare, ocean in ((LAND, False, False), (RARE_LAND, True, False), (ISLAND, False, False), (OCEAN, False, True), (RARE_OCEAN, True, True)):
         for b, (classes, w, extra) in table.items():
             if b not in defs:
                 continue          # a planned biome not built yet (Round 2 batch 7)
@@ -153,7 +159,7 @@ def entries(defs):
 
 
 def all_biomes():
-    return [*LAND, *RARE_LAND, *TRANSITIONS, *OCEAN, *RARE_OCEAN]
+    return [*LAND, *RARE_LAND, *ISLAND, *TRANSITIONS, *OCEAN, *RARE_OCEAN]
 
 
 def is_ocean(b):
@@ -161,7 +167,7 @@ def is_ocean(b):
 
 
 def sea_reach(b):
-    for t in (LAND, RARE_LAND):
+    for t in (LAND, RARE_LAND, ISLAND):
         if b in t:
             return t[b][2].get('sea_reach', 0)
     return 0

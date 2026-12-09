@@ -123,6 +123,20 @@ public final class CellLayout {
      */
     public static CellLayout last() { return BY_SEED.size() == 1 ? last : null; }
 
+    /**
+     * A layout used only for its climate field ({@link #bandAt}): not registered, no height (islands decide where they
+     * go by climate before the base height with islands exists).
+     */
+    public static CellLayout climateOnly(long seed) {
+        return new CellLayout(seed, net.minecraft.world.level.levelgen.DensityFunctions.zero());
+    }
+
+    /** Island biome at a block (base height h), or -1 (no island there, or islands off). */
+    private int island(double x, double z, double h) {
+        com.realterra.worldgen.island.IslandField f = com.realterra.worldgen.island.IslandField.get(seed);
+        return f == null ? -1 : f.biome(x, z, h);
+    }
+
     static final int LAND = 0, OCEAN = 1, FINE = 2;
     /** Whether the round 1 fine grid of rare cells is in use (round 2: rare biomes are full cells). */
     static final boolean RARE_GRID = CONFIG.rare_chance > 0 || CONFIG.ocean_rare_chance > 0;
@@ -281,6 +295,8 @@ public final class CellLayout {
                 }
             }
         }
+        com.realterra.worldgen.island.IslandField isl = com.realterra.worldgen.island.IslandField.get(seed);
+        if (isl != null) out.addAll(isl.locateCandidates(x, z, radius, want));
         out.removeIf(p -> p[2] > radius);
         out.sort(java.util.Comparator.comparingDouble(p -> p[2]));
         return out;
@@ -507,6 +523,8 @@ public final class CellLayout {
      */
     public Hit biome(double x, double z, double h, double limit, Hit out) {
         out.biome = -1; out.other = -1; out.edge = Double.MAX_VALUE; out.rare = false;
+        int ib = island(x, z, h);
+        if (ib >= 0) { out.biome = ib; return out; }
         double wx = warpX(x, z), wz = warpZ(x, z);
         double sea = TerrainConstants.SEA_LEVEL;
         boolean land = h >= sea;
@@ -570,6 +588,8 @@ public final class CellLayout {
      * cell border over `fade` blocks. Rare cells and other cells cut the area; land/sea is handled by the caller.
      */
     public double membership(double x, double z, double h, java.util.BitSet set, double fade) {
+        int ib = island(x, z, h);
+        if (ib >= 0) return set.get(ib) ? 1 : 0;   // an island's land has only its own biome's landforms
         Probe p = probe(x, z);
         boolean fineIn = p.fine != null && p.fine.biome >= 0 && set.get(p.fine.biome);
         if (!fineIn && !set.get(p.land.biome) && !set.get(p.ocean.biome)) return 0;   // the usual case: not here

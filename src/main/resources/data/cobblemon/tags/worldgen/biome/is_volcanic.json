@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "realterra:aeolian_volcanic_islands",
+    "realterra:azores_volcanic_islands",
     "realterra:hokkaido_volcanic_plain",
     "realterra:icelandic_highlands",
     "realterra:rocky_mountain_geyser_basin",

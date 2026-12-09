@@ -1,9 +1,11 @@
 {
   "replace": false,
   "values": [
+    "realterra:aeolian_volcanic_islands",
     "realterra:antarctic_ice_sheet",
     "realterra:antarctic_ice_shelf",
     "realterra:aso_grasslands",
+    "realterra:azores_volcanic_islands",
     "realterra:chukotka_tundra",
     "realterra:great_rift_valley_savanna",
     "realterra:guilin_karst",

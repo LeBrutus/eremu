@@ -3,12 +3,19 @@
   "argument": {
     "type": "realterra:column_cache",
     "argument": {
-      "type": "realterra:terrain_height",
-      "continents": "realterra:overworld/continents",
-      "erosion": "realterra:overworld/erosion",
-      "ridges": "realterra:overworld/ridges",
-      "spurs": "realterra:overworld/spurs",
-      "output": "height"
+      "type": "realterra:islands",
+      "noise": "realterra:landform_a",
+      "input": {
+        "type": "realterra:column_cache",
+        "argument": {
+          "type": "realterra:terrain_height",
+          "continents": "realterra:overworld/continents",
+          "erosion": "realterra:overworld/erosion",
+          "ridges": "realterra:overworld/ridges",
+          "spurs": "realterra:overworld/spurs",
+          "output": "height"
+        }
+      }
     }
   }
 }

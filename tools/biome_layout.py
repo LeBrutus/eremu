@@ -41,6 +41,7 @@ STAND_IN = {
     'patagonian_andes': 'minecraft:jagged_peaks', 'patagonian_steppe': 'minecraft:plains', 'fiordland': 'minecraft:old_growth_spruce_taiga',
     'southern_alps': 'minecraft:snowy_slopes', 'hokkaido_volcanic_plain': 'minecraft:meadow', 'scandinavian_taiga': 'minecraft:taiga',
     'patagonian_forest': 'minecraft:old_growth_pine_taiga',
+    'azores_volcanic_islands': 'minecraft:meadow', 'aeolian_volcanic_islands': 'minecraft:stony_shore',
     # temperate
     'takachiho_gorge': 'minecraft:forest', 'japanese_ginkgo_forest': 'minecraft:birch_forest', 'japanese_lily_fields': 'minecraft:flower_forest',
     'rocky_mountain_geyser_basin': 'minecraft:meadow', 'rocky_mountain_lakes': 'minecraft:grove', 'northern_california_redwoods': 'minecraft:old_growth_spruce_taiga',

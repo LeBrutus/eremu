@@ -2,10 +2,12 @@
   "replace": false,
   "values": [
     "realterra:abyssal_plain",
+    "realterra:aeolian_volcanic_islands",
     "realterra:antarctic_ice_sheet",
     "realterra:antarctic_ice_shelf",
     "realterra:antarctic_peninsula",
     "realterra:aso_grasslands",
+    "realterra:azores_volcanic_islands",
     "realterra:chukotka_tundra",
     "realterra:coral_triangle_shallows",
     "realterra:emperor_seamounts",

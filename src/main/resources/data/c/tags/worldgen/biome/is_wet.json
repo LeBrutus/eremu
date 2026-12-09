@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "realterra:azores_volcanic_islands",
     "realterra:chukotka_tundra",
     "realterra:fiordland",
     "realterra:guilin_karst",

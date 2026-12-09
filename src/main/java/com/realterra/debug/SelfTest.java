@@ -344,6 +344,7 @@ public final class SelfTest {
         }
         rep.printf("25000-block transects (%d, random start in 60000x60000, random angle): crossing 3+ climate bands %.1f%%; bands crossed 1:%d 2:%d 3:%d 4:%d 5:%d%n",
                 transects, 100.0 * three / transects, hist[1], hist[2], hist[3], hist[4], hist[5]);
+        islandCheck(layout, level.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("realterra-selftest"), rep);
         // band map and continent sizes (60k x 60k, 96 blocks per pixel)
         try {
             int size = 60000, bstep = 96, px = size / bstep;
@@ -383,6 +384,70 @@ public final class SelfTest {
     }
 
     /** Glowing blocks (light emission above 0, this mod's): block light at them and 3 blocks away (F3 "block light"). */
+    /**
+     * Round 2 islands (Part B 1.10): per 20000x20000 block of the 60k map, its ocean share and the islands in it by type
+     * (atolls: the maldivian_atolls ocean cells, each one atoll group of 1-4 rings). Target: 3-6+ islands of some type
+     * in every large ocean area.
+     */
+    private static void islandCheck(com.realterra.worldgen.biome.CellLayout layout, java.nio.file.Path OUT, PrintWriter rep) {
+        var f = com.realterra.worldgen.island.IslandField.get(layout.seed);
+        if (f == null) { rep.println("Islands: island field not active (RT_NOISLANDS or no islands function)"); return; }
+        int atoll = com.realterra.worldgen.biome.CellLayout.index("realterra:maldivian_atolls");
+        double sea = com.realterra.worldgen.TerrainConstants.SEA_LEVEL;
+        rep.printf("Islands per 20000x20000 block of the 60k map (ocean share from the base height):%n");
+        int[] total = new int[5];
+        int bigOcean = 0, bigOceanOk = 0;
+        for (int bx = -30000; bx < 30000; bx += 20000) for (int bz = -30000; bz < 30000; bz += 20000) {
+            int ocean = 0, n = 0;
+            java.util.Set<Long> atollCells = new java.util.HashSet<>();
+            for (int x = bx + 200; x < bx + 20000; x += 400) for (int z = bz + 200; z < bz + 20000; z += 400) {
+                n++;
+                double h = layout.height.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z));
+                if (h < sea) {
+                    ocean++;
+                    long[] c = layout.cellAt(1, x, z);
+                    if (c[2] == atoll) atollCells.add(c[0] * 0x1F1F1F1FL ^ c[1]);
+                }
+            }
+            int[] cnt = new int[5];
+            for (var s : f.within(bx + 10000, bz + 10000, 14200, true)) {
+                if (s.x() < bx || s.x() >= bx + 20000 || s.z() < bz || s.z() >= bz + 20000) continue;
+                cnt[s.type()]++;
+            }
+            cnt[4] = atollCells.size();
+            for (int k = 0; k < 5; k++) total[k] += cnt[k];
+            double share = (double) ocean / n;
+            int islands = cnt[0] + cnt[1] + cnt[2] + cnt[4];
+            if (share > 0.6) { bigOcean++; if (islands >= 3) bigOceanOk++; }
+            rep.printf("  block %6d,%6d: ocean %3.0f%%; socotra %d, azores %d, aeolian %d, atoll groups %d (larger islands %d); rocky islets %d%n",
+                    bx, bz, 100 * share, cnt[0], cnt[1], cnt[2], cnt[4], islands, cnt[3]);
+        }
+        rep.printf("  total: socotra %d, azores %d, aeolian %d, atoll groups %d, rocky islets %d; blocks over 60%% ocean with 3+ larger islands: %d of %d%n",
+                total[0], total[1], total[2], total[4], total[3], bigOceanOk, bigOcean);
+        // one whole island of each type, top down: base height shaded (sea by depth, land by height)
+        for (int type = 0; type < 3; type++) {
+            com.realterra.worldgen.island.IslandField.Island best = null;
+            for (var s : f.within(0, 0, 30000, false)) if (s.type() == type && (best == null || Math.hypot(s.x(), s.z()) < Math.hypot(best.x(), best.z()))) best = s;
+            if (best == null) continue;
+            int half = (int) (best.r() * 1.8 + 200), bpp = Math.max(2, half / 300);
+            int px = 2 * half / bpp;
+            var img = new java.awt.image.BufferedImage(px, px, java.awt.image.BufferedImage.TYPE_INT_RGB);
+            for (int i = 0; i < px; i++) for (int j = 0; j < px; j++) {
+                int x = (int) best.x() - half + i * bpp, z = (int) best.z() - half + j * bpp;
+                double h = layout.height.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z));
+                int c;
+                if (h < sea) { int d = (int) Math.min(200, sea - h); c = (20 << 16) | ((60 + 100 - d / 2) << 8) | (230 - d / 2); }
+                else { int e = (int) Math.min(255, (h - sea) * 1.2); c = ((60 + e * 3 / 4) << 16) | ((150 - e / 3 + e / 4) << 8) | (50 + e / 2); }
+                img.setRGB(i, j, c);
+            }
+            try {
+                java.nio.file.Path p = OUT.resolve("island_" + com.realterra.worldgen.island.IslandField.NAMES[type] + "_" + (int) best.x() + "_" + (int) best.z() + ".png");
+                javax.imageio.ImageIO.write(img, "png", p.toFile());
+                rep.printf("  island map %s: radius %.0f, height %.0f, %d blocks per pixel%n", p.getFileName(), best.r(), best.height(), bpp);
+            } catch (java.io.IOException ex) { rep.println("  island map failed: " + ex); }
+        }
+    }
+
     private static void glowCheck(ServerLevel level, List<ChunkPos> chunks, PrintWriter rep) {
         java.util.Map<String, long[]> stats = new java.util.TreeMap<>();
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();

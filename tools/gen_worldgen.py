@@ -107,7 +107,9 @@ def density_functions():
     df['humidity'] = c2d(cc(uniform(warped('realterra:humidity', 'climate', CLIMATE_WARP), CLIMATE_SIGMA['humidity'])))
     th = lambda out: {'type': 'realterra:terrain_height', 'continents': RT + 'continents', 'erosion': RT + 'erosion',
                       'ridges': RT + 'ridges', 'spurs': RT + 'spurs', 'output': out}
-    df['base_height'] = c2d(cc(th('height')))
+    # round 2 islands (Part B 1.10): Socotra, Azores and Aeolian islands and rocky islets raised out of the open ocean
+    # (tools: IslandField); RT_NOISLANDS=1 at run time turns them off for A/B checks
+    df['base_height'] = c2d(cc({'type': 'realterra:islands', 'noise': 'realterra:landform_a', 'input': cc(th('height'))}))
     # cell-based biome placement (tools/biome_cells.py): the climate the cells report, for the router's climate slots
     for out in ('temperature', 'humidity'):
         df['cell_' + out] = c2d(cc({'type': 'realterra:biome_cells', 'noise': 'realterra:landform_a', 'height': RT + 'base_height', 'output': out}))
