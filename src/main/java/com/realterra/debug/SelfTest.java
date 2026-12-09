@@ -154,6 +154,29 @@ public final class SelfTest {
                 if (f != null) centers.add(f);
                 continue;
             }
+            if (c.trim().startsWith("river:")) {
+                // river:<biome>: the river of the network nearest to the biome's located point, inside that biome
+                String id = "realterra:" + c.trim().substring(6);
+                var rnet = com.realterra.worldgen.placement.WiredMasks.rivers(level.getChunkSource().randomState());
+                int[] o = findBiome(level, id), f = null;
+                int want = com.realterra.worldgen.biome.CellLayout.index(id);
+                if (rnet != null && o != null) {
+                    int G = com.realterra.worldgen.water.RiverNetwork.G;
+                    double best = Double.MAX_VALUE, thr = com.realterra.worldgen.water.RiverNetwork.CONFIG.threshold;
+                    for (long i = Math.floorDiv(o[0] - 5000, G); i <= Math.floorDiv(o[0] + 5000, G); i++)
+                        for (long j = Math.floorDiv(o[1] - 5000, G); j <= Math.floorDiv(o[1] + 5000, G); j++) {
+                            var n = rnet.node(i, j);
+                            if (n.down() < 0 || n.acc() < thr || n.biome() != want) continue;
+                            var d = rnet.node(n.di(), n.dj());
+                            if (d.biome() != want) continue;
+                            double dist = Math.hypot(n.x() - o[0], n.z() - o[1]);
+                            if (dist < best) { best = dist; f = new int[]{(int) ((n.x() + d.x()) / 2), (int) ((n.z() + d.z()) / 2)}; }
+                        }
+                }
+                rep.printf("River in %s: %s%n", id, f == null ? "none within 5000 blocks of the located biome" : "at " + f[0] + "," + f[1]);
+                if (f != null) centers.add(f);
+                continue;
+            }
             if (c.trim().equals("canyonriver")) {
                 // the Colorado canyon river: a column under the river level (Y 79) with canyon floor 8 blocks to both sides
                 var h = WorldMaps.findHeight(level.getChunkSource().randomState().router());
@@ -223,6 +246,7 @@ public final class SelfTest {
             glowCheck(level, order, rep);
             streamCheck(level, order, rep);
             riverCheck(level, c[0], c[1], order, rep);
+            riverMap(level, c[0], c[1], out, rep);
             double[] co = caveOpenings(level, cx, cz, radius);
             rep.printf("  cave openings: %.0f sky-lit cave voxels, %.0f columns, %.1f entrances per km^2%n", co[0], co[1], co[2]);
             int[] sd = SHORE_DIRS.get(c[0] + "," + c[1]);
@@ -399,6 +423,65 @@ public final class SelfTest {
      * ("uphill links"). Blocks (the generated area): water blocks with air beside or under them ("open water faces",
      * would leak), and flowing water.
      */
+    /**
+     * River network map, 16,000 blocks square around (cx, cz) at 16 blocks per pixel: node heights (sea blue, land
+     * green to brown to white by height), river edges in blue with width by flow, lakes as dark-blue discs, dead-end
+     * pits (no lake, no outlet) in red.
+     */
+    private static void riverMap(ServerLevel level, int cx, int cz, java.nio.file.Path out, PrintWriter rep) throws Exception {
+        var rnet = com.realterra.worldgen.placement.WiredMasks.rivers(level.getChunkSource().randomState());
+        if (rnet == null) return;
+        final int size = 16000, px = 1000, G = com.realterra.worldgen.water.RiverNetwork.G;
+        double scale = (double) size / px;
+        int x0 = cx - size / 2, z0 = cz - size / 2;
+        BufferedImage img = new BufferedImage(px, px, BufferedImage.TYPE_INT_RGB);
+        var g = img.createGraphics();
+        long i0 = Math.floorDiv(x0, G) - 1, i1 = Math.floorDiv(x0 + size, G) + 1, j0 = Math.floorDiv(z0, G) - 1, j1 = Math.floorDiv(z0 + size, G) + 1;
+        double thr = com.realterra.worldgen.water.RiverNetwork.CONFIG.threshold;
+        for (long i = i0; i <= i1; i++) for (long j = j0; j <= j1; j++) {
+            var n = rnet.node(i, j);
+            int c;
+            if (n.h() < 63) c = n.h() < 40 ? 0x1B3E78 : 0x2F63B0;
+            else {
+                double t = Math.min(1, (n.h() - 63) / 400.0);
+                int r = (int) (90 + 120 * t), gg = (int) (150 - 30 * t), b = (int) (70 + 60 * t);
+                if (n.h() > 360) { r = gg = b = 235; }
+                c = (r << 16) | (gg << 8) | b;
+            }
+            g.setColor(new java.awt.Color(c));
+            int sx = (int) ((n.x() - x0) / scale), sz = (int) ((n.z() - z0) / scale);
+            int w = (int) Math.ceil(G / scale) + 3;
+            g.fillRect(sx - w / 2, sz - w / 2, w, w);
+        }
+        g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+        int rivers = 0, lakes = 0, dead = 0;
+        for (long i = i0; i <= i1; i++) for (long j = j0; j <= j1; j++) {
+            var n = rnet.node(i, j);
+            int sx = (int) ((n.x() - x0) / scale), sz = (int) ((n.z() - z0) / scale);
+            if (!Double.isNaN(n.lake())) {
+                lakes++;
+                int r = (int) Math.max(2, Math.min(105, 26 + 5.5 * Math.sqrt(n.acc())) / scale);
+                g.setColor(new java.awt.Color(0x0A2A8A));
+                g.fillOval(sx - r, sz - r, 2 * r, 2 * r);
+            } else if (n.down() == -2 && n.acc() >= thr) {
+                dead++;
+                g.setColor(java.awt.Color.RED);
+                g.fillOval(sx - 3, sz - 3, 6, 6);
+            }
+            if (n.down() < 0 || n.acc() < thr) continue;
+            rivers++;
+            var d = rnet.node(n.di(), n.dj());
+            float wpx = (float) Math.max(1, com.realterra.worldgen.water.RiverNetwork.width(n.acc()) / scale * 2.5);
+            g.setStroke(new java.awt.BasicStroke(wpx, java.awt.BasicStroke.CAP_ROUND, java.awt.BasicStroke.JOIN_ROUND));
+            g.setColor(new java.awt.Color(0x1060FF));
+            g.drawLine(sx, sz, (int) ((d.x() - x0) / scale), (int) ((d.z() - z0) / scale));
+        }
+        g.dispose();
+        String name = "rivers_" + cx + "_" + cz + ".png";
+        ImageIO.write(img, "png", out.resolve(name).toFile());
+        rep.printf("  river map %s: 16000 blocks square, %d river edges, %d lakes, %d dead-end pits (red)%n", name, rivers, lakes, dead);
+    }
+
     private static void riverCheck(ServerLevel level, int ax, int az, List<ChunkPos> chunks, PrintWriter rep) {
         var rnet = com.realterra.worldgen.placement.WiredMasks.rivers(level.getChunkSource().randomState());
         if (rnet == null) { rep.println("  rivers: no river network in this world"); return; }
@@ -440,7 +523,8 @@ public final class SelfTest {
             if (!ok) deadEnds++;
         }
         // blocks
-        long open = 0, flowing = 0, water = 0;
+        long open = 0, flowing = 0, water = 0, steps = 0;
+        List<String> leaks = new ArrayList<>(), detail = new ArrayList<>();
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(), q = new BlockPos.MutableBlockPos();
         int sea = level.getSeaLevel();
         for (ChunkPos cp : chunks) for (int x = cp.getMinBlockX(); x <= cp.getMaxBlockX(); x++) for (int z = cp.getMinBlockZ(); z <= cp.getMaxBlockZ(); z++) {
@@ -452,17 +536,40 @@ public final class SelfTest {
                 if (!fs.is(net.minecraft.tags.FluidTags.WATER)) continue;
                 water++;
                 if (!fs.isSource()) flowing++;
-                if (y < sea - 1) continue;   // the sea and water under it cannot leak sideways into air at sea level
+                if (y < sea) continue;   // the sea surface (Y 62) and below: the aquifer's sea-level water, not the river network's
                 boolean leak = level.getBlockState(q.set(x, y - 1, z)).isAir();
-                for (int[] o : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}})
-                    if (level.getBlockState(q.set(x + o[0], y, z + o[1])).isAir()) leak = true;
-                if (leak) open++;
+                boolean step = false;
+                for (int[] o : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                    if (!level.getBlockState(q.set(x + o[0], y, z + o[1])).isAir()) continue;
+                    // a step down to a lower reach of the river: water 1-3 blocks below in that column
+                    boolean lower = false;
+                    for (int dy = 1; dy <= 3 && !lower; dy++) lower = level.getFluidState(q.set(x + o[0], y - dy, z + o[1])).is(net.minecraft.tags.FluidTags.WATER);
+                    if (lower) step = true; else leak = true;
+                }
+                if (step && !leak) { steps++; continue; }
+                if (leak) {
+                    open++;
+                    if (leaks.size() < 3 && rnet != null) {
+                        StringBuilder sb = new StringBuilder("    leak " + x + "," + y + "," + z + ":");
+                        for (int[] o : new int[][]{{0, 0}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                            var hh = rnet.query(x + o[0], z + o[1]);
+                            int ground = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, x + o[0], z + o[1]);
+                            sb.append(String.format(" [%+d,%+d] ground %d dist %.1f half %.1f level %.2f lakeR %.2f lakeLv %.1f kind %d;", o[0], o[1], ground,
+                                    hh.dist, hh.half, hh.level, hh.lakeR, hh.lakeLevel, hh.kind));
+                        }
+                        detail.add(sb.toString());
+                    }
+                    if (leaks.size() < 12) leaks.add(x + "," + y + "," + z + (y - 1 >= floor && level.getBlockState(q.set(x, y - 1, z)).isAir() ? " (air under)" : " (air beside)")
+                            + " " + level.getBiome(p).unwrapKey().map(k -> k.location().getPath()).orElse("?"));
+                }
             }
         }
         rep.printf("  rivers (network, 2000x2000 around the area): %d rivers (sources), %d river nodes, %.0f blocks of river, %d lakes;"
                 + " downstream ends: %d sea, %d lake, %d dead ends; uphill links %d%n", sources, nodes, length, lakes, toSea, toLake, deadEnds, uphill);
-        rep.printf("  river water (blocks, this area): %d water blocks, %d flowing, %d open water faces (air beside or under water above Y %d)%n",
-                water, flowing, open, sea - 2);
+        rep.printf("  river water (blocks, this area): %d water blocks, %d flowing, %d leaks (air beside or under water at Y %d or above, not a step), %d steps"
+                + " (water beside air over a lower reach: a 1-block rapid)%n", water, flowing, open, sea, steps);
+        if (!leaks.isEmpty()) rep.println("    first open water faces: " + String.join("; ", leaks));
+        for (String d : detail) rep.println(d);
     }
 
     private static void streamCheck(ServerLevel level, List<ChunkPos> chunks, PrintWriter rep) {

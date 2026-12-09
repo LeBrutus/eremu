@@ -5,6 +5,8 @@
  "max_width": 36,
  "lake_threshold": 14,
  "jitter": 0.35,
+ "max_breach": 24,
+ "min_lake_depth": 6,
  "defaults": {
   "rain": 1.0,
   "kind": "valley",

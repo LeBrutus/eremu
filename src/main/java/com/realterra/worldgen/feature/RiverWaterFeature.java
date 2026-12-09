@@ -18,11 +18,17 @@ import net.minecraft.world.level.material.Fluids;
  * bed up to the planned level, in this chunk only. Every decision comes from the network (a pure function of seed
  * and position), so neighbouring chunks agree on which columns hold water and at what level.
  * <p>
- * Containment: a column of this chunk that holds no water but touches (4 sides, in any chunk) a column that does,
- * gets solid ground up to that water level ({@code bank} block), so water never runs out through a gap the 2D
- * shaping missed (3D detail, a cave mouth).
+ * Containment: a column of this chunk that holds no water but touches (4 sides, in any chunk) a column that does
+ * has every air block from that water level down to {@link #DEPTH} under it filled ({@code bank} block): open ground
+ * the 2D shaping missed and cave or overhang pockets under the surface (3D detail, a cave mouth). Pockets under the
+ * bed of a water column are filled the same way.
  */
 public class RiverWaterFeature extends Feature<NoneFeatureConfiguration> {
+    /** How far under the water level pockets beside and under the water are closed. */
+    static final int DEPTH = 16;
+    /** Most blocks of water, or of bank wall, one column gets above its ground. */
+    static final int WALL = 48;
+
     public RiverWaterFeature() { super(NoneFeatureConfiguration.CODEC); }
 
     /** Water level of the column (block Y of the top water block), or Integer.MIN_VALUE for none. */
@@ -55,11 +61,27 @@ public class RiverWaterFeature extends Feature<NoneFeatureConfiguration> {
             int x = x0 - 1 + i, z = z0 - 1 + j;
             int own = lv[i * 18 + j];
             if (own != Integer.MIN_VALUE) {
-                int top = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z);
-                for (int y = top; y <= own; y++) {
+                // from the water level down to the first solid block: not the heightmap, which stops on an overhang
+                // (a fin, an arch) above the water
+                int y = own;
+                for (; y > own - WALL; y--) {
                     p.set(x, y, z);
                     BlockState s = level.getBlockState(p);
-                    if (s.isAir() || s.canBeReplaced() && !s.getFluidState().is(Fluids.WATER)) { level.setBlock(p, water, 2); placed++; }
+                    if (s.getFluidState().is(Fluids.WATER)) continue;
+                    if (!(s.isAir() || s.canBeReplaced())) break;
+                    level.setBlock(p, water, 2); placed++;
+                }
+                // a cave or overhang pocket under the bed: closed, so the water does not drain into it
+                BlockState bed = bankBlock(level, x, y, z);
+                // higher water beside (a lake over the river leaving it): a bank wall from this water up to that level
+                int hi = Math.max(Math.max(lv[(i + 1) * 18 + j], lv[(i - 1) * 18 + j]), Math.max(lv[i * 18 + j + 1], lv[i * 18 + j - 1]));
+                for (int yy = own + 1; yy <= Math.min(hi, own + WALL); yy++) {
+                    p.set(x, yy, z);
+                    if (level.getBlockState(p).isAir()) level.setBlock(p, bed, 2);
+                }
+                for (int yy = y - 1; yy >= y - DEPTH; yy--) {
+                    p.set(x, yy, z);
+                    if (level.getBlockState(p).isAir()) level.setBlock(p, bed, 2);
                 }
                 continue;
             }
@@ -68,11 +90,13 @@ public class RiverWaterFeature extends Feature<NoneFeatureConfiguration> {
             need = Math.max(need, lv[(i + 1) * 18 + j]); need = Math.max(need, lv[(i - 1) * 18 + j]);
             need = Math.max(need, lv[i * 18 + j + 1]); need = Math.max(need, lv[i * 18 + j - 1]);
             if (need == Integer.MIN_VALUE) continue;
-            int top = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z);
-            if (top > need) continue;
-            BlockState bank = bankBlock(level, x, top - 1, z);
-            for (int y = top; y <= need; y++) {
-                p.set(x, y, z);
+            // every air block of this column from the neighbour's water level down to the ground (at most WALL), then
+            // DEPTH more: open ground in front of the water and cave or overhang pockets under the surface alike
+            int y = need;
+            while (y > need - WALL && level.getBlockState(p.set(x, y, z)).isAir()) y--;
+            BlockState bank = bankBlock(level, x, y, z);
+            for (int yy = need; yy >= Math.min(y, need) - DEPTH; yy--) {
+                p.set(x, yy, z);
                 if (level.getBlockState(p).isAir()) level.setBlock(p, bank, 2);
             }
         }

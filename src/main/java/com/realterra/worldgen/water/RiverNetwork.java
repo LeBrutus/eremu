@@ -47,6 +47,10 @@ public final class RiverNetwork {
 
     public static final class Config {
         public double threshold = 9, saturation = 260, min_width = 4, max_width = 36, lake_threshold = 9, jitter = 0.35;
+        /** Deepest saddle (blocks over the pit) a basin is breached through; deeper basins are closed lakes. */
+        public double max_breach = 24;
+        /** A breached basin holds a lake if at least this deep. */
+        public double min_lake_depth = 6;
         public Style defaults = new Style();
         public Map<String, Style> biomes = new HashMap<>();
     }
@@ -185,6 +189,8 @@ public final class RiverNetwork {
                 if (best == PIT && (a == 0 || b == 0 || a == W - 1 || b == W - 1)) best = OUTLET;
                 down[k] = best;
             }
+            float[] pitDepth = new float[n];
+            breach(pitDepth);
             java.util.Arrays.fill(level, Float.NaN);
             java.util.Arrays.fill(lake, Float.NaN);
             // trace every window node downstream for up to K steps: flow and the lowest raw level reaching each node
@@ -207,15 +213,80 @@ public final class RiverNetwork {
             // pits: a lake at a level between the pit and its lowest neighbour
             for (int a = K - 2; a < K + TILE + 2; a++) for (int b = K - 2; b < K + TILE + 2; b++) {
                 int k = a * W + b;
-                if (down[k] != PIT || acc[k] < CONFIG.lake_threshold) continue;
+                // a lake where a basin holds water: closed basins (still pits) and breached basins at least
+                // min_lake_depth deep
+                boolean closed = down[k] == PIT;
+                if (!closed && pitDepth[k] < CONFIG.min_lake_depth || acc[k] < CONFIG.lake_threshold) continue;
                 double lowest = Double.MAX_VALUE;
                 for (int da = -1; da <= 1; da++) for (int db = -1; db <= 1; db++) {
                     if (da == 0 && db == 0) continue;
                     lowest = Math.min(lowest, h[(a + da) * W + b + db]);
                 }
                 double lv = Math.max(sea + 1, h[k] + 0.55 * (lowest - h[k]) - 1);
+                // a breached basin drains through its cut saddle: the lake stands at the level the river leaves at
+                if (!closed && !Float.isNaN(level[k])) lv = Math.max(sea + 1, Math.min(lv, level[k]));
                 lake[k] = (float) Math.floor(lv);
                 level[k] = Math.min(level[k], lake[k]);
+            }
+        }
+
+        /**
+         * Depression breaching (spec A5: basin filling with explicit closed basins). Pits are taken lowest first; each
+         * one's basin (every node draining to it) spills at its lowest saddle to a neighbour outside. If the saddle is at
+         * most {@code max_breach} blocks over the pit, the flow path from the saddle node down to the pit is reversed, so
+         * the basin drains out over the saddle along neighbour links (the river then cuts through the saddle down to the
+         * level it reached the pit with). Deeper basins stay closed (endorheic): their rivers end in a lake. A basin is
+         * the same whichever tile computes it, unless it reaches the window edge (K nodes, 5 km, from the core).
+         */
+        private void breach(float[] pitDepth) {
+            int n = W * W;
+            java.util.List<Integer> pits = new java.util.ArrayList<>();
+            for (int k = 0; k < n; k++) if (down[k] == PIT) pits.add(k);
+            pits.sort((a, b) -> Float.compare(h[a], h[b]));
+            int[] root = new int[n];
+            for (int p : pits) {
+                if (down[p] != PIT) continue;
+                roots(root);
+                int bestK = -1, bestM = -1;
+                double bestSaddle = Double.MAX_VALUE;
+                for (int k = 0; k < n; k++) {
+                    if (root[k] != p) continue;
+                    int a = k / W, b = k % W;
+                    for (int da = -1; da <= 1; da++) for (int db = -1; db <= 1; db++) {
+                        int na = a + da, nb = b + db;
+                        if ((da == 0 && db == 0) || na < 0 || nb < 0 || na >= W || nb >= W) continue;
+                        int m = na * W + nb;
+                        if (root[m] == p) continue;
+                        double saddle = Math.max(h[k], h[m]);
+                        if (saddle < bestSaddle || saddle == bestSaddle && h[m] < h[bestM]) { bestSaddle = saddle; bestK = k; bestM = m; }
+                    }
+                }
+                if (bestK < 0) continue;
+                pitDepth[p] = (float) (bestSaddle - h[p]);
+                if (bestSaddle - h[p] > CONFIG.max_breach) continue;   // closed basin
+                // reverse the path bestK -> ... -> p, then send bestK over the saddle
+                int prev = bestM, cur = bestK;
+                while (true) {
+                    int next = down[cur];
+                    down[cur] = prev;
+                    if (cur == p) break;
+                    prev = cur; cur = next;
+                }
+            }
+        }
+
+        /** Final node of every node's downstream path (itself for pits and outlets). */
+        private void roots(int[] root) {
+            int n = W * W;
+            java.util.Arrays.fill(root, -1);
+            int[] stack = new int[n];
+            for (int k = 0; k < n; k++) {
+                if (root[k] >= 0) continue;
+                int sp = 0, cur = k;
+                while (root[cur] < 0 && down[cur] >= 0) { stack[sp++] = cur; cur = down[cur]; if (sp >= n) break; }
+                int r = root[cur] >= 0 ? root[cur] : cur;
+                root[cur] = r;
+                while (sp > 0) root[stack[--sp]] = r;
             }
         }
 
@@ -238,6 +309,30 @@ public final class RiverNetwork {
     // ---------------------------------------------------------------- per-node values (owner tile, so consistent)
     /** Node record as seen from its owner tile. */
     public record Node(long i, long j, double x, double z, double h, int down, long di, long dj, double acc, double level, double lake, int biome) {}
+
+    /** Per-thread block of 9x9 nodes around the last query's lattice cell: neighbouring columns share it. */
+    private static final class Block { RiverNetwork net; long ci = Long.MIN_VALUE, cj; final Node[] n = new Node[81]; }
+    private static final ThreadLocal<Block> BLOCK = ThreadLocal.withInitial(Block::new);
+
+    /** Node (i, j), from the thread's block when it covers it. */
+    private Node near(long i, long j) {
+        Block b = BLOCK.get();
+        long a = i - b.ci + 4, c = j - b.cj + 4;
+        if (b.net == this && a >= 0 && a < 9 && c >= 0 && c < 9) {
+            int k = (int) (a * 9 + c);
+            Node n = b.n[k];
+            if (n == null) b.n[k] = n = node(i, j);
+            return n;
+        }
+        return node(i, j);
+    }
+
+    private void focus(long ci, long cj) {
+        Block b = BLOCK.get();
+        if (b.net == this && b.ci == ci && b.cj == cj) return;
+        b.net = this; b.ci = ci; b.cj = cj;
+        java.util.Arrays.fill(b.n, null);
+    }
 
     public Node node(long i, long j) {
         Tile t = owner(i, j);
@@ -278,8 +373,9 @@ public final class RiverNetwork {
         Hit out = new Hit();
         double px = bx + 0.5, pz = bz + 0.5;
         long ci = (long) Math.floor(px / G), cj = (long) Math.floor(pz / G);
+        focus(ci, cj);
         for (long i = ci - 2; i <= ci + 2; i++) for (long j = cj - 2; j <= cj + 2; j++) {
-            Node n = node(i, j);
+            Node n = near(i, j);
             if (!Double.isNaN(n.lake)) lakeHit(n, px, pz, out);
             if (n.down < 0 || n.acc < CONFIG.threshold) continue;
             edgeHit(n, px, pz, out);
@@ -306,14 +402,14 @@ public final class RiverNetwork {
     /** Unit tangent at node n: the mean of its outgoing and main incoming directions. */
     private double[] tangent(Node n) {
         if (n.down < 0) return null;
-        Node d = node(n.di, n.dj);
+        Node d = near(n.di, n.dj);
         double ox = d.x - n.x, oz = d.z - n.z, ol = Math.hypot(ox, oz);
         ox /= ol; oz /= ol;
         // main inflow: the upstream neighbour with the most flow
         Node main = null;
         for (long i = n.i - 1; i <= n.i + 1; i++) for (long j = n.j - 1; j <= n.j + 1; j++) {
             if (i == n.i && j == n.j) continue;
-            Node m = node(i, j);
+            Node m = near(i, j);
             if (m.down >= 0 && m.di == n.i && m.dj == n.j && m.acc >= CONFIG.threshold && (main == null || m.acc > main.acc)) main = m;
         }
         if (main != null) {
@@ -326,7 +422,7 @@ public final class RiverNetwork {
     }
 
     private void edgeHit(Node n, double px, double pz, Hit out) {
-        Node d = node(n.di, n.dj);
+        Node d = near(n.di, n.dj);
         double ex = d.x - n.x, ez = d.z - n.z, len = Math.hypot(ex, ez);
         // quick reject: farther than the edge length plus the widest valley reach
         double mx = (n.x + d.x) / 2, mz = (n.z + d.z) / 2;

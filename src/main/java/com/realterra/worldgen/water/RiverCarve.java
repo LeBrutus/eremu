@@ -32,10 +32,17 @@ public record RiverCarve(DensityFunction.NoiseHolder noise, DensityFunction inpu
     /** Valley influence: full to FULL blocks from the channel, fading out by REACH. */
     static final double FULL = 120, REACH = 170;
 
+    private static final java.util.Map<Object, RiverNetwork> BY_NOISE = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+
     public RiverNetwork network() {
-        if (noise.noise() == null) return null;
+        Object key = noise.noise();
+        if (key == null) return null;
+        RiverNetwork n = BY_NOISE.get(key);
+        if (n != null) return n;
         long seed = BiomeCells.seed(noise);
-        return RiverNetwork.of(seed, input, base, CellLayout.of(seed, base));
+        n = RiverNetwork.of(seed, input, base, CellLayout.of(seed, base));
+        BY_NOISE.put(key, n);
+        return n;
     }
 
     @Override
