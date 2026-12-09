@@ -27,7 +27,7 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
 | --- | --- | --- |
 | B0 baseline | `claude/round2-b0-baseline` | DONE |
 | B1 climate, biome definition, caves | `claude/round2-b1-climate` | DONE, except cave gate FAILED on seed 777 |
-| B2 drainage, rivers, lakes, canyons, coast | | TODO |
+| B2 drainage, rivers, lakes, canyons, coast | `claude/round2-b2-drainage` | IN PROGRESS (gate running) |
 | B3 islands | | TODO |
 | B4 slabs, fallen leaves, brine pools, carry-over checks | | TODO |
 | B5 templates | | TODO |
@@ -67,6 +67,26 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
 - **/locate (B1).** Searches cell sites in a spiral up to 40,000 blocks before falling back to vanilla's search.
 - **No snow in arid nival zones (B1).** The arid band's high-altitude zone uses dry alpine rock instead of snow.
 - **`CellLayout.last()`** (used by debug tools when no world is at hand) only answers when exactly one seed is loaded.
+
+- **River network (B2).** Rivers and lakes are planned by `RiverNetwork` on a 128-block lattice: steepest descent,
+  then depression breaching (pits lowest first; a basin whose lowest saddle is at most `max_breach` 24 blocks over its
+  pit is drained over that saddle, deeper basins stay closed and end in a lake). Flow accumulates downstream; channels
+  widen from 4 to 36 blocks with flow. All of it is a pure function of seed and position, computed per 16x16-node
+  tile with a 40-node margin, so chunks agree. Tunables: `tools/rivers.py` -> `realterra_rivers.json`.
+- **Lakes (B2).** At closed pits, and at breached pits at least 6 blocks deep. A breached lake stands at the level of
+  the river leaving it (it drains through its cut saddle); a closed lake fills 55% of the way to its rim. Lakes are
+  still near-circular discs (radius varies with angle), not true basin outlines: UNVERIFIED visually.
+- **River biomes (B2).** River channels plus 3 blocks of bank are sub-biomes `river_temperate`, `river_cold`,
+  `river_arid`, `river_tropical` by the parent biome's bank group, tagged `minecraft:is_river` (Streams Reflowing's
+  outlet tag), `c:is_river`, `cobblemon:is_river`. Only whitelisted blocks.
+- **Canyons carry rivers (B2).** The old gorge and canyon-river landform features (`gorge_water`, `canyon_river`) are
+  retired: canyon biomes (Colorado, Hamersley, Takachiho, Moab, Exmouth) no longer carve their own water channel; the
+  network's rivers run through them and the river carve cuts the canyon floor.
+- **Water containment (B2).** River and lake water is placed by `river_water` (LAKES step) from the planned level down
+  to real ground (not the heightmap, which stops on overhangs). Air beside the water is filled with the bank block
+  down to the ground (at most 48) and 16 below; pockets under the bed likewise; a river column below a higher lake
+  gets a bank wall up to the lake level. The leak metric counts water at Y 63 or above with air beside or under it,
+  except 1-3 block steps between river reaches (rapids).
 
 ## B1 climate, biome definition, caves — evidence `docs/round2/b1_climate/<seed>/`
 

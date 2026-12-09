@@ -21,7 +21,7 @@ for S in $SEEDS; do
   mkdir -p "$OUT/$S"
   W=run/selftest/world/realterra-selftest
   cp "$W/report.txt" "$OUT/$S/report.txt" 2>/dev/null || echo "no report for $S"
-  for f in "$W"/noise_*_biome*.png "$W"/noise_*_height.png "$W"/noise_*legend* "$W"/area_*_iso.png "$W"/area_*_top.png "$W"/area_*_section*.png "$W"/*.csv; do
+  for f in "$W"/noise_*_biome*.png "$W"/noise_*_height.png "$W"/noise_*legend* "$W"/area_*_iso.png "$W"/area_*_top.png "$W"/area_*_section*.png "$W"/*.csv "$W"/rivers_*.png "$W"/bands_*.png; do
     [ -f "$f" ] && cp "$f" "$OUT/$S/"
   done
 done

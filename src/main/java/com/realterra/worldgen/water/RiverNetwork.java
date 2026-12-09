@@ -129,6 +129,49 @@ public final class RiverNetwork {
         return f.compute(new DensityFunction.SinglePointContext((int) Math.floor(x), 0, (int) Math.floor(z)));
     }
 
+    /**
+     * Node samples shared by all tiles (their windows overlap about 5 times): exact values, so a tile built from the
+     * cache is identical to one built from fresh samples. Direct-mapped and lossy (an entry is replaced by any other
+     * node hashing to its slot), bounded at {@code 1 << BITS} entries (~4.5 MB); striped locks keep entries whole.
+     */
+    static final class NodeCache {
+        static final int BITS = 18, SIZE = 1 << BITS, STRIPES = 64;
+        final long[] keys = new long[SIZE];
+        final long[] vals = new long[SIZE];
+        final byte[] biomes = new byte[SIZE];
+        final Object[] locks = new Object[STRIPES];
+        { java.util.Arrays.fill(keys, Long.MIN_VALUE); for (int s = 0; s < STRIPES; s++) locks[s] = new Object(); }
+        // a found entry, copied under the lock
+        private final ThreadLocal<long[]> found = ThreadLocal.withInitial(() -> new long[2]);
+
+        static long key(long i, long j) { return (i << 32) ^ (j & 0xFFFFFFFFL); }
+        static int slot(long key) { long h = key * 0x9E3779B97F4A7C15L; return (int) (h >>> (64 - BITS)); }
+
+        /** Slot index if the node is cached (its values are then readable by h/raw/biome), else -1. */
+        long find(long i, long j) {
+            long key = key(i, j); int sl = slot(key);
+            long[] f = found.get();
+            synchronized (locks[sl & (STRIPES - 1)]) {
+                if (keys[sl] != key) return -1;
+                f[0] = vals[sl]; f[1] = biomes[sl];
+            }
+            return sl;
+        }
+        float h(long slot) { return Float.intBitsToFloat((int) (found.get()[0] >>> 32)); }
+        float raw(long slot) { return Float.intBitsToFloat((int) found.get()[0]); }
+        byte biome(long slot) { return (byte) found.get()[1]; }
+
+        void put(long i, long j, float h, float raw, byte biome) {
+            long key = key(i, j); int sl = slot(key);
+            synchronized (locks[sl & (STRIPES - 1)]) {
+                keys[sl] = key;
+                vals[sl] = ((long) Float.floatToRawIntBits(h) << 32) | (Float.floatToRawIntBits(raw) & 0xFFFFFFFFL);
+                biomes[sl] = biome;
+            }
+        }
+    }
+    private final NodeCache nodes = new NodeCache();
+
     /** Pit marker in {@link Tile#down}. */
     static final int PIT = -2, OUTLET = -1;
     /** {@link Node#down()} of a node that drains off the lattice (sea or the window edge). */
@@ -158,16 +201,23 @@ public final class RiverNetwork {
                 long i = i0 + a, j = j0 + b;
                 double px = nodeX(i, j), pz = nodeZ(i, j);
                 x[k] = (float) px; z[k] = (float) pz;
-                double hr = sample(route, px, pz);
-                h[k] = (float) hr;
-                int bi = hr >= sea ? layout.biome(px, pz, sample(base, px, pz), 0, new CellLayout.Hit()).biome : -1;
-                biome[k] = (byte) (bi + 1);
-                Style s = style(bi);
-                rain[k] = (float) (hr >= sea ? s.rain : 0);
-                double inc = 0;
-                if (s.kindId == CANYON) inc = Math.max(0, hr - sample(base, px, pz)) + s.incision;
-                else if (s.kindId == GORGE) inc = s.incision;
-                raw[k] = (float) Math.max(sea, hr - 1 - inc);
+                long slot = nodes.find(i, j);
+                if (slot >= 0) {
+                    h[k] = nodes.h(slot); raw[k] = nodes.raw(slot); biome[k] = nodes.biome(slot);
+                } else {
+                    double hr = sample(route, px, pz);
+                    h[k] = (float) hr;
+                    double bh = hr >= sea ? sample(base, px, pz) : 0;
+                    int bi = hr >= sea ? layout.biome(px, pz, bh, 0, new CellLayout.Hit()).biome : -1;
+                    biome[k] = (byte) (bi + 1);
+                    Style s = style(bi);
+                    double inc = 0;
+                    if (s.kindId == CANYON) inc = Math.max(0, hr - bh) + s.incision;
+                    else if (s.kindId == GORGE) inc = s.incision;
+                    raw[k] = (float) Math.max(sea, hr - 1 - inc);
+                    nodes.put(i, j, h[k], raw[k], biome[k]);
+                }
+                rain[k] = (float) (h[k] >= sea ? style((biome[k] & 0xFF) - 1).rain : 0);
             }
             // steepest descent
             for (int a = 0; a < W; a++) for (int b = 0; b < W; b++) {
