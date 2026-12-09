@@ -199,6 +199,7 @@ def archetype_features():
 
 
 SEAL_DEPTH = 12   # blocks of rock kept over noise caves (Part B 1.3)
+ENTRANCE_STEEPNESS = 0.5   # cave entrances only on slopes steeper than this (hillsides)
 
 
 # Round-1 final density without the cave seal; `RT_NOSEAL=1 python3 tools/gen_worldgen.py` builds it for A/B checks.
@@ -238,7 +239,7 @@ def final_density():
     # caverns 60 blocks deeper).
     env = lambda depth: add(mul(0.25, RT + 'y'), mul(-0.25, add(RT + 'height', add(mul(-36.0, RT + 'steepness'), -float(depth)))))
     near_surface = choice(sloped, -1000000.0, 1.5625, -1000000.0, env(SEAL_DEPTH))
-    seal = {'type': 'minecraft:cache_once', 'argument': choice(RT + 'steepness', 0.4, 1000.0, near_surface, env(SEAL_DEPTH))}
+    seal = {'type': 'minecraft:cache_once', 'argument': choice(RT + 'steepness', ENTRANCE_STEEPNESS, 1000.0, near_surface, env(SEAL_DEPTH))}
     # deep inside the sealed envelope the cave noises cannot matter: skip them
     if os.environ.get('RT_NOSEAL'): return _old_final()
     caves = choice(seal, 0.5, 1000000.0, mn(sloped, seal), mx(caves, mn(sloped, seal)))

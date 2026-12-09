@@ -26,7 +26,7 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
 | Batch | Branch | Status |
 | --- | --- | --- |
 | B0 baseline | `claude/round2-b0-baseline` | DONE |
-| B1 climate, biome definition, caves | `claude/round2-b1-climate` | in progress |
+| B1 climate, biome definition, caves | `claude/round2-b1-climate` | DONE, except cave gate FAILED on seed 777 |
 | B2 drainage, rivers, lakes, canyons, coast | | TODO |
 | B3 islands | | TODO |
 | B4 slabs, fallen leaves, brine pools, carry-over checks | | TODO |
@@ -38,6 +38,15 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
 
 ## Decisions recorded (provisional, spec A says record them here)
 
+- **Benchmark (B1).** The A9 perf gate compares p95 over 25 benchmark areas of 7x7 chunks, 4,000 blocks apart around
+  (20000, 20000) (`BENCH=5:3:4000`, `tools/bench_stats.py`), not single chunks: the headless benchmark times whole
+  areas. The first 3x3 benchmark was too small: one area costs 120-380 ms/chunk by terrain, and B1 moves the
+  continents, so 9 fixed areas measured terrain mix more than code. Baseline re-measured the same way:
+  `docs/round2/b0_baseline/bench25/`.
+- **Cave-opening metric (B1).** Air with sky light at least 8 blocks below the lowest surface within 4 blocks, down
+  64 blocks; per km^2 voxels, columns and 4-connected patches ("entrances"). The first version (2 below, 2 blocks)
+  counted overhangs and cliff faces even in vanilla. The patch count is noisy (single specks count); voxels and
+  columns are the gate numbers.
 - **Climate scale vs. band crossings (B1).** Part B 1.1 asks for both broad climate zones (bands of 10-25 km) and 25 km
   transects crossing 3+ bands. These pull against each other: wider bands mean fewer crossings. Chosen: a folded
   climate field (wavelength 60 km, scale 22) giving ~6.6 km between band changes, ~73% of transects crossing 3+
@@ -59,4 +68,26 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
 - **No snow in arid nival zones (B1).** The arid band's high-altitude zone uses dry alpine rock instead of snow.
 - **`CellLayout.last()`** (used by debug tools when no world is at hand) only answers when exactly one seed is loaded.
 
+## B1 climate, biome definition, caves — evidence `docs/round2/b1_climate/<seed>/`
+
+| Check | 12345 | 777 | 20261206 | Status |
+| --- | --- | --- | --- | --- |
+| 25 km transects crossing 3+ bands (2000 random) | 83.5% | 95.2% | 81.5% | DONE (owner wants 100%: see decision) |
+| Land per band polar/cold/temperate/arid/tropical | 8/20/36/20/16% | 16/25/25/18/17% | 5/15/24/32/24% | DONE |
+| Biomes absent from the 60 km map | none | none | none | DONE |
+| /locate all biomes: not found, slowest | 0, 3 ms | 0, 4 ms | 0, 3 ms | DONE |
+| Largest continent not touching the map edge (equal-area diameter) | 12.8 km | 3.8 km | 6.8 km | UNVERIFIED: most continents touch the 60 km map edge; see `noise_60000_height.png` |
+| Land share (from the height maps) | 36% | 35% | 39% | DONE (baseline 58-61%) |
+| Cave openings, voxels/km^2 RealTerra vs vanilla | 10k vs 78k | 41k vs 31k | 25k vs 161k | 12345 and 20261206 DONE; **777 FAILED** (baseline 150k) |
+| Perf p95 vs baseline (25 areas) | +6.5% | +6.8% | +14.3% | DONE (gate < 25%) |
+| Blocks outside the whitelist | none | none | none | DONE |
+| Biome size 2-4 km | cells 2600 blocks apart | | | UNVERIFIED: no direct per-biome size measurement yet |
+| Pure biome cores / no snow in deserts | arid nival zone uses dry rock | | | UNVERIFIED visually |
+
+Next steps for the 777 cave gate: find which benchmark areas hold the openings (`caveOpenings` per area in the
+benchmark) and whether they are noise caves or 3D landforms (pillars, arches, karst: allowed geology). Seal
+switch for A/B: `RT_NOSEAL=1 python3 tools/gen_worldgen.py`.
+
 ## Log
+
+- B1: climate bands, continents, cave seal, /locate, humidity fold; gate run on 3 seeds (see B1 table).

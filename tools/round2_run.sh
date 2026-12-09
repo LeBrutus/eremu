@@ -17,7 +17,7 @@ echo "config hash $(sha1sum config/realterra.json 2>/dev/null | cut -c1-12 || ec
 } > "$OUT/env.txt"
 for S in $SEEDS; do
   echo "=== seed $S $(date -u +%H:%M)"
-  BENCH=${BENCH:-3:5:1600} tools/selftest.sh "$S" "${R:-6}" "${MAPS:-60000:96}" "$CENTERS" > "$OUT/run_$S.log" 2>&1
+  BENCH=${BENCH:-5:3:4000} tools/selftest.sh "$S" "${R:-6}" "${MAPS:-60000:96}" "$CENTERS" > "$OUT/run_$S.log" 2>&1
   mkdir -p "$OUT/$S"
   W=run/selftest/world/realterra-selftest
   cp "$W/report.txt" "$OUT/$S/report.txt" 2>/dev/null || echo "no report for $S"
