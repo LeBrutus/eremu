@@ -151,7 +151,8 @@
       "minecraft:patch_dead_bush",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "realterra:aeolian_volcanic_islands/plant_0_dry_grass"
+      "realterra:aeolian_volcanic_islands/plant_0_dry_grass",
+      "realterra:aeolian_volcanic_islands/tree_olive"
     ],
     [
       "minecraft:freeze_top_layer"

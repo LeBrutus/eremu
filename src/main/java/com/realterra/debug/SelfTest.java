@@ -1090,7 +1090,14 @@ public final class SelfTest {
                 level.setBlockAndUpdate(at, slabs[i]);
                 level.tickPrecipitation(at);
                 BlockState now = level.getBlockState(at);
-                if (!now.is(snow)) { result = "FAIL: " + slabs[i].getBlock() + " stayed " + now; }
+                // since B4 a snow layer may rest on a bottom slab (spec 1.7, SnowLayerSlabMixin): vanilla snow then lands
+                // on the slab as a layer and the slab stays; either outcome is snow on the slab
+                if (!now.is(snow) && now.is(slabs[i].getBlock()) && level.getBlockState(at.above()).is(Blocks.SNOW)) {
+                    level.setBlockAndUpdate(at.above(), Blocks.AIR.defaultBlockState());
+                    level.setBlockAndUpdate(at, before);
+                    continue;
+                }
+                if (!now.is(snow)) { result = "FAIL: " + slabs[i].getBlock() + " stayed " + now + ", nothing above"; }
                 else if (!snow.melted(now).is(slabs[i].getBlock())) { result = "FAIL: melts to " + snow.melted(now); }
                 else {
                     level.setBlockAndUpdate(at, snow.melted(now));

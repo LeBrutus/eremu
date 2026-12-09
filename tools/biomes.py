@@ -91,12 +91,14 @@ def biome_features(b, write):
         extra = [{'type': 'minecraft:surface_water_depth_filter', 'max_water_depth': o.get('water', 0)},
                  {'type': 'realterra:altitude', 'min_y': o.get('min_y', SEA + 1), 'full_below': mont, 'none_above': alp}]
         if 'clump' in o:
-            extra.insert(0, clump(o['clump'], o.get('scale', 96), o.get('salt', len(sp))))
+            extra.insert(0, clump(o['clump'], o.get('scale', 96), o.get('salt', len(sp)), o.get('clump_max')))
+        extra[:0] = zones_of(o)
         if 'near_water' in o:
             extra.append(near_water(o['near_water']))
         cnt, rar = per_chunk(d)
-        write(pf + bid + '/tree_%s.json' % sp, features.placed(feat, rarity=rar, count=cnt, extra=extra))
-        out[VEGETAL].append('realterra:%s/tree_%s' % (bid, sp))
+        key = sp + ('_' + o['tag'] if 'tag' in o else '')      # tag: a second entry of the same species (B7 zones)
+        write(pf + bid + '/tree_%s.json' % key, features.placed(feat, rarity=rar, count=cnt, extra=extra))
+        out[VEGETAL].append('realterra:%s/tree_%s' % (bid, key))
     # spec Part B 2.1: landmark trees, about one per 1000 x 1000 blocks, from the landmark templates
     lm = trees_mod.LANDMARKS.get(bid)
     if lm:
@@ -111,7 +113,8 @@ def biome_features(b, write):
         write(cf + bid + '/' + name + '.json', plant_patch(blk, tries, o.get('spread', 7), o.get('on', 'air'), o.get('states')))
         extra = [{'type': 'realterra:altitude', 'min_y': o.get('min_y', -2048), 'full_below': alp, 'none_above': niv}]
         if 'clump' in o:
-            extra.insert(0, clump(o['clump'], o.get('scale', 64), o.get('salt', i * 7 + 3)))
+            extra.insert(0, clump(o['clump'], o.get('scale', 64), o.get('salt', i * 7 + 3), o.get('clump_max')))
+        extra[:0] = zones_of(o)
         if 'near_water' in o:
             extra.append(near_water(o['near_water']))
         cnt, rar = per_chunk(d)
@@ -122,10 +125,12 @@ def biome_features(b, write):
     if fl:
         # spec Part B 6.5: fallen logs, stumps and broken trunks from the templates, in the wood of the biome's main tree
         wood = fl[0].rsplit('_log', 1)[0]
+        fo = fl[2] if len(fl) > 2 else {}      # options: zones (B7 windthrow clearings), count (logs per chunk there)
         for kind, rarity in (('fallen', fl[1]), ('stump', fl[1]), ('broken_trunk', fl[1] * 2)):
             write(cf + bid + '/log_%s.json' % kind, {'type': 'realterra:log_template', 'config': {'kind': kind, 'wood': wood, 'max_slope': 2}})
-            write(pf + bid + '/log_%s.json' % kind, features.placed('realterra:%s/log_%s' % (bid, kind), rarity=rarity, heightmap='WORLD_SURFACE_WG',
-                                                                 extra=[{'type': 'realterra:altitude', 'min_y': SEA + 1, 'full_below': mont, 'none_above': alp}]))
+            write(pf + bid + '/log_%s.json' % kind, features.placed('realterra:%s/log_%s' % (bid, kind), rarity=rarity, count=fo.get('count'),
+                                                                 heightmap='WORLD_SURFACE_WG', extra=zones_of(fo) + [
+                                                                     {'type': 'realterra:altitude', 'min_y': SEA + 1, 'full_below': mont, 'none_above': alp}]))
             out[VEGETAL].append('realterra:%s/log_%s' % (bid, kind))
     wf = b.get('waterfalls')
     if wf:
@@ -190,8 +195,34 @@ def weighted(entries):
     return {'type': 'minecraft:weighted_state_provider', 'entries': [{'data': {'Name': e[0]}, 'weight': e[1]} for e in entries]}
 
 
-def clump(lo, scale, salt):
-    return {'type': 'realterra:noise_mask', 'noise': 'realterra:ground_cover', 'scale': float(scale), 'salt': float(salt), 'min': float(lo)}
+def clump(lo, scale, salt, hi=None):
+    f = {'type': 'realterra:noise_mask', 'noise': 'realterra:ground_cover', 'scale': float(scale), 'salt': float(salt), 'min': float(lo)}
+    if hi is not None:
+        f['max'] = float(hi)
+    return f
+
+
+# Round 2 B7: named forest zones (large noise patches) shared by a biome's trees, plants and logs, so clearings and
+# leaf-colour patches line up: option 'zones': [(zone name, inside)], each zone (min, max, scale, salt) of the
+# ground_cover noise; inside=False places outside the zone.
+ZONES = {
+    'clearing': (-1e9, -0.3, 110, 501),     # Black Forest: windthrow and meadow clearings, 40-100 blocks across
+    'windthrow': (0.0, 1e9, 150, 502),      # which clearings are windthrow (the rest are flower meadows)
+    'gold': (-1e9, -0.05, 220, 503),        # Karelia: early-autumn gold birch patches
+}
+
+
+def zones_of(o):
+    out = []
+    for name, inside in o.get('zones', []):
+        lo, hi, scale, salt = ZONES[name]
+        if inside:
+            out.append(clump(lo, scale, salt, hi if hi < 1e8 else None))
+        elif lo < -1e8:
+            out.append(clump(hi, scale, salt))
+        else:
+            out.append(clump(-1e9, scale, salt, lo))
+    return out
 
 
 def near_water(r):
@@ -224,6 +255,8 @@ def shared_features(write):
     write(cf + 'waterfall.json', {'type': 'realterra:waterfall', 'config': {'min_drop': 12, 'reach': 6}})
     write(cf + 'hot_spring.json', {'type': 'realterra:hot_spring', 'config': {}})
     write(pf + 'hot_spring.json', {'feature': 'realterra:hot_spring', 'placement': []})
+    write(cf + 'bamboo_grove.json', {'type': 'realterra:bamboo_grove', 'config': {}})
+    write(pf + 'bamboo_grove.json', {'feature': 'realterra:bamboo_grove', 'placement': [{'type': 'minecraft:biome'}]})
     write(cf + 'travertine_pools.json', {'type': 'realterra:travertine_pools', 'config': {}})
     write(pf + 'travertine_pools.json', {'feature': 'realterra:travertine_pools', 'placement': [
         {'type': 'minecraft:rarity_filter', 'chance': 2}, {'type': 'minecraft:heightmap', 'heightmap': 'WORLD_SURFACE_WG'},
@@ -349,7 +382,7 @@ def altitude_rules(b):
 
 
 # Coasts with intended cliffs instead of beaches (round 1): their own y-based beach rule only, if any.
-CLIFF_COASTS = {'norwegian_fjords', 'fiordland', 'ha_long_bay', 'phang_nga_bay', 'antarctic_ice_shelf'}
+CLIFF_COASTS = {'norwegian_fjords', 'fiordland', 'ha_long_bay', 'phang_nga_bay', 'antarctic_ice_shelf', 'alabaster_coast'}
 SANDS = {B + 'sand', B + 'red_sand', 'realterra:white_sand', 'realterra:black_sand'}
 
 
@@ -379,6 +412,10 @@ def biome_surface_rule(b):
     # spec A4.8: exposed rock as an index into an ordered (light to dark) gradient driven by a smooth field
     rock = strata(c['strata'], amplitude=c.get('amplitude', 10.0)) if 'strata' in c else gradients.rule(c['palette'])
     rules = cliff_rules(rock, wet=c.get('wet', False), scree=c.get('scree', True), slope_min=c.get('slope', CLIFF_SLOPE))
+    # B7: the owner's dome / inselberg hills (realterra:rock_hills) are bare rock where they rise 4+ blocks
+    import archetypes
+    if any(k == 'rock_hills' and b['id'] in bs for k, bs, *_ in archetypes.INSTANCES):
+        rules.insert(0, cond({'type': 'realterra:rock_hill', 'min': 4.0}, cond(near_surface(3), cond(floor(), rock))))
     rules += altitude_rules(b) + beach_rules(b)
     return cond(dithered(['realterra:' + b['id']] + b.get('surface_also', []), b.get('dither', 40)), seq(*(rules + [ground_rules(b['ground'])])))
 

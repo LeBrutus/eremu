@@ -166,7 +166,9 @@
     [
       "minecraft:glow_lichen",
       "minecraft:brown_mushroom_normal",
-      "minecraft:red_mushroom_normal"
+      "minecraft:red_mushroom_normal",
+      "realterra:namib_coast/plant_0_dead_bush",
+      "realterra:namib_coast/tree_dead_acacia"
     ],
     [
       "minecraft:freeze_top_layer"

@@ -1,0 +1,8 @@
+{
+  "type": "realterra:log_template",
+  "config": {
+    "kind": "fallen",
+    "wood": "minecraft:birch",
+    "max_slope": 2
+  }
+}

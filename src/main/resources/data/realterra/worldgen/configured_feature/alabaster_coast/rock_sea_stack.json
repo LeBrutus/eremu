@@ -1,0 +1,11 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "sea_stack",
+    "palette": "chalk",
+    "modifiers": [
+      "water_line"
+    ],
+    "underwater": false
+  }
+}

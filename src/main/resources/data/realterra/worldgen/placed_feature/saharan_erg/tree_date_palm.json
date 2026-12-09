@@ -1,0 +1,473 @@
+{
+  "feature": "realterra:tree_variant/date_palm",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 3
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:surface_water_depth_filter",
+      "max_water_depth": 0
+    },
+    {
+      "type": "realterra:altitude",
+      "min_y": 64,
+      "full_below": 260,
+      "none_above": 460
+    },
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:any_of",
+        "predicates": [
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              2,
+              -1,
+              0
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              2,
+              -2,
+              0
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              -2,
+              -1,
+              0
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              -2,
+              -2,
+              0
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              0,
+              -1,
+              2
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              0,
+              -2,
+              2
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              0,
+              -1,
+              -2
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              0,
+              -2,
+              -2
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              1,
+              -1,
+              1
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              1,
+              -2,
+              1
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              1,
+              -1,
+              -1
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              1,
+              -2,
+              -1
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              -1,
+              -1,
+              1
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              -1,
+              -2,
+              1
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              -1,
+              -1,
+              -1
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              -1,
+              -2,
+              -1
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              3,
+              -1,
+              0
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              3,
+              -2,
+              0
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              -3,
+              -1,
+              0
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              -3,
+              -2,
+              0
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              0,
+              -1,
+              3
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              0,
+              -2,
+              3
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              0,
+              -1,
+              -3
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              0,
+              -2,
+              -3
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              2,
+              -1,
+              2
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              2,
+              -2,
+              2
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              2,
+              -1,
+              -2
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              2,
+              -2,
+              -2
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              -2,
+              -1,
+              2
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              -2,
+              -2,
+              2
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              -2,
+              -1,
+              -2
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              -2,
+              -2,
+              -2
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              6,
+              -1,
+              0
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              6,
+              -2,
+              0
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              -6,
+              -1,
+              0
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              -6,
+              -2,
+              0
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              0,
+              -1,
+              6
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              0,
+              -2,
+              6
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              0,
+              -1,
+              -6
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              0,
+              -2,
+              -6
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              4,
+              -1,
+              4
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              4,
+              -2,
+              4
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              4,
+              -1,
+              -4
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              4,
+              -2,
+              -4
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              -4,
+              -1,
+              4
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              -4,
+              -2,
+              4
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              -4,
+              -1,
+              -4
+            ],
+            "fluids": "minecraft:water"
+          },
+          {
+            "type": "minecraft:matching_fluids",
+            "offset": [
+              -4,
+              -2,
+              -4
+            ],
+            "fluids": "minecraft:water"
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "realterra:outside_structures",
+      "margin": 4
+    }
+  ]
+}

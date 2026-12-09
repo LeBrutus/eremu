@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:rock_hills",
+      "mask": "realterra:overworld/landform/43_rock_hills_hejaz_wadis_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "min_height": 20.0,
+        "max_height": 60.0,
+        "sink": 0.1,
+        "dome": 0.0,
+        "cell": 360.0,
+        "aspect_lo": 0.9,
+        "aspect_hi": 1.4,
+        "chance": 0.65
+      },
+      "input": "realterra:overworld/landform/40_plateau_canyon_socotra_coast"
+    }
+  }
+}

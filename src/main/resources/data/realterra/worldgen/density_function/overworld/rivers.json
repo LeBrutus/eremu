@@ -5,7 +5,7 @@
     "argument": {
       "type": "realterra:river_carve",
       "noise": "realterra:landform_a",
-      "input": "realterra:overworld/landform/39_plateau_canyon_socotra_coast",
+      "input": "realterra:overworld/landform/48_oasis_saharan_erg",
       "base": "realterra:overworld/base_height"
     }
   }

@@ -1,0 +1,12 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "boulder_medium",
+    "palette": "granite_mossy",
+    "modifiers": [
+      "moss_top",
+      "moss_north"
+    ],
+    "underwater": false
+  }
+}

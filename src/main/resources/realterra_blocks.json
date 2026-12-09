@@ -367,6 +367,10 @@
     {
       "id": "juniper_leaves",
       "kind": "leaves"
+    },
+    {
+      "id": "bamboo_canopy_leaves",
+      "kind": "leaves"
     }
   ],
   "plants": [

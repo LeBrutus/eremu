@@ -36,12 +36,14 @@ import java.util.PriorityQueue;
  * same lagoon, so nothing ever flows.
  */
 public class DuneLagoonsFeature extends Feature<DuneLagoonsFeature.Config> {
-    public record Config(Holder<DensityFunction> mask, double minMask, int step, int minDepth) implements FeatureConfiguration {
+    /** {@code bed}: the block under and around the water (white sand for Maranhao, sand for desert oases). */
+    public record Config(Holder<DensityFunction> mask, double minMask, int step, int minDepth, Block bed) implements FeatureConfiguration {
         public static final Codec<Config> CODEC = RecordCodecBuilder.create(i -> i.group(
                 DensityFunction.CODEC.fieldOf("mask").forGetter(Config::mask),
                 Codec.doubleRange(0, 1).optionalFieldOf("min_mask", 0.3).forGetter(Config::minMask),
                 Codec.intRange(2, 8).optionalFieldOf("step", 4).forGetter(Config::step),
-                Codec.intRange(1, 20).optionalFieldOf("min_depth", 1).forGetter(Config::minDepth)
+                Codec.intRange(1, 20).optionalFieldOf("min_depth", 1).forGetter(Config::minDepth),
+                net.minecraft.core.registries.BuiltInRegistries.BLOCK.byNameCodec().optionalFieldOf("bed", Blocks.SAND).forGetter(Config::bed)
         ).apply(i, Config::new));
     }
 
@@ -81,7 +83,7 @@ public class DuneLagoonsFeature extends Feature<DuneLagoonsFeature.Config> {
     private static Tile build(RandomState state, Config c, int tx, int tz) {
         int s = c.step();
         int x0 = tx * TILE - MARGIN, z0 = tz * TILE - MARGIN, n = (TILE + 2 * MARGIN) / s + 1;
-        DensityFunction height = WiredMasks.height(state), mask = WiredMasks.wired(state, c.mask().value());
+        DensityFunction height = WiredMasks.height(state), mask = WiredMasks.poolMask(state, c.mask().value());
         double[] h = new double[n * n];
         boolean[] outlet = new boolean[n * n];
         int sea = TerrainConstants.SEA_LEVEL;
@@ -133,7 +135,7 @@ public class DuneLagoonsFeature extends Feature<DuneLagoonsFeature.Config> {
         RandomState state = level.getLevel().getChunkSource().randomState();
         int cx = ctx.origin().getX() & ~15, cz = ctx.origin().getZ() & ~15;
         // cheap gate: no dune field anywhere near this chunk
-        DensityFunction mask = WiredMasks.wired(state, c.mask().value());
+        DensityFunction mask = WiredMasks.poolMask(state, c.mask().value());
         boolean near = false;
         for (int k = 0; k < 9 && !near; k++) {
             near = mask.compute(new DensityFunction.SinglePointContext(cx + (k % 3) * 8, 0, cz + (k / 3) * 8)) >= c.minMask();
@@ -172,7 +174,7 @@ public class DuneLagoonsFeature extends Feature<DuneLagoonsFeature.Config> {
             }
             wet = next;
         }
-        Block whiteSand = RealTerraBlocks.BLOCKS.get(com.realterra.RealTerra.id("white_sand"));
+        Block whiteSand = c.bed();
         BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
         boolean placed = false;
         for (int i = B; i < 16 + B; i++) for (int j = B; j < 16 + B; j++) {

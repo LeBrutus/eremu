@@ -110,6 +110,18 @@
       "minecraft:stone",
       "minecraft:tuff"
     ],
+    "realterra:black_forest": [
+      "minecraft:stone",
+      "minecraft:granite",
+      "minecraft:dripstone_block",
+      "minecraft:tuff"
+    ],
+    "realterra:karelian_birch_forest": [
+      "minecraft:stone",
+      "minecraft:granite",
+      "minecraft:dripstone_block",
+      "minecraft:tuff"
+    ],
     "realterra:patagonian_forest": [
       "minecraft:andesite",
       "minecraft:cobblestone",
@@ -124,6 +136,12 @@
       "minecraft:smooth_basalt"
     ],
     "realterra:japanese_ginkgo_forest": [
+      "minecraft:andesite",
+      "minecraft:cobblestone",
+      "minecraft:stone",
+      "minecraft:tuff"
+    ],
+    "realterra:sagano_bamboo_grove": [
       "minecraft:andesite",
       "minecraft:cobblestone",
       "minecraft:stone",

@@ -1,0 +1,8 @@
+{
+  "type": "realterra:log_template",
+  "config": {
+    "kind": "stump",
+    "wood": "minecraft:spruce",
+    "max_slope": 2
+  }
+}

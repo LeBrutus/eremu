@@ -40,7 +40,10 @@ public final class Landform implements DensityFunction {
         FINS("fins", Shapes::fins),
         FLATTEN("flatten", Shapes::flatten),
         SEABED("seabed", Shapes::seabed),
-        BLUE_HOLE("blue_hole", Shapes::blueHole);
+        BLUE_HOLE("blue_hole", Shapes::blueHole),
+        // round 2 B7; appended so earlier kinds keep their ordinal (it seeds their cells)
+        ROCK_HILLS("rock_hills", Shapes::rockHills),
+        OASIS("oasis", Shapes::oasis);
 
         public boolean is3d() { return this == PILLARS || this == FINS; }
 
@@ -131,6 +134,17 @@ public final class Landform implements DensityFunction {
     }
 
     double maskAt(double x, double z) { return mask.compute(new SinglePointContext((int) x, 0, (int) z)); }
+    /** For {@link Kind#ROCK_HILLS}: the height the hills add at a column (0 away from them; the input height is not
+     *  evaluated, so a hill shape under the sea also counts). */
+    public double rockHillBump(FunctionContext c) {
+        return Shapes.rockHillBump(this, c, mask.compute(c));
+    }
+
+    /** For {@link Kind#OASIS}: the oasis mask (1 over a pool, 0 away from oases) at a column. */
+    public double oasisMask(FunctionContext c) {
+        return Shapes.oasis(this, c, input.compute(c), mask.compute(c), true);
+    }
+
     double heightAt(double x, double z) { return input.compute(new SinglePointContext((int) x, 0, (int) z)); }
 
     @Override

@@ -244,6 +244,40 @@
    "australian": false
   },
   {
+   "id": "realterra:black_forest",
+   "weight": 1,
+   "classes": [
+    "lowland",
+    "highland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "bands": [
+    "cold"
+   ],
+   "sea_reach": 0,
+   "temperature": -0.259,
+   "humidity": 0.7,
+   "australian": false
+  },
+  {
+   "id": "realterra:karelian_birch_forest",
+   "weight": 1,
+   "classes": [
+    "lowland",
+    "coast"
+   ],
+   "rare": false,
+   "ocean": false,
+   "bands": [
+    "cold"
+   ],
+   "sea_reach": 0,
+   "temperature": -0.259,
+   "humidity": 0.4,
+   "australian": false
+  },
+  {
    "id": "realterra:aso_grasslands",
    "weight": 1,
    "classes": [
@@ -358,6 +392,38 @@
    "sea_reach": 0,
    "temperature": -0.037,
    "humidity": 0.6,
+   "australian": false
+  },
+  {
+   "id": "realterra:sagano_bamboo_grove",
+   "weight": 1,
+   "classes": [
+    "lowland"
+   ],
+   "rare": false,
+   "ocean": false,
+   "bands": [
+    "temperate"
+   ],
+   "sea_reach": 0,
+   "temperature": 0.037,
+   "humidity": 0.8,
+   "australian": false
+  },
+  {
+   "id": "realterra:alabaster_coast",
+   "weight": 1,
+   "classes": [
+    "coast"
+   ],
+   "rare": false,
+   "ocean": false,
+   "bands": [
+    "temperate"
+   ],
+   "sea_reach": 0,
+   "temperature": -0.037,
+   "humidity": 0.4,
    "australian": false
   },
   {

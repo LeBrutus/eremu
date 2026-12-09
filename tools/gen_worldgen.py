@@ -133,6 +133,8 @@ def density_functions():
         if kind in archetypes.THREE_D:
             pillars.append(dict(f, input=RT + 'height'))
         else:
+            if kind == 'oasis':   # the oasis mask: same shape function and input, returning 1 over the pool
+                df[name + '_spots'] = c2d(cc(dict(f, input=h, params=dict(f['params'], mask_out=1.0))))
             df[name] = c2d(cc(dict(f, input=h)))
             h = RT + name
     # round 2 rivers and lakes (spec A5, Part B 1.4-1.5): the drainage network routes over the landform-shaped
@@ -199,8 +201,14 @@ def archetype_features():
     write(P + 'terrace_paddies.json', {'feature': 'realterra:landform/terrace_paddies', 'placement': [gate(bs, kind, 0.6)]})
     # interdune lagoons (Maranhao): water and white sand only, after terrain
     lag = archetypes.mask_ids(archetypes.FEATURES['dune_lagoons'][0], 'dunes')
-    write(C + 'dune_lagoons.json', {'type': 'realterra:dune_lagoons', 'config': {'mask': lag[0], 'min_mask': 0.3, 'step': 4, 'min_depth': 1}})
+    write(C + 'dune_lagoons.json', {'type': 'realterra:dune_lagoons', 'config': {'mask': lag[0], 'min_mask': 0.3, 'step': 4, 'min_depth': 1,
+                                                                             'bed': 'realterra:white_sand'}})
     write(P + 'dune_lagoons.json', {'feature': 'realterra:landform/dune_lagoons', 'placement': []})
+    # desert oases (Saharan Erg landmark): the same pool filler on the oasis basins, sand bed
+    oas = [m[:-len('_mask')] + '_spots' for m in archetypes.mask_ids(archetypes.FEATURES['oasis_pools'][0], 'oasis')]
+    write(C + 'oasis_pools.json', {'type': 'realterra:dune_lagoons', 'config': {'mask': oas[0], 'min_mask': 0.3, 'step': 4, 'min_depth': 1,
+                                                                            'bed': 'minecraft:sand'}})
+    write(P + 'oasis_pools.json', {'feature': 'realterra:landform/oasis_pools', 'placement': []})
     # basalt columns: own masks (South Iceland Coast also has a pillar mask, Takachiho a gorge mask; either works)
     bs, _ = archetypes.FEATURES['basalt_columns']
     write(C + 'basalt_columns.json', {'type': 'realterra:basalt_columns', 'config': {'min_radius': 2, 'max_radius': 6, 'max_height': 9}})

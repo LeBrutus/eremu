@@ -193,9 +193,8 @@
       "realterra:guilin_karst/log_broken_trunk",
       "realterra:guilin_karst/log_fallen",
       "realterra:guilin_karst/log_stump",
-      "realterra:guilin_karst/tree_autumn_gold",
-      "realterra:guilin_karst/tree_autumn_orange",
-      "realterra:guilin_karst/tree_autumn_red"
+      "realterra:guilin_karst/tree_autumn_broadleaf",
+      "realterra:guilin_karst/tree_broadleaf_forest"
     ],
     [
       "minecraft:freeze_top_layer"

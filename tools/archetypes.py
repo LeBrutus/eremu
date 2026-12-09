@@ -65,6 +65,9 @@ INSTANCES = [
     # slickrock plateau with sandstone fins and arches (3D)
     ('plateau_canyon', ['moab_red_rock_country'], {'lift': 50, 'step': 12, 'canyon_depth': 0}, {}),   # round 2: slot canyons from the river network
     ('fins', ['moab_red_rock_country'], {}, {}),
+    # Alabaster Coast (B7): the plateau stands 30-80 blocks above the sea right from the shoreline (hard land mask: the
+    # lift switches on between base heights 63 and 64.5), so the coast is a sheer chalk wall
+    ('plateau_canyon', ['alabaster_coast'], {'lift': 55, 'mesa_size': 2600, 'step': 60, 'riser': 0.1, 'canyon_depth': 0}, {'land_lo': 63, 'land_hi': 64.5, 'fade': 40}),
     # Socotra coast: low stepped limestone benches with rounded calcite and diorite outcrops
     ('plateau_canyon', ['socotra_coast'], {'lift': 40, 'mesa_size': 500, 'step': 7, 'riser': 0.4, 'canyon_depth': 0}, {}),
     ('pillars', ['socotra_coast'], {'cell': 38, 'min_radius': 3, 'max_radius': 7, 'min_height': 5, 'max_height': 16,
@@ -72,6 +75,34 @@ INSTANCES = [
     ('pillars', ['south_iceland_coast'], {'sea': 1, 'cell': 170, 'min_radius': 6, 'max_radius': 14, 'min_height': 30,
                                           'max_height': 70, 'chance': 0.2, 'undercut': 2, 'round': 0.2}, {}),
 ]
+# lone rock hills: the owner's terrain-level rock types (realterra_rock_types.json `dome`, `inselberg`; spec 6.4), one
+# instance per biome that lists them, chance per cell from the biome's relative density, size from the type
+def _rock_hills():
+    import json, os
+    import vanilla, biome_defs
+    d = json.load(open(os.path.join(vanilla.ROOT, 'src/main/resources/data/realterra/config/realterra_rock_types.json')))
+    out = []
+    # Colorado's inselbergs are the buttes left standing inside its river-cut canyon: the canyon is carved after the
+    # landforms, so a hill added here would stand on the rim instead; skipped (see PROGRESS B7)
+    skip = {'colorado_plateau'}
+    for bid, e in sorted(d['biomes'].items()):
+        for kind in ('inselberg', 'dome'):
+            dens = e.get('types', {}).get(kind)
+            if not dens or bid in skip or bid not in biome_defs.BIOMES:   # planned biomes get theirs when built
+                continue
+            t = d['types'][kind]
+            lo, hi = t['size']
+            out.append(('rock_hills', [bid], {'min_height': lo, 'max_height': hi, 'sink': t.get('sink', 0.1),
+                                             'dome': 1 if kind == 'dome' else 0, 'cell': 360 if kind == 'inselberg' else 220,
+                                             'aspect_lo': 0.9 if kind == 'inselberg' else 1.4, 'aspect_hi': 1.4 if kind == 'inselberg' else 2.0,
+                                             'chance': round(min(0.9, 0.15 + dens), 2)}, {}))
+    return out
+
+
+INSTANCES += _rock_hills()
+# Saharan Erg landmark: oases (a settled basin and pool >= 32 blocks from the ocean; the mask_out twin feeds the pool
+# feature and the palms). After the rock hills, so no hill stands in a pool.
+INSTANCES.append(('oasis', ['saharan_erg'], {'cell': 1500, 'chance': 0.6, 'radius': 48, 'depth': 4, 'coast': 40}, {}))
 THREE_D = {'pillars', 'fins'}
 
 SEA = 63
@@ -106,6 +137,7 @@ FEATURES = {
     'terrace_paddies': (['northern_thai_rice_terraces', 'mu_cang_chai_terraces'], 'contour_terraces'),
     'basalt_columns': (['south_iceland_coast', 'takachiho_gorge'], None),
     'dune_lagoons': (['maranhao_dunes'], 'dunes'),
+    'oasis_pools': (['saharan_erg'], 'oasis'),
 }
 
 

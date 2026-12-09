@@ -167,7 +167,9 @@
       "minecraft:glow_lichen",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "realterra:exmouth_peninsula/plant_0_spinifex"
+      "realterra:exmouth_peninsula/plant_0_spinifex",
+      "realterra:exmouth_peninsula/plant_1_dead_bush",
+      "realterra:exmouth_peninsula/tree_eucalyptus_white"
     ],
     [
       "minecraft:freeze_top_layer"

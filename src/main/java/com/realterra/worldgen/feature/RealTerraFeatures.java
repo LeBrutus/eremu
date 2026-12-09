@@ -22,6 +22,7 @@ public final class RealTerraFeatures {
     public static final Feature<DuneLagoonsFeature.Config> DUNE_LAGOONS = new DuneLagoonsFeature();
     public static final Feature<WaterfallFeature.Config> WATERFALL = new WaterfallFeature();
     public static final Feature<TravertinePoolsFeature.Config> TRAVERTINE_POOLS = new TravertinePoolsFeature();
+    public static final Feature<net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration> BAMBOO_GROVE = new BambooGroveFeature();
     public static final Feature<NoneFeatureConfiguration> HOT_SPRING = new HotSpringFeature();
     public static final Feature<NoneFeatureConfiguration> RIVER_WATER = new RiverWaterFeature();
     public static final Feature<GiantKelpFeature.Config> GIANT_KELP = new GiantKelpFeature();
@@ -51,6 +52,7 @@ public final class RealTerraFeatures {
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("rock"), ROCK);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("waterfall"), WATERFALL);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("travertine_pools"), TRAVERTINE_POOLS);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("bamboo_grove"), BAMBOO_GROVE);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("hot_spring"), HOT_SPRING);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("giant_kelp"), GIANT_KELP);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("sargassum"), SARGASSUM);
@@ -84,5 +86,8 @@ public final class RealTerraFeatures {
         // Interdune lagoons: after terrain, before vegetation and slab smoothing
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.LAKES,
                 ResourceKey.create(Registries.PLACED_FEATURE, RealTerra.id("landform/dune_lagoons")));
+        // Desert oases (round 2 B7): the lagoon filler on the oasis basins
+        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.LAKES,
+                ResourceKey.create(Registries.PLACED_FEATURE, RealTerra.id("landform/oasis_pools")));
     }
 }

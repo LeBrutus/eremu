@@ -192,10 +192,8 @@
       "realterra:sichuan_travertine_lakes/log_broken_trunk",
       "realterra:sichuan_travertine_lakes/log_fallen",
       "realterra:sichuan_travertine_lakes/log_stump",
-      "realterra:sichuan_travertine_lakes/tree_autumn_gold",
-      "realterra:sichuan_travertine_lakes/tree_autumn_orange",
-      "realterra:sichuan_travertine_lakes/tree_autumn_red",
-      "realterra:sichuan_travertine_lakes/tree_larch"
+      "realterra:sichuan_travertine_lakes/tree_autumn_broadleaf",
+      "realterra:sichuan_travertine_lakes/tree_spruce"
     ],
     [
       "minecraft:freeze_top_layer",

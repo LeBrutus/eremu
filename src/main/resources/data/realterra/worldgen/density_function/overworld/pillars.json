@@ -92,7 +92,7 @@
     },
     "argument2": {
       "type": "realterra:pillars",
-      "mask": "realterra:overworld/landform/40_pillars_socotra_coast_mask",
+      "mask": "realterra:overworld/landform/41_pillars_socotra_coast_mask",
       "noise": "realterra:landform_a",
       "noise2": "realterra:landform_b",
       "params": {
@@ -110,7 +110,7 @@
   },
   "argument2": {
     "type": "realterra:pillars",
-    "mask": "realterra:overworld/landform/41_pillars_south_iceland_coast_mask",
+    "mask": "realterra:overworld/landform/42_pillars_south_iceland_coast_mask",
     "noise": "realterra:landform_a",
     "noise2": "realterra:landform_b",
     "params": {

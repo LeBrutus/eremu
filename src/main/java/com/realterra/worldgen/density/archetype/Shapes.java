@@ -160,6 +160,90 @@ final class Shapes {
         return h + m * cluster * hi * prof;
     }
 
+    // ---------------------------------------------------------------- lone rock hills: inselbergs and domes
+    /**
+     * Owner rock types {@code inselberg} (size 20-60, steep sides, flat or rounded top) and {@code dome} (size 15-40,
+     * smooth rounded rock rising from the ground): terrain-level hills, at most one per cell of {@code cell} blocks with
+     * probability {@code chance}. {@code min_height}/{@code max_height} are the owner's size range (blocks above the
+     * ground, before {@code sink}); the radius is {@code aspect} times the height, its edge wobbled by noise.
+     * {@code dome} 0 gives the inselberg profile (sheer sides, a gently rounded cap), 1 the dome profile (onion-skin
+     * rounding all the way to the foot). The hill stands on whatever ground is there (sand drifts against its foot).
+     */
+    static double rockHills(Landform f, FunctionContext c, double h, double m) {
+        if (m <= 0.05 || h < Landform.sea() + 2) return h;
+        double best = rockHillBump(f, c, m);
+        return best <= 0 ? h : h + best;
+    }
+
+    /** Height the rock hills add at a column (0 away from them). */
+    static double rockHillBump(Landform f, FunctionContext c, double m) {
+        if (m <= 0.05) return 0;
+        double x = c.blockX(), z = c.blockZ(), v = Landform.vs(), hs = hs();
+        double cell = f.p("cell", 360) * hs, chance = f.p("chance", 0.4), dome = f.p("dome", 0), sink = f.p("sink", 0.1);
+        long gx = (long) Math.floor(x / cell), gz = (long) Math.floor(z / cell), seed = f.seed();
+        double best = 0;
+        for (long a = gx - 1; a <= gx + 1; a++) for (long b = gz - 1; b <= gz + 1; b++) {
+            if (Cells.rand(seed, a, b, 2) > chance) continue;
+            double px = (a + 0.5 + (Cells.rand(seed, a, b, 0) - 0.5) * 0.7) * cell, pz = (b + 0.5 + (Cells.rand(seed, a, b, 1) - 0.5) * 0.7) * cell;
+            double hi = Mth.lerp(Cells.rand(seed, a, b, 4), f.p("min_height", 20), f.p("max_height", 60));
+            double rad = hi * Mth.lerp(Cells.rand(seed, a, b, 5), f.p("aspect_lo", 0.9), f.p("aspect_hi", 1.4)) * hs;
+            double dx = x - px, dz = z - pz;
+            // irregular outline: radius wobbled by two noise octaves sampled around the hill
+            rad *= 1.0 + 0.18 * n2(f, dx / 40 + a * 3.1, dz / 40 + b * 3.1) + 0.08 * n2(f, dx / 13 + 50, dz / 13 - b);
+            double t = Math.sqrt(dx * dx + dz * dz) / rad;
+            if (t >= 1) continue;
+            double prof;
+            if (dome > 0.5) prof = Math.pow(1.0 - t * t, 0.55);                       // onion dome: rounded to the foot
+            else prof = (1.0 - smooth(0.62, 1.0, t)) * (1.0 - 0.18 * t * t);           // sheer sides, rounded cap
+            best = Math.max(best, hi * (1.0 - sink) * v * prof);
+        }
+        return smooth(0.05, 0.5, m) * best;
+    }
+
+    // ---------------------------------------------------------------- oasis basins
+    private static final java.util.Map<Long, double[]> OASES = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * Desert oasis (spec 3.4 Saharan Erg landmark): at most one per cell of {@code cell} blocks with probability
+     * {@code chance}, only where the ground at the centre and on a ring of {@code coast} blocks around it stands above
+     * the sea (at least 32 blocks from the ocean). The dunes within {@code radius} settle to the centre's level, with a
+     * bowl {@code depth} deep in the middle third; realterra:dune_lagoons fills the bowl. With {@code mask_out} 1 the
+     * function returns the oasis mask instead (1 over the bowl, 0 away from oases) for the lagoon feature and the palms.
+     */
+    static double oasis(Landform f, FunctionContext c, double h, double m) {
+        return oasis(f, c, h, m, f.p("mask_out", 0) > 0.5);
+    }
+
+    static double oasis(Landform f, FunctionContext c, double h, double m, boolean maskOut) {
+        if (m <= 0.3) return maskOut ? 0 : h;
+        double x = c.blockX(), z = c.blockZ(), hs = hs();
+        double cell = f.p("cell", 1500) * hs, rad = f.p("radius", 48) * hs;
+        long gx = (long) Math.floor(x / cell), gz = (long) Math.floor(z / cell), seed = f.seed();
+        double px = (gx + 0.5 + (Cells.rand(seed, gx, gz, 0) - 0.5) * 0.6) * cell, pz = (gz + 0.5 + (Cells.rand(seed, gx, gz, 1) - 0.5) * 0.6) * cell;
+        double r = Math.sqrt((x - px) * (x - px) + (z - pz) * (z - pz));
+        if (r >= rad || Cells.rand(seed, gx, gz, 2) > f.p("chance", 0.6)) return maskOut ? 0 : h;
+        long key = seed * 31 + gx * 0x9E3779B97F4A7C15L + gz * 0xC2B2AE3D27D4EB4FL + (maskOut ? 1 : 0);
+        double[] info = OASES.computeIfAbsent(key, k -> {
+            double sea = Landform.sea(), lc = f.heightAt(px, pz), lo = lc;
+            double ring = f.p("coast", 40) * hs;
+            for (int i = 0; i < 12; i++) {
+                double a = i * Math.PI / 6, y = f.heightAt(px + Math.cos(a) * ring, pz + Math.sin(a) * ring);
+                if (y < sea + 2) return new double[]{Double.NaN};
+                lo = Math.min(lo, y);
+            }
+            if (lc < sea + 6) return new double[]{Double.NaN};
+            return new double[]{Math.max(sea + 6, Math.min(lc, lo + 4))};
+        });
+        if (OASES.size() > 4096) OASES.clear();
+        if (Double.isNaN(info[0])) return maskOut ? 0 : h;
+        double t = r / rad;
+        if (maskOut) return 1.0 - smooth(0.25, 0.5, t);
+        double level = info[0], depth = f.p("depth", 4) * Landform.vs();
+        double floor = level - depth * (1.0 - smooth(0.12, 0.36, t));             // bowl in the middle third
+        double w = (1.0 - smooth(0.55, 1.0, t)) * smooth(0.3, 0.6, m);
+        return h + (floor - h) * w;
+    }
+
     // ---------------------------------------------------------------- granite towers over glacier valleys
     static double towers(Landform f, FunctionContext c, double h, double m) {
         if (m <= 0) return h;

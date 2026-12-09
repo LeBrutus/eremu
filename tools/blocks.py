@@ -35,6 +35,8 @@ LEAVES = [
     ('birch_leaves_gold', 'birch_leaves', ((168, 120, 14), (252, 206, 64)), 'leaves'),
     ('olive_leaves', 'oak_leaves', ((70, 84, 62), (156, 170, 136)), 'leaves'),
     ('juniper_leaves', 'spruce_leaves', ((36, 64, 52), (104, 140, 112)), 'leaves'),
+    # round 2 B7 (spec 3.3 Sagano Bamboo Grove): full-block canopy closing the tops of the densest bamboo stands
+    ('bamboo_canopy_leaves', 'jungle_leaves', ((72, 118, 30), (176, 216, 98)), 'leaves'),
 ]
 
 # New plants (spec "Plants"): id, kind, textures recoloured {texture: (vanilla source, (dark, light))}.

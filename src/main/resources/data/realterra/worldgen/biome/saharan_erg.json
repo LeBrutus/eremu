@@ -168,7 +168,10 @@
     [
       "minecraft:glow_lichen",
       "minecraft:brown_mushroom_normal",
-      "minecraft:red_mushroom_normal"
+      "minecraft:red_mushroom_normal",
+      "realterra:saharan_erg/plant_0_dead_bush",
+      "realterra:saharan_erg/plant_1_short_grass",
+      "realterra:saharan_erg/tree_date_palm"
     ],
     [
       "minecraft:freeze_top_layer"

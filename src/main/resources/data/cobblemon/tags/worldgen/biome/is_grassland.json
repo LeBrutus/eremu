@@ -1,10 +1,12 @@
 {
   "replace": false,
   "values": [
+    "realterra:alabaster_coast",
     "realterra:aso_grasslands",
     "realterra:great_rift_valley_savanna",
     "realterra:hokkaido_volcanic_plain",
     "realterra:japanese_lily_fields",
+    "realterra:karelian_birch_forest",
     "realterra:malagasy_highlands",
     "realterra:menabe_baobab_plains",
     "realterra:patagonian_steppe",

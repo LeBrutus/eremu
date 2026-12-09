@@ -1,0 +1,8 @@
+{
+  "feature": "realterra:bamboo_grove",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

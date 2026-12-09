@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "realterra:alabaster_coast",
     "realterra:hokkaido_volcanic_plain",
     "realterra:japanese_lily_fields"
   ]

@@ -1,0 +1,36 @@
+{
+  "feature": "realterra:alabaster_coast/plant_0_poppy",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 2
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "realterra:noise_mask",
+      "noise": "realterra:ground_cover",
+      "scale": 64.0,
+      "salt": 31.0,
+      "min": 0.1
+    },
+    {
+      "type": "realterra:altitude",
+      "min_y": -2048,
+      "full_below": 420,
+      "none_above": 600
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "realterra:outside_structures",
+      "margin": 4
+    }
+  ]
+}

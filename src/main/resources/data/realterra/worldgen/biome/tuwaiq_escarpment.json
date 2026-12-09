@@ -161,7 +161,9 @@
     [
       "minecraft:glow_lichen",
       "minecraft:brown_mushroom_normal",
-      "minecraft:red_mushroom_normal"
+      "minecraft:red_mushroom_normal",
+      "realterra:tuwaiq_escarpment/plant_0_dead_bush",
+      "realterra:tuwaiq_escarpment/tree_umbrella_acacia"
     ],
     [
       "minecraft:freeze_top_layer"

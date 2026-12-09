@@ -1,8 +1,10 @@
 {
   "replace": false,
   "values": [
+    "realterra:black_forest",
     "realterra:fiordland",
     "realterra:northern_california_redwoods",
+    "realterra:sagano_bamboo_grove",
     "realterra:wulingyuan_pillars"
   ]
 }

@@ -2,6 +2,7 @@ package com.realterra.worldgen.placement;
 
 import com.realterra.worldgen.density.CellMask;
 import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.DensityFunctions;
 import net.minecraft.world.level.levelgen.RandomState;
 
 import java.util.Map;
@@ -23,6 +24,53 @@ public final class WiredMasks {
         unwired.mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> { if (f instanceof CellMask c) m[0] = c; return f; });
         if (m[0] == null) throw new IllegalArgumentException("not a realterra:cell_mask: " + unwired);
         return m[0];
+    }
+
+    private static final Map<RandomState, DensityFunction> OASES = new WeakHashMap<>();
+
+    /**
+     * A mask for a pool feature: a cell mask, or, when the data file names an oasis density function
+     * ({@code realterra:oasis} with {@code mask_out}), the oasis mask of the world's wired oasis landform (the mask_out
+     * twin itself is not part of the router). Returns a constant 0 when the router has no oasis.
+     */
+    public static DensityFunction poolMask(RandomState state, DensityFunction unwired) {
+        boolean[] oasis = new boolean[1];
+        unwired.mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
+            if (f instanceof com.realterra.worldgen.density.archetype.Landform l && l.kind() == com.realterra.worldgen.density.archetype.Landform.Kind.OASIS) oasis[0] = true;
+            return f; });
+        if (!oasis[0]) return wired(state, unwired);
+        synchronized (OASES) {
+            return OASES.computeIfAbsent(state, s -> {
+                com.realterra.worldgen.density.archetype.Landform[] l = new com.realterra.worldgen.density.archetype.Landform[1];
+                s.router().finalDensity().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
+                    if (f instanceof com.realterra.worldgen.density.archetype.Landform x && x.kind() == com.realterra.worldgen.density.archetype.Landform.Kind.OASIS && l[0] == null) l[0] = x;
+                    return f; });
+                if (l[0] == null) return DensityFunctions.zero();
+                com.realterra.worldgen.density.archetype.Landform o = l[0];
+                return new DensityFunction.SimpleFunction() {
+                    @Override public double compute(FunctionContext c) { return o.oasisMask(c); }
+                    @Override public double minValue() { return 0; }
+                    @Override public double maxValue() { return 1; }
+                    @Override public net.minecraft.util.KeyDispatchDataCodec<? extends DensityFunction> codec() { throw new UnsupportedOperationException(); }
+                };
+            });
+        }
+    }
+
+    private static final Map<RandomState, com.realterra.worldgen.density.archetype.Landform[]> HILLS = new WeakHashMap<>();
+
+    /** The wired rock hill landforms (realterra:rock_hills) of this world's noise router. */
+    public static com.realterra.worldgen.density.archetype.Landform[] rockHills(RandomState state) {
+        synchronized (HILLS) {
+            return HILLS.computeIfAbsent(state, s -> {
+                java.util.List<com.realterra.worldgen.density.archetype.Landform> l = new java.util.ArrayList<>();
+                java.util.Set<Object> seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+                s.router().finalDensity().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
+                    if (f instanceof com.realterra.worldgen.density.archetype.Landform x && x.kind() == com.realterra.worldgen.density.archetype.Landform.Kind.ROCK_HILLS && seen.add(x)) l.add(x);
+                    return f; });
+                return l.toArray(new com.realterra.worldgen.density.archetype.Landform[0]);
+            });
+        }
     }
 
     private static final Map<RandomState, DensityFunction> HEIGHT = new WeakHashMap<>();

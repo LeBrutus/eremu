@@ -32,7 +32,7 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
 | B4 slabs, fallen leaves, brine pools, carry-over checks | `claude/round2-b4-slabs` | DONE; slab drawing on the client UNVERIFIED |
 | B5 templates | `claude/round2-b5-templates` | DONE; look in a client UNVERIFIED |
 | B6 shared geology, erosion filter, data maps, gradients, contours | `claude/round2-b6-geology` | DONE in two parts (filter, gradients, soil depth, contours, checks; snow line by aspect, talus fans, steep snow); open items listed in the B6 sections |
-| B7 biome bands | | TODO |
+| B7 biome bands | `claude/round2-b7-biomes` | DONE (arid lists, rock hills, oasis, 4 new biomes, tree lists); landmarks OPEN; see B7 section |
 | B8 plants | | TODO |
 | B9 full regression | | TODO |
 
@@ -209,6 +209,40 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
   the repose angle (steeper ground stays rock).
 - **Steep snow (B6, spec A4.7).** The slab pass removes snow layers where the ground rises more than tan 50 degrees.
 
+## B7 biome bands — evidence `docs/round2/b7_biomes/<seed>/`
+
+Spec Part B section 3 catalogue, one band at a time (spec 5.1). Biome definitions are data in `tools/biome_defs.py`
+(regenerate with `python3 tools/gen_worldgen.py` and `python3 tools/gen_assets.py`).
+
+| Item | Status | Evidence / notes |
+|---|---|---|
+| Arid: plant and tree lists per section 3.4 | DONE | Sahara gravel pans, rare dead bush; Namib gravel plains, dead bush, `dead_acacia`; Maranhao edge grass; Tuwaiq/Najd/Hejaz dead bush (+ wadi grass, rare acacia); Moab dry grass; Bungle Bungle `fan_palm` (was date palm), dry grass; Exmouth `eucalyptus_white`, scrub; Socotra Highlands `frankincense`, dry grass, dead bush, succulents |
+| Owner rock types `inselberg` / `dome` (terrain-level) | DONE | new archetype `realterra:rock_hills` (Shapes.rockHills) built from `realterra_rock_types.json`: Sahara, Hejaz, Patagonian Steppe (inselberg 20-60, sheer sides, rounded cap), Malagasy Highlands, Karelia (dome 15-40, onion profile); chance per cell = 0.15 + relative density |
+| Colorado inselbergs (buttes inside the canyon) | BLOCKED | the canyon is cut by the river network after the landforms, so a terrain hill would stand on the rim; needs a river-aware butte pass |
+| Saharan oasis landmark | DONE | archetype `realterra:oasis` (one per 1500-block cell, 60%, only if ground on a 40-block ring stays above the sea): settled basin with a 4-block bowl; `realterra:dune_lagoons` (now with a `bed` block) fills it; date palms only by water |
+| Cold temperate: Black Forest (new) | DONE | dense `spruce_tall/medium/small`; clearings (noise zones) split into windthrow (felled/broken trunks and stumps, spruce wood, regrowing small spruces) and flower meadows (cornflower, oxeye daisy, allium, lily of the valley, lone spruces); ferns, berries, mushrooms, moss; owner rocks (granite_mossy, tor) |
+| Cold temperate: Karelian Birch Forest (new) | DONE | `birch` and `birch_gold` in large separate patches, `spruce_small`; many small lakes; granite domes; fallen birch |
+| Temperate: Sagano Bamboo Grove (new) | DONE | new feature `realterra:bamboo_grove`: bamboo 20-30 tall, leafy top 4-6 segments, densest along paths; paths 3-5 wide of coarse dirt / gravel / moss; new block `realterra:bamboo_canopy_leaves` closing the densest stands (always beside a stalk top) |
+| Temperate: Alabaster Coast (new) | DONE | plateau lifted 55 at the shoreline (hard land mask) = chalk cliff coast without beach; chalk strata with one-block flint bands (andesite, tuff) every 5-10 blocks; owner rocks: sea stacks, arches |
+| Tree lists checked against section 3 (all bands) | DONE | round 1 names replaced; added `dwarf_larch` (Chukotka), `southern_beech_windbent` (steppe), `olive` (Aeolian), `dead_pine` (geyser basin), `baobab_avenue` (Menabe), `broadleaf_forest` (Azores, Wulingyuan, Guilin, Malagasy); removed species not in the entries |
+| Sagano corridors following contours, fords | PARTIAL | paths follow noise lines, flat ground only; no fords |
+| Domes / inselbergs are bare rock | DONE | `realterra:rock_hill` surface condition: ground where the hills rise 4+ blocks is the biome's rock |
+| Snow slab check | DONE | the check predates B4: since then snow may rest on a bottom slab as a vanilla layer (spec 1.7), so either a snow slab or a layer on the slab passes; pass at -17345,416,12872 |
+| Remaining landmarks per biome (section 3) | OPEN | |
+| Black Forest clearings size | UNVERIFIED | clearings present (meadow flowers 123 blocks in the test area) but small from above; tune `ZONES['clearing']` after a client look |
+
+Gate (extra centres on seed 12345: Black Forest 21360,-13488; Karelia 20016,-16080; Sagano 22032,18576; Alabaster shore
+27192,11016; Saharan inselberg -16422,-19968; Malagasy dome 11316,-27318):
+
+| Check | 12345 | 777 | 20261206 | Status |
+| --- | --- | --- | --- | --- |
+| Perf p95 vs B6 part 2 (gate) / vs B0 | -4.9% / +8.2% | -2.2% / +33.1% | +9.5% / +52.5% | DONE (gate); vs B0 FAILED on 777 and 20261206: perf pass before B9 |
+| Log errors / whitelist / slab support | 0 / none / 91 of 91 | 0 / none / 91 of 91 | 0 / none / 91 of 91 | DONE |
+| Karelia gold / yellow-green birch leaves | 3718 / 1558 blocks | | | DONE |
+| Sagano bamboo / canopy leaves | 238402 / 4606 blocks | | | DONE |
+| Floating wood groups inside areas (not edge-cut) | 1 (Black Forest, 244 blocks of spruce over air: cave or overhang under a merged crown group) | 0-1 | 0-2 | OPEN: small, to look at in B9 |
+
+
 ## B6 part 2: snow line by aspect, talus fans, steep snow — evidence `docs/round2/b6b_geology/<seed>/`
 
 Extra land centres: mountain -2100,10850, redwoods 14352,-25104, Antarctic Peninsula -17345,12872 (seed 12345 map).
@@ -376,3 +410,4 @@ switch for A/B: `RT_NOSEAL=1 python3 tools/gen_worldgen.py`.
 - B5: owner's v8 templates installed and placed (tree variants, rocks, logs), procedural trees and rocks removed, 5 leaf blocks, white concrete whitelisted, galleries, vegetation check; gate on 3 seeds.
 - B6 part 1: analytic erosion filter, rock gradients, soil depth rule, bump and pit removal, geology checks; gate on 3 seeds.
 - B6 part 2: snow line by aspect, talus fans sorted by size, steep snow removal, talus counters; gate on 3 seeds.
+- B7: arid lists, rock hills (inselberg/dome), Saharan oasis, Black Forest, Karelian Birch Forest, Sagano Bamboo Grove (bamboo feature, canopy leaves), Alabaster Coast, tree lists, snow slab check fix; gate on 3 seeds.

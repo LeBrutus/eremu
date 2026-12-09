@@ -1,0 +1,10 @@
+{
+  "type": "realterra:dune_lagoons",
+  "config": {
+    "mask": "realterra:overworld/landform/48_oasis_saharan_erg_spots",
+    "min_mask": 0.3,
+    "step": 4,
+    "min_depth": 1,
+    "bed": "minecraft:sand"
+  }
+}

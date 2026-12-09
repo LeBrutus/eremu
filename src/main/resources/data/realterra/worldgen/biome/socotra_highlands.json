@@ -205,7 +205,11 @@
       "minecraft:glow_lichen",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "realterra:socotra_highlands/tree_dragons_blood"
+      "realterra:socotra_highlands/plant_0_dry_grass",
+      "realterra:socotra_highlands/plant_1_dead_bush",
+      "realterra:socotra_highlands/plant_2_succulent_shrub",
+      "realterra:socotra_highlands/tree_dragons_blood",
+      "realterra:socotra_highlands/tree_frankincense"
     ],
     [
       "minecraft:freeze_top_layer"

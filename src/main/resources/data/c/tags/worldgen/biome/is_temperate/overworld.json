@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "realterra:alabaster_coast",
     "realterra:aso_grasslands",
     "realterra:azores_volcanic_islands",
     "realterra:emperor_seamounts",
@@ -14,6 +15,7 @@
     "realterra:rocky_mountain_geyser_basin",
     "realterra:rocky_mountain_hot_spring",
     "realterra:rocky_mountain_lakes",
+    "realterra:sagano_bamboo_grove",
     "realterra:sargasso_sea",
     "realterra:sichuan_travertine_lakes",
     "realterra:takachiho_gorge",

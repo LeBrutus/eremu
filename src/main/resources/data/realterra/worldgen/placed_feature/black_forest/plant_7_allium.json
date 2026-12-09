@@ -1,0 +1,52 @@
+{
+  "feature": "realterra:black_forest/plant_7_allium",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 2
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "realterra:noise_mask",
+      "noise": "realterra:ground_cover",
+      "scale": 110.0,
+      "salt": 501.0,
+      "min": -1000000000.0,
+      "max": -0.3
+    },
+    {
+      "type": "realterra:noise_mask",
+      "noise": "realterra:ground_cover",
+      "scale": 150.0,
+      "salt": 502.0,
+      "min": -1000000000.0,
+      "max": 0.0
+    },
+    {
+      "type": "realterra:noise_mask",
+      "noise": "realterra:ground_cover",
+      "scale": 24.0,
+      "salt": 63.0,
+      "min": 0.1
+    },
+    {
+      "type": "realterra:altitude",
+      "min_y": -2048,
+      "full_below": 300,
+      "none_above": 480
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "realterra:outside_structures",
+      "margin": 4
+    }
+  ]
+}
