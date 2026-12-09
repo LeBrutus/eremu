@@ -170,12 +170,45 @@ public final class IslandField {
         return c;
     }
 
+    /** Farthest distance from its site at which island s changes the height or biome (wobble at its largest). */
+    static double reach(Island s) {
+        return switch (s.type) {
+            case AEOLIAN -> s.r * 1.12 * 2.6 + 60;
+            case AZORES -> s.r * 1.18 * 2.2 + 80;
+            case SOCOTRA -> s.r * 1.2 * 1.6 + 300;
+            default -> s.r * 1.25 + 40;
+        };
+    }
+
+    /** Per-thread neighbourhood cache: the islands of the 3x3 big and small cells around the last queried cells. */
+    private static final class Near {
+        long a = Long.MIN_VALUE, b, c = Long.MIN_VALUE, d;
+        Island[] big = NONE, small = NONE;
+    }
+    private final ThreadLocal<Near> nearCache = ThreadLocal.withInitial(Near::new);
+
     /** Every island whose influence may reach (x, z). */
     void near(double x, double z, List<Island> out) {
+        Near n = nearCache.get();
         long a = (long) Math.floor(x / BIG), b = (long) Math.floor(z / BIG);
-        for (long i = a - 1; i <= a + 1; i++) for (long j = b - 1; j <= b + 1; j++) for (Island s : bigCell(i, j)) out.add(s);
+        if (a != n.a || b != n.b) {
+            List<Island> t = new ArrayList<>();
+            for (long i = a - 1; i <= a + 1; i++) for (long j = b - 1; j <= b + 1; j++) for (Island s : bigCell(i, j)) t.add(s);
+            n.big = t.toArray(NONE); n.a = a; n.b = b;
+        }
         long c = (long) Math.floor(x / SMALL), d = (long) Math.floor(z / SMALL);
-        for (long i = c - 1; i <= c + 1; i++) for (long j = d - 1; j <= d + 1; j++) for (Island s : smallCell(i, j)) out.add(s);
+        if (c != n.c || d != n.d) {
+            List<Island> t = new ArrayList<>();
+            for (long i = c - 1; i <= c + 1; i++) for (long j = d - 1; j <= d + 1; j++) for (Island s : smallCell(i, j)) t.add(s);
+            n.small = t.toArray(NONE); n.c = c; n.d = d;
+        }
+        for (Island s : n.big) if (inReach(s, x, z)) out.add(s);
+        for (Island s : n.small) if (inReach(s, x, z)) out.add(s);
+    }
+
+    private static boolean inReach(Island s, double x, double z) {
+        double dx = x - s.x, dz = z - s.z, r = reach(s);
+        return dx * dx + dz * dz <= r * r;
     }
 
     // ---------------------------------------------------------------- shape

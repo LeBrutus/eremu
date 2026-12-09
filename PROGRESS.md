@@ -28,7 +28,7 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
 | B0 baseline | `claude/round2-b0-baseline` | DONE |
 | B1 climate, biome definition, caves | `claude/round2-b1-climate` | DONE, except cave gate FAILED on seed 777 |
 | B2 drainage, rivers, lakes, canyons, coast | `claude/round2-b2-drainage` | DONE (rivers, lakes, canyons); beach profile 1.6 deferred to B6; Streams Reflowing matrix UNVERIFIED |
-| B3 islands | | TODO |
+| B3 islands | `claude/round2-b3-islands` | DONE (Socotra, Azores, Aeolian, islets, atolls via existing landform); visual review UNVERIFIED |
 | B4 slabs, fallen leaves, brine pools, carry-over checks | | TODO |
 | B5 templates | | TODO |
 | B6 shared geology, erosion filter, data maps, gradients, contours | | TODO |
@@ -58,7 +58,7 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
   420 blocks along borders between the named biomes, not as cells of their own.
 - **Rare biomes are low-weight full cells (B1).** Weight 0.45 instead of a separate fine grid of small cells, so they
   keep the 2-4 km cell size. Every rare biome was present on the 60 km maps of all 3 seeds (see B1 evidence).
-- **Socotra stays a rare arid land biome until B3** (islands batch).
+- **Socotra stays a rare arid land biome until B3** (islands batch). Superseded in B3: Socotra is island-only.
 - **Continents (B1).** Continentalness noise first octave -12 (was -10) and shifted by -0.19: land ~40% of the map
   in separate continents. Without the shift land was ~68% and formed one supercontinent.
 - **Cave sealing (B1).** Caves and noodle caves are solid above `surface - 12 - 36*steepness`; entrances stay open
@@ -90,6 +90,51 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
 - **Perf gate reference (B2).** Spec A9: "no >25% p95 regression vs previous RealTerra". The gate compares each batch
   with the previous batch's benchmark (B2 vs B1); the change against the B0 baseline is reported too, so cumulative
   cost stays visible. Seed 20261206 is +27.9% over B0 after B2 (B1 +14.3%, B2 +11.9% on top).
+- **Island system (B3).** `IslandField` places islands as a pure function of seed and position (spec Part B 1.10). Big
+  grid 5000 blocks: one island site per cell, by the site's climate band (temperate 75% Azores-type, arid 80%
+  Socotra-type or Aeolian-type half each, tropical 70% Aeolian-type; cold and polar none). Small grid 700 blocks:
+  rocky islets in shallow water (base height 4-26 blocks under sea level) in every band. A big island needs open
+  deep water: its site more than 30 (Socotra 20) blocks under sea level and a ring of 12 points around its underwater
+  foot more than 10 (Socotra 4) blocks under. Islands raise the base height through the `realterra:islands` density
+  function (never lower it), so surface rules, caves, rivers and features work on them unchanged. Shapes: Aeolian
+  steep cones with a crater and a lava trough, up to 3 lesser cones nearby; Azores a low shield with 1-2 cratered
+  cones (crater floor at least 24 above sea) and radial valleys; Socotra a plateau with an escarpment at ~0.62 r over
+  a coastal plain; islets steep sea stacks. Coastlines are wobbled by angle noise, not circles.
+- **Island biomes (B3).** `socotra_highlands` (inside ~0.6 r) and `socotra_coast`, `azores_volcanic_islands`,
+  `aeolian_volcanic_islands` appear only on islands (weight 0 in the cell pools; /locate searches island sites).
+  Socotra is no longer a land cell biome. Islets keep the surrounding ocean's biome.
+- **Atolls (B3).** Atolls are the existing `maldivian_atolls` landform (reef rings, lagoons, cays); the island count
+  counts each Maldivian ocean cell as one atoll group.
+- **Cold and polar oceans have islets only (B3).** Spec 1.10 names no larger island type for them, so their 20 km
+  blocks never reach "3+ larger islands"; the island check reports them separately.
+- **Azores flowers (B3).** Hydrangea look-alikes (allium, blue orchid, cornflower) are not on the natural block
+  whitelist, so Azores uses whitelisted plants only; Azores trees use `japanese_cedar` (introduced Cryptomeria);
+  olive and broadleaf trees for the islands wait for the template batch (B5).
+- **Cumulative perf (B3).** Each batch passes the gate against the previous one, but the total against B0 grows:
+  after B3 p95 is +27.7% (12345), +27.7% (777), +51.2% (20261206) over the B0 baseline. Part of it is real work
+  (rivers, islands add land where there was ocean). A dedicated perf pass is planned for B9 before the final
+  regression; see B3 next steps.
+
+## B3 islands — evidence `docs/round2/b3_islands/<seed>/` (island maps `island_<type>_<x>_<z>.png`)
+
+| Check | 12345 | 777 | 20261206 | Status |
+| --- | --- | --- | --- | --- |
+| Islands in the 60 km map: Socotra / Azores / Aeolian / atoll groups / rocky islets | 1 / 14 / 12 / 33 / 132 | 6 / 10 / 39 / 41 / 96 | 4 / 12 / 33 / 53 / 81 | DONE |
+| 20 km blocks over 60% ocean with 3+ larger islands | 4 of 6 | 5 of 5 | 4 of 4 | DONE: the 2 misses on 12345 are cold/polar ocean (islets only, see decision) |
+| Island biomes found by /locate (socotra_highlands, azores, aeolian) | ok | ok | ok | DONE |
+| Biomes absent, blocks outside the whitelist | none, none | none, none | none, none | DONE |
+| Water leaks (river check, all areas) | 0 | 1 | 0 | DONE (the 1 is a lone non-network pool) |
+| Perf p95 vs B2 (gate) / vs B0 | +9.5% / +27.7% | +10.1% / +27.7% | +18.2% / +51.2% | DONE (gate); cumulative cost flagged |
+| Cave openings voxels/km^2 RealTerra vs vanilla | 9k vs 79k | 52k vs 31k | 28k vs 160k | 777 still FAILED (carried over from B1) |
+| Island shapes look natural (cones, craters, escarpment, wobbled coast) | maps | | | UNVERIFIED visually: top-down maps only, no in-game screenshots |
+| Azores crater lakes | | | | UNVERIFIED: crater floors stand 24+ above sea; whether rain-fed lakes form there is not checked |
+
+Notes: the first B3 gate run failed perf (+24% / +42% / +44% vs B2): every height and biome query looked up the 3x3
+big and small island cells in hash maps. A per-thread neighbourhood cache plus a reach test per island fixed it
+(above). The first run's reports were replaced by the re-run.
+
+Next steps: in-game screenshots of one island of each type; a perf pass before B9 (profile 20261206, which is the
+costliest seed: biome lookup, river tiles and island queries are the candidates).
 
 ## B2 drainage, rivers, lakes, canyons — evidence `docs/round2/b2_drainage/<seed>/`, `docs/round2/b2_drainage/canyons_12345/`
 
@@ -135,3 +180,4 @@ switch for A/B: `RT_NOSEAL=1 python3 tools/gen_worldgen.py`.
 
 - B1: climate bands, continents, cave seal, /locate, humidity fold; gate run on 3 seeds (see B1 table).
 - B2: river network with depression breaching, lakes, river biomes, canyons carry rivers, water containment, perf (node cache, per-column biome query cache); gate run on 3 seeds (see B2 table).
+- B3: island field (big and small grids by climate band), islands density function, island biomes and /locate, island check and maps; perf fix (per-thread neighbourhood cache); gate run on 3 seeds (see B3 table).
