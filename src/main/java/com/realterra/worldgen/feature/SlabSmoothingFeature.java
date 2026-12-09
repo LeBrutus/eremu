@@ -29,6 +29,8 @@ public class SlabSmoothingFeature extends Feature<NoneFeatureConfiguration> {
     public SlabSmoothingFeature() { super(NoneFeatureConfiguration.CODEC); }
 
     private static final int UNKNOWN = Integer.MIN_VALUE;
+    /** Bumps and pits removed so far (self test). */
+    public static final java.util.concurrent.atomic.AtomicLong BUMPS = new java.util.concurrent.atomic.AtomicLong();
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
@@ -43,6 +45,35 @@ public class SlabSmoothingFeature extends Feature<NoneFeatureConfiguration> {
         int sea = level.getSeaLevel();
         boolean guard = !com.realterra.worldgen.placement.StructureGuard.boxes(level, cp).isEmpty();
         boolean any = false;
+        int bumps = 0;
+        // spec A4.9: no isolated single-block bumps or pits on soil (a column higher, or lower, than all four
+        // neighbours), before the slabs follow the contours. Only bare soil: nothing standing on it, outside structures.
+        for (int i = 1; i <= 16; i++) for (int j = 1; j <= 16; j++) {
+            int g = ground[i][j];
+            if (g == UNKNOWN || g <= sea) continue;
+            int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
+            int[] nb = {ground[i - 1][j], ground[i + 1][j], ground[i][j - 1], ground[i][j + 1]};
+            boolean known = true;
+            for (int n : nb) { if (n == UNKNOWN) known = false; lo = Math.min(lo, n); hi = Math.max(hi, n); }
+            if (!known || (g <= lo && g >= hi) || (g > lo && g < hi) || (g == lo) || (g == hi)) continue;   // flat or a slope
+            int x = x0 + i, z = z0 + j;
+            BlockState top = level.getBlockState(mp.set(x, g, z));
+            if (!top.is(BlockTags.DIRT) && !top.is(BlockTags.SAND) && !top.is(Blocks.GRAVEL)) continue;
+            if (!level.getBlockState(mp.set(x, g + 1, z)).isAir()) continue;
+            if (guard && com.realterra.worldgen.placement.StructureGuard.near(level, mp.set(x, g + 1, z), 1)) continue;
+            if (g > hi) {           // bump: drop the top block one level
+                level.setBlock(mp.set(x, g - 1, z), top, 2);
+                level.setBlock(mp.set(x, g, z), Blocks.AIR.defaultBlockState(), 2);
+                ground[i][j] = g - 1;
+            } else {                // pit: raise it one level, the old top becomes the soil under it
+                BlockState under = top.is(Blocks.GRASS_BLOCK) || top.is(Blocks.PODZOL) || top.is(Blocks.MYCELIUM) ? Blocks.DIRT.defaultBlockState() : top;
+                level.setBlock(mp.set(x, g + 1, z), top, 2);
+                level.setBlock(mp.set(x, g, z), under, 2);
+                ground[i][j] = g + 1;
+            }
+            bumps++;
+            any = true;
+        }
         for (int i = 1; i <= 16; i++) {
             for (int j = 1; j <= 16; j++) {
                 int g = ground[i][j];
@@ -77,6 +108,7 @@ public class SlabSmoothingFeature extends Feature<NoneFeatureConfiguration> {
                 any = true;
             }
         }
+        if (bumps > 0) BUMPS.addAndGet(bumps);
         return any;
     }
 

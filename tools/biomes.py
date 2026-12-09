@@ -1,4 +1,5 @@
 """Generators for built biomes: biome JSON, surface rules, features, tags."""
+import gradients
 import collections
 import vanilla, features, rocks
 import trees as trees_mod
@@ -373,7 +374,8 @@ def beach_rules(b):
 
 def biome_surface_rule(b):
     c = b.get('cliff', {})
-    rock = strata(c['strata'], amplitude=c.get('amplitude', 10.0)) if 'strata' in c else palette(c['palette'])
+    # spec A4.8: exposed rock as an index into an ordered (light to dark) gradient driven by a smooth field
+    rock = strata(c['strata'], amplitude=c.get('amplitude', 10.0)) if 'strata' in c else gradients.rule(c['palette'])
     rules = cliff_rules(rock, wet=c.get('wet', False), scree=c.get('scree', True), slope_min=c.get('slope', CLIFF_SLOPE))
     rules += altitude_rules(b) + beach_rules(b)
     return cond(dithered(['realterra:' + b['id']] + b.get('surface_also', []), b.get('dither', 40)), seq(*(rules + [ground_rules(b['ground'])])))
@@ -381,6 +383,15 @@ def biome_surface_rule(b):
 
 def surface_rules():
     return [biome_surface_rule(b) for b in BIOMES.values() if not b.get('cave')]
+
+
+def rock_gradients():
+    """Biome -> its cliff gradient (light first), for the self test's step-skip check (spec A9). Strata biomes: none."""
+    out = {}
+    for b in BIOMES.values():
+        c = b.get('cliff', {})
+        if 'palette' in c and not b.get('cave'): out['realterra:' + b['id']] = gradients.gradient(c['palette'])[0]
+    return out
 
 
 # ------------------------------------------------------------------------------------------- tags

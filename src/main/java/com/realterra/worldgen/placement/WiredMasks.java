@@ -65,4 +65,20 @@ public final class WiredMasks {
         }
         return n instanceof com.realterra.worldgen.water.RiverNetwork r ? r : null;
     }
+
+    private static final Map<RandomState, Object> EROSION = new WeakHashMap<>();
+
+    /** The seed-wired erosion filter of this world's noise router (spec A4.6), or null if it has none. */
+    public static com.realterra.worldgen.density.ErosionFilter erosion(RandomState state) {
+        Object n;
+        synchronized (EROSION) {
+            n = EROSION.computeIfAbsent(state, s -> {
+                com.realterra.worldgen.density.ErosionFilter[] c = new com.realterra.worldgen.density.ErosionFilter[1];
+                s.router().finalDensity().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
+                    if (f instanceof com.realterra.worldgen.density.ErosionFilter r && c[0] == null) c[0] = r; return f; });
+                return c[0] == null ? Boolean.FALSE : c[0];
+            });
+        }
+        return n instanceof com.realterra.worldgen.density.ErosionFilter r ? r : null;
+    }
 }

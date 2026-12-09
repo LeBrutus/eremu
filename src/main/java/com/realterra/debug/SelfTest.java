@@ -237,6 +237,7 @@ public final class SelfTest {
             brineCheck(level, order, rep);
             carryOverCheck(level, order, rep);
             vegetationCheck(level, order, rep);
+            geologyCheck(level, order, rep);
             streamCheck(level, order, rep);
             riverCheck(level, c[0], c[1], order, rep);
             riverMap(level, c[0], c[1], out, rep);
@@ -541,6 +542,117 @@ public final class SelfTest {
         rep.printf("  trees and logs: %d wood groups (largest %d blocks), %d floating (no wood on the ground; %d of them within 6 blocks of the area edge, cut by it), %d leaf blocks, %d unswapped marker blocks%n",
                 trees, biggest, floating, floatEdge, leaves, wool);
         if (!examples.isEmpty()) rep.println("    floating inside the area: " + String.join("; ", examples));
+    }
+
+    /**
+     * Spec A9 automatic checks for A4.6-A4.9 (B6) in a test area:
+     * gradient step-skips (exposed rock next to exposed rock of the same gradient more than one step apart),
+     * isolated accents (an exposed rock block whose 4 neighbours in the face all differ from it), snow on faces
+     * steeper than 50 degrees, contour terraces (areas of consecutive 1-block levels on soil, ratio within 0.5-2),
+     * and the slope spread on soil-covered ground (standard deviation of the 1-block slope in 16 x 16 windows).
+     */
+    private static void geologyCheck(ServerLevel level, List<ChunkPos> chunks, PrintWriter rep) {
+        // each biome's own cliff gradient (generated with the surface rules: data/realterra/config/rock_gradients.json)
+        java.util.Map<String, java.util.List<Block>> byBiome = new java.util.HashMap<>();
+        try (var r = level.getServer().getResourceManager().openAsReader(net.minecraft.resources.ResourceLocation.parse("realterra:config/rock_gradients.json"))) {
+            var o = com.google.gson.JsonParser.parseReader(r).getAsJsonObject().getAsJsonObject("biomes");
+            for (var e : o.entrySet()) {
+                java.util.List<Block> l = new java.util.ArrayList<>();
+                for (var b : e.getValue().getAsJsonArray()) l.add(BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse(b.getAsString())));
+                byBiome.put(e.getKey(), l);
+            }
+        } catch (Exception e) { rep.println("  geology: no rock_gradients.json (" + e + ")"); }
+        int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
+        for (ChunkPos cp : chunks) {
+            minX = Math.min(minX, cp.getMinBlockX()); minZ = Math.min(minZ, cp.getMinBlockZ());
+            maxX = Math.max(maxX, cp.getMaxBlockX()); maxZ = Math.max(maxZ, cp.getMaxBlockZ());
+        }
+        int w = maxX - minX + 1, d = maxZ - minZ + 1;
+        int[][] top = new int[w][d];
+        BlockState[][] topState = new BlockState[w][d];
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(), q = new BlockPos.MutableBlockPos();
+        for (int i = 0; i < w; i++) for (int j = 0; j < d; j++) {
+            top[i][j] = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, minX + i, minZ + j) - 1;
+            topState[i][j] = level.getBlockState(p.set(minX + i, top[i][j], minZ + j));
+        }
+        long pairs = 0, skips = 0, faceBlocks = 0, isolated = 0, snowCols = 0, snowSteep = 0, strataFace = 0;
+        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        for (int i = 1; i < w - 1; i++) for (int j = 1; j < d - 1; j++) {
+            int x = minX + i, z = minZ + j, t = top[i][j];
+            // slope at this column from its 4 neighbours (degrees)
+            double gx = (top[i + 1][j] - top[i - 1][j]) / 2.0, gz = (top[i][j + 1] - top[i][j - 1]) / 2.0;
+            double deg = Math.toDegrees(Math.atan(Math.sqrt(gx * gx + gz * gz)));
+            BlockState ts = topState[i][j];
+            if (ts.is(Blocks.SNOW) || ts.is(Blocks.SNOW_BLOCK) || ts.is(Blocks.POWDER_SNOW)) { snowCols++; if (deg > 50) snowSteep++; }
+            // exposed side faces of this column: blocks from the lowest neighbour top + 1 to this top
+            int low = t;
+            for (int[] o : dirs) low = Math.min(low, top[i + o[0]][j + o[1]]);
+            if (deg < 40 && t - low < 3) continue;   // the gradient paints cliff faces
+            String bid = level.getBiome(p.set(x, t, z)).unwrapKey().map(k -> k.location().toString()).orElse("");
+            var gl = byBiome.get(bid);
+            if (gl == null) { strataFace++; continue; }
+            for (int y = Math.max(low + 1, t - 48); y <= t; y++) {
+                BlockState st = level.getBlockState(p.set(x, y, z));
+                int si = gl.indexOf(st.getBlock());
+                if (si < 0) continue;
+                faceBlocks++;
+                int same = 0, seen = 0;
+                for (int[] o : new int[][]{{0, 1, 0}, {0, -1, 0}, {1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}}) {
+                    BlockState nb = level.getBlockState(q.set(x + o[0], y + o[1], z + o[2]));
+                    if (nb.isAir() || !nb.getFluidState().isEmpty()) continue;
+                    int ni = gl.indexOf(nb.getBlock());
+                    if (ni < 0) continue;
+                    seen++;
+                    pairs++;
+                    if (ni == si) { same++; continue; }
+                    if (Math.abs(ni - si) > 1) skips++;
+                }
+                if (seen >= 3 && same == 0) isolated++;
+            }
+        }
+        // single-block bumps and pits left on soil (A4.9)
+        long soilCols = 0, bumpsLeft = 0;
+        for (int i = 1; i < w - 1; i++) for (int j = 1; j < d - 1; j++) {
+            BlockState ts = topState[i][j];
+            if (!(ts.is(net.minecraft.tags.BlockTags.DIRT) || ts.is(net.minecraft.tags.BlockTags.SAND) || ts.is(Blocks.GRAVEL)) || top[i][j] <= TerrainConstants.SEA_LEVEL) continue;
+            soilCols++;
+            int t = top[i][j], lo = Math.min(Math.min(top[i - 1][j], top[i + 1][j]), Math.min(top[i][j - 1], top[i][j + 1]));
+            int hi = Math.max(Math.max(top[i - 1][j], top[i + 1][j]), Math.max(top[i][j - 1], top[i][j + 1]));
+            if (t > hi || t < lo) bumpsLeft++;
+        }
+        // contours and soil slope on soil-covered ground
+        long ratioOk = 0, ratioAll = 0; java.util.List<Double> sds = new java.util.ArrayList<>();
+        for (int ci = 0; ci + 16 <= w; ci += 16) for (int cj = 0; cj + 16 <= d; cj += 16) {
+            java.util.Map<Integer, Integer> levels = new java.util.TreeMap<>();
+            double s1 = 0, s2 = 0; int n = 0;
+            for (int i = ci; i < ci + 16; i++) for (int j = cj; j < cj + 16; j++) {
+                BlockState ts = topState[i][j];
+                boolean soil = ts.is(Blocks.GRASS_BLOCK) || ts.is(Blocks.DIRT) || ts.is(Blocks.PODZOL) || ts.is(Blocks.COARSE_DIRT) || ts.is(Blocks.ROOTED_DIRT)
+                        || ts.is(Blocks.MYCELIUM) || ts.is(net.minecraft.tags.BlockTags.DIRT);
+                if (!soil || top[i][j] <= TerrainConstants.SEA_LEVEL) continue;
+                levels.merge(top[i][j], 1, Integer::sum);
+                if (i > 0 && j > 0 && i < w - 1 && j < d - 1) {
+                    double gx = (top[i + 1][j] - top[i - 1][j]) / 2.0, gz = (top[i][j + 1] - top[i][j - 1]) / 2.0, sl = Math.sqrt(gx * gx + gz * gz);
+                    s1 += sl; s2 += sl * sl; n++;
+                }
+            }
+            if (n >= 128) sds.add(Math.sqrt(Math.max(0, s2 / n - (s1 / n) * (s1 / n))));
+            Integer prev = null;
+            for (var e : levels.entrySet()) {
+                if (prev != null && e.getValue() >= 4 && prev >= 4) {
+                    double r = e.getValue() / (double) prev;
+                    ratioAll++; if (r >= 0.5 && r <= 2.0) ratioOk++;
+                }
+                prev = e.getValue();
+            }
+        }
+        java.util.Collections.sort(sds);
+        rep.printf("  geology (A4.6-A4.9): %d exposed gradient blocks on faces (40+ deg; %d strata-biome face columns not counted), %d neighbour pairs, %d skip a step (%.2f%%); isolated accents %.2f%%;"
+                        + " snow on faces > 50 deg %d of %d snow columns; terrace area ratio within 0.5-2: %d of %d level pairs (%.0f%%); soil slope sd per 16x16 median %.2f (p90 %.2f, %d windows); single-block bumps/pits on soil %d of %d columns (%d removed so far)%n",
+                faceBlocks, strataFace, pairs, skips, pairs == 0 ? 0 : 100.0 * skips / pairs, faceBlocks == 0 ? 0 : 100.0 * isolated / faceBlocks, snowSteep, snowCols,
+                ratioOk, ratioAll, ratioAll == 0 ? 0 : 100.0 * ratioOk / ratioAll,
+                sds.isEmpty() ? 0 : sds.get(sds.size() / 2), sds.isEmpty() ? 0 : sds.get(sds.size() * 9 / 10), sds.size(),
+                bumpsLeft, soilCols, com.realterra.worldgen.feature.SlabSmoothingFeature.BUMPS.get());
     }
 
     /** Spec Part B 6.2 / 6.7 (B5): template problems, counts, and the tree / rock / log galleries rendered from above. */

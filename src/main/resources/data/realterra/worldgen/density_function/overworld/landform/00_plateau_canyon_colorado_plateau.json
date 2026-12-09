@@ -12,7 +12,7 @@
         "step": 14.0,
         "canyon_depth": 0.0
       },
-      "input": "realterra:overworld/base_height"
+      "input": "realterra:overworld/eroded"
     }
   }
 }

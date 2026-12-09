@@ -31,7 +31,7 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
 | B3 islands | `claude/round2-b3-islands` | DONE (Socotra, Azores, Aeolian, islets, atolls via existing landform); visual review UNVERIFIED |
 | B4 slabs, fallen leaves, brine pools, carry-over checks | `claude/round2-b4-slabs` | DONE; slab drawing on the client UNVERIFIED |
 | B5 templates | `claude/round2-b5-templates` | DONE; look in a client UNVERIFIED |
-| B6 shared geology, erosion filter, data maps, gradients, contours | | TODO |
+| B6 shared geology, erosion filter, data maps, gradients, contours | `claude/round2-b6-geology` | PART 1 DONE (filter, gradients, soil depth, contours, checks); rest TODO |
 | B7 biome bands | | TODO |
 | B8 plants | | TODO |
 | B9 full regression | | TODO |
@@ -170,6 +170,64 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
 - **Cave opening measure (B5).** With the template trees, the cave check counted the shade under closed canopies as
   cave openings (it measured from the crown top). It now measures from the ground without leaves, on both the
   RealTerra and the vanilla side; figures from B6 on use it, so they are not comparable with B1-B5 figures.
+- **Erosion filter (B6, spec A4.6).** `realterra:erosion_filter` on the base height, before the landform archetypes
+  (erosion before rock structure). Per octave a jittered 64 / 32 / 16-block cell grid lays cosine stripes across the
+  local downhill direction, blended over the 3x3 neighbouring cells, adds the stripes' slope to the running slope (so
+  finer gullies branch off at an angle) and halves the cell. Gullies only on slopes (none on the flat; finer octaves
+  need steeper ground), altitude fade from the height against its 250-block mean (peaks only cut, valleys only fill),
+  untouched below sea level + 2 (beaches and shore come after). Finest wavelength 16 blocks: the terrain is sampled
+  every 4 blocks, finer gullies would alias. One global parameter set (strength 0.12, 3 octaves, lacunarity 0.5,
+  detail 0.15, rounding 0.35); per-province parameters are not done (TODO). Outputs height, ridge mask, wear and
+  deposition; the surface reads the last three from the seed-wired filter.
+- **Rock gradients (B6, spec A4.8).** Cliff palettes (69 biomes) become ordered gradients, lightest first, by the
+  mean luminance of each block's vanilla texture (blocks within 0.03 of each other keep their lithology chain order).
+  Each biome's palette blocks are padded toward 4 steps from its lithology chain (granite/alpine, limestone, red
+  sandstone, pale sandstone, basalt, chalk, ice, warm granite) only with shades close to its own, so a one-rock biome
+  (Saharan sandstone) does not gain foreign blocks. The rule `realterra:gradient` picks an index from a smooth field:
+  base (weighted mean of the palette's positions) + patch noise (2 octaves, 32 / 16-block wavelengths at 0.7 / 1.2
+  scale: longer along the beds) - 0.6 x ridge mask + 1 step per 24 blocks below the column top (lighter at the top of a
+  face) + dither of at most 0.2 step. Mossy cobblestone is not a gradient step (moss stays on wet north faces).
+  The gradients are written to `data/realterra/config/rock_gradients.json` (generated) rather than into the owner's
+  `realterra_rock_types.json` (protected template file); strata biomes (Colorado, Moab, ...) keep their beds.
+- **Soil depth (B6, spec A4.7).** `realterra:soil_depth` evaluates the spec's starting formula from the chunk
+  heights (slope over 2 blocks, Laplacian over 4) and the erosion filter (ridge mask for convexity, wear, deposition).
+  Used for one rule so far: between the angle of repose (33 degrees) and the cliff slope, ground with soil depth under
+  1 shows the biome's rock (worn, convex shoulders), so grass no longer ends in one straight line at a cliff.
+- **Contours (B6, spec A4.9).** The slab pass first removes single-block bumps and pits on bare soil, sand and gravel
+  (higher or lower than all four neighbours; nothing standing on them; outside structures), then lays slabs.
+- **Geology checks (B6, spec A9).** Per test area: gradient step-skips on 40+ degree faces within the biome's own
+  gradient, isolated accents, snow on faces over 50 degrees, terrace area ratio of consecutive levels on soil, soil
+  slope spread per 16 x 16 window, and remaining bumps / pits.
+
+## B6 shared geology, erosion filter, data maps, gradients, contours (part 1) — evidence `docs/round2/b6_geology/<seed>/`
+
+Geology figures are per test area; only areas with rock faces have pairs. Large faces: the mountain at -2100,10850
+(seed 12345) and the land areas of seed 20261206.
+
+| Check | 12345 | 777 | 20261206 | Status |
+| --- | --- | --- | --- | --- |
+| A4.6 erosion filter (gullies on slopes, none on the flat, peaks cut, valleys filled) | in all land areas | | | DONE (one global parameter set; per province TODO) |
+| A4.8 gradient step-skips on faces, large faces (pairs) | 0.00% (191584) | | 0.02-0.62% (24442-188457) | DONE |
+| A4.8 isolated accents (target < 3%), large faces | 2.98% | | 2.27-2.71% | DONE |
+| A4.8 small faces (under 800 pairs, sea floor and shore areas) | up to 18.6% skips, 6.8% isolated | up to 20.7%, 7.9% | 0% | OPEN: few blocks, likely other rules' blocks (seabed, scree) beside the gradient; to check in B9 |
+| A4.9 single-block bumps / pits left on soil | 2 of 3520; 36 of 22842 | | 19-30 of 3976-29249 | DONE (under 1%) |
+| A4.9 terrace area ratio of consecutive levels within 0.5-2 | 67-72% | | 50-78% | UNVERIFIED (no calibrated range yet; baseline for later batches) |
+| A4.7 snow on faces over 50 degrees | no snow in the test areas | | | UNVERIFIED |
+| Slab support (regression) | 91 / 91 | 91 / 91 | 91 / 91 | DONE |
+| Far-chunk writes / exceptions / ERROR lines | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | DONE |
+| Blocks outside the whitelist | none | none | none | DONE |
+| Perf p95 vs B5 (gate) / vs B0 | -4.5% / +16.1% | -2.3% / +23.4% | -4.2% / +38.2% | DONE (gate); vs B0 still too high on 20261206 |
+| Cave openings voxels/km^2 RealTerra vs vanilla (now measured from the leaf-free ground) | 5k vs 74k | 45k vs 25k | 30k vs 156k | 777 still FAILED (from B1) |
+
+Not done in B6 part 1 (next steps, in order): snow line by aspect in three steps (written, see part 2), talus fans
+with size sorting at cliff feet (A4.3), grass lip at cliff rims (A4.7), tree line warp, flow / aspect / occlusion maps,
+the shared geological coordinate q for exposed strata (A4.2; the strata rule keeps its own tilt and offset), rim
+splines and ledges (A4.1, A4.5), hybrid-multifractal base form and slope-damped octaves (A4.6), U-then-V glacial
+valleys, beach profile with slab terraces and rock spires (Part B 1.6), dome and inselberg rock types (terrain
+shapes: larger than a feature can write).
+
+Next steps: compare a client view of a mountain face (seed 12345 at -2100,10850) with the references; judge the
+gully strength (`EROSION_FILTER` in `tools/gen_worldgen.py`) and the gradient colours by eye.
 
 ## B5 templates — evidence `docs/round2/b5_templates/<seed>/`, galleries `docs/round2/b5_templates/gallery/`
 
@@ -289,3 +347,4 @@ switch for A/B: `RT_NOSEAL=1 python3 tools/gen_worldgen.py`.
 - B3: island field (big and small grids by climate band), islands density function, island biomes and /locate, island check and maps; perf fix (per-thread neighbourhood cache); gate run on 3 seeds (see B3 table).
 - B4: slab seating (offset and shapes), soil and sand slab tags, fallen leaves block and order, brine pool seabed and footing, no particles, carry-over checks (sargassum, dunes, water features, villagers), lagoon containment; gate run on 3 seeds plus a carry-over run.
 - B5: owner's v8 templates installed and placed (tree variants, rocks, logs), procedural trees and rocks removed, 5 leaf blocks, white concrete whitelisted, galleries, vegetation check; gate on 3 seeds.
+- B6 part 1: analytic erosion filter, rock gradients, soil depth rule, bump and pit removal, geology checks; gate on 3 seeds.

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:erosion_filter",
+      "input": "realterra:overworld/base_height",
+      "params": {
+        "strength": 0.12,
+        "octaves": 3,
+        "cell": 64.0,
+        "lacunarity": 0.5,
+        "detail": 0.15,
+        "slope_lo": 0.08,
+        "slope_hi": 0.45,
+        "fade_range": 40.0,
+        "rounding": 0.35
+      }
+    }
+  }
+}

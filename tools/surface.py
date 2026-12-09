@@ -26,9 +26,11 @@ def biome(*ids): return {'type': 'minecraft:biome', 'biome_is': list(ids)}
 def slope(min_deg=0.0, max_deg=90.0): return {'type': 'realterra:slope', 'min': min_deg, 'max': max_deg}
 def exposed(depth=0, facing='any'): return {'type': 'realterra:exposed', 'depth': depth, 'facing': facing}
 def near_surface(depth): return exposed(depth, 'self')
+def soil_depth(lo=0.0, hi=6.0, base=3.0): return {'type': 'realterra:soil_depth', 'min': lo, 'max': hi, 'base': base}
 def near_cliff(radius, rise): return {'type': 'realterra:near_cliff', 'radius': radius, 'rise': rise}
 
 CLIFF_SLOPE = 45.0
+REPOSE = 33.0   # angle of repose of soil and scree (spec A4.3: 32-36 degrees)
 
 
 def palette(entries, xz=0.6, vertical_stretch=8.0):
@@ -61,6 +63,9 @@ def cliff_rules(rock, wet=False, scree=True, slope_min=CLIFF_SLOPE, face_depth=1
         rules.append(cond(steep, cond(exposed(0, 'north'), cond(nthresh('realterra:cliff_streaks', 0.1, 1e6), block('minecraft:mossy_cobblestone')))))
     rules.append(cond(steep, cond(exposed(face_depth), rock)))
     rules.append(cond(steep, cond(near_surface(top_depth), cond(floor(), rock))))
+    # spec A4.7: below the cliff slope, worn and convex ground above the angle of repose loses its soil (soil depth
+    # under 1): the rock shows through, so grass does not end in a straight line at the cliff edge
+    rules.append(cond(slope(REPOSE, slope_min), cond(soil_depth(0.0, 1.0), cond(near_surface(2), cond(floor(), rock)))))
     base = cond(NOT(steep), cond(near_surface(1), cond(floor(0, False), cond(near_cliff(4, 5), None))))
     if wet:
         base['then_run']['then_run']['then_run']['then_run'] = seq(
