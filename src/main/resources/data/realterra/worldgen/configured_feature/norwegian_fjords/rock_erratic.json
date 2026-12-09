@@ -1,0 +1,11 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "erratic",
+    "palette": "grey_mossy",
+    "modifiers": [
+      "moss_north"
+    ],
+    "underwater": false
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "boulder_medium",
+    "palette": "dark_slate",
+    "modifiers": [],
+    "underwater": true
+  }
+}

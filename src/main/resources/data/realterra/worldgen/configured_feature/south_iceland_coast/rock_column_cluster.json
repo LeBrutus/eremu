@@ -1,0 +1,11 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "column_cluster",
+    "palette": "basalt",
+    "modifiers": [
+      "water_line"
+    ],
+    "underwater": false
+  }
+}

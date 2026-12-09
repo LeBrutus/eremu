@@ -1,5 +1,5 @@
 {
-  "feature": "realterra:tree/white_blossom",
+  "feature": "realterra:tree_variant/white_blossom",
   "placement": [
     {
       "type": "minecraft:rarity_filter",

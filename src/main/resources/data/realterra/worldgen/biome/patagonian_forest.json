@@ -141,7 +141,7 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:patagonian_forest/boulders"
+      "realterra:patagonian_forest/rock_boulder_medium"
     ],
     [
       "minecraft:monster_room",
@@ -187,7 +187,9 @@
       "minecraft:patch_large_fern",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "realterra:patagonian_forest/fallen_log",
+      "realterra:patagonian_forest/log_broken_trunk",
+      "realterra:patagonian_forest/log_fallen",
+      "realterra:patagonian_forest/log_stump",
       "realterra:patagonian_forest/plant_0_moss_carpet",
       "realterra:patagonian_forest/tree_larch",
       "realterra:patagonian_forest/tree_southern_beech"

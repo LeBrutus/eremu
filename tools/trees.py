@@ -80,3 +80,32 @@ def write_all(write):
         write('realterra/worldgen/configured_feature/tree/%s.json' % n, configured(n))
     for n in SIGNATURE:
         write('realterra/worldgen/configured_feature/tree_template/%s.json' % n, template_configured(n))
+
+
+# ------------------------------------------------------------------------------------------- round 2 templates
+# Spec Part B 6.3: trees come from the owner's templates through data/realterra/config/tree_variants.json. Biome
+# definitions still use some round 1 species names; they map to section 3 names here (B7 revises the biome lists).
+ALIAS = {'spruce_fir': 'spruce', 'cottonwood': 'broadleaf_forest', 'red_pine': 'japanese_red_pine',
+         'autumn_red': 'autumn_broadleaf', 'autumn_orange': 'autumn_broadleaf', 'autumn_gold': 'autumn_broadleaf',
+         'jungle_small': 'tropical_jungle_small', 'eucalyptus': 'eucalyptus_white'}
+# trees that also grow on sand, and how deep in water a tree may stand
+SAND = {'umbrella_acacia', 'umbrella_acacia_giant', 'dead_acacia', 'eucalyptus_white', 'juniper', 'frankincense', 'pinyon',
+        'baobab', 'baobab_avenue', 'date_palm', 'coconut_palm', 'fan_palm', 'dragons_blood', 'olive'}
+WATER = {'mangrove': 3}
+# spec Part B 2.1 and the biome catalogue: landmark trees (variant placed from its landmark templates)
+LANDMARKS = {'japanese_ginkgo_forest': 'ginkgo', 'northern_california_redwoods': 'coast_redwood_giant',
+             'great_rift_valley_savanna': 'umbrella_acacia_giant'}
+
+
+def variant(sp):
+    return ALIAS.get(sp, sp)
+
+
+def variant_configured(name, landmark=False):
+    return {'type': 'realterra:tree_variant', 'config': {'variant': name, 'landmark': landmark, 'sand': name in SAND,
+                                                        'max_water': WATER.get(name, 0)}}
+
+
+def write_variants(write, names):
+    for n in sorted(names):
+        write('realterra/worldgen/configured_feature/tree_variant/%s.json' % n, variant_configured(n))

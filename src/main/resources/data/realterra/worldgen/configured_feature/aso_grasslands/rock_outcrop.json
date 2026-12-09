@@ -1,0 +1,9 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "outcrop",
+    "palette": "volcanic_tuff",
+    "modifiers": [],
+    "underwater": false
+  }
+}

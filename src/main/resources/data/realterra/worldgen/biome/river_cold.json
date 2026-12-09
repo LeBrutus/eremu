@@ -124,7 +124,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:river_cold/boulders"
+      "realterra:river_cold/rock_boulder_medium",
+      "realterra:river_cold/rock_boulder_small"
     ],
     [
       "minecraft:monster_room",

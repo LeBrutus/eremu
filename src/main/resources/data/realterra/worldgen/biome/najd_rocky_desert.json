@@ -123,8 +123,9 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:najd_rocky_desert/boulders",
-      "realterra:najd_rocky_desert/large_rocks"
+      "realterra:najd_rocky_desert/rock_balanced_rock",
+      "realterra:najd_rocky_desert/rock_boulder_field",
+      "realterra:najd_rocky_desert/rock_hoodoo"
     ],
     [
       "minecraft:monster_room",

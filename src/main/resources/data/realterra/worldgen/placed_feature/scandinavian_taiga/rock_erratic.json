@@ -1,0 +1,23 @@
+{
+  "feature": "realterra:scandinavian_taiga/rock_erratic",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 100
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "realterra:outside_structures",
+      "margin": 4
+    }
+  ]
+}

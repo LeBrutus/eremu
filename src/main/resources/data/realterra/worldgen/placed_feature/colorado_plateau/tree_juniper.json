@@ -1,5 +1,5 @@
 {
-  "feature": "realterra:tree/juniper",
+  "feature": "realterra:tree_variant/juniper",
   "placement": [
     {
       "type": "minecraft:rarity_filter",

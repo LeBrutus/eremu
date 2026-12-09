@@ -128,7 +128,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:abyssal_plain/boulders"
+      "realterra:abyssal_plain/rock_boulder_medium",
+      "realterra:abyssal_plain/rock_outcrop"
     ],
     [
       "minecraft:monster_room",

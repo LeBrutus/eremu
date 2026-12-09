@@ -114,7 +114,10 @@
       "minecraft:lake_lava_underground"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "realterra:antarctic_peninsula/rock_boulder_medium",
+      "realterra:antarctic_peninsula/rock_scree",
+      "realterra:antarctic_peninsula/rock_sea_stack"
     ],
     [
       "minecraft:monster_room",

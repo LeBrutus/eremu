@@ -67,16 +67,6 @@ public final class SelfTest {
         rep.printf("RealTerra self test, seed %d%n", level.getSeed());
         rep.printf("Dimension: minY %d height %d, sea level %d%n", level.getMinBuildHeight(), level.getHeight(), level.getSeaLevel());
 
-        String trees = System.getProperty("realterra.selftest.trees", "");
-        for (String t : trees.split(";")) {
-            if (t.isBlank()) continue;
-            String[] p = t.split(":");
-            long t0 = System.nanoTime();
-            var list = TreeFactory.run(server, p[0].trim(), p.length > 1 ? Integer.parseInt(p[1].trim()) : 24, 1000L, out.resolve("trees"));
-            int lo = Integer.MAX_VALUE, hi = 0;
-            for (var c : list) { lo = Math.min(lo, c.height()); hi = Math.max(hi, c.height()); }
-            rep.printf("Trees %s: %d candidates, height %d..%d, %.1fs -> trees/%s_sheet.png%n", p[0].trim(), list.size(), lo, hi, (System.nanoTime() - t0) / 1e9, p[0].trim());
-        }
         climateStats(level, rep);
         String maps = System.getProperty("realterra.selftest.maps", "32768:32,8192:8");
         for (String m : maps.split(",")) {
@@ -246,6 +236,7 @@ public final class SelfTest {
             glowCheck(level, order, rep);
             brineCheck(level, order, rep);
             carryOverCheck(level, order, rep);
+            vegetationCheck(level, order, rep);
             streamCheck(level, order, rep);
             riverCheck(level, c[0], c[1], order, rep);
             riverMap(level, c[0], c[1], out, rep);
@@ -276,6 +267,7 @@ public final class SelfTest {
         }
         snowSlabCheck(level, centers, rep);
         slabSeatCheck(level, rep);
+        templateCheck(level, out, rep);
         String bench = System.getProperty("realterra.selftest.bench", "");
         if (!bench.isBlank()) benchmark(level.getServer(), bench, rep);
         rep.printf("%nTotal: %d chunks, %.1f ms/chunk%n", totalChunks, totalNanos / 1e6 / Math.max(1, totalChunks));
@@ -481,6 +473,101 @@ public final class SelfTest {
         if (mats > 0) rep.printf("  sargassum: %d mats on top, %d flat on the sea surface (water under, at sea level)%n", mats, flat);
         if (duneCols > 0) rep.printf("  maranhao dunes: %d sand columns above sea level, surface %d..%d (relief %d; spec 10-40)%n", duneCols, duneLo, duneHi, duneHi - duneLo);
         if (!featureWater.isEmpty()) rep.printf("  water-feature biomes, water columns at sea level or above: %s%n", featureWater);
+    }
+
+    /**
+     * Spec Part B 6 (B5): trees, rocks and logs in a test area. Trunk bases are upright wood with no wood under it;
+     * a floating base has air, water or leaves under it. Rock blocks: palette blocks standing above the ground
+     * heightmap is not measurable afterwards, so rocks are counted by the marker-free check (no wool) only.
+     */
+    private static void vegetationCheck(ServerLevel level, List<ChunkPos> chunks, PrintWriter rep) {
+        // Wood is gathered per column from the surface down through air, leaves, plants, water and wood to the first
+        // other block (the ground). Wood blocks joined in 26 directions form one tree or log; it is grounded when any
+        // of its wood stands on the ground (or is buried in it). A tree cut by the test area border counts as is.
+        int leaves = 0, wool = 0;
+        java.util.Set<Long> wood = new java.util.HashSet<>(), grounded = new java.util.HashSet<>();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (ChunkPos cp : chunks) for (int x = cp.getMinBlockX(); x <= cp.getMaxBlockX(); x++) for (int z = cp.getMinBlockZ(); z <= cp.getMaxBlockZ(); z++) {
+            int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z);
+            for (int y = top; y > level.getMinBuildHeight(); y--) {
+                BlockState st = level.getBlockState(p.set(x, y, z));
+                if (st.is(Blocks.WHITE_WOOL) || st.is(Blocks.LIGHT_GRAY_WOOL) || st.is(Blocks.GRAY_WOOL) || st.is(Blocks.GREEN_WOOL) || st.is(Blocks.STRIPPED_OAK_WOOD)
+                        || st.is(Blocks.CUT_RED_SANDSTONE_SLAB) || st.is(Blocks.SMOOTH_STONE_SLAB)) wool++;
+                if (st.is(net.minecraft.tags.BlockTags.LEAVES)) { leaves++; continue; }
+                if (st.is(net.minecraft.tags.BlockTags.LOGS)) { wood.add(BlockPos.asLong(x, y, z)); continue; }
+                if (st.isAir() || !st.getFluidState().isEmpty() || !st.blocksMotion()) continue;
+                // the ground: wood right above it (or buried just in it) grounds its tree
+                if (wood.contains(BlockPos.asLong(x, y + 1, z))) grounded.add(BlockPos.asLong(x, y + 1, z));
+                for (int d = 1; d <= 3; d++) {   // buried ground_offset layers
+                    BlockState in = level.getBlockState(p.set(x, y - d, z));
+                    if (in.is(net.minecraft.tags.BlockTags.LOGS)) grounded.add(BlockPos.asLong(x, y + 1, z)); else break;
+                }
+                break;
+            }
+        }
+        int trees = 0, floating = 0, floatEdge = 0, biggest = 0; String first = null;
+        List<String> examples = new ArrayList<>();
+        int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
+        for (ChunkPos cp : chunks) {
+            minX = Math.min(minX, cp.getMinBlockX()); minZ = Math.min(minZ, cp.getMinBlockZ());
+            maxX = Math.max(maxX, cp.getMaxBlockX()); maxZ = Math.max(maxZ, cp.getMaxBlockZ());
+        }
+        java.util.Set<Long> seen = new java.util.HashSet<>();
+        java.util.ArrayDeque<Long> q = new java.util.ArrayDeque<>();
+        for (long start : wood) {
+            if (!seen.add(start)) continue;
+            boolean ok = false; int n = 0; q.add(start); long low = start;
+            while (!q.isEmpty()) {
+                long c = q.poll(); n++;
+                if (BlockPos.getY(c) < BlockPos.getY(low)) low = c;
+                if (grounded.contains(c)) ok = true;
+                int cx = BlockPos.getX(c), cy = BlockPos.getY(c), cz = BlockPos.getZ(c);
+                for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++) for (int dz = -1; dz <= 1; dz++) {
+                    long nb = BlockPos.asLong(cx + dx, cy + dy, cz + dz);
+                    if (wood.contains(nb) && seen.add(nb)) q.add(nb);
+                }
+            }
+            trees++; biggest = Math.max(biggest, n);
+            if (!ok) {
+                floating++;
+                int lx = BlockPos.getX(low), ly = BlockPos.getY(low), lz = BlockPos.getZ(low);
+                boolean edge = lx - minX < 6 || maxX - lx < 6 || lz - minZ < 6 || maxZ - lz < 6;
+                if (edge) floatEdge++;
+                else if (examples.size() < 6) examples.add(lx + "," + ly + "," + lz + " " + n + " wood "
+                        + BuiltInRegistries.BLOCK.getKey(level.getBlockState(new BlockPos(lx, ly, lz)).getBlock()).getPath() + " on "
+                        + BuiltInRegistries.BLOCK.getKey(level.getBlockState(new BlockPos(lx, ly - 1, lz)).getBlock()).getPath());
+            }
+        }
+        rep.printf("  trees and logs: %d wood groups (largest %d blocks), %d floating (no wood on the ground; %d of them within 6 blocks of the area edge, cut by it), %d leaf blocks, %d unswapped marker blocks%n",
+                trees, biggest, floating, floatEdge, leaves, wool);
+        if (!examples.isEmpty()) rep.println("    floating inside the area: " + String.join("; ", examples));
+    }
+
+    /** Spec Part B 6.2 / 6.7 (B5): template problems, counts, and the tree / rock / log galleries rendered from above. */
+    private static void templateCheck(ServerLevel level, Path out, PrintWriter rep) {
+        var lib = com.realterra.worldgen.template.TemplateLibrary.get(level.getServer().getResourceManager());
+        int trees = 0;
+        for (var m : lib.trees.values()) for (var l : m.values()) trees += l.size();
+        rep.printf("%nTemplates (Part B 6): %d trees in %d folders, %d logs, %d rocks; %d tree variants, %d rock palettes, %d rock biomes; problems: %s%n",
+                trees, lib.trees.size(), lib.logs.values().stream().mapToInt(List::size).sum(), lib.rocks.values().stream().mapToInt(List::size).sum(),
+                lib.variants.names().size(), lib.rockTypes.palettes.size(), lib.rockTypes.biomes.size(), lib.problems().isEmpty() ? "none" : lib.problems());
+        if (!Boolean.parseBoolean(System.getProperty("realterra.selftest.gallery", "false"))) return;
+        int gx = 0, gz = 0, y = 330;
+        for (String what : new String[]{"trees", "rocks", "logs"}) {
+            long t0 = System.nanoTime();
+            BlockPos origin = new BlockPos(gx, y, gz);
+            var g = TemplateCommands.gallery(level, what, origin);
+            int tile = 160, n = 0;
+            for (int tz = 0; tz < g.sizeZ(); tz += tile) for (int tx = 0; tx < g.sizeX(); tx += tile) {
+                try {
+                    IsoRender.render(level, gx + tx + tile / 2, gz + tz + tile / 2, tile, out.resolve("gallery_" + what + "_" + (tz / tile) + "_" + (tx / tile) + ".png"));
+                    n++;
+                } catch (Exception e) { rep.println("  gallery render failed: " + e); }
+            }
+            rep.printf("Gallery %s: %d templates, %d x %d blocks at %d,%d,%d, %d tiles (%.1fs) -> gallery_%s_*.png%n", what, g.count(), g.sizeX(), g.sizeZ(),
+                    gx, y, gz, n, (System.nanoTime() - t0) / 1e9, what);
+            gz += g.sizeZ() + 40;
+        }
     }
 
     private static void brineCheck(ServerLevel level, List<ChunkPos> chunks, PrintWriter rep) {
@@ -1098,7 +1185,8 @@ public final class SelfTest {
         int x0 = (cx - radius) << 4, z0 = (cz - radius) << 4, w = (2 * radius + 1) << 4;
         int[][] top = new int[w][w];
         for (int i = 0; i < w; i++) for (int j = 0; j < w; j++)
-            top[i][j] = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x0 + i, z0 + j);
+            // ground without leaves: under a closed canopy the crown would be the surface and the shade under it a cave (B5)
+            top[i][j] = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x0 + i, z0 + j);
         long voxels = 0, cols = 0;
         boolean[][] open = new boolean[w][w];
         var pos = new BlockPos.MutableBlockPos();

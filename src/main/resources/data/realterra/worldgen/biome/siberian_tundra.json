@@ -123,7 +123,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:siberian_tundra/boulders"
+      "realterra:siberian_tundra/rock_pebble",
+      "realterra:siberian_tundra/rock_scree"
     ],
     [
       "minecraft:monster_room",

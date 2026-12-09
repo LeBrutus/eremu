@@ -30,7 +30,7 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
 | B2 drainage, rivers, lakes, canyons, coast | `claude/round2-b2-drainage` | DONE (rivers, lakes, canyons); beach profile 1.6 deferred to B6; Streams Reflowing matrix UNVERIFIED |
 | B3 islands | `claude/round2-b3-islands` | DONE (Socotra, Azores, Aeolian, islets, atolls via existing landform); visual review UNVERIFIED |
 | B4 slabs, fallen leaves, brine pools, carry-over checks | `claude/round2-b4-slabs` | DONE; slab drawing on the client UNVERIFIED |
-| B5 templates | | TODO |
+| B5 templates | `claude/round2-b5-templates` | DONE; look in a client UNVERIFIED |
 | B6 shared geology, erosion filter, data maps, gradients, contours | | TODO |
 | B7 biome bands | | TODO |
 | B8 plants | | TODO |
@@ -131,6 +131,69 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
 - **Lagoon containment (B4).** Maranhao lagoon water had 64 open faces in the carry-over run: the hollow test reads
   the heightmap, which can stand above an overhang or a gap. After placing its water, each chunk now turns any air
   beside or under lagoon water into white sand (sandstone where nothing holds the sand up). 0 leaks after.
+- **Templates installed (B5).** The owner's v8 ZIP: 363 trees, 22 logs, 65 rocks under `data/realterra/structure/`,
+  `templates_manifest.json`, the two owner JSON files and `tree_variants.json` in `data/realterra/config/`, previews
+  in `docs/template_previews/` (not in the jar). The round 1 self-made signature templates were removed.
+- **Block id check (B5).** All 37 `realterra:` ids in the templates and JSON files resolve. Five leaf blocks were
+  missing and are now registered like the other leaves (vanilla leaf behaviour, `distance`, `persistent`,
+  `waterlogged`, decay): `birch_leaves_light_green`, `birch_leaves_yellow_green`, `birch_leaves_gold`,
+  `olive_leaves`, `juniper_leaves`. The loader resolves ids strictly (unknown id: logged as an error at startup and
+  listed by `/realterra templates check`, the template is skipped, never loaded as air); `REMAP` is empty.
+- **White concrete (B5).** Added to the natural block whitelist: spec Part B 0.4 (owner decision) allows concrete in
+  generation and the owner's `chalk` palette uses `minecraft:white_concrete`. Nothing else was added.
+- **Procedural trees and rocks removed (B5).** Spec Part B 0.3: the round 1 tree generator (`realterra:tree`,
+  `realterra:tree_template`, tree factory, `/realterra tree <seed>`), procedural boulders (`realterra:boulder`,
+  placeholders) and procedural fallen logs are deleted. Trees are `realterra:tree_variant`, rocks `realterra:rock`,
+  logs `realterra:log_template`.
+- **Round 1 species names (B5).** Biome lists still use a few round 1 names; they map to section 3 names in
+  `tools/trees.py` (`spruce_fir`->`spruce`, `cottonwood`->`broadleaf_forest`, `red_pine`->`japanese_red_pine`,
+  `autumn_*`->`autumn_broadleaf`, `jungle_small`->`tropical_jungle_small` (small templates only),
+  `eucalyptus`->`eucalyptus_white`). B7 (biome bands) revises the biome lists against section 3.
+- **Tree placement (B5).** 8 rotations and mirrors; buried `ground_offset` layers; air never written; size weights
+  small 40 / medium 50 / big 10 by default; landmarks only from landmark features (about one per 1000 x 1000 blocks:
+  giant ginkgo, giant redwood, giant acacia); trunk raised 0-3 blocks with the first wood layer repeated; ground
+  spread limit 3 / 4 / 5 measured over two thirds of the footprint (the full crown width would reject most big trees
+  on any slope); outside structure boxes; never into another trunk (wood near the ground); whole template or nothing
+  (it must fit the feature's writable area, so no tree is cut at a chunk border).
+- **Rocks (B5).** Template types (boulders, erratic, tor, hoodoo, balanced rock, arch, sea stack, column cluster) with
+  the marker swap; pebble, boulder field, scree (only below a steep rise), lava field, outcrop (tilted strata) and
+  iceberg are the mod's own small assemblages. `dome` and `inselberg` are terrain-level density shapes: deferred to
+  the shared geology batch (B6). Absolute densities: `tools/rocks.py` BASE per type times the biome's relative
+  density (calibration starting points). Biomes without an entry in the owner's file keep rocks only if they had round
+  1 boulders (palette from their main boulder rock); ocean biomes among them use the file's `oceans` entry under water.
+- **Rock biome "oceans" (B5).** The owner's file gives ocean biomes the text "matches the nearest land biome's
+  palette" instead of a palette id. That is what `tools/rocks.py` does (each ocean biome with rocks takes the palette
+  of the land biome it borders in round 1, grey_stone if none), so the loader does not report it as an unknown palette.
+- **Galleries outside the gate (B5).** Building the three galleries (363 trees, 65 rocks in the default palette plus
+  one rock of each kind per palette, 66 logs) in the gate run ran out of heap after 8 test areas; they are built in
+  their own small run (`GALLERY=true`, one area) whose images are kept in `docs/round2/b5_templates/gallery/`.
+- **Cave opening measure (B5).** With the template trees, the cave check counted the shade under closed canopies as
+  cave openings (it measured from the crown top). It now measures from the ground without leaves, on both the
+  RealTerra and the vanilla side; figures from B6 on use it, so they are not comparable with B1-B5 figures.
+
+## B5 templates — evidence `docs/round2/b5_templates/<seed>/`, galleries `docs/round2/b5_templates/gallery/`
+
+| Check | 12345 | 777 | 20261206 | Status |
+| --- | --- | --- | --- | --- |
+| 6.1 Templates installed, loaded, ids resolved (363 trees in 22 folders, 22 logs, 65 rocks; 38 variants, 16 palettes, 54 rock biomes) | problems: none | none | none | DONE |
+| 6.2 Galleries: every tree, every rock (default palette) plus one rock of each kind per palette, every log in 3 woods | 363 / 215 / 66 | | | DONE (`gallery/*.png`); look UNVERIFIED by eye beyond a sample |
+| Trees in forest test areas (wood groups, leaf blocks) | 115 + 231 groups, 22594 + 102428 leaves (14352,-25104; -15888,27312) | test areas mostly sea | | DONE |
+| Floating trees inside a test area (no wood on the ground, not cut by the area edge) | 1 single wood block | 0 | 2 single logs | DONE: the 3 are single logs on water in caves (Y -309, Y 20), not templates |
+| Unswapped marker blocks (wool, stripped oak wood, marker slabs) | 0 | 0 | 0 | DONE |
+| No runtime procedural trees or rocks (spec 0.3) | removed | | | DONE |
+| Slab support (B4 test, regression) | 91 / 91 | 91 / 91 | 91 / 91 | DONE |
+| Far-chunk writes / exceptions / ERROR lines | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | DONE |
+| Blocks outside the whitelist | none | none | none | DONE |
+| Perf p95 vs B4 (gate) / vs B0 | -3.5% / +21.6% | +0.3% / +26.4% | 0.0% / +44.3% | DONE (gate); cumulative vs B0 still too high on 2 seeds: perf pass before B9 |
+| dome, inselberg rock types | | | | BLOCKED until B6 (terrain shapes) |
+
+Notes: since B1 (land share about 36%) the six fixed gate coordinates of seed 12345 are all sea, so the gate adds land
+centres found on the biome map (`14352,-25104` redwoods, `-15888,27312` taiga). The `biome:<id>` centre token finds
+no biome within 24000 blocks on this seed although the biome map shows them: OPEN, to check in B9 (it searches the
+noise height, which may no longer match the terrain). Tree densities per biome are round 1 values; B7 (biome bands)
+revises the biome tree lists against spec section 3.
+
+Next steps: walk a forest (e.g. seed 12345 at 14352,-25104) and the galleries in a client to judge the look.
 
 ## B4 slabs, fallen leaves, brine pools, carry-over — evidence `docs/round2/b4_slabs/<seed>/`, `docs/round2/b4_slabs/carryover_12345/`
 
@@ -225,3 +288,4 @@ switch for A/B: `RT_NOSEAL=1 python3 tools/gen_worldgen.py`.
 - B2: river network with depression breaching, lakes, river biomes, canyons carry rivers, water containment, perf (node cache, per-column biome query cache); gate run on 3 seeds (see B2 table).
 - B3: island field (big and small grids by climate band), islands density function, island biomes and /locate, island check and maps; perf fix (per-thread neighbourhood cache); gate run on 3 seeds (see B3 table).
 - B4: slab seating (offset and shapes), soil and sand slab tags, fallen leaves block and order, brine pool seabed and footing, no particles, carry-over checks (sargassum, dunes, water features, villagers), lagoon containment; gate run on 3 seeds plus a carry-over run.
+- B5: owner's v8 templates installed and placed (tree variants, rocks, logs), procedural trees and rocks removed, 5 leaf blocks, white concrete whitelisted, galleries, vegetation check; gate on 3 seeds.

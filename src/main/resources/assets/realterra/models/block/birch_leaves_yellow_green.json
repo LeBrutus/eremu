@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "realterra:block/birch_leaves_yellow_green"
+  }
+}

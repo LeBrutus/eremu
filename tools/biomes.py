@@ -1,6 +1,6 @@
 """Generators for built biomes: biome JSON, surface rules, features, tags."""
 import collections
-import vanilla, features
+import vanilla, features, rocks
 import trees as trees_mod
 B = 'minecraft:'
 from surface import *
@@ -73,15 +73,12 @@ def biome_features(b, write):
     """Writes the biome's own configured/placed features; returns {step: [placed ids]}."""
     cf, pf, bid = 'realterra/worldgen/configured_feature/', 'realterra/worldgen/placed_feature/', b['id']
     out = collections.defaultdict(list)
-    bo = b.get('boulders')
-    if bo:
-        write(cf + bid + '/boulders.json', features.boulder(bo['rock'], bo.get('min_size', 2), bo.get('max_size', 8), moss=bo.get('moss', False)))
-        write(pf + bid + '/boulders.json', features.placed('realterra:%s/boulders' % bid, rarity=bo['rarity']))
-        out[LOCAL].append('realterra:%s/boulders' % bid)
-        if b.get('large_rocks'):
-            write(cf + bid + '/large_rocks.json', features.boulder(bo['rock'], 10, 20, flatten=0.6))
-            write(pf + bid + '/large_rocks.json', features.placed('realterra:%s/large_rocks' % bid, rarity=b['large_rocks']))
-            out[LOCAL].append('realterra:%s/large_rocks' % bid)
+    # spec Part B 6.4: rocks come from the standard rock system (realterra_rock_types.json); biomes only choose
+    for name, conf, d, hm in rocks.for_biome(b):
+        write(cf + bid + '/rock_%s.json' % name, conf)
+        cnt, rar = per_chunk(d)
+        write(pf + bid + '/rock_%s.json' % name, features.placed('realterra:%s/rock_%s' % (bid, name), rarity=rar, count=cnt, heightmap=hm))
+        out[LOCAL].append('realterra:%s/rock_%s' % (bid, name))
     if b.get('small_stones'):
         out[VEGETAL].append('realterra:small_stones_%d' % b['small_stones'])
     mont, alp, niv = zones(b)
@@ -89,7 +86,7 @@ def biome_features(b, write):
     for t in b.get('trees', []):
         sp, d = t[0], t[1]
         o = t[2] if len(t) > 2 else {}
-        feat = ('realterra:tree_template/' if sp in trees_mod.SIGNATURE else 'realterra:tree/') + sp
+        feat = 'realterra:tree_variant/' + trees_mod.variant(sp)
         extra = [{'type': 'minecraft:surface_water_depth_filter', 'max_water_depth': o.get('water', 0)},
                  {'type': 'realterra:altitude', 'min_y': o.get('min_y', SEA + 1), 'full_below': mont, 'none_above': alp}]
         if 'clump' in o:
@@ -99,6 +96,12 @@ def biome_features(b, write):
         cnt, rar = per_chunk(d)
         write(pf + bid + '/tree_%s.json' % sp, features.placed(feat, rarity=rar, count=cnt, extra=extra))
         out[VEGETAL].append('realterra:%s/tree_%s' % (bid, sp))
+    # spec Part B 2.1: landmark trees, about one per 1000 x 1000 blocks, from the landmark templates
+    lm = trees_mod.LANDMARKS.get(bid)
+    if lm:
+        write(cf + bid + '/landmark_tree.json', trees_mod.variant_configured(lm, landmark=True))
+        write(pf + bid + '/landmark_tree.json', features.placed('realterra:%s/landmark_tree' % bid, rarity=3900, heightmap='WORLD_SURFACE_WG'))
+        out[VEGETAL].insert(0, 'realterra:%s/landmark_tree' % bid)
     # plants: (block, patches per chunk, tries per patch[, options]); options: clump, scale, on ('air' or 'water')
     for i, pl in enumerate(b.get('plants', [])):
         blk, d, tries = pl[0], pl[1], pl[2]
@@ -116,10 +119,13 @@ def biome_features(b, write):
         out[VEGETAL].append('realterra:%s/%s' % (bid, name))
     fl = b.get('fallen_logs')
     if fl:
-        write(cf + bid + '/fallen_log.json', {'type': 'realterra:fallen_log', 'config': {'log': {'Name': fl[0], 'Properties': {'axis': 'y'}}}})
-        write(pf + bid + '/fallen_log.json', features.placed('realterra:%s/fallen_log' % bid, rarity=fl[1], heightmap='WORLD_SURFACE_WG',
-                                                         extra=[{'type': 'realterra:altitude', 'min_y': SEA + 1, 'full_below': mont, 'none_above': alp}]))
-        out[VEGETAL].append('realterra:%s/fallen_log' % bid)
+        # spec Part B 6.5: fallen logs, stumps and broken trunks from the templates, in the wood of the biome's main tree
+        wood = fl[0].rsplit('_log', 1)[0]
+        for kind, rarity in (('fallen', fl[1]), ('stump', fl[1]), ('broken_trunk', fl[1] * 2)):
+            write(cf + bid + '/log_%s.json' % kind, {'type': 'realterra:log_template', 'config': {'kind': kind, 'wood': wood, 'max_slope': 2}})
+            write(pf + bid + '/log_%s.json' % kind, features.placed('realterra:%s/log_%s' % (bid, kind), rarity=rarity, heightmap='WORLD_SURFACE_WG',
+                                                                 extra=[{'type': 'realterra:altitude', 'min_y': SEA + 1, 'full_below': mont, 'none_above': alp}]))
+            out[VEGETAL].append('realterra:%s/log_%s' % (bid, kind))
     wf = b.get('waterfalls')
     if wf:
         cnt, rar = per_chunk(wf)

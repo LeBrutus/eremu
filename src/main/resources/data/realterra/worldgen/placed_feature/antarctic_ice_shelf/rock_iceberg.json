@@ -1,0 +1,23 @@
+{
+  "feature": "realterra:antarctic_ice_shelf/rock_iceberg",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 12
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "realterra:outside_structures",
+      "margin": 4
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "feature": "realterra:tree/japanese_cedar",
+  "feature": "realterra:tree_variant/japanese_cedar",
   "placement": [
     {
       "type": "minecraft:count",

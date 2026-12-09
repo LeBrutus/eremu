@@ -347,6 +347,26 @@
     {
       "id": "autumn_gold_leaves",
       "kind": "leaves"
+    },
+    {
+      "id": "birch_leaves_light_green",
+      "kind": "leaves"
+    },
+    {
+      "id": "birch_leaves_yellow_green",
+      "kind": "leaves"
+    },
+    {
+      "id": "birch_leaves_gold",
+      "kind": "leaves"
+    },
+    {
+      "id": "olive_leaves",
+      "kind": "leaves"
+    },
+    {
+      "id": "juniper_leaves",
+      "kind": "leaves"
     }
   ],
   "plants": [

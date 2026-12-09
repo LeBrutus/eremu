@@ -104,7 +104,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:aeolian_volcanic_islands/boulders"
+      "realterra:aeolian_volcanic_islands/rock_boulder_medium",
+      "realterra:aeolian_volcanic_islands/rock_lava_field"
     ],
     [
       "minecraft:monster_room",

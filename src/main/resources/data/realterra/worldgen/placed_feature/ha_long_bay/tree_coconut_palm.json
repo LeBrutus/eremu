@@ -1,5 +1,5 @@
 {
-  "feature": "realterra:tree_template/coconut_palm",
+  "feature": "realterra:tree_variant/coconut_palm",
   "placement": [
     {
       "type": "minecraft:rarity_filter",

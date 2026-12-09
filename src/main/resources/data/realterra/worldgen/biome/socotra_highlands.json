@@ -159,7 +159,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:socotra_highlands/boulders"
+      "realterra:socotra_highlands/rock_boulder_field",
+      "realterra:socotra_highlands/rock_outcrop"
     ],
     [
       "minecraft:monster_room",

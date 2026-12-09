@@ -1,0 +1,23 @@
+{
+  "feature": "realterra:river_cold/rock_boulder_medium",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 11
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "realterra:outside_structures",
+      "margin": 4
+    }
+  ]
+}

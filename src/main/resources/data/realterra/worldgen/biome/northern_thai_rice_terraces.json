@@ -146,7 +146,8 @@
       "minecraft:lake_lava_underground"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "realterra:northern_thai_rice_terraces/rock_boulder_small"
     ],
     [
       "minecraft:monster_room",

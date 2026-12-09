@@ -1,0 +1,9 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "pebble",
+    "palette": "limestone",
+    "modifiers": [],
+    "underwater": false
+  }
+}

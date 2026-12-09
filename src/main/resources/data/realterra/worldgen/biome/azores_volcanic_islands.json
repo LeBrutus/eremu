@@ -129,7 +129,9 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:azores_volcanic_islands/boulders"
+      "realterra:azores_volcanic_islands/rock_boulder_medium",
+      "realterra:azores_volcanic_islands/rock_lava_field",
+      "realterra:azores_volcanic_islands/rock_sea_stack"
     ],
     [
       "minecraft:monster_room",

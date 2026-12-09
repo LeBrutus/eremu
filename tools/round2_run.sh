@@ -26,7 +26,7 @@ for S in $SEEDS; do
     echo "ERROR lines: $(grep -c '/ERROR\]' "$OUT/run_$S.log")";
     grep -E 'far chunk|Exception|/ERROR\]' "$OUT/run_$S.log" | sort | uniq -c | sort -rn | head -20; } > "$OUT/log_errors_$S.txt" 2>/dev/null
   cp "$W/report.txt" "$OUT/$S/report.txt" 2>/dev/null || echo "no report for $S"
-  for f in "$W"/noise_*_biome*.png "$W"/noise_*_height.png "$W"/noise_*legend* "$W"/area_*_iso.png "$W"/area_*_top.png "$W"/area_*_section*.png "$W"/*.csv "$W"/rivers_*.png "$W"/bands_*.png "$W"/island_*.png; do
+  for f in "$W"/noise_*_biome*.png "$W"/noise_*_height.png "$W"/noise_*legend* "$W"/area_*_iso.png "$W"/area_*_top.png "$W"/area_*_section*.png "$W"/*.csv "$W"/rivers_*.png "$W"/bands_*.png "$W"/island_*.png "$W"/gallery_*.png; do
     [ -f "$f" ] && cp "$f" "$OUT/$S/"
   done
 done

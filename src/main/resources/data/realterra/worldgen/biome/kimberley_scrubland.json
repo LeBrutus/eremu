@@ -147,7 +147,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:kimberley_scrubland/boulders"
+      "realterra:kimberley_scrubland/rock_boulder_small",
+      "realterra:kimberley_scrubland/rock_tor"
     ],
     [
       "minecraft:monster_room",

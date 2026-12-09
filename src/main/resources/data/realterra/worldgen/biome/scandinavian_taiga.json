@@ -147,8 +147,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:scandinavian_taiga/boulders",
-      "realterra:scandinavian_taiga/large_rocks"
+      "realterra:scandinavian_taiga/rock_boulder_medium",
+      "realterra:scandinavian_taiga/rock_erratic"
     ],
     [
       "minecraft:monster_room",
@@ -195,7 +195,9 @@
       "minecraft:brown_mushroom_taiga",
       "minecraft:red_mushroom_taiga",
       "minecraft:patch_berry_common",
-      "realterra:scandinavian_taiga/fallen_log",
+      "realterra:scandinavian_taiga/log_broken_trunk",
+      "realterra:scandinavian_taiga/log_fallen",
+      "realterra:scandinavian_taiga/log_stump",
       "realterra:scandinavian_taiga/tree_birch",
       "realterra:scandinavian_taiga/tree_larch",
       "realterra:scandinavian_taiga/tree_spruce_fir",

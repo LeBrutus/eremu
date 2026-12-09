@@ -141,7 +141,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:guilin_karst/boulders"
+      "realterra:guilin_karst/rock_boulder_small",
+      "realterra:guilin_karst/rock_outcrop"
     ],
     [
       "minecraft:monster_room",
@@ -189,7 +190,9 @@
       "minecraft:patch_grass_forest",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "realterra:guilin_karst/fallen_log",
+      "realterra:guilin_karst/log_broken_trunk",
+      "realterra:guilin_karst/log_fallen",
+      "realterra:guilin_karst/log_stump",
       "realterra:guilin_karst/tree_autumn_gold",
       "realterra:guilin_karst/tree_autumn_orange",
       "realterra:guilin_karst/tree_autumn_red"

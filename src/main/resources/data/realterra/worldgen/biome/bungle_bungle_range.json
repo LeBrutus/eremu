@@ -116,7 +116,8 @@
       "minecraft:lake_lava_underground"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "realterra:bungle_bungle_range/rock_boulder_medium"
     ],
     [
       "minecraft:monster_room",

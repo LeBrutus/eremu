@@ -1,5 +1,5 @@
 {
-  "feature": "realterra:tree/frankincense",
+  "feature": "realterra:tree_variant/frankincense",
   "placement": [
     {
       "type": "minecraft:rarity_filter",

@@ -1,0 +1,23 @@
+{
+  "feature": "realterra:moab_red_rock_country/rock_arch",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 167
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "realterra:outside_structures",
+      "margin": 4
+    }
+  ]
+}

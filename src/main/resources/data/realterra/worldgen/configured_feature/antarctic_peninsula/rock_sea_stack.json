@@ -1,0 +1,11 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "sea_stack",
+    "palette": "dark_slate",
+    "modifiers": [
+      "snow_cap"
+    ],
+    "underwater": false
+  }
+}

@@ -1,0 +1,4 @@
+Templates (Part B 6): 363 trees in 22 folders, 22 logs, 65 rocks; 38 tree variants, 16 rock palettes, 54 rock biomes; problems: none
+Gallery trees: 363 templates, 276 x 1271 blocks at 0,330,0, 16 tiles (106.9s) -> gallery_trees_*.png
+Gallery rocks: 215 templates, 2275 x 560 blocks at 0,330,1311, 60 tiles (150.0s) -> gallery_rocks_*.png
+Gallery logs: 66 templates, 150 x 75 blocks at 0,330,1911, 1 tiles (7.7s) -> gallery_logs_*.png

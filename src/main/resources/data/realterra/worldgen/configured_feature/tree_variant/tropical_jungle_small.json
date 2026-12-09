@@ -1,0 +1,9 @@
+{
+  "type": "realterra:tree_variant",
+  "config": {
+    "variant": "tropical_jungle_small",
+    "landmark": false,
+    "sand": false,
+    "max_water": 0
+  }
+}

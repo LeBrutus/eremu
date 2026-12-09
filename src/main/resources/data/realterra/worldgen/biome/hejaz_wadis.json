@@ -123,7 +123,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:hejaz_wadis/boulders"
+      "realterra:hejaz_wadis/rock_arch",
+      "realterra:hejaz_wadis/rock_hoodoo"
     ],
     [
       "minecraft:monster_room",

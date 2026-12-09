@@ -109,8 +109,9 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:socotra_coast/boulders",
-      "realterra:socotra_coast/large_rocks"
+      "realterra:socotra_coast/rock_boulder_medium",
+      "realterra:socotra_coast/rock_outcrop",
+      "realterra:socotra_coast/rock_sea_stack"
     ],
     [
       "minecraft:monster_room",

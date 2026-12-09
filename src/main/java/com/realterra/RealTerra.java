@@ -44,6 +44,9 @@ public final class RealTerra implements ModInitializer {
         com.realterra.worldgen.feature.RealTerraFeatures.register();
         CommandRegistrationCallback.EVENT.register((d, ctx, env) -> RealTerraCommands.register(d));
         SelfTest.init();
+        // spec Part B 6.2: load the templates at startup and log any block id that cannot be resolved
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(server ->
+                com.realterra.worldgen.template.TemplateLibrary.get(server.getResourceManager()));
         // Streams Reflowing bank styles without crafted blocks (packed mud, smooth sandstone). A built-in pack, not
         // mod data: mod data packs load before Streams Reflowing's own, so its files would win.
         net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("realterra").ifPresent(mod ->

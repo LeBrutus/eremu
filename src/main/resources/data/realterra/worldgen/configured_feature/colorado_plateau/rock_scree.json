@@ -1,0 +1,9 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "scree",
+    "palette": "banded_badlands",
+    "modifiers": [],
+    "underwater": false
+  }
+}

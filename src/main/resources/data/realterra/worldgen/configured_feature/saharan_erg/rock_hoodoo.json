@@ -1,0 +1,9 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "hoodoo",
+    "palette": "sandstone",
+    "modifiers": [],
+    "underwater": false
+  }
+}

@@ -101,7 +101,8 @@
       "minecraft:lake_lava_underground"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "realterra:antarctic_ice_shelf/rock_iceberg"
     ],
     [
       "minecraft:monster_room",

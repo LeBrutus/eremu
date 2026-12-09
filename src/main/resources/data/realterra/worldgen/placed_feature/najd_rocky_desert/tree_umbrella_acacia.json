@@ -1,5 +1,5 @@
 {
-  "feature": "realterra:tree/umbrella_acacia",
+  "feature": "realterra:tree_variant/umbrella_acacia",
   "placement": [
     {
       "type": "minecraft:rarity_filter",

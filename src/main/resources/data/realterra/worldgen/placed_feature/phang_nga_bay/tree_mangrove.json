@@ -1,5 +1,5 @@
 {
-  "feature": "realterra:tree/mangrove",
+  "feature": "realterra:tree_variant/mangrove",
   "placement": [
     {
       "type": "minecraft:count",

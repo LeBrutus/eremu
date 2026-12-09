@@ -8,11 +8,6 @@ def wsp(entries):
 ROCK_GENERIC = [('minecraft:stone', 4), ('minecraft:andesite', 2), ('minecraft:cobblestone', 2), ('minecraft:mossy_cobblestone', 1)]
 
 
-def boulder(rock, min_size=2, max_size=8, moss=False, min_sink=0.3, max_sink=0.5, flatten=0.75):
-    return {'type': 'realterra:boulder', 'config': {'rock': wsp(rock), 'min_size': min_size, 'max_size': max_size,
-            'min_sink': min_sink, 'max_sink': max_sink, 'moss': moss, 'flatten': flatten}}
-
-
 def placed(feature, rarity=None, count=None, extra=(), heightmap='OCEAN_FLOOR_WG'):
     p = []
     if count: p.append({'type': 'minecraft:count', 'count': count})
@@ -38,10 +33,6 @@ def generate(write):
     cf, pf = 'realterra/worldgen/configured_feature/', 'realterra/worldgen/placed_feature/'
     write(cf + 'slab_smoothing.json', {'type': 'realterra:slab_smoothing', 'config': {}})
     write(pf + 'slab_smoothing.json', {'feature': 'realterra:slab_smoothing', 'placement': []})
-    write(cf + 'placeholder_boulders.json', boulder(ROCK_GENERIC, 2, 8, moss=True))
-    write(pf + 'placeholder_boulders.json', placed('realterra:placeholder_boulders', rarity=5))
-    write(cf + 'placeholder_large_rocks.json', boulder([('minecraft:stone', 4), ('minecraft:andesite', 2), ('minecraft:tuff', 1)], 10, 20, flatten=0.6))
-    write(pf + 'placeholder_large_rocks.json', placed('realterra:placeholder_large_rocks', rarity=90))
     write(cf + 'placeholder_small_stones.json', small_stones([('minecraft:stone_slab', 3), ('minecraft:andesite_slab', 2), ('minecraft:cobblestone_slab', 1)]))
     write(pf + 'placeholder_small_stones.json', {'feature': 'realterra:placeholder_small_stones', 'placement': [
         {'type': 'minecraft:rarity_filter', 'chance': 4}, {'type': 'minecraft:in_square'},

@@ -134,7 +134,9 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:icelandic_highlands/boulders"
+      "realterra:icelandic_highlands/rock_boulder_medium",
+      "realterra:icelandic_highlands/rock_column_cluster",
+      "realterra:icelandic_highlands/rock_lava_field"
     ],
     [
       "minecraft:monster_room",

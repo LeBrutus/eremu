@@ -1,5 +1,5 @@
 {
-  "feature": "realterra:tree/ginkgo",
+  "feature": "realterra:tree_variant/ginkgo",
   "placement": [
     {
       "type": "minecraft:count",

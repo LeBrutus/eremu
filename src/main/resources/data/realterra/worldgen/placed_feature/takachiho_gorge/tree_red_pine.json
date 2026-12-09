@@ -1,5 +1,5 @@
 {
-  "feature": "realterra:tree_template/red_pine",
+  "feature": "realterra:tree_variant/japanese_red_pine",
   "placement": [
     {
       "type": "minecraft:rarity_filter",

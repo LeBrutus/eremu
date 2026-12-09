@@ -1,0 +1,9 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "boulder_small",
+    "palette": "red_iron",
+    "modifiers": [],
+    "underwater": false
+  }
+}

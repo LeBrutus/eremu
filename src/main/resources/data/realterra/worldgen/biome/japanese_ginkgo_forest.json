@@ -135,7 +135,7 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:japanese_ginkgo_forest/boulders"
+      "realterra:japanese_ginkgo_forest/rock_boulder_small"
     ],
     [
       "minecraft:monster_room",
@@ -182,7 +182,10 @@
       "minecraft:patch_grass_forest",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "realterra:japanese_ginkgo_forest/fallen_log",
+      "realterra:japanese_ginkgo_forest/landmark_tree",
+      "realterra:japanese_ginkgo_forest/log_broken_trunk",
+      "realterra:japanese_ginkgo_forest/log_fallen",
+      "realterra:japanese_ginkgo_forest/log_stump",
       "realterra:japanese_ginkgo_forest/tree_ginkgo",
       "realterra:small_stones_10"
     ],

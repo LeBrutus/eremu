@@ -128,7 +128,8 @@
       "minecraft:lake_lava_underground"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "realterra:rocky_mountain_geyser_basin/rock_pebble"
     ],
     [
       "minecraft:monster_room",

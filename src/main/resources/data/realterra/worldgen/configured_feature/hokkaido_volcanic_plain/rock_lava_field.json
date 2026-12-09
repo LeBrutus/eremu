@@ -1,0 +1,9 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "lava_field",
+    "palette": "volcanic_tuff",
+    "modifiers": [],
+    "underwater": false
+  }
+}

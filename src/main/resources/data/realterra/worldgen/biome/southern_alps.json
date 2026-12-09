@@ -129,8 +129,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:southern_alps/boulders",
-      "realterra:southern_alps/large_rocks"
+      "realterra:southern_alps/rock_boulder_field",
+      "realterra:southern_alps/rock_scree"
     ],
     [
       "minecraft:monster_room",

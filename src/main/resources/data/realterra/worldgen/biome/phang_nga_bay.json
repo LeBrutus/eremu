@@ -135,7 +135,9 @@
       "minecraft:lake_lava_underground"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "realterra:phang_nga_bay/rock_boulder_medium",
+      "realterra:phang_nga_bay/rock_sea_stack"
     ],
     [
       "minecraft:monster_room",

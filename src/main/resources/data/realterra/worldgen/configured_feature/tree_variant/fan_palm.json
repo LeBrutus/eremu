@@ -1,0 +1,9 @@
+{
+  "type": "realterra:tree_variant",
+  "config": {
+    "variant": "fan_palm",
+    "landmark": false,
+    "sand": true,
+    "max_water": 0
+  }
+}

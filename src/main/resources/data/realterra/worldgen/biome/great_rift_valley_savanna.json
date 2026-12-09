@@ -147,8 +147,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:great_rift_valley_savanna/boulders",
-      "realterra:great_rift_valley_savanna/large_rocks"
+      "realterra:great_rift_valley_savanna/rock_boulder_medium",
+      "realterra:great_rift_valley_savanna/rock_tor"
     ],
     [
       "minecraft:monster_room",
@@ -194,6 +194,7 @@
       "minecraft:patch_grass_savanna",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
+      "realterra:great_rift_valley_savanna/landmark_tree",
       "realterra:great_rift_valley_savanna/plant_0_golden_tall_grass",
       "realterra:great_rift_valley_savanna/tree_umbrella_acacia"
     ],

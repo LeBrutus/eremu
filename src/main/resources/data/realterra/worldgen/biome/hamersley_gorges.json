@@ -116,7 +116,9 @@
       "minecraft:lake_lava_underground"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "realterra:hamersley_gorges/rock_boulder_medium",
+      "realterra:hamersley_gorges/rock_scree"
     ],
     [
       "minecraft:monster_room",

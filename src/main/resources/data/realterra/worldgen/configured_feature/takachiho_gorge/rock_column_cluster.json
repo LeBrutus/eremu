@@ -1,0 +1,11 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "column_cluster",
+    "palette": "basalt_mossy",
+    "modifiers": [
+      "moss_top"
+    ],
+    "underwater": false
+  }
+}

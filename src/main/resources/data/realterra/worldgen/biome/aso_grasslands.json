@@ -141,7 +141,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:aso_grasslands/boulders"
+      "realterra:aso_grasslands/rock_boulder_medium",
+      "realterra:aso_grasslands/rock_outcrop"
     ],
     [
       "minecraft:monster_room",

@@ -1,0 +1,9 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "lava_field",
+    "palette": "basalt_mossy",
+    "modifiers": [],
+    "underwater": false
+  }
+}

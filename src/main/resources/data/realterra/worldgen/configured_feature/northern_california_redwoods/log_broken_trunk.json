@@ -1,0 +1,8 @@
+{
+  "type": "realterra:log_template",
+  "config": {
+    "kind": "broken_trunk",
+    "wood": "realterra:redwood",
+    "max_slope": 2
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "sea_stack",
+    "palette": "basalt_mossy",
+    "modifiers": [],
+    "underwater": false
+  }
+}

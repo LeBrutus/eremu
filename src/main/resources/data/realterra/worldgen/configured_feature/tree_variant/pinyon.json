@@ -1,0 +1,9 @@
+{
+  "type": "realterra:tree_variant",
+  "config": {
+    "variant": "pinyon",
+    "landmark": false,
+    "sand": true,
+    "max_water": 0
+  }
+}

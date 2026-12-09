@@ -1,0 +1,9 @@
+{
+  "type": "realterra:tree_variant",
+  "config": {
+    "variant": "southern_beech_windbent",
+    "landmark": false,
+    "sand": false,
+    "max_water": 0
+  }
+}

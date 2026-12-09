@@ -117,7 +117,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:colorado_plateau/boulders"
+      "realterra:colorado_plateau/rock_balanced_rock",
+      "realterra:colorado_plateau/rock_scree"
     ],
     [
       "minecraft:monster_room",

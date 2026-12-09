@@ -1,5 +1,5 @@
 {
-  "feature": "realterra:tree/dwarf_larch",
+  "feature": "realterra:tree_variant/dwarf_larch",
   "placement": [
     {
       "type": "minecraft:rarity_filter",

@@ -29,6 +29,12 @@ LEAVES = [
     ('autumn_red_leaves', 'oak_leaves', ((108, 14, 10), (216, 56, 30)), 'leaves'),
     ('autumn_orange_leaves', 'oak_leaves', ((150, 58, 10), (246, 142, 40)), 'leaves'),
     ('autumn_gold_leaves', 'oak_leaves', ((160, 114, 14), (246, 202, 60)), 'leaves'),
+    # round 2, template swaps (spec Part B 6.2): birch colour variants, olive, juniper
+    ('birch_leaves_light_green', 'birch_leaves', ((84, 128, 40), (178, 214, 104)), 'leaves'),
+    ('birch_leaves_yellow_green', 'birch_leaves', ((118, 132, 26), (210, 218, 84)), 'leaves'),
+    ('birch_leaves_gold', 'birch_leaves', ((168, 120, 14), (252, 206, 64)), 'leaves'),
+    ('olive_leaves', 'oak_leaves', ((70, 84, 62), (156, 170, 136)), 'leaves'),
+    ('juniper_leaves', 'spruce_leaves', ((36, 64, 52), (104, 140, 112)), 'leaves'),
 ]
 
 # New plants (spec "Plants"): id, kind, textures recoloured {texture: (vanilla source, (dark, light))}.
@@ -158,7 +164,9 @@ def slab_map():
 def whitelist():
     rock = ['stone', 'cobblestone', 'mossy_cobblestone', 'andesite', 'diorite', 'granite', 'tuff', 'calcite', 'deepslate',
             'dripstone_block', 'pointed_dripstone', 'basalt', 'smooth_basalt', 'blackstone', 'sandstone', 'red_sandstone',
-            'terracotta', 'obsidian', 'magma_block', 'bedrock'] + ['%s_terracotta' % c for c in
+            'terracotta', 'obsidian', 'magma_block', 'bedrock',
+            # spec Part B 0.4 (owner decision): concrete is allowed in generation; the owner's chalk rock palette uses it
+            'white_concrete'] + ['%s_terracotta' % c for c in
             ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan', 'purple',
              'blue', 'brown', 'green', 'red', 'black']]
     loose = ['gravel', 'sand', 'red_sand', 'clay', 'mud', 'dirt', 'coarse_dirt', 'rooted_dirt', 'podzol', 'grass_block',

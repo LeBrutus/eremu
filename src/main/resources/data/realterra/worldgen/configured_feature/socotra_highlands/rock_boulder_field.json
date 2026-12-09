@@ -1,0 +1,9 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "boulder_field",
+    "palette": "limestone",
+    "modifiers": [],
+    "underwater": false
+  }
+}

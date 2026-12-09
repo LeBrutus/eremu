@@ -1,0 +1,9 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "balanced_rock",
+    "palette": "banded_badlands",
+    "modifiers": [],
+    "underwater": false
+  }
+}

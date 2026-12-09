@@ -1,5 +1,5 @@
 {
-  "feature": "realterra:tree/lodgepole_pine",
+  "feature": "realterra:tree_variant/lodgepole_pine",
   "placement": [
     {
       "type": "minecraft:count",

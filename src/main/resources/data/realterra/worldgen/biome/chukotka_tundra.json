@@ -124,7 +124,9 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:chukotka_tundra/boulders"
+      "realterra:chukotka_tundra/rock_boulder_field",
+      "realterra:chukotka_tundra/rock_boulder_small",
+      "realterra:chukotka_tundra/rock_pebble"
     ],
     [
       "minecraft:monster_room",

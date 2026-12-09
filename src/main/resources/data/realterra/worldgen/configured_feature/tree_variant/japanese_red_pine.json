@@ -1,0 +1,9 @@
+{
+  "type": "realterra:tree_variant",
+  "config": {
+    "variant": "japanese_red_pine",
+    "landmark": false,
+    "sand": false,
+    "max_water": 0
+  }
+}

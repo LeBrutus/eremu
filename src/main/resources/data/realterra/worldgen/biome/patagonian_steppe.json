@@ -142,7 +142,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:patagonian_steppe/boulders"
+      "realterra:patagonian_steppe/rock_boulder_medium",
+      "realterra:patagonian_steppe/rock_outcrop"
     ],
     [
       "minecraft:monster_room",

@@ -117,7 +117,9 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:moab_red_rock_country/boulders"
+      "realterra:moab_red_rock_country/rock_arch",
+      "realterra:moab_red_rock_country/rock_balanced_rock",
+      "realterra:moab_red_rock_country/rock_hoodoo"
     ],
     [
       "minecraft:monster_room",

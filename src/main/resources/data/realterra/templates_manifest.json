@@ -1,0 +1,8106 @@
+{
+  "generator_version": "8.2-v8-dimensions",
+  "data_version": 3955,
+  "templates": [
+    {
+      "path": "trees/spruce/small/spruce_small_01",
+      "category": "tree",
+      "species": "spruce",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 14,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 100003
+    },
+    {
+      "path": "trees/spruce/small/spruce_small_02",
+      "category": "tree",
+      "species": "spruce",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 15,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 107922
+    },
+    {
+      "path": "trees/spruce/small/spruce_small_03",
+      "category": "tree",
+      "species": "spruce",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 15,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 115841
+    },
+    {
+      "path": "trees/spruce/small/spruce_small_04",
+      "category": "tree",
+      "species": "spruce",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 16,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 123760
+    },
+    {
+      "path": "trees/spruce/small/spruce_small_05",
+      "category": "tree",
+      "species": "spruce",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 16,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 131679
+    },
+    {
+      "path": "trees/spruce/small/spruce_small_06",
+      "category": "tree",
+      "species": "spruce",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 17,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 139598
+    },
+    {
+      "path": "trees/spruce/small/spruce_small_07",
+      "category": "tree",
+      "species": "spruce",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 17,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 147517
+    },
+    {
+      "path": "trees/spruce/small/spruce_small_08",
+      "category": "tree",
+      "species": "spruce",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 18,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 155436
+    },
+    {
+      "path": "trees/spruce/medium/spruce_medium_01",
+      "category": "tree",
+      "species": "spruce",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 23,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 163355
+    },
+    {
+      "path": "trees/spruce/medium/spruce_medium_02",
+      "category": "tree",
+      "species": "spruce",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 24,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 171274
+    },
+    {
+      "path": "trees/spruce/medium/spruce_medium_03",
+      "category": "tree",
+      "species": "spruce",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 24,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 179193
+    },
+    {
+      "path": "trees/spruce/medium/spruce_medium_04",
+      "category": "tree",
+      "species": "spruce",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 25,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 187112
+    },
+    {
+      "path": "trees/spruce/medium/spruce_medium_05",
+      "category": "tree",
+      "species": "spruce",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 26,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 195031
+    },
+    {
+      "path": "trees/spruce/medium/spruce_medium_06",
+      "category": "tree",
+      "species": "spruce",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 26,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 202950
+    },
+    {
+      "path": "trees/spruce/medium/spruce_medium_07",
+      "category": "tree",
+      "species": "spruce",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 27,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 210869
+    },
+    {
+      "path": "trees/spruce/medium/spruce_medium_08",
+      "category": "tree",
+      "species": "spruce",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 27,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 218788
+    },
+    {
+      "path": "trees/spruce/medium/spruce_medium_09",
+      "category": "tree",
+      "species": "spruce",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 28,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 226707
+    },
+    {
+      "path": "trees/spruce/medium/spruce_medium_10",
+      "category": "tree",
+      "species": "spruce",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 29,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 234626
+    },
+    {
+      "path": "trees/spruce/medium/spruce_medium_11",
+      "category": "tree",
+      "species": "spruce",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 29,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 242545
+    },
+    {
+      "path": "trees/spruce/medium/spruce_medium_12",
+      "category": "tree",
+      "species": "spruce",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 30,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 250464
+    },
+    {
+      "path": "trees/spruce/big/spruce_big_01",
+      "category": "tree",
+      "species": "spruce",
+      "size": "big",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 34,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 258383
+    },
+    {
+      "path": "trees/spruce/big/spruce_big_02",
+      "category": "tree",
+      "species": "spruce",
+      "size": "big",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 36,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 266302
+    },
+    {
+      "path": "trees/spruce/big/spruce_big_03",
+      "category": "tree",
+      "species": "spruce",
+      "size": "big",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 38,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 274221
+    },
+    {
+      "path": "trees/spruce/big/spruce_big_04",
+      "category": "tree",
+      "species": "spruce",
+      "size": "big",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 40,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 282140
+    },
+    {
+      "path": "trees/spruce/big/spruce_big_05",
+      "category": "tree",
+      "species": "spruce",
+      "size": "big",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 42,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 290059
+    },
+    {
+      "path": "trees/spruce/big/spruce_big_06",
+      "category": "tree",
+      "species": "spruce",
+      "size": "big",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 44,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 297978
+    },
+    {
+      "path": "trees/broadleaf/small/broadleaf_small_01",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 11,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 305897
+    },
+    {
+      "path": "trees/broadleaf/small/broadleaf_small_02",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 11,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 313816
+    },
+    {
+      "path": "trees/broadleaf/small/broadleaf_small_03",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 12,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 321735
+    },
+    {
+      "path": "trees/broadleaf/small/broadleaf_small_04",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 12,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 329654
+    },
+    {
+      "path": "trees/broadleaf/small/broadleaf_small_05",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 12,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 337573
+    },
+    {
+      "path": "trees/broadleaf/small/broadleaf_small_06",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 12,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 345492
+    },
+    {
+      "path": "trees/broadleaf/small/broadleaf_small_07",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 13,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 353411
+    },
+    {
+      "path": "trees/broadleaf/small/broadleaf_small_08",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 13,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 361330
+    },
+    {
+      "path": "trees/broadleaf/medium/broadleaf_medium_01",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 16,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 369249
+    },
+    {
+      "path": "trees/broadleaf/medium/broadleaf_medium_02",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 16,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 377168
+    },
+    {
+      "path": "trees/broadleaf/medium/broadleaf_medium_03",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 17,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 385087
+    },
+    {
+      "path": "trees/broadleaf/medium/broadleaf_medium_04",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 17,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 393006
+    },
+    {
+      "path": "trees/broadleaf/medium/broadleaf_medium_05",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 17,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 400925
+    },
+    {
+      "path": "trees/broadleaf/medium/broadleaf_medium_06",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 17,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 408844
+    },
+    {
+      "path": "trees/broadleaf/medium/broadleaf_medium_07",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 18,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 416763
+    },
+    {
+      "path": "trees/broadleaf/medium/broadleaf_medium_08",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 18,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 424682
+    },
+    {
+      "path": "trees/broadleaf/medium/broadleaf_medium_09",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 18,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 432601
+    },
+    {
+      "path": "trees/broadleaf/medium/broadleaf_medium_10",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 18,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 440520
+    },
+    {
+      "path": "trees/broadleaf/medium/broadleaf_medium_11",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 19,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 448439
+    },
+    {
+      "path": "trees/broadleaf/medium/broadleaf_medium_12",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 19,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 456358
+    },
+    {
+      "path": "trees/broadleaf/big/broadleaf_big_01",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "big",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 21,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 464277
+    },
+    {
+      "path": "trees/broadleaf/big/broadleaf_big_02",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "big",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 22,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 472196
+    },
+    {
+      "path": "trees/broadleaf/big/broadleaf_big_03",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "big",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 23,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 480115
+    },
+    {
+      "path": "trees/broadleaf/big/broadleaf_big_04",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "big",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 24,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 488034
+    },
+    {
+      "path": "trees/broadleaf/big/broadleaf_big_05",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "big",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 25,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 495953
+    },
+    {
+      "path": "trees/broadleaf/big/broadleaf_big_06",
+      "category": "tree",
+      "species": "broadleaf",
+      "size": "big",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 26,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 503872
+    },
+    {
+      "path": "trees/birch/small/birch_small_01",
+      "category": "tree",
+      "species": "birch",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 12,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 511791
+    },
+    {
+      "path": "trees/birch/small/birch_small_02",
+      "category": "tree",
+      "species": "birch",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 12,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 519710
+    },
+    {
+      "path": "trees/birch/small/birch_small_03",
+      "category": "tree",
+      "species": "birch",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 13,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 527629
+    },
+    {
+      "path": "trees/birch/small/birch_small_04",
+      "category": "tree",
+      "species": "birch",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 13,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 535548
+    },
+    {
+      "path": "trees/birch/small/birch_small_05",
+      "category": "tree",
+      "species": "birch",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 14,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 543467
+    },
+    {
+      "path": "trees/birch/small/birch_small_06",
+      "category": "tree",
+      "species": "birch",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 14,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 551386
+    },
+    {
+      "path": "trees/birch/small/birch_small_07",
+      "category": "tree",
+      "species": "birch",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 15,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 559305
+    },
+    {
+      "path": "trees/birch/small/birch_small_08",
+      "category": "tree",
+      "species": "birch",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 15,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 567224
+    },
+    {
+      "path": "trees/birch/medium/birch_medium_01",
+      "category": "tree",
+      "species": "birch",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 17,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 575143
+    },
+    {
+      "path": "trees/birch/medium/birch_medium_02",
+      "category": "tree",
+      "species": "birch",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 17,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 583062
+    },
+    {
+      "path": "trees/birch/medium/birch_medium_03",
+      "category": "tree",
+      "species": "birch",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 18,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 590981
+    },
+    {
+      "path": "trees/birch/medium/birch_medium_04",
+      "category": "tree",
+      "species": "birch",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 18,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 598900
+    },
+    {
+      "path": "trees/birch/medium/birch_medium_05",
+      "category": "tree",
+      "species": "birch",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 18,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 606819
+    },
+    {
+      "path": "trees/birch/medium/birch_medium_06",
+      "category": "tree",
+      "species": "birch",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 18,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 614738
+    },
+    {
+      "path": "trees/birch/medium/birch_medium_07",
+      "category": "tree",
+      "species": "birch",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 19,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 622657
+    },
+    {
+      "path": "trees/birch/medium/birch_medium_08",
+      "category": "tree",
+      "species": "birch",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 19,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 630576
+    },
+    {
+      "path": "trees/birch/medium/birch_medium_09",
+      "category": "tree",
+      "species": "birch",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 19,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 638495
+    },
+    {
+      "path": "trees/birch/medium/birch_medium_10",
+      "category": "tree",
+      "species": "birch",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 19,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 646414
+    },
+    {
+      "path": "trees/birch/medium/birch_medium_11",
+      "category": "tree",
+      "species": "birch",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 20,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 654333
+    },
+    {
+      "path": "trees/birch/medium/birch_medium_12",
+      "category": "tree",
+      "species": "birch",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 20,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 662252
+    },
+    {
+      "path": "trees/birch/big/birch_big_01",
+      "category": "tree",
+      "species": "birch",
+      "size": "big",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 21,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 670171
+    },
+    {
+      "path": "trees/birch/big/birch_big_02",
+      "category": "tree",
+      "species": "birch",
+      "size": "big",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 22,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 678090
+    },
+    {
+      "path": "trees/birch/big/birch_big_03",
+      "category": "tree",
+      "species": "birch",
+      "size": "big",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 23,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 686009
+    },
+    {
+      "path": "trees/birch/big/birch_big_04",
+      "category": "tree",
+      "species": "birch",
+      "size": "big",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 24,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 693928
+    },
+    {
+      "path": "trees/birch/big/birch_big_05",
+      "category": "tree",
+      "species": "birch",
+      "size": "big",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 25,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 701847
+    },
+    {
+      "path": "trees/birch/big/birch_big_06",
+      "category": "tree",
+      "species": "birch",
+      "size": "big",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 26,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 709766
+    },
+    {
+      "path": "trees/umbrella_acacia/small/umbrella_acacia_small_01",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 10,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 717685
+    },
+    {
+      "path": "trees/umbrella_acacia/small/umbrella_acacia_small_02",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 10,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 725604
+    },
+    {
+      "path": "trees/umbrella_acacia/small/umbrella_acacia_small_03",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 10,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 733523
+    },
+    {
+      "path": "trees/umbrella_acacia/small/umbrella_acacia_small_04",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 10,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 741442
+    },
+    {
+      "path": "trees/umbrella_acacia/small/umbrella_acacia_small_05",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 11,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 749361
+    },
+    {
+      "path": "trees/umbrella_acacia/small/umbrella_acacia_small_06",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 11,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 757280
+    },
+    {
+      "path": "trees/umbrella_acacia/small/umbrella_acacia_small_07",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 11,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 765199
+    },
+    {
+      "path": "trees/umbrella_acacia/small/umbrella_acacia_small_08",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 11,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 773118
+    },
+    {
+      "path": "trees/umbrella_acacia/medium/umbrella_acacia_medium_01",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 13,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 781037
+    },
+    {
+      "path": "trees/umbrella_acacia/medium/umbrella_acacia_medium_02",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 13,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 788956
+    },
+    {
+      "path": "trees/umbrella_acacia/medium/umbrella_acacia_medium_03",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 14,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 796875
+    },
+    {
+      "path": "trees/umbrella_acacia/medium/umbrella_acacia_medium_04",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 14,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 804794
+    },
+    {
+      "path": "trees/umbrella_acacia/medium/umbrella_acacia_medium_05",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 14,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 812713
+    },
+    {
+      "path": "trees/umbrella_acacia/medium/umbrella_acacia_medium_06",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 14,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 820632
+    },
+    {
+      "path": "trees/umbrella_acacia/medium/umbrella_acacia_medium_07",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 15,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 828551
+    },
+    {
+      "path": "trees/umbrella_acacia/medium/umbrella_acacia_medium_08",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 15,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 836470
+    },
+    {
+      "path": "trees/umbrella_acacia/medium/umbrella_acacia_medium_09",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 15,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 844389
+    },
+    {
+      "path": "trees/umbrella_acacia/medium/umbrella_acacia_medium_10",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 15,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 852308
+    },
+    {
+      "path": "trees/umbrella_acacia/medium/umbrella_acacia_medium_11",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 16,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 860227
+    },
+    {
+      "path": "trees/umbrella_acacia/medium/umbrella_acacia_medium_12",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 16,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 868146
+    },
+    {
+      "path": "trees/umbrella_acacia/big/umbrella_acacia_big_01",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "big",
+      "footprint": [
+        29,
+        29
+      ],
+      "height": 18,
+      "origin": [
+        14,
+        0,
+        14
+      ],
+      "ground_offset": 2,
+      "seed": 876065
+    },
+    {
+      "path": "trees/umbrella_acacia/big/umbrella_acacia_big_02",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "big",
+      "footprint": [
+        29,
+        29
+      ],
+      "height": 18,
+      "origin": [
+        14,
+        0,
+        14
+      ],
+      "ground_offset": 2,
+      "seed": 883984
+    },
+    {
+      "path": "trees/umbrella_acacia/big/umbrella_acacia_big_03",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "big",
+      "footprint": [
+        29,
+        29
+      ],
+      "height": 19,
+      "origin": [
+        14,
+        0,
+        14
+      ],
+      "ground_offset": 2,
+      "seed": 891903
+    },
+    {
+      "path": "trees/umbrella_acacia/big/umbrella_acacia_big_04",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "big",
+      "footprint": [
+        29,
+        29
+      ],
+      "height": 19,
+      "origin": [
+        14,
+        0,
+        14
+      ],
+      "ground_offset": 2,
+      "seed": 899822
+    },
+    {
+      "path": "trees/umbrella_acacia/big/umbrella_acacia_big_05",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "big",
+      "footprint": [
+        29,
+        29
+      ],
+      "height": 20,
+      "origin": [
+        14,
+        0,
+        14
+      ],
+      "ground_offset": 2,
+      "seed": 907741
+    },
+    {
+      "path": "trees/umbrella_acacia/big/umbrella_acacia_big_06",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "big",
+      "footprint": [
+        29,
+        29
+      ],
+      "height": 20,
+      "origin": [
+        14,
+        0,
+        14
+      ],
+      "ground_offset": 2,
+      "seed": 915660
+    },
+    {
+      "path": "trees/umbrella_acacia/landmark/umbrella_acacia_landmark_01",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "landmark",
+      "footprint": [
+        31,
+        31
+      ],
+      "height": 21,
+      "origin": [
+        15,
+        0,
+        15
+      ],
+      "ground_offset": 2,
+      "seed": 923579
+    },
+    {
+      "path": "trees/umbrella_acacia/landmark/umbrella_acacia_landmark_02",
+      "category": "tree",
+      "species": "umbrella_acacia",
+      "size": "landmark",
+      "footprint": [
+        31,
+        31
+      ],
+      "height": 26,
+      "origin": [
+        15,
+        0,
+        15
+      ],
+      "ground_offset": 2,
+      "seed": 931498
+    },
+    {
+      "path": "trees/tropical_jungle/small/tropical_jungle_small_01",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 15,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 939417
+    },
+    {
+      "path": "trees/tropical_jungle/small/tropical_jungle_small_02",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 16,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 947336
+    },
+    {
+      "path": "trees/tropical_jungle/small/tropical_jungle_small_03",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 16,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 955255
+    },
+    {
+      "path": "trees/tropical_jungle/small/tropical_jungle_small_04",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 17,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 963174
+    },
+    {
+      "path": "trees/tropical_jungle/small/tropical_jungle_small_05",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 17,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 971093
+    },
+    {
+      "path": "trees/tropical_jungle/small/tropical_jungle_small_06",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 18,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 979012
+    },
+    {
+      "path": "trees/tropical_jungle/small/tropical_jungle_small_07",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 18,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 986931
+    },
+    {
+      "path": "trees/tropical_jungle/small/tropical_jungle_small_08",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 19,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 994850
+    },
+    {
+      "path": "trees/tropical_jungle/medium/tropical_jungle_medium_01",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 24,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 1002769
+    },
+    {
+      "path": "trees/tropical_jungle/medium/tropical_jungle_medium_02",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 25,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 1010688
+    },
+    {
+      "path": "trees/tropical_jungle/medium/tropical_jungle_medium_03",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 25,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 1018607
+    },
+    {
+      "path": "trees/tropical_jungle/medium/tropical_jungle_medium_04",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 26,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 1026526
+    },
+    {
+      "path": "trees/tropical_jungle/medium/tropical_jungle_medium_05",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 27,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 1034445
+    },
+    {
+      "path": "trees/tropical_jungle/medium/tropical_jungle_medium_06",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 27,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 1042364
+    },
+    {
+      "path": "trees/tropical_jungle/medium/tropical_jungle_medium_07",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 28,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 1050283
+    },
+    {
+      "path": "trees/tropical_jungle/medium/tropical_jungle_medium_08",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 28,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 1058202
+    },
+    {
+      "path": "trees/tropical_jungle/medium/tropical_jungle_medium_09",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 29,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 1066121
+    },
+    {
+      "path": "trees/tropical_jungle/medium/tropical_jungle_medium_10",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 30,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 1074040
+    },
+    {
+      "path": "trees/tropical_jungle/medium/tropical_jungle_medium_11",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 30,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 1081959
+    },
+    {
+      "path": "trees/tropical_jungle/medium/tropical_jungle_medium_12",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 31,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 1089878
+    },
+    {
+      "path": "trees/tropical_jungle/big/tropical_jungle_big_01",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "big",
+      "footprint": [
+        29,
+        29
+      ],
+      "height": 35,
+      "origin": [
+        14,
+        0,
+        14
+      ],
+      "ground_offset": 2,
+      "seed": 1097797
+    },
+    {
+      "path": "trees/tropical_jungle/big/tropical_jungle_big_02",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "big",
+      "footprint": [
+        29,
+        29
+      ],
+      "height": 36,
+      "origin": [
+        14,
+        0,
+        14
+      ],
+      "ground_offset": 2,
+      "seed": 1105716
+    },
+    {
+      "path": "trees/tropical_jungle/big/tropical_jungle_big_03",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "big",
+      "footprint": [
+        29,
+        29
+      ],
+      "height": 38,
+      "origin": [
+        14,
+        0,
+        14
+      ],
+      "ground_offset": 2,
+      "seed": 1113635
+    },
+    {
+      "path": "trees/tropical_jungle/big/tropical_jungle_big_04",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "big",
+      "footprint": [
+        29,
+        29
+      ],
+      "height": 39,
+      "origin": [
+        14,
+        0,
+        14
+      ],
+      "ground_offset": 2,
+      "seed": 1121554
+    },
+    {
+      "path": "trees/tropical_jungle/big/tropical_jungle_big_05",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "big",
+      "footprint": [
+        29,
+        29
+      ],
+      "height": 41,
+      "origin": [
+        14,
+        0,
+        14
+      ],
+      "ground_offset": 2,
+      "seed": 1129473
+    },
+    {
+      "path": "trees/tropical_jungle/big/tropical_jungle_big_06",
+      "category": "tree",
+      "species": "tropical_jungle",
+      "size": "big",
+      "footprint": [
+        29,
+        29
+      ],
+      "height": 42,
+      "origin": [
+        14,
+        0,
+        14
+      ],
+      "ground_offset": 2,
+      "seed": 1137392
+    },
+    {
+      "path": "trees/lodgepole_pine/small/lodgepole_pine_small_01",
+      "category": "tree",
+      "species": "lodgepole_pine",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 15,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 1145311
+    },
+    {
+      "path": "trees/lodgepole_pine/small/lodgepole_pine_small_02",
+      "category": "tree",
+      "species": "lodgepole_pine",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 16,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 1153230
+    },
+    {
+      "path": "trees/lodgepole_pine/small/lodgepole_pine_small_03",
+      "category": "tree",
+      "species": "lodgepole_pine",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 17,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 1161149
+    },
+    {
+      "path": "trees/lodgepole_pine/small/lodgepole_pine_small_04",
+      "category": "tree",
+      "species": "lodgepole_pine",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 17,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 1169068
+    },
+    {
+      "path": "trees/lodgepole_pine/small/lodgepole_pine_small_05",
+      "category": "tree",
+      "species": "lodgepole_pine",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 18,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 1176987
+    },
+    {
+      "path": "trees/lodgepole_pine/small/lodgepole_pine_small_06",
+      "category": "tree",
+      "species": "lodgepole_pine",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 19,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 1184906
+    },
+    {
+      "path": "trees/lodgepole_pine/medium/lodgepole_pine_medium_01",
+      "category": "tree",
+      "species": "lodgepole_pine",
+      "size": "medium",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 21,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 1192825
+    },
+    {
+      "path": "trees/lodgepole_pine/medium/lodgepole_pine_medium_02",
+      "category": "tree",
+      "species": "lodgepole_pine",
+      "size": "medium",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 22,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 1200744
+    },
+    {
+      "path": "trees/lodgepole_pine/medium/lodgepole_pine_medium_03",
+      "category": "tree",
+      "species": "lodgepole_pine",
+      "size": "medium",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 23,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 1208663
+    },
+    {
+      "path": "trees/lodgepole_pine/medium/lodgepole_pine_medium_04",
+      "category": "tree",
+      "species": "lodgepole_pine",
+      "size": "medium",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 24,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 1216582
+    },
+    {
+      "path": "trees/lodgepole_pine/medium/lodgepole_pine_medium_05",
+      "category": "tree",
+      "species": "lodgepole_pine",
+      "size": "medium",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 25,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 1224501
+    },
+    {
+      "path": "trees/lodgepole_pine/medium/lodgepole_pine_medium_06",
+      "category": "tree",
+      "species": "lodgepole_pine",
+      "size": "medium",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 26,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 1232420
+    },
+    {
+      "path": "trees/lodgepole_pine/medium/lodgepole_pine_medium_07",
+      "category": "tree",
+      "species": "lodgepole_pine",
+      "size": "medium",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 27,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 1240339
+    },
+    {
+      "path": "trees/lodgepole_pine/medium/lodgepole_pine_medium_08",
+      "category": "tree",
+      "species": "lodgepole_pine",
+      "size": "medium",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 28,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 1248258
+    },
+    {
+      "path": "trees/lodgepole_pine/big/lodgepole_pine_big_01",
+      "category": "tree",
+      "species": "lodgepole_pine",
+      "size": "big",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 32,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1256177
+    },
+    {
+      "path": "trees/lodgepole_pine/big/lodgepole_pine_big_02",
+      "category": "tree",
+      "species": "lodgepole_pine",
+      "size": "big",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 34,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1264096
+    },
+    {
+      "path": "trees/lodgepole_pine/big/lodgepole_pine_big_03",
+      "category": "tree",
+      "species": "lodgepole_pine",
+      "size": "big",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 35,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1272015
+    },
+    {
+      "path": "trees/lodgepole_pine/big/lodgepole_pine_big_04",
+      "category": "tree",
+      "species": "lodgepole_pine",
+      "size": "big",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 37,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1279934
+    },
+    {
+      "path": "trees/japanese_cedar/small/japanese_cedar_small_01",
+      "category": "tree",
+      "species": "japanese_cedar",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 17,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 1287853
+    },
+    {
+      "path": "trees/japanese_cedar/small/japanese_cedar_small_02",
+      "category": "tree",
+      "species": "japanese_cedar",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 18,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 1295772
+    },
+    {
+      "path": "trees/japanese_cedar/small/japanese_cedar_small_03",
+      "category": "tree",
+      "species": "japanese_cedar",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 19,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 1303691
+    },
+    {
+      "path": "trees/japanese_cedar/small/japanese_cedar_small_04",
+      "category": "tree",
+      "species": "japanese_cedar",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 19,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 1311610
+    },
+    {
+      "path": "trees/japanese_cedar/small/japanese_cedar_small_05",
+      "category": "tree",
+      "species": "japanese_cedar",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 20,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 1319529
+    },
+    {
+      "path": "trees/japanese_cedar/small/japanese_cedar_small_06",
+      "category": "tree",
+      "species": "japanese_cedar",
+      "size": "small",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 21,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 1327448
+    },
+    {
+      "path": "trees/japanese_cedar/medium/japanese_cedar_medium_01",
+      "category": "tree",
+      "species": "japanese_cedar",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 26,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1335367
+    },
+    {
+      "path": "trees/japanese_cedar/medium/japanese_cedar_medium_02",
+      "category": "tree",
+      "species": "japanese_cedar",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 27,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1343286
+    },
+    {
+      "path": "trees/japanese_cedar/medium/japanese_cedar_medium_03",
+      "category": "tree",
+      "species": "japanese_cedar",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 28,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1351205
+    },
+    {
+      "path": "trees/japanese_cedar/medium/japanese_cedar_medium_04",
+      "category": "tree",
+      "species": "japanese_cedar",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 29,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1359124
+    },
+    {
+      "path": "trees/japanese_cedar/medium/japanese_cedar_medium_05",
+      "category": "tree",
+      "species": "japanese_cedar",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 29,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1367043
+    },
+    {
+      "path": "trees/japanese_cedar/medium/japanese_cedar_medium_06",
+      "category": "tree",
+      "species": "japanese_cedar",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 30,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1374962
+    },
+    {
+      "path": "trees/japanese_cedar/medium/japanese_cedar_medium_07",
+      "category": "tree",
+      "species": "japanese_cedar",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 31,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1382881
+    },
+    {
+      "path": "trees/japanese_cedar/medium/japanese_cedar_medium_08",
+      "category": "tree",
+      "species": "japanese_cedar",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 32,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1390800
+    },
+    {
+      "path": "trees/japanese_cedar/big/japanese_cedar_big_01",
+      "category": "tree",
+      "species": "japanese_cedar",
+      "size": "big",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 37,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 1398719
+    },
+    {
+      "path": "trees/japanese_cedar/big/japanese_cedar_big_02",
+      "category": "tree",
+      "species": "japanese_cedar",
+      "size": "big",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 40,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 1406638
+    },
+    {
+      "path": "trees/japanese_cedar/big/japanese_cedar_big_03",
+      "category": "tree",
+      "species": "japanese_cedar",
+      "size": "big",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 42,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 1414557
+    },
+    {
+      "path": "trees/japanese_cedar/big/japanese_cedar_big_04",
+      "category": "tree",
+      "species": "japanese_cedar",
+      "size": "big",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 45,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 1422476
+    },
+    {
+      "path": "trees/japanese_red_pine/small/japanese_red_pine_small_01",
+      "category": "tree",
+      "species": "japanese_red_pine",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 12,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 1430395
+    },
+    {
+      "path": "trees/japanese_red_pine/small/japanese_red_pine_small_02",
+      "category": "tree",
+      "species": "japanese_red_pine",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 13,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 1438314
+    },
+    {
+      "path": "trees/japanese_red_pine/small/japanese_red_pine_small_03",
+      "category": "tree",
+      "species": "japanese_red_pine",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 13,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 1446233
+    },
+    {
+      "path": "trees/japanese_red_pine/small/japanese_red_pine_small_04",
+      "category": "tree",
+      "species": "japanese_red_pine",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 14,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 1454152
+    },
+    {
+      "path": "trees/japanese_red_pine/small/japanese_red_pine_small_05",
+      "category": "tree",
+      "species": "japanese_red_pine",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 14,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 1462071
+    },
+    {
+      "path": "trees/japanese_red_pine/small/japanese_red_pine_small_06",
+      "category": "tree",
+      "species": "japanese_red_pine",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 15,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 1469990
+    },
+    {
+      "path": "trees/japanese_red_pine/medium/japanese_red_pine_medium_01",
+      "category": "tree",
+      "species": "japanese_red_pine",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 17,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 1477909
+    },
+    {
+      "path": "trees/japanese_red_pine/medium/japanese_red_pine_medium_02",
+      "category": "tree",
+      "species": "japanese_red_pine",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 18,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 1485828
+    },
+    {
+      "path": "trees/japanese_red_pine/medium/japanese_red_pine_medium_03",
+      "category": "tree",
+      "species": "japanese_red_pine",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 18,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 1493747
+    },
+    {
+      "path": "trees/japanese_red_pine/medium/japanese_red_pine_medium_04",
+      "category": "tree",
+      "species": "japanese_red_pine",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 19,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 1501666
+    },
+    {
+      "path": "trees/japanese_red_pine/medium/japanese_red_pine_medium_05",
+      "category": "tree",
+      "species": "japanese_red_pine",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 19,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 1509585
+    },
+    {
+      "path": "trees/japanese_red_pine/medium/japanese_red_pine_medium_06",
+      "category": "tree",
+      "species": "japanese_red_pine",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 20,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 1517504
+    },
+    {
+      "path": "trees/japanese_red_pine/medium/japanese_red_pine_medium_07",
+      "category": "tree",
+      "species": "japanese_red_pine",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 20,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 1525423
+    },
+    {
+      "path": "trees/japanese_red_pine/medium/japanese_red_pine_medium_08",
+      "category": "tree",
+      "species": "japanese_red_pine",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 21,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 1533342
+    },
+    {
+      "path": "trees/japanese_red_pine/big/japanese_red_pine_big_01",
+      "category": "tree",
+      "species": "japanese_red_pine",
+      "size": "big",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 24,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 1541261
+    },
+    {
+      "path": "trees/japanese_red_pine/big/japanese_red_pine_big_02",
+      "category": "tree",
+      "species": "japanese_red_pine",
+      "size": "big",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 25,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 1549180
+    },
+    {
+      "path": "trees/japanese_red_pine/big/japanese_red_pine_big_03",
+      "category": "tree",
+      "species": "japanese_red_pine",
+      "size": "big",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 27,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 1557099
+    },
+    {
+      "path": "trees/japanese_red_pine/big/japanese_red_pine_big_04",
+      "category": "tree",
+      "species": "japanese_red_pine",
+      "size": "big",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 28,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 1565018
+    },
+    {
+      "path": "trees/japanese_maple/small/japanese_maple_small_01",
+      "category": "tree",
+      "species": "japanese_maple",
+      "size": "small",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 10,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 1572937
+    },
+    {
+      "path": "trees/japanese_maple/small/japanese_maple_small_02",
+      "category": "tree",
+      "species": "japanese_maple",
+      "size": "small",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 10,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 1580856
+    },
+    {
+      "path": "trees/japanese_maple/small/japanese_maple_small_03",
+      "category": "tree",
+      "species": "japanese_maple",
+      "size": "small",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 11,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 1588775
+    },
+    {
+      "path": "trees/japanese_maple/small/japanese_maple_small_04",
+      "category": "tree",
+      "species": "japanese_maple",
+      "size": "small",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 11,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 1596694
+    },
+    {
+      "path": "trees/japanese_maple/small/japanese_maple_small_05",
+      "category": "tree",
+      "species": "japanese_maple",
+      "size": "small",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 12,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 1604613
+    },
+    {
+      "path": "trees/japanese_maple/small/japanese_maple_small_06",
+      "category": "tree",
+      "species": "japanese_maple",
+      "size": "small",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 12,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 1612532
+    },
+    {
+      "path": "trees/japanese_maple/medium/japanese_maple_medium_01",
+      "category": "tree",
+      "species": "japanese_maple",
+      "size": "medium",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 15,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 1620451
+    },
+    {
+      "path": "trees/japanese_maple/medium/japanese_maple_medium_02",
+      "category": "tree",
+      "species": "japanese_maple",
+      "size": "medium",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 15,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 1628370
+    },
+    {
+      "path": "trees/japanese_maple/medium/japanese_maple_medium_03",
+      "category": "tree",
+      "species": "japanese_maple",
+      "size": "medium",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 16,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 1636289
+    },
+    {
+      "path": "trees/japanese_maple/medium/japanese_maple_medium_04",
+      "category": "tree",
+      "species": "japanese_maple",
+      "size": "medium",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 16,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 1644208
+    },
+    {
+      "path": "trees/japanese_maple/medium/japanese_maple_medium_05",
+      "category": "tree",
+      "species": "japanese_maple",
+      "size": "medium",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 17,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 1652127
+    },
+    {
+      "path": "trees/japanese_maple/medium/japanese_maple_medium_06",
+      "category": "tree",
+      "species": "japanese_maple",
+      "size": "medium",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 17,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 1660046
+    },
+    {
+      "path": "trees/japanese_maple/medium/japanese_maple_medium_07",
+      "category": "tree",
+      "species": "japanese_maple",
+      "size": "medium",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 18,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 1667965
+    },
+    {
+      "path": "trees/japanese_maple/medium/japanese_maple_medium_08",
+      "category": "tree",
+      "species": "japanese_maple",
+      "size": "medium",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 18,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 1675884
+    },
+    {
+      "path": "trees/japanese_maple/big/japanese_maple_big_01",
+      "category": "tree",
+      "species": "japanese_maple",
+      "size": "big",
+      "footprint": [
+        31,
+        31
+      ],
+      "height": 19,
+      "origin": [
+        15,
+        0,
+        15
+      ],
+      "ground_offset": 2,
+      "seed": 1683803
+    },
+    {
+      "path": "trees/japanese_maple/big/japanese_maple_big_02",
+      "category": "tree",
+      "species": "japanese_maple",
+      "size": "big",
+      "footprint": [
+        31,
+        31
+      ],
+      "height": 21,
+      "origin": [
+        15,
+        0,
+        15
+      ],
+      "ground_offset": 2,
+      "seed": 1691722
+    },
+    {
+      "path": "trees/japanese_maple/big/japanese_maple_big_03",
+      "category": "tree",
+      "species": "japanese_maple",
+      "size": "big",
+      "footprint": [
+        31,
+        31
+      ],
+      "height": 22,
+      "origin": [
+        15,
+        0,
+        15
+      ],
+      "ground_offset": 2,
+      "seed": 1699641
+    },
+    {
+      "path": "trees/japanese_maple/big/japanese_maple_big_04",
+      "category": "tree",
+      "species": "japanese_maple",
+      "size": "big",
+      "footprint": [
+        31,
+        31
+      ],
+      "height": 24,
+      "origin": [
+        15,
+        0,
+        15
+      ],
+      "ground_offset": 2,
+      "seed": 1707560
+    },
+    {
+      "path": "trees/southern_beech/small/southern_beech_small_01",
+      "category": "tree",
+      "species": "southern_beech",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 10,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1715479
+    },
+    {
+      "path": "trees/southern_beech/small/southern_beech_small_02",
+      "category": "tree",
+      "species": "southern_beech",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 10,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1723398
+    },
+    {
+      "path": "trees/southern_beech/small/southern_beech_small_03",
+      "category": "tree",
+      "species": "southern_beech",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 11,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1731317
+    },
+    {
+      "path": "trees/southern_beech/small/southern_beech_small_04",
+      "category": "tree",
+      "species": "southern_beech",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 11,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1739236
+    },
+    {
+      "path": "trees/southern_beech/small/southern_beech_small_05",
+      "category": "tree",
+      "species": "southern_beech",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 12,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1747155
+    },
+    {
+      "path": "trees/southern_beech/small/southern_beech_small_06",
+      "category": "tree",
+      "species": "southern_beech",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 12,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1755074
+    },
+    {
+      "path": "trees/southern_beech/medium/southern_beech_medium_01",
+      "category": "tree",
+      "species": "southern_beech",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 15,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 1762993
+    },
+    {
+      "path": "trees/southern_beech/medium/southern_beech_medium_02",
+      "category": "tree",
+      "species": "southern_beech",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 16,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 1770912
+    },
+    {
+      "path": "trees/southern_beech/medium/southern_beech_medium_03",
+      "category": "tree",
+      "species": "southern_beech",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 16,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 1778831
+    },
+    {
+      "path": "trees/southern_beech/medium/southern_beech_medium_04",
+      "category": "tree",
+      "species": "southern_beech",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 17,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 1786750
+    },
+    {
+      "path": "trees/southern_beech/medium/southern_beech_medium_05",
+      "category": "tree",
+      "species": "southern_beech",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 17,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 1794669
+    },
+    {
+      "path": "trees/southern_beech/medium/southern_beech_medium_06",
+      "category": "tree",
+      "species": "southern_beech",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 18,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 1802588
+    },
+    {
+      "path": "trees/southern_beech/medium/southern_beech_medium_07",
+      "category": "tree",
+      "species": "southern_beech",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 18,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 1810507
+    },
+    {
+      "path": "trees/southern_beech/medium/southern_beech_medium_08",
+      "category": "tree",
+      "species": "southern_beech",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 19,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 1818426
+    },
+    {
+      "path": "trees/southern_beech/big/southern_beech_big_01",
+      "category": "tree",
+      "species": "southern_beech",
+      "size": "big",
+      "footprint": [
+        31,
+        31
+      ],
+      "height": 21,
+      "origin": [
+        15,
+        0,
+        15
+      ],
+      "ground_offset": 2,
+      "seed": 1826345
+    },
+    {
+      "path": "trees/southern_beech/big/southern_beech_big_02",
+      "category": "tree",
+      "species": "southern_beech",
+      "size": "big",
+      "footprint": [
+        31,
+        31
+      ],
+      "height": 23,
+      "origin": [
+        15,
+        0,
+        15
+      ],
+      "ground_offset": 2,
+      "seed": 1834264
+    },
+    {
+      "path": "trees/southern_beech/big/southern_beech_big_03",
+      "category": "tree",
+      "species": "southern_beech",
+      "size": "big",
+      "footprint": [
+        31,
+        31
+      ],
+      "height": 24,
+      "origin": [
+        15,
+        0,
+        15
+      ],
+      "ground_offset": 2,
+      "seed": 1842183
+    },
+    {
+      "path": "trees/southern_beech/big/southern_beech_big_04",
+      "category": "tree",
+      "species": "southern_beech",
+      "size": "big",
+      "footprint": [
+        31,
+        31
+      ],
+      "height": 26,
+      "origin": [
+        15,
+        0,
+        15
+      ],
+      "ground_offset": 2,
+      "seed": 1850102
+    },
+    {
+      "path": "trees/southern_beech_windbent/small/southern_beech_windbent_small_01",
+      "category": "tree",
+      "species": "southern_beech_windbent",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 10,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1858021
+    },
+    {
+      "path": "trees/southern_beech_windbent/small/southern_beech_windbent_small_02",
+      "category": "tree",
+      "species": "southern_beech_windbent",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 11,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1865940
+    },
+    {
+      "path": "trees/southern_beech_windbent/small/southern_beech_windbent_small_03",
+      "category": "tree",
+      "species": "southern_beech_windbent",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 11,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1873859
+    },
+    {
+      "path": "trees/southern_beech_windbent/small/southern_beech_windbent_small_04",
+      "category": "tree",
+      "species": "southern_beech_windbent",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 12,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1881778
+    },
+    {
+      "path": "trees/southern_beech_windbent/medium/southern_beech_windbent_medium_01",
+      "category": "tree",
+      "species": "southern_beech_windbent",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 13,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 1889697
+    },
+    {
+      "path": "trees/southern_beech_windbent/medium/southern_beech_windbent_medium_02",
+      "category": "tree",
+      "species": "southern_beech_windbent",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 14,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 1897616
+    },
+    {
+      "path": "trees/southern_beech_windbent/medium/southern_beech_windbent_medium_03",
+      "category": "tree",
+      "species": "southern_beech_windbent",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 16,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 1905535
+    },
+    {
+      "path": "trees/southern_beech_windbent/medium/southern_beech_windbent_medium_04",
+      "category": "tree",
+      "species": "southern_beech_windbent",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 17,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 1913454
+    },
+    {
+      "path": "trees/eucalyptus_white/small/eucalyptus_white_small_01",
+      "category": "tree",
+      "species": "eucalyptus_white",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 15,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1921373
+    },
+    {
+      "path": "trees/eucalyptus_white/small/eucalyptus_white_small_02",
+      "category": "tree",
+      "species": "eucalyptus_white",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 16,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1929292
+    },
+    {
+      "path": "trees/eucalyptus_white/small/eucalyptus_white_small_03",
+      "category": "tree",
+      "species": "eucalyptus_white",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 17,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1937211
+    },
+    {
+      "path": "trees/eucalyptus_white/small/eucalyptus_white_small_04",
+      "category": "tree",
+      "species": "eucalyptus_white",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 17,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1945130
+    },
+    {
+      "path": "trees/eucalyptus_white/small/eucalyptus_white_small_05",
+      "category": "tree",
+      "species": "eucalyptus_white",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 18,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1953049
+    },
+    {
+      "path": "trees/eucalyptus_white/small/eucalyptus_white_small_06",
+      "category": "tree",
+      "species": "eucalyptus_white",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 19,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 1960968
+    },
+    {
+      "path": "trees/eucalyptus_white/medium/eucalyptus_white_medium_01",
+      "category": "tree",
+      "species": "eucalyptus_white",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 24,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 1968887
+    },
+    {
+      "path": "trees/eucalyptus_white/medium/eucalyptus_white_medium_02",
+      "category": "tree",
+      "species": "eucalyptus_white",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 25,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 1976806
+    },
+    {
+      "path": "trees/eucalyptus_white/medium/eucalyptus_white_medium_03",
+      "category": "tree",
+      "species": "eucalyptus_white",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 26,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 1984725
+    },
+    {
+      "path": "trees/eucalyptus_white/medium/eucalyptus_white_medium_04",
+      "category": "tree",
+      "species": "eucalyptus_white",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 27,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 1992644
+    },
+    {
+      "path": "trees/eucalyptus_white/medium/eucalyptus_white_medium_05",
+      "category": "tree",
+      "species": "eucalyptus_white",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 28,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 2000563
+    },
+    {
+      "path": "trees/eucalyptus_white/medium/eucalyptus_white_medium_06",
+      "category": "tree",
+      "species": "eucalyptus_white",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 29,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 2008482
+    },
+    {
+      "path": "trees/eucalyptus_white/medium/eucalyptus_white_medium_07",
+      "category": "tree",
+      "species": "eucalyptus_white",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 30,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 2016401
+    },
+    {
+      "path": "trees/eucalyptus_white/medium/eucalyptus_white_medium_08",
+      "category": "tree",
+      "species": "eucalyptus_white",
+      "size": "medium",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 31,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 2024320
+    },
+    {
+      "path": "trees/eucalyptus_white/big/eucalyptus_white_big_01",
+      "category": "tree",
+      "species": "eucalyptus_white",
+      "size": "big",
+      "footprint": [
+        31,
+        31
+      ],
+      "height": 35,
+      "origin": [
+        15,
+        0,
+        15
+      ],
+      "ground_offset": 2,
+      "seed": 2032239
+    },
+    {
+      "path": "trees/eucalyptus_white/big/eucalyptus_white_big_02",
+      "category": "tree",
+      "species": "eucalyptus_white",
+      "size": "big",
+      "footprint": [
+        31,
+        31
+      ],
+      "height": 38,
+      "origin": [
+        15,
+        0,
+        15
+      ],
+      "ground_offset": 2,
+      "seed": 2040158
+    },
+    {
+      "path": "trees/eucalyptus_white/big/eucalyptus_white_big_03",
+      "category": "tree",
+      "species": "eucalyptus_white",
+      "size": "big",
+      "footprint": [
+        31,
+        31
+      ],
+      "height": 41,
+      "origin": [
+        15,
+        0,
+        15
+      ],
+      "ground_offset": 2,
+      "seed": 2048077
+    },
+    {
+      "path": "trees/eucalyptus_white/big/eucalyptus_white_big_04",
+      "category": "tree",
+      "species": "eucalyptus_white",
+      "size": "big",
+      "footprint": [
+        31,
+        31
+      ],
+      "height": 44,
+      "origin": [
+        15,
+        0,
+        15
+      ],
+      "ground_offset": 2,
+      "seed": 2055996
+    },
+    {
+      "path": "trees/date_palm/small/date_palm_small_01",
+      "category": "tree",
+      "species": "date_palm",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 12,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 2063915
+    },
+    {
+      "path": "trees/date_palm/small/date_palm_small_02",
+      "category": "tree",
+      "species": "date_palm",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 13,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 2071834
+    },
+    {
+      "path": "trees/date_palm/small/date_palm_small_03",
+      "category": "tree",
+      "species": "date_palm",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 13,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 2079753
+    },
+    {
+      "path": "trees/date_palm/small/date_palm_small_04",
+      "category": "tree",
+      "species": "date_palm",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 14,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 2087672
+    },
+    {
+      "path": "trees/date_palm/small/date_palm_small_05",
+      "category": "tree",
+      "species": "date_palm",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 14,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 2095591
+    },
+    {
+      "path": "trees/date_palm/small/date_palm_small_06",
+      "category": "tree",
+      "species": "date_palm",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 15,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 2103510
+    },
+    {
+      "path": "trees/date_palm/medium/date_palm_medium_01",
+      "category": "tree",
+      "species": "date_palm",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 17,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 2111429
+    },
+    {
+      "path": "trees/date_palm/medium/date_palm_medium_02",
+      "category": "tree",
+      "species": "date_palm",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 17,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 2119348
+    },
+    {
+      "path": "trees/date_palm/medium/date_palm_medium_03",
+      "category": "tree",
+      "species": "date_palm",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 18,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 2127267
+    },
+    {
+      "path": "trees/date_palm/medium/date_palm_medium_04",
+      "category": "tree",
+      "species": "date_palm",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 18,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 2135186
+    },
+    {
+      "path": "trees/date_palm/medium/date_palm_medium_05",
+      "category": "tree",
+      "species": "date_palm",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 19,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 2143105
+    },
+    {
+      "path": "trees/date_palm/medium/date_palm_medium_06",
+      "category": "tree",
+      "species": "date_palm",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 19,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 2151024
+    },
+    {
+      "path": "trees/date_palm/medium/date_palm_medium_07",
+      "category": "tree",
+      "species": "date_palm",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 20,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 2158943
+    },
+    {
+      "path": "trees/date_palm/medium/date_palm_medium_08",
+      "category": "tree",
+      "species": "date_palm",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 20,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 2166862
+    },
+    {
+      "path": "trees/date_palm/big/date_palm_big_01",
+      "category": "tree",
+      "species": "date_palm",
+      "size": "big",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 21,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 2174781
+    },
+    {
+      "path": "trees/date_palm/big/date_palm_big_02",
+      "category": "tree",
+      "species": "date_palm",
+      "size": "big",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 23,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 2182700
+    },
+    {
+      "path": "trees/date_palm/big/date_palm_big_03",
+      "category": "tree",
+      "species": "date_palm",
+      "size": "big",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 24,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 2190619
+    },
+    {
+      "path": "trees/date_palm/big/date_palm_big_04",
+      "category": "tree",
+      "species": "date_palm",
+      "size": "big",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 26,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 2198538
+    },
+    {
+      "path": "trees/coconut_palm/medium/coconut_palm_medium_01",
+      "category": "tree",
+      "species": "coconut_palm",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 17,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 2206457
+    },
+    {
+      "path": "trees/coconut_palm/medium/coconut_palm_medium_02",
+      "category": "tree",
+      "species": "coconut_palm",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 18,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 2214376
+    },
+    {
+      "path": "trees/coconut_palm/medium/coconut_palm_medium_03",
+      "category": "tree",
+      "species": "coconut_palm",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 18,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 2222295
+    },
+    {
+      "path": "trees/coconut_palm/medium/coconut_palm_medium_04",
+      "category": "tree",
+      "species": "coconut_palm",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 19,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 2230214
+    },
+    {
+      "path": "trees/coconut_palm/medium/coconut_palm_medium_05",
+      "category": "tree",
+      "species": "coconut_palm",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 19,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 2238133
+    },
+    {
+      "path": "trees/coconut_palm/medium/coconut_palm_medium_06",
+      "category": "tree",
+      "species": "coconut_palm",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 20,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 2246052
+    },
+    {
+      "path": "trees/coconut_palm/big/coconut_palm_big_01",
+      "category": "tree",
+      "species": "coconut_palm",
+      "size": "big",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 21,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 2253971
+    },
+    {
+      "path": "trees/coconut_palm/big/coconut_palm_big_02",
+      "category": "tree",
+      "species": "coconut_palm",
+      "size": "big",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 26,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 2261890
+    },
+    {
+      "path": "trees/fan_palm/small/fan_palm_small_01",
+      "category": "tree",
+      "species": "fan_palm",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 12,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 2269809
+    },
+    {
+      "path": "trees/fan_palm/small/fan_palm_small_02",
+      "category": "tree",
+      "species": "fan_palm",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 13,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 2277728
+    },
+    {
+      "path": "trees/fan_palm/small/fan_palm_small_03",
+      "category": "tree",
+      "species": "fan_palm",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 14,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 2285647
+    },
+    {
+      "path": "trees/fan_palm/small/fan_palm_small_04",
+      "category": "tree",
+      "species": "fan_palm",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 15,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 2293566
+    },
+    {
+      "path": "trees/fan_palm/medium/fan_palm_medium_01",
+      "category": "tree",
+      "species": "fan_palm",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 17,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 2301485
+    },
+    {
+      "path": "trees/fan_palm/medium/fan_palm_medium_02",
+      "category": "tree",
+      "species": "fan_palm",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 18,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 2309404
+    },
+    {
+      "path": "trees/fan_palm/medium/fan_palm_medium_03",
+      "category": "tree",
+      "species": "fan_palm",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 19,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 2317323
+    },
+    {
+      "path": "trees/fan_palm/medium/fan_palm_medium_04",
+      "category": "tree",
+      "species": "fan_palm",
+      "size": "medium",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 20,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 2,
+      "seed": 2325242
+    },
+    {
+      "path": "trees/mangrove/small/mangrove_small_01",
+      "category": "tree",
+      "species": "mangrove",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 10,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2333161
+    },
+    {
+      "path": "trees/mangrove/small/mangrove_small_02",
+      "category": "tree",
+      "species": "mangrove",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 10,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2341080
+    },
+    {
+      "path": "trees/mangrove/small/mangrove_small_03",
+      "category": "tree",
+      "species": "mangrove",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 11,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2348999
+    },
+    {
+      "path": "trees/mangrove/small/mangrove_small_04",
+      "category": "tree",
+      "species": "mangrove",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 11,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2356918
+    },
+    {
+      "path": "trees/mangrove/small/mangrove_small_05",
+      "category": "tree",
+      "species": "mangrove",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 12,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2364837
+    },
+    {
+      "path": "trees/mangrove/small/mangrove_small_06",
+      "category": "tree",
+      "species": "mangrove",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 12,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2372756
+    },
+    {
+      "path": "trees/mangrove/medium/mangrove_medium_01",
+      "category": "tree",
+      "species": "mangrove",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 13,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2380675
+    },
+    {
+      "path": "trees/mangrove/medium/mangrove_medium_02",
+      "category": "tree",
+      "species": "mangrove",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 13,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2388594
+    },
+    {
+      "path": "trees/mangrove/medium/mangrove_medium_03",
+      "category": "tree",
+      "species": "mangrove",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 14,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2396513
+    },
+    {
+      "path": "trees/mangrove/medium/mangrove_medium_04",
+      "category": "tree",
+      "species": "mangrove",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 14,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2404432
+    },
+    {
+      "path": "trees/mangrove/medium/mangrove_medium_05",
+      "category": "tree",
+      "species": "mangrove",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 15,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2412351
+    },
+    {
+      "path": "trees/mangrove/medium/mangrove_medium_06",
+      "category": "tree",
+      "species": "mangrove",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 15,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2420270
+    },
+    {
+      "path": "trees/mangrove/medium/mangrove_medium_07",
+      "category": "tree",
+      "species": "mangrove",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 16,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2428189
+    },
+    {
+      "path": "trees/mangrove/medium/mangrove_medium_08",
+      "category": "tree",
+      "species": "mangrove",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 16,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2436108
+    },
+    {
+      "path": "trees/mangrove/big/mangrove_big_01",
+      "category": "tree",
+      "species": "mangrove",
+      "size": "big",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 17,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 2444027
+    },
+    {
+      "path": "trees/mangrove/big/mangrove_big_02",
+      "category": "tree",
+      "species": "mangrove",
+      "size": "big",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 18,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 2451946
+    },
+    {
+      "path": "trees/mangrove/big/mangrove_big_03",
+      "category": "tree",
+      "species": "mangrove",
+      "size": "big",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 19,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 2459865
+    },
+    {
+      "path": "trees/mangrove/big/mangrove_big_04",
+      "category": "tree",
+      "species": "mangrove",
+      "size": "big",
+      "footprint": [
+        23,
+        23
+      ],
+      "height": 20,
+      "origin": [
+        11,
+        0,
+        11
+      ],
+      "ground_offset": 2,
+      "seed": 2467784
+    },
+    {
+      "path": "trees/frankincense/small/frankincense_small_01",
+      "category": "tree",
+      "species": "frankincense",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 9,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 2475703
+    },
+    {
+      "path": "trees/frankincense/small/frankincense_small_02",
+      "category": "tree",
+      "species": "frankincense",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 9,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 2483622
+    },
+    {
+      "path": "trees/frankincense/small/frankincense_small_03",
+      "category": "tree",
+      "species": "frankincense",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 10,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 2491541
+    },
+    {
+      "path": "trees/frankincense/small/frankincense_small_04",
+      "category": "tree",
+      "species": "frankincense",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 10,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 2499460
+    },
+    {
+      "path": "trees/frankincense/small/frankincense_small_05",
+      "category": "tree",
+      "species": "frankincense",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 11,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 2507379
+    },
+    {
+      "path": "trees/frankincense/small/frankincense_small_06",
+      "category": "tree",
+      "species": "frankincense",
+      "size": "small",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 11,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 2515298
+    },
+    {
+      "path": "trees/frankincense/medium/frankincense_medium_01",
+      "category": "tree",
+      "species": "frankincense",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 12,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2523217
+    },
+    {
+      "path": "trees/frankincense/medium/frankincense_medium_02",
+      "category": "tree",
+      "species": "frankincense",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 13,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2531136
+    },
+    {
+      "path": "trees/frankincense/medium/frankincense_medium_03",
+      "category": "tree",
+      "species": "frankincense",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 13,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2539055
+    },
+    {
+      "path": "trees/frankincense/medium/frankincense_medium_04",
+      "category": "tree",
+      "species": "frankincense",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 14,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2546974
+    },
+    {
+      "path": "trees/frankincense/medium/frankincense_medium_05",
+      "category": "tree",
+      "species": "frankincense",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 14,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2554893
+    },
+    {
+      "path": "trees/frankincense/medium/frankincense_medium_06",
+      "category": "tree",
+      "species": "frankincense",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 15,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2562812
+    },
+    {
+      "path": "trees/frankincense/medium/frankincense_medium_07",
+      "category": "tree",
+      "species": "frankincense",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 15,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2570731
+    },
+    {
+      "path": "trees/frankincense/medium/frankincense_medium_08",
+      "category": "tree",
+      "species": "frankincense",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 16,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2578650
+    },
+    {
+      "path": "trees/frankincense/big/frankincense_big_01",
+      "category": "tree",
+      "species": "frankincense",
+      "size": "big",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 17,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 2586569
+    },
+    {
+      "path": "trees/frankincense/big/frankincense_big_02",
+      "category": "tree",
+      "species": "frankincense",
+      "size": "big",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 18,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 2594488
+    },
+    {
+      "path": "trees/frankincense/big/frankincense_big_03",
+      "category": "tree",
+      "species": "frankincense",
+      "size": "big",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 19,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 2602407
+    },
+    {
+      "path": "trees/frankincense/big/frankincense_big_04",
+      "category": "tree",
+      "species": "frankincense",
+      "size": "big",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 20,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 2610326
+    },
+    {
+      "path": "trees/dragons_blood/small/dragons_blood_small_01",
+      "category": "tree",
+      "species": "dragons_blood",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 10,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2618245
+    },
+    {
+      "path": "trees/dragons_blood/small/dragons_blood_small_02",
+      "category": "tree",
+      "species": "dragons_blood",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 11,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2626164
+    },
+    {
+      "path": "trees/dragons_blood/small/dragons_blood_small_03",
+      "category": "tree",
+      "species": "dragons_blood",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 11,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2634083
+    },
+    {
+      "path": "trees/dragons_blood/small/dragons_blood_small_04",
+      "category": "tree",
+      "species": "dragons_blood",
+      "size": "small",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 12,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2642002
+    },
+    {
+      "path": "trees/dragons_blood/medium/dragons_blood_medium_01",
+      "category": "tree",
+      "species": "dragons_blood",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 15,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 2649921
+    },
+    {
+      "path": "trees/dragons_blood/medium/dragons_blood_medium_02",
+      "category": "tree",
+      "species": "dragons_blood",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 15,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 2657840
+    },
+    {
+      "path": "trees/dragons_blood/medium/dragons_blood_medium_03",
+      "category": "tree",
+      "species": "dragons_blood",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 16,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 2665759
+    },
+    {
+      "path": "trees/dragons_blood/medium/dragons_blood_medium_04",
+      "category": "tree",
+      "species": "dragons_blood",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 16,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 2673678
+    },
+    {
+      "path": "trees/dragons_blood/medium/dragons_blood_medium_05",
+      "category": "tree",
+      "species": "dragons_blood",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 17,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 2681597
+    },
+    {
+      "path": "trees/dragons_blood/medium/dragons_blood_medium_06",
+      "category": "tree",
+      "species": "dragons_blood",
+      "size": "medium",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 17,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 2689516
+    },
+    {
+      "path": "trees/dragons_blood/big/dragons_blood_big_01",
+      "category": "tree",
+      "species": "dragons_blood",
+      "size": "big",
+      "footprint": [
+        29,
+        29
+      ],
+      "height": 19,
+      "origin": [
+        14,
+        0,
+        14
+      ],
+      "ground_offset": 2,
+      "seed": 2697435
+    },
+    {
+      "path": "trees/dragons_blood/big/dragons_blood_big_02",
+      "category": "tree",
+      "species": "dragons_blood",
+      "size": "big",
+      "footprint": [
+        29,
+        29
+      ],
+      "height": 20,
+      "origin": [
+        14,
+        0,
+        14
+      ],
+      "ground_offset": 2,
+      "seed": 2705354
+    },
+    {
+      "path": "trees/dragons_blood/big/dragons_blood_big_03",
+      "category": "tree",
+      "species": "dragons_blood",
+      "size": "big",
+      "footprint": [
+        29,
+        29
+      ],
+      "height": 20,
+      "origin": [
+        14,
+        0,
+        14
+      ],
+      "ground_offset": 2,
+      "seed": 2713273
+    },
+    {
+      "path": "trees/dragons_blood/big/dragons_blood_big_04",
+      "category": "tree",
+      "species": "dragons_blood",
+      "size": "big",
+      "footprint": [
+        29,
+        29
+      ],
+      "height": 21,
+      "origin": [
+        14,
+        0,
+        14
+      ],
+      "ground_offset": 2,
+      "seed": 2721192
+    },
+    {
+      "path": "trees/coast_redwood/medium/coast_redwood_medium_01",
+      "category": "tree",
+      "species": "coast_redwood",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 42,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2729111
+    },
+    {
+      "path": "trees/coast_redwood/medium/coast_redwood_medium_02",
+      "category": "tree",
+      "species": "coast_redwood",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 44,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2737030
+    },
+    {
+      "path": "trees/coast_redwood/medium/coast_redwood_medium_03",
+      "category": "tree",
+      "species": "coast_redwood",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 45,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2744949
+    },
+    {
+      "path": "trees/coast_redwood/medium/coast_redwood_medium_04",
+      "category": "tree",
+      "species": "coast_redwood",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 47,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2752868
+    },
+    {
+      "path": "trees/coast_redwood/medium/coast_redwood_medium_05",
+      "category": "tree",
+      "species": "coast_redwood",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 48,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2760787
+    },
+    {
+      "path": "trees/coast_redwood/medium/coast_redwood_medium_06",
+      "category": "tree",
+      "species": "coast_redwood",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 50,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2768706
+    },
+    {
+      "path": "trees/coast_redwood/big/coast_redwood_big_01",
+      "category": "tree",
+      "species": "coast_redwood",
+      "size": "big",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 62,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 2776625
+    },
+    {
+      "path": "trees/coast_redwood/big/coast_redwood_big_02",
+      "category": "tree",
+      "species": "coast_redwood",
+      "size": "big",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 79,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 2784544
+    },
+    {
+      "path": "trees/coast_redwood/big/coast_redwood_big_03",
+      "category": "tree",
+      "species": "coast_redwood",
+      "size": "big",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 95,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 2792463
+    },
+    {
+      "path": "trees/coast_redwood/big/coast_redwood_big_04",
+      "category": "tree",
+      "species": "coast_redwood",
+      "size": "big",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 112,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 2,
+      "seed": 2800382
+    },
+    {
+      "path": "trees/coast_redwood/landmark/coast_redwood_landmark_01",
+      "category": "tree",
+      "species": "coast_redwood",
+      "size": "landmark",
+      "footprint": [
+        31,
+        31
+      ],
+      "height": 83,
+      "origin": [
+        15,
+        0,
+        15
+      ],
+      "ground_offset": 2,
+      "seed": 2808301
+    },
+    {
+      "path": "trees/coast_redwood/landmark/coast_redwood_landmark_02",
+      "category": "tree",
+      "species": "coast_redwood",
+      "size": "landmark",
+      "footprint": [
+        31,
+        31
+      ],
+      "height": 98,
+      "origin": [
+        15,
+        0,
+        15
+      ],
+      "ground_offset": 2,
+      "seed": 2816220
+    },
+    {
+      "path": "trees/coast_redwood/landmark/coast_redwood_landmark_03",
+      "category": "tree",
+      "species": "coast_redwood",
+      "size": "landmark",
+      "footprint": [
+        31,
+        31
+      ],
+      "height": 112,
+      "origin": [
+        15,
+        0,
+        15
+      ],
+      "ground_offset": 2,
+      "seed": 2824139
+    },
+    {
+      "path": "trees/baobab/medium/baobab_medium_01",
+      "category": "tree",
+      "species": "baobab",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 17,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2832058
+    },
+    {
+      "path": "trees/baobab/medium/baobab_medium_02",
+      "category": "tree",
+      "species": "baobab",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 19,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2839977
+    },
+    {
+      "path": "trees/baobab/medium/baobab_medium_03",
+      "category": "tree",
+      "species": "baobab",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 21,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2847896
+    },
+    {
+      "path": "trees/baobab/medium/baobab_medium_04",
+      "category": "tree",
+      "species": "baobab",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 22,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2855815
+    },
+    {
+      "path": "trees/baobab/medium/baobab_medium_05",
+      "category": "tree",
+      "species": "baobab",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 24,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2863734
+    },
+    {
+      "path": "trees/baobab/medium/baobab_medium_06",
+      "category": "tree",
+      "species": "baobab",
+      "size": "medium",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 26,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 2,
+      "seed": 2871653
+    },
+    {
+      "path": "trees/baobab/big/baobab_big_01",
+      "category": "tree",
+      "species": "baobab",
+      "size": "big",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 26,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 2879572
+    },
+    {
+      "path": "trees/baobab/big/baobab_big_02",
+      "category": "tree",
+      "species": "baobab",
+      "size": "big",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 29,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 2887491
+    },
+    {
+      "path": "trees/baobab/big/baobab_big_03",
+      "category": "tree",
+      "species": "baobab",
+      "size": "big",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 32,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 2895410
+    },
+    {
+      "path": "trees/baobab/big/baobab_big_04",
+      "category": "tree",
+      "species": "baobab",
+      "size": "big",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 35,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 2903329
+    },
+    {
+      "path": "trees/baobab_avenue/medium/baobab_avenue_medium_01",
+      "category": "tree",
+      "species": "baobab_avenue",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 26,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2911248
+    },
+    {
+      "path": "trees/baobab_avenue/medium/baobab_avenue_medium_02",
+      "category": "tree",
+      "species": "baobab_avenue",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 28,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2919167
+    },
+    {
+      "path": "trees/baobab_avenue/medium/baobab_avenue_medium_03",
+      "category": "tree",
+      "species": "baobab_avenue",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 30,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2927086
+    },
+    {
+      "path": "trees/baobab_avenue/medium/baobab_avenue_medium_04",
+      "category": "tree",
+      "species": "baobab_avenue",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 31,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2935005
+    },
+    {
+      "path": "trees/baobab_avenue/medium/baobab_avenue_medium_05",
+      "category": "tree",
+      "species": "baobab_avenue",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 33,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2942924
+    },
+    {
+      "path": "trees/baobab_avenue/medium/baobab_avenue_medium_06",
+      "category": "tree",
+      "species": "baobab_avenue",
+      "size": "medium",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 35,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 2950843
+    },
+    {
+      "path": "trees/ginkgo/landmark/ginkgo_landmark_01",
+      "category": "tree",
+      "species": "ginkgo",
+      "size": "landmark",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 24,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 2958762
+    },
+    {
+      "path": "trees/ginkgo/landmark/ginkgo_landmark_02",
+      "category": "tree",
+      "species": "ginkgo",
+      "size": "landmark",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 30,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 2,
+      "seed": 2966681
+    },
+    {
+      "path": "rocks/boulder_small/boulder_small_01",
+      "category": "rock",
+      "species": "boulder_small",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 2,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 3174598
+    },
+    {
+      "path": "rocks/boulder_small/boulder_small_02",
+      "category": "rock",
+      "species": "boulder_small",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 3,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 3182517
+    },
+    {
+      "path": "rocks/boulder_small/boulder_small_03",
+      "category": "rock",
+      "species": "boulder_small",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 3,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 3190436
+    },
+    {
+      "path": "rocks/boulder_small/boulder_small_04",
+      "category": "rock",
+      "species": "boulder_small",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 3,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 3198355
+    },
+    {
+      "path": "rocks/boulder_small/boulder_small_05",
+      "category": "rock",
+      "species": "boulder_small",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 3,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 3206274
+    },
+    {
+      "path": "rocks/boulder_small/boulder_small_06",
+      "category": "rock",
+      "species": "boulder_small",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 2,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 3214193
+    },
+    {
+      "path": "rocks/boulder_small/boulder_small_07",
+      "category": "rock",
+      "species": "boulder_small",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 3,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 3222112
+    },
+    {
+      "path": "rocks/boulder_small/boulder_small_08",
+      "category": "rock",
+      "species": "boulder_small",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 3,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 3230031
+    },
+    {
+      "path": "rocks/boulder_small/boulder_small_09",
+      "category": "rock",
+      "species": "boulder_small",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 3,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 3237950
+    },
+    {
+      "path": "rocks/boulder_small/boulder_small_10",
+      "category": "rock",
+      "species": "boulder_small",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 3,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 3245869
+    },
+    {
+      "path": "rocks/boulder_medium/boulder_medium_01",
+      "category": "rock",
+      "species": "boulder_medium",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 2,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 3253788
+    },
+    {
+      "path": "rocks/boulder_medium/boulder_medium_02",
+      "category": "rock",
+      "species": "boulder_medium",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 2,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 3261707
+    },
+    {
+      "path": "rocks/boulder_medium/boulder_medium_03",
+      "category": "rock",
+      "species": "boulder_medium",
+      "size": "small",
+      "footprint": [
+        5,
+        5
+      ],
+      "height": 3,
+      "origin": [
+        2,
+        0,
+        2
+      ],
+      "ground_offset": 1,
+      "seed": 3269626
+    },
+    {
+      "path": "rocks/boulder_medium/boulder_medium_04",
+      "category": "rock",
+      "species": "boulder_medium",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 3,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 3277545
+    },
+    {
+      "path": "rocks/boulder_medium/boulder_medium_05",
+      "category": "rock",
+      "species": "boulder_medium",
+      "size": "small",
+      "footprint": [
+        5,
+        5
+      ],
+      "height": 3,
+      "origin": [
+        2,
+        0,
+        2
+      ],
+      "ground_offset": 1,
+      "seed": 3285464
+    },
+    {
+      "path": "rocks/boulder_medium/boulder_medium_06",
+      "category": "rock",
+      "species": "boulder_medium",
+      "size": "small",
+      "footprint": [
+        5,
+        5
+      ],
+      "height": 2,
+      "origin": [
+        2,
+        0,
+        2
+      ],
+      "ground_offset": 1,
+      "seed": 3293383
+    },
+    {
+      "path": "rocks/boulder_medium/boulder_medium_07",
+      "category": "rock",
+      "species": "boulder_medium",
+      "size": "small",
+      "footprint": [
+        5,
+        5
+      ],
+      "height": 3,
+      "origin": [
+        2,
+        0,
+        2
+      ],
+      "ground_offset": 1,
+      "seed": 3301302
+    },
+    {
+      "path": "rocks/boulder_medium/boulder_medium_08",
+      "category": "rock",
+      "species": "boulder_medium",
+      "size": "small",
+      "footprint": [
+        5,
+        5
+      ],
+      "height": 4,
+      "origin": [
+        2,
+        0,
+        2
+      ],
+      "ground_offset": 1,
+      "seed": 3309221
+    },
+    {
+      "path": "rocks/boulder_medium/boulder_medium_09",
+      "category": "rock",
+      "species": "boulder_medium",
+      "size": "medium",
+      "footprint": [
+        5,
+        5
+      ],
+      "height": 3,
+      "origin": [
+        2,
+        0,
+        2
+      ],
+      "ground_offset": 1,
+      "seed": 3317140
+    },
+    {
+      "path": "rocks/boulder_medium/boulder_medium_10",
+      "category": "rock",
+      "species": "boulder_medium",
+      "size": "medium",
+      "footprint": [
+        7,
+        7
+      ],
+      "height": 3,
+      "origin": [
+        3,
+        0,
+        3
+      ],
+      "ground_offset": 1,
+      "seed": 3325059
+    },
+    {
+      "path": "rocks/boulder_large/boulder_large_01",
+      "category": "rock",
+      "species": "boulder_large",
+      "size": "medium",
+      "footprint": [
+        7,
+        7
+      ],
+      "height": 4,
+      "origin": [
+        3,
+        0,
+        3
+      ],
+      "ground_offset": 1,
+      "seed": 3332978
+    },
+    {
+      "path": "rocks/boulder_large/boulder_large_02",
+      "category": "rock",
+      "species": "boulder_large",
+      "size": "medium",
+      "footprint": [
+        7,
+        7
+      ],
+      "height": 4,
+      "origin": [
+        3,
+        0,
+        3
+      ],
+      "ground_offset": 1,
+      "seed": 3340897
+    },
+    {
+      "path": "rocks/boulder_large/boulder_large_03",
+      "category": "rock",
+      "species": "boulder_large",
+      "size": "medium",
+      "footprint": [
+        9,
+        9
+      ],
+      "height": 4,
+      "origin": [
+        4,
+        0,
+        4
+      ],
+      "ground_offset": 1,
+      "seed": 3348816
+    },
+    {
+      "path": "rocks/boulder_large/boulder_large_04",
+      "category": "rock",
+      "species": "boulder_large",
+      "size": "medium",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 6,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 3356735
+    },
+    {
+      "path": "rocks/boulder_large/boulder_large_05",
+      "category": "rock",
+      "species": "boulder_large",
+      "size": "medium",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 8,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 3,
+      "seed": 3364654
+    },
+    {
+      "path": "rocks/boulder_large/boulder_large_06",
+      "category": "rock",
+      "species": "boulder_large",
+      "size": "medium",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 4,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 1,
+      "seed": 3372573
+    },
+    {
+      "path": "rocks/erratic/erratic_01",
+      "category": "rock",
+      "species": "erratic",
+      "size": "medium",
+      "footprint": [
+        7,
+        7
+      ],
+      "height": 6,
+      "origin": [
+        3,
+        0,
+        3
+      ],
+      "ground_offset": 2,
+      "seed": 3380492
+    },
+    {
+      "path": "rocks/erratic/erratic_02",
+      "category": "rock",
+      "species": "erratic",
+      "size": "medium",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 7,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 3388411
+    },
+    {
+      "path": "rocks/erratic/erratic_03",
+      "category": "rock",
+      "species": "erratic",
+      "size": "big",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 7,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 3396330
+    },
+    {
+      "path": "rocks/erratic/erratic_04",
+      "category": "rock",
+      "species": "erratic",
+      "size": "big",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 9,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 3,
+      "seed": 3404249
+    },
+    {
+      "path": "rocks/tor/tor_01",
+      "category": "rock",
+      "species": "tor",
+      "size": "small",
+      "footprint": [
+        5,
+        5
+      ],
+      "height": 5,
+      "origin": [
+        2,
+        0,
+        2
+      ],
+      "ground_offset": 1,
+      "seed": 3412168
+    },
+    {
+      "path": "rocks/tor/tor_02",
+      "category": "rock",
+      "species": "tor",
+      "size": "medium",
+      "footprint": [
+        5,
+        5
+      ],
+      "height": 6,
+      "origin": [
+        2,
+        0,
+        2
+      ],
+      "ground_offset": 1,
+      "seed": 3420087
+    },
+    {
+      "path": "rocks/tor/tor_03",
+      "category": "rock",
+      "species": "tor",
+      "size": "medium",
+      "footprint": [
+        7,
+        7
+      ],
+      "height": 8,
+      "origin": [
+        3,
+        0,
+        3
+      ],
+      "ground_offset": 1,
+      "seed": 3428006
+    },
+    {
+      "path": "rocks/tor/tor_04",
+      "category": "rock",
+      "species": "tor",
+      "size": "medium",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 10,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 3435925
+    },
+    {
+      "path": "rocks/tor/tor_05",
+      "category": "rock",
+      "species": "tor",
+      "size": "big",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 12,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 2,
+      "seed": 3443844
+    },
+    {
+      "path": "rocks/tor/tor_06",
+      "category": "rock",
+      "species": "tor",
+      "size": "big",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 13,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 2,
+      "seed": 3451763
+    },
+    {
+      "path": "rocks/hoodoo/hoodoo_01",
+      "category": "rock",
+      "species": "hoodoo",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 2,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 3459682
+    },
+    {
+      "path": "rocks/hoodoo/hoodoo_02",
+      "category": "rock",
+      "species": "hoodoo",
+      "size": "medium",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 4,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 3467601
+    },
+    {
+      "path": "rocks/hoodoo/hoodoo_03",
+      "category": "rock",
+      "species": "hoodoo",
+      "size": "medium",
+      "footprint": [
+        5,
+        5
+      ],
+      "height": 9,
+      "origin": [
+        2,
+        0,
+        2
+      ],
+      "ground_offset": 1,
+      "seed": 3475520
+    },
+    {
+      "path": "rocks/hoodoo/hoodoo_04",
+      "category": "rock",
+      "species": "hoodoo",
+      "size": "medium",
+      "footprint": [
+        7,
+        7
+      ],
+      "height": 12,
+      "origin": [
+        3,
+        0,
+        3
+      ],
+      "ground_offset": 1,
+      "seed": 3483439
+    },
+    {
+      "path": "rocks/hoodoo/hoodoo_05",
+      "category": "rock",
+      "species": "hoodoo",
+      "size": "big",
+      "footprint": [
+        7,
+        7
+      ],
+      "height": 13,
+      "origin": [
+        3,
+        0,
+        3
+      ],
+      "ground_offset": 1,
+      "seed": 3491358
+    },
+    {
+      "path": "rocks/hoodoo/hoodoo_06",
+      "category": "rock",
+      "species": "hoodoo",
+      "size": "big",
+      "footprint": [
+        7,
+        7
+      ],
+      "height": 16,
+      "origin": [
+        3,
+        0,
+        3
+      ],
+      "ground_offset": 1,
+      "seed": 3499277
+    },
+    {
+      "path": "rocks/balanced_rock/balanced_rock_01",
+      "category": "rock",
+      "species": "balanced_rock",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 2,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 3507196
+    },
+    {
+      "path": "rocks/balanced_rock/balanced_rock_02",
+      "category": "rock",
+      "species": "balanced_rock",
+      "size": "medium",
+      "footprint": [
+        7,
+        7
+      ],
+      "height": 8,
+      "origin": [
+        3,
+        0,
+        3
+      ],
+      "ground_offset": 1,
+      "seed": 3515115
+    },
+    {
+      "path": "rocks/balanced_rock/balanced_rock_03",
+      "category": "rock",
+      "species": "balanced_rock",
+      "size": "medium",
+      "footprint": [
+        7,
+        7
+      ],
+      "height": 10,
+      "origin": [
+        3,
+        0,
+        3
+      ],
+      "ground_offset": 1,
+      "seed": 3523034
+    },
+    {
+      "path": "rocks/balanced_rock/balanced_rock_04",
+      "category": "rock",
+      "species": "balanced_rock",
+      "size": "medium",
+      "footprint": [
+        9,
+        9
+      ],
+      "height": 13,
+      "origin": [
+        4,
+        0,
+        4
+      ],
+      "ground_offset": 1,
+      "seed": 3530953
+    },
+    {
+      "path": "rocks/arch/arch_01",
+      "category": "rock",
+      "species": "arch",
+      "size": "medium",
+      "footprint": [
+        7,
+        7
+      ],
+      "height": 8,
+      "origin": [
+        3,
+        0,
+        3
+      ],
+      "ground_offset": 1,
+      "seed": 3538872
+    },
+    {
+      "path": "rocks/arch/arch_02",
+      "category": "rock",
+      "species": "arch",
+      "size": "big",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 13,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 1,
+      "seed": 3546791
+    },
+    {
+      "path": "rocks/arch/arch_03",
+      "category": "rock",
+      "species": "arch",
+      "size": "big",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 19,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 1,
+      "seed": 3554710
+    },
+    {
+      "path": "rocks/arch/arch_04",
+      "category": "rock",
+      "species": "arch",
+      "size": "big",
+      "footprint": [
+        25,
+        25
+      ],
+      "height": 21,
+      "origin": [
+        12,
+        0,
+        12
+      ],
+      "ground_offset": 1,
+      "seed": 3562629
+    },
+    {
+      "path": "rocks/arch/arch_05",
+      "category": "rock",
+      "species": "arch",
+      "size": "big",
+      "footprint": [
+        31,
+        31
+      ],
+      "height": 28,
+      "origin": [
+        15,
+        0,
+        15
+      ],
+      "ground_offset": 1,
+      "seed": 3570548
+    },
+    {
+      "path": "rocks/sea_stack/sea_stack_01",
+      "category": "rock",
+      "species": "sea_stack",
+      "size": "medium",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 6,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 3578467
+    },
+    {
+      "path": "rocks/sea_stack/sea_stack_02",
+      "category": "rock",
+      "species": "sea_stack",
+      "size": "big",
+      "footprint": [
+        7,
+        7
+      ],
+      "height": 17,
+      "origin": [
+        3,
+        0,
+        3
+      ],
+      "ground_offset": 3,
+      "seed": 3586386
+    },
+    {
+      "path": "rocks/sea_stack/sea_stack_03",
+      "category": "rock",
+      "species": "sea_stack",
+      "size": "big",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 24,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 3,
+      "seed": 3594305
+    },
+    {
+      "path": "rocks/sea_stack/sea_stack_04",
+      "category": "rock",
+      "species": "sea_stack",
+      "size": "big",
+      "footprint": [
+        17,
+        17
+      ],
+      "height": 32,
+      "origin": [
+        8,
+        0,
+        8
+      ],
+      "ground_offset": 3,
+      "seed": 3602224
+    },
+    {
+      "path": "rocks/sea_stack/sea_stack_05",
+      "category": "rock",
+      "species": "sea_stack",
+      "size": "landmark",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 40,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 3,
+      "seed": 3610143
+    },
+    {
+      "path": "rocks/sea_stack/sea_stack_06",
+      "category": "rock",
+      "species": "sea_stack",
+      "size": "landmark",
+      "footprint": [
+        27,
+        27
+      ],
+      "height": 48,
+      "origin": [
+        13,
+        0,
+        13
+      ],
+      "ground_offset": 3,
+      "seed": 3618062
+    },
+    {
+      "path": "rocks/sea_stack/sea_stack_07",
+      "category": "rock",
+      "species": "sea_stack",
+      "size": "landmark",
+      "footprint": [
+        29,
+        29
+      ],
+      "height": 55,
+      "origin": [
+        14,
+        0,
+        14
+      ],
+      "ground_offset": 3,
+      "seed": 3625981
+    },
+    {
+      "path": "rocks/sea_stack/sea_stack_08",
+      "category": "rock",
+      "species": "sea_stack",
+      "size": "landmark",
+      "footprint": [
+        31,
+        31
+      ],
+      "height": 60,
+      "origin": [
+        15,
+        0,
+        15
+      ],
+      "ground_offset": 3,
+      "seed": 3633900
+    },
+    {
+      "path": "rocks/column_cluster/column_cluster_01",
+      "category": "rock",
+      "species": "column_cluster",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 2,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 3641819
+    },
+    {
+      "path": "rocks/column_cluster/column_cluster_02",
+      "category": "rock",
+      "species": "column_cluster",
+      "size": "medium",
+      "footprint": [
+        7,
+        7
+      ],
+      "height": 7,
+      "origin": [
+        3,
+        0,
+        3
+      ],
+      "ground_offset": 2,
+      "seed": 3649738
+    },
+    {
+      "path": "rocks/column_cluster/column_cluster_03",
+      "category": "rock",
+      "species": "column_cluster",
+      "size": "medium",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 10,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 2,
+      "seed": 3657657
+    },
+    {
+      "path": "rocks/column_cluster/column_cluster_04",
+      "category": "rock",
+      "species": "column_cluster",
+      "size": "big",
+      "footprint": [
+        15,
+        15
+      ],
+      "height": 10,
+      "origin": [
+        7,
+        0,
+        7
+      ],
+      "ground_offset": 3,
+      "seed": 3665576
+    },
+    {
+      "path": "rocks/column_cluster/column_cluster_05",
+      "category": "rock",
+      "species": "column_cluster",
+      "size": "big",
+      "footprint": [
+        19,
+        19
+      ],
+      "height": 17,
+      "origin": [
+        9,
+        0,
+        9
+      ],
+      "ground_offset": 3,
+      "seed": 3673495
+    },
+    {
+      "path": "rocks/column_cluster/column_cluster_06",
+      "category": "rock",
+      "species": "column_cluster",
+      "size": "big",
+      "footprint": [
+        21,
+        21
+      ],
+      "height": 18,
+      "origin": [
+        10,
+        0,
+        10
+      ],
+      "ground_offset": 3,
+      "seed": 3681414
+    },
+    {
+      "path": "logs/fallen/fallen_log_01",
+      "category": "log",
+      "species": "fallen",
+      "size": "small",
+      "footprint": [
+        5,
+        5
+      ],
+      "height": 3,
+      "origin": [
+        2,
+        0,
+        2
+      ],
+      "ground_offset": 1,
+      "seed": 921001
+    },
+    {
+      "path": "logs/fallen/fallen_log_02",
+      "category": "log",
+      "species": "fallen",
+      "size": "small",
+      "footprint": [
+        7,
+        7
+      ],
+      "height": 2,
+      "origin": [
+        3,
+        0,
+        3
+      ],
+      "ground_offset": 1,
+      "seed": 921002
+    },
+    {
+      "path": "logs/fallen/fallen_log_03",
+      "category": "log",
+      "species": "fallen",
+      "size": "small",
+      "footprint": [
+        7,
+        7
+      ],
+      "height": 2,
+      "origin": [
+        3,
+        0,
+        3
+      ],
+      "ground_offset": 1,
+      "seed": 921003
+    },
+    {
+      "path": "logs/fallen/fallen_log_04",
+      "category": "log",
+      "species": "fallen",
+      "size": "medium",
+      "footprint": [
+        9,
+        9
+      ],
+      "height": 3,
+      "origin": [
+        4,
+        0,
+        4
+      ],
+      "ground_offset": 1,
+      "seed": 921004
+    },
+    {
+      "path": "logs/fallen/fallen_log_05",
+      "category": "log",
+      "species": "fallen",
+      "size": "medium",
+      "footprint": [
+        9,
+        9
+      ],
+      "height": 2,
+      "origin": [
+        4,
+        0,
+        4
+      ],
+      "ground_offset": 1,
+      "seed": 921005
+    },
+    {
+      "path": "logs/fallen/fallen_log_06",
+      "category": "log",
+      "species": "fallen",
+      "size": "medium",
+      "footprint": [
+        9,
+        9
+      ],
+      "height": 2,
+      "origin": [
+        4,
+        0,
+        4
+      ],
+      "ground_offset": 1,
+      "seed": 921006
+    },
+    {
+      "path": "logs/fallen/fallen_log_07",
+      "category": "log",
+      "species": "fallen",
+      "size": "medium",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 3,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 1,
+      "seed": 921007
+    },
+    {
+      "path": "logs/fallen/fallen_log_08",
+      "category": "log",
+      "species": "fallen",
+      "size": "medium",
+      "footprint": [
+        11,
+        11
+      ],
+      "height": 2,
+      "origin": [
+        5,
+        0,
+        5
+      ],
+      "ground_offset": 1,
+      "seed": 921008
+    },
+    {
+      "path": "logs/fallen/fallen_log_09",
+      "category": "log",
+      "species": "fallen",
+      "size": "medium",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 2,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 1,
+      "seed": 921009
+    },
+    {
+      "path": "logs/fallen/fallen_log_10",
+      "category": "log",
+      "species": "fallen",
+      "size": "medium",
+      "footprint": [
+        13,
+        13
+      ],
+      "height": 3,
+      "origin": [
+        6,
+        0,
+        6
+      ],
+      "ground_offset": 1,
+      "seed": 921010
+    },
+    {
+      "path": "logs/stump/stump_01",
+      "category": "log",
+      "species": "stump",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 3,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 900601
+    },
+    {
+      "path": "logs/stump/stump_02",
+      "category": "log",
+      "species": "stump",
+      "size": "small",
+      "footprint": [
+        1,
+        1
+      ],
+      "height": 4,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "ground_offset": 1,
+      "seed": 900602
+    },
+    {
+      "path": "logs/stump/stump_03",
+      "category": "log",
+      "species": "stump",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 3,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 900603
+    },
+    {
+      "path": "logs/stump/stump_04",
+      "category": "log",
+      "species": "stump",
+      "size": "medium",
+      "footprint": [
+        1,
+        1
+      ],
+      "height": 3,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "ground_offset": 1,
+      "seed": 900604
+    },
+    {
+      "path": "logs/stump/stump_05",
+      "category": "log",
+      "species": "stump",
+      "size": "medium",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 3,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 900605
+    },
+    {
+      "path": "logs/stump/stump_06",
+      "category": "log",
+      "species": "stump",
+      "size": "medium",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 3,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 900606
+    },
+    {
+      "path": "logs/broken_trunk/broken_trunk_01",
+      "category": "log",
+      "species": "broken_trunk",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 4,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 910601
+    },
+    {
+      "path": "logs/broken_trunk/broken_trunk_02",
+      "category": "log",
+      "species": "broken_trunk",
+      "size": "small",
+      "footprint": [
+        1,
+        1
+      ],
+      "height": 5,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "ground_offset": 1,
+      "seed": 910602
+    },
+    {
+      "path": "logs/broken_trunk/broken_trunk_03",
+      "category": "log",
+      "species": "broken_trunk",
+      "size": "small",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 6,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 910603
+    },
+    {
+      "path": "logs/broken_trunk/broken_trunk_04",
+      "category": "log",
+      "species": "broken_trunk",
+      "size": "medium",
+      "footprint": [
+        1,
+        1
+      ],
+      "height": 6,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "ground_offset": 1,
+      "seed": 910604
+    },
+    {
+      "path": "logs/broken_trunk/broken_trunk_05",
+      "category": "log",
+      "species": "broken_trunk",
+      "size": "medium",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 8,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 910605
+    },
+    {
+      "path": "logs/broken_trunk/broken_trunk_06",
+      "category": "log",
+      "species": "broken_trunk",
+      "size": "medium",
+      "footprint": [
+        3,
+        3
+      ],
+      "height": 3,
+      "origin": [
+        1,
+        0,
+        1
+      ],
+      "ground_offset": 1,
+      "seed": 910606
+    }
+  ]
+}

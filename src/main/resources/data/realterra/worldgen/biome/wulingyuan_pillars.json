@@ -141,7 +141,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:wulingyuan_pillars/boulders"
+      "realterra:wulingyuan_pillars/rock_boulder_medium",
+      "realterra:wulingyuan_pillars/rock_scree"
     ],
     [
       "minecraft:monster_room",

@@ -129,7 +129,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:hokkaido_volcanic_plain/boulders"
+      "realterra:hokkaido_volcanic_plain/rock_boulder_medium",
+      "realterra:hokkaido_volcanic_plain/rock_lava_field"
     ],
     [
       "minecraft:monster_room",

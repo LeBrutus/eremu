@@ -1,0 +1,9 @@
+{
+  "type": "realterra:tree_variant",
+  "config": {
+    "variant": "umbrella_acacia_giant",
+    "landmark": false,
+    "sand": true,
+    "max_water": 0
+  }
+}

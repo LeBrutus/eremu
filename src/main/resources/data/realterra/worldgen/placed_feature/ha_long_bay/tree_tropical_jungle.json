@@ -1,5 +1,5 @@
 {
-  "feature": "realterra:tree/tropical_jungle",
+  "feature": "realterra:tree_variant/tropical_jungle",
   "placement": [
     {
       "type": "minecraft:count",

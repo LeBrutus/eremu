@@ -1,5 +1,5 @@
 {
-  "feature": "realterra:tree/cottonwood",
+  "feature": "realterra:tree_variant/broadleaf_forest",
   "placement": [
     {
       "type": "minecraft:count",

@@ -128,7 +128,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:monterey_kelp_forest/boulders"
+      "realterra:monterey_kelp_forest/rock_boulder_medium",
+      "realterra:monterey_kelp_forest/rock_outcrop"
     ],
     [
       "minecraft:monster_room",

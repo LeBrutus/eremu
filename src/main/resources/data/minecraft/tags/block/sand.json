@@ -2,10 +2,10 @@
   "replace": false,
   "values": [
     "realterra:black_sand",
-    "realterra:white_sand",
-    "realterra:sand_slab",
-    "realterra:red_sand_slab",
     "realterra:black_sand_slab",
+    "realterra:red_sand_slab",
+    "realterra:sand_slab",
+    "realterra:white_sand",
     "realterra:white_sand_slab"
   ]
 }

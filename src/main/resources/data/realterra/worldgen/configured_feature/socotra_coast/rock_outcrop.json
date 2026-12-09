@@ -1,0 +1,11 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "outcrop",
+    "palette": "limestone",
+    "modifiers": [
+      "water_line"
+    ],
+    "underwater": false
+  }
+}

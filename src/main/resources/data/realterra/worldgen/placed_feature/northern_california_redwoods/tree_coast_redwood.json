@@ -1,5 +1,5 @@
 {
-  "feature": "realterra:tree_template/coast_redwood",
+  "feature": "realterra:tree_variant/coast_redwood",
   "placement": [
     {
       "type": "minecraft:rarity_filter",

@@ -141,7 +141,7 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:sichuan_travertine_lakes/boulders"
+      "realterra:sichuan_travertine_lakes/rock_boulder_medium"
     ],
     [
       "minecraft:monster_room",
@@ -189,7 +189,9 @@
       "minecraft:patch_grass_forest",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "realterra:sichuan_travertine_lakes/fallen_log",
+      "realterra:sichuan_travertine_lakes/log_broken_trunk",
+      "realterra:sichuan_travertine_lakes/log_fallen",
+      "realterra:sichuan_travertine_lakes/log_stump",
       "realterra:sichuan_travertine_lakes/tree_autumn_gold",
       "realterra:sichuan_travertine_lakes/tree_autumn_orange",
       "realterra:sichuan_travertine_lakes/tree_autumn_red",

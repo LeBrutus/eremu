@@ -117,8 +117,9 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:patagonian_andes/boulders",
-      "realterra:patagonian_andes/large_rocks"
+      "realterra:patagonian_andes/rock_boulder_large",
+      "realterra:patagonian_andes/rock_erratic",
+      "realterra:patagonian_andes/rock_scree"
     ],
     [
       "minecraft:monster_room",

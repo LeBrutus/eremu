@@ -141,7 +141,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:takachiho_gorge/boulders"
+      "realterra:takachiho_gorge/rock_boulder_medium",
+      "realterra:takachiho_gorge/rock_column_cluster"
     ],
     [
       "minecraft:monster_room",
@@ -190,7 +191,9 @@
       "minecraft:patch_grass_forest",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "realterra:takachiho_gorge/fallen_log",
+      "realterra:takachiho_gorge/log_broken_trunk",
+      "realterra:takachiho_gorge/log_fallen",
+      "realterra:takachiho_gorge/log_stump",
       "realterra:takachiho_gorge/plant_0_moss_carpet",
       "realterra:takachiho_gorge/tree_japanese_cedar",
       "realterra:takachiho_gorge/tree_japanese_maple",

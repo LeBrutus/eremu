@@ -1,0 +1,9 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "arch",
+    "palette": "red_sandstone",
+    "modifiers": [],
+    "underwater": false
+  }
+}

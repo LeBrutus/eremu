@@ -148,8 +148,9 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:rocky_mountain_lakes/boulders",
-      "realterra:rocky_mountain_lakes/large_rocks"
+      "realterra:rocky_mountain_lakes/rock_boulder_medium",
+      "realterra:rocky_mountain_lakes/rock_erratic",
+      "realterra:rocky_mountain_lakes/rock_scree"
     ],
     [
       "minecraft:monster_room",
@@ -197,7 +198,9 @@
       "minecraft:patch_grass_taiga",
       "minecraft:brown_mushroom_taiga",
       "minecraft:red_mushroom_taiga",
-      "realterra:rocky_mountain_lakes/fallen_log",
+      "realterra:rocky_mountain_lakes/log_broken_trunk",
+      "realterra:rocky_mountain_lakes/log_fallen",
+      "realterra:rocky_mountain_lakes/log_stump",
       "realterra:rocky_mountain_lakes/tree_lodgepole_pine",
       "realterra:rocky_mountain_lakes/tree_spruce_fir"
     ],

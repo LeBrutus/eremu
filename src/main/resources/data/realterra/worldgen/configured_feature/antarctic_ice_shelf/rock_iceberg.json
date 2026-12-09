@@ -1,0 +1,9 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "iceberg",
+    "palette": "ice",
+    "modifiers": [],
+    "underwater": false
+  }
+}

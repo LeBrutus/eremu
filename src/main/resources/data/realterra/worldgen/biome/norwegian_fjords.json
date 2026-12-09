@@ -147,8 +147,9 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:norwegian_fjords/boulders",
-      "realterra:norwegian_fjords/large_rocks"
+      "realterra:norwegian_fjords/rock_boulder_medium",
+      "realterra:norwegian_fjords/rock_erratic",
+      "realterra:norwegian_fjords/rock_scree"
     ],
     [
       "minecraft:monster_room",

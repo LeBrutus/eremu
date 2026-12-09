@@ -154,7 +154,7 @@
     [
       "minecraft:amethyst_geode",
       "minecraft:forest_rock",
-      "realterra:northern_california_redwoods/boulders"
+      "realterra:northern_california_redwoods/rock_boulder_medium"
     ],
     [
       "minecraft:monster_room",
@@ -203,7 +203,10 @@
       "minecraft:red_mushroom_old_growth",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "realterra:northern_california_redwoods/fallen_log",
+      "realterra:northern_california_redwoods/landmark_tree",
+      "realterra:northern_california_redwoods/log_broken_trunk",
+      "realterra:northern_california_redwoods/log_fallen",
+      "realterra:northern_california_redwoods/log_stump",
       "realterra:northern_california_redwoods/plant_0_fern",
       "realterra:northern_california_redwoods/tree_coast_redwood",
       "realterra:northern_california_redwoods/tree_spruce_fir"

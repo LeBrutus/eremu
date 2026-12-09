@@ -1,0 +1,9 @@
+{
+  "type": "realterra:rock",
+  "config": {
+    "type": "outcrop",
+    "palette": "grey_stone",
+    "modifiers": [],
+    "underwater": false
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "feature": "realterra:tree/larch",
+  "feature": "realterra:tree_variant/larch",
   "placement": [
     {
       "type": "minecraft:rarity_filter",

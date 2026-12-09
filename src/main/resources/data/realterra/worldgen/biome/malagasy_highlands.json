@@ -141,7 +141,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:malagasy_highlands/boulders"
+      "realterra:malagasy_highlands/rock_boulder_field",
+      "realterra:malagasy_highlands/rock_tor"
     ],
     [
       "minecraft:monster_room",

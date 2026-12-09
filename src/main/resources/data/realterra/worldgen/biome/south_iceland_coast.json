@@ -103,7 +103,10 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:south_iceland_coast/boulders"
+      "realterra:south_iceland_coast/rock_arch",
+      "realterra:south_iceland_coast/rock_boulder_medium",
+      "realterra:south_iceland_coast/rock_column_cluster",
+      "realterra:south_iceland_coast/rock_sea_stack"
     ],
     [
       "minecraft:monster_room",

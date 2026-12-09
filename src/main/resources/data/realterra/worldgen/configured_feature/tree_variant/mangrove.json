@@ -1,0 +1,9 @@
+{
+  "type": "realterra:tree_variant",
+  "config": {
+    "variant": "mangrove",
+    "landmark": false,
+    "sand": false,
+    "max_water": 3
+  }
+}

@@ -400,6 +400,9 @@ def main():
     sands = ['realterra:' + s[0] for s in blocks.SANDS]
     for t in ('minecraft/tags/block/sand', 'minecraft/tags/item/sand', 'minecraft/tags/item/smelts_to_glass', 'c/tags/block/sands', 'c/tags/item/sands'):
         tag(t, sands)
+    # spec Part B 1.7: soil and sand slabs count as dirt / sand for what may grow on them (block tags only)
+    tag('minecraft/tags/block/sand', sands + ['realterra:%s_slab' % s for s in ('sand', 'red_sand', 'black_sand', 'white_sand')])
+    tag('minecraft/tags/block/dirt', ['realterra:%s_slab' % s for s in ('grass', 'dirt', 'coarse_dirt', 'rooted_dirt', 'podzol', 'mud', 'moss')])
     tag('realterra/tags/block/generation_whitelist', blocks.whitelist())
     write(os.path.join(A, 'lang/en_us.json'), dict(sorted(lang.items())))
     write(os.path.join(R, 'realterra_blocks.json'), {

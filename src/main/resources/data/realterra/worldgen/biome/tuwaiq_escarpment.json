@@ -115,7 +115,8 @@
     ],
     [
       "minecraft:amethyst_geode",
-      "realterra:tuwaiq_escarpment/boulders"
+      "realterra:tuwaiq_escarpment/rock_boulder_large",
+      "realterra:tuwaiq_escarpment/rock_scree"
     ],
     [
       "minecraft:monster_room",
