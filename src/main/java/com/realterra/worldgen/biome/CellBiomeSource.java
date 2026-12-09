@@ -73,6 +73,10 @@ public class CellBiomeSource extends BiomeSource {
     /** The seeded layout behind this sampler (cached; other samplers, such as a substituted one, fall back to the last). */
     public CellLayout layout(Climate.Sampler sampler) {
         if (sampler == lastSampler && lastLayout != null) return lastLayout;
+        // B10: with one world seed loaded there is one layout; C2ME and NoiseChunk make a new sampler per chunk, and
+        // walking the climate tree for each of them was a large share of chunk time
+        CellLayout only = CellLayout.last();
+        if (only != null) return only;
         CellLayout[] found = new CellLayout[1];
         com.realterra.worldgen.density.ColumnCache.walk(sampler.temperature(), f -> {
             if (found[0] == null && f instanceof BiomeCells c) found[0] = c.layout();

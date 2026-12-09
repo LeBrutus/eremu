@@ -19,7 +19,20 @@ public final class WiredMasks {
 
     private static final Map<RandomState, Map<Object, CellMask>> CACHE = new WeakHashMap<>();
 
+    /** B10: identity key (the unwired functions are the registry's own objects; equals would hash deep trees). */
+    private record Id(Object o) {
+        @Override public boolean equals(Object x) { return x instanceof Id i && i.o == o; }
+        @Override public int hashCode() { return System.identityHashCode(o); }
+    }
+    private static final Map<Id, CellMask> FOUND = new ConcurrentHashMap<>();
+    private static final Map<Id, Boolean> IS_OASIS = new ConcurrentHashMap<>();
+
+    /** The cell mask inside an unwired (data file) function; cached per function, since features ask per chunk. */
     public static CellMask find(DensityFunction unwired) {
+        return FOUND.computeIfAbsent(new Id(unwired), k -> findUncached(unwired));
+    }
+
+    private static CellMask findUncached(DensityFunction unwired) {
         CellMask[] m = new CellMask[1];
         unwired.mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> { if (f instanceof CellMask c) m[0] = c; return f; });
         if (m[0] == null) throw new IllegalArgumentException("not a realterra:cell_mask: " + unwired);
@@ -34,11 +47,14 @@ public final class WiredMasks {
      * twin itself is not part of the router). Returns a constant 0 when the router has no oasis.
      */
     public static DensityFunction poolMask(RandomState state, DensityFunction unwired) {
-        boolean[] oasis = new boolean[1];
-        unwired.mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
-            if (f instanceof com.realterra.worldgen.density.archetype.Landform l && l.kind() == com.realterra.worldgen.density.archetype.Landform.Kind.OASIS) oasis[0] = true;
-            return f; });
-        if (!oasis[0]) return wired(state, unwired);
+        boolean isOasis = IS_OASIS.computeIfAbsent(new Id(unwired), k -> {
+            boolean[] oasis = new boolean[1];
+            unwired.mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
+                if (f instanceof com.realterra.worldgen.density.archetype.Landform l && l.kind() == com.realterra.worldgen.density.archetype.Landform.Kind.OASIS) oasis[0] = true;
+                return f; });
+            return oasis[0];
+        });
+        if (!isOasis) return wired(state, unwired);
         synchronized (OASES) {
             return OASES.computeIfAbsent(state, s -> {
                 com.realterra.worldgen.density.archetype.Landform[] l = new com.realterra.worldgen.density.archetype.Landform[1];
@@ -80,6 +96,48 @@ public final class WiredMasks {
         DensityFunction h = heightOrNull(state);
         if (h == null) throw new IllegalStateException("terrain height not found in noise router");
         return h;
+    }
+
+    private static final Map<RandomState, com.realterra.worldgen.density.archetype.Landform[]> SOLIDS = new WeakHashMap<>();
+    private record LastSolids(RandomState state, com.realterra.worldgen.density.archetype.Landform[] solids) {}
+    private static volatile LastSolids lastSolids;
+
+    /** B10: the wired 3D landforms (pillars, fins) of this world's router. */
+    public static com.realterra.worldgen.density.archetype.Landform[] solids3d(RandomState state) {
+        LastSolids l = lastSolids;
+        if (l != null && l.state == state) return l.solids;
+        com.realterra.worldgen.density.archetype.Landform[] r;
+        synchronized (SOLIDS) {
+            r = SOLIDS.computeIfAbsent(state, s -> {
+                java.util.List<com.realterra.worldgen.density.archetype.Landform> out = new java.util.ArrayList<>();
+                java.util.Set<Object> seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+                s.router().finalDensity().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
+                    if (f instanceof com.realterra.worldgen.density.archetype.Landform x && x.kind().is3d() && seen.add(x)) out.add(x);
+                    return f; });
+                return out.toArray(new com.realterra.worldgen.density.archetype.Landform[0]);
+            });
+        }
+        lastSolids = new LastSolids(state, r);
+        return r;
+    }
+
+    /**
+     * B10: an upper bound of the generated ground at a column: the 2D height and the tops of 3D landforms (pillars,
+     * fins), each taken as the max over the 4 corners of the noise cell holding the column (the density is
+     * interpolated between them). NaN for a router that is not RealTerra's.
+     */
+    public static double groundTop(RandomState state, int x, int z, int cellW) {
+        DensityFunction h = heightOrNull(state);
+        if (h == null) return Double.NaN;
+        var solids = solids3d(state);
+        int x0 = Math.floorDiv(x, cellW) * cellW, z0 = Math.floorDiv(z, cellW) * cellW;
+        double top = Double.NEGATIVE_INFINITY;
+        for (int i = 0; i <= 1; i++) for (int j = 0; j <= 1; j++) {
+            int cx = x0 + i * cellW, cz = z0 + j * cellW;
+            top = Math.max(top, h.compute(new DensityFunction.SinglePointContext(cx, 0, cz)));
+            for (var s : solids) top = Math.max(top, s.topBound(cx, cz));
+        }
+        return top;
     }
 
     private record Last(RandomState state, DensityFunction height) {}

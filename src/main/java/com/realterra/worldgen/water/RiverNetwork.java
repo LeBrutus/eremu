@@ -106,6 +106,13 @@ public final class RiverNetwork {
     /** The network of a world, if one was made for this seed (surface rules and features look it up). */
     public static RiverNetwork forSeed(long seed) { return BY_SEED.get(seed); }
 
+    /** B10: the network when exactly one world seed is loaded (null otherwise). */
+    public static RiverNetwork only() {
+        if (BY_SEED.size() != 1) return null;
+        for (RiverNetwork n : BY_SEED.values()) return n;
+        return null;
+    }
+
     public final long seed;
     private final DensityFunction route, base;
     private final CellLayout layout;

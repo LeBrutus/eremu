@@ -302,19 +302,47 @@ public final class SelfTest {
                 long t0 = System.nanoTime();
                 int fast = gen.getBaseHeight(x, z, type, level, rs);
                 long t1 = System.nanoTime();
-                com.realterra.mixin.BaseHeightScanMixin.FULL_SCAN.set(true);
+                com.realterra.worldgen.BaseHeightScan.FULL_SCAN.set(true);
                 int full;
                 try { full = gen.getBaseHeight(x, z, type, level, rs); }
-                finally { com.realterra.mixin.BaseHeightScanMixin.FULL_SCAN.set(false); }
+                finally { com.realterra.worldgen.BaseHeightScan.FULL_SCAN.set(false); }
                 long t2 = System.nanoTime();
                 tFast += t1 - t0; tFull += t2 - t1; n++;
-                double est = Math.max(h.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z)), level.getSeaLevel());
+                double est = Math.max(com.realterra.worldgen.placement.WiredMasks.groundTop(rs, x, z, 4), level.getSeaLevel());
                 if (full - est > over) { over = full - est; worst = x + "," + z; }
                 if (fast != full) { bad++; if (bad <= 5) rep.printf("  base height mismatch at %d,%d %s: fast %d, full %d (2D estimate %.1f)%n", x, z, type, fast, full, est); }
             }
         }
-        rep.printf("Base height fast scan (B10): %d queries, %d mismatches; highest ground above max(2D height, sea) %.1f blocks at %s (margin %d); time fast %.3f ms, full %.3f ms per query%n",
-                n, bad, over, worst, com.realterra.mixin.BaseHeightScanMixin.MARGIN, tFast / 1e6 / n, tFull / 1e6 / n);
+        // B10 noise fill limit: no solid density at noise-cell corners above the cut (max(ground top, sea) + margin)
+        var fd = rs.router().finalDensity();
+        int corners = 0, solid = 0; String firstSolid = "";
+        for (int[] c : centers) for (int k = 0; k < 150; k++) {
+            int x = Math.floorDiv(c[0] + r.nextInt(1200) - 600, 4) * 4, z = Math.floorDiv(c[1] + r.nextInt(1200) - 600, 4) * 4;
+            double cut = Math.max(com.realterra.worldgen.placement.WiredMasks.groundTop(rs, x, z, 4), level.getSeaLevel()) + com.realterra.worldgen.BaseHeightScan.MARGIN;
+            for (int y = Math.floorDiv((int) Math.ceil(cut), 8) * 8; y <= Math.min(1016, cut + 240); y += 8) {
+                corners++;
+                if (fd.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, y, z)) > 0) {
+                    if (solid++ == 0) firstSolid = x + "," + y + "," + z;
+                }
+            }
+        }
+        rep.printf("Noise fill limit (B10): %d cell corners above the cut checked, %d solid%s%n", corners, solid, solid > 0 ? " (first at " + firstSolid + ")" : "");
+        // timing on cold columns: fast and full each on their own fresh set (the comparison above warms the caches)
+        long tf = 0, tF = 0; int m = 0;
+        for (int[] c : centers) for (int k = 0; k < 100; k++) {
+            int x = c[0] + 2000 + r.nextInt(1200), z = c[1] + 2000 + r.nextInt(1200);
+            long t0 = System.nanoTime();
+            gen.getBaseHeight(x, z, net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, level, rs);
+            long t1 = System.nanoTime();
+            com.realterra.worldgen.BaseHeightScan.FULL_SCAN.set(true);
+            try { gen.getBaseHeight(x + 3001, z - 3001, net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, level, rs); }
+            finally { com.realterra.worldgen.BaseHeightScan.FULL_SCAN.set(false); }
+            long t2 = System.nanoTime();
+            tf += t1 - t0; tF += t2 - t1; m++;
+        }
+        tFast = tf; tFull = tF;
+        rep.printf("Base height fast scan (B10): %d queries, %d mismatches; highest ground above max(2D height, sea) %.1f blocks at %s (margin %d, fast starts %d); cold-column time fast %.3f ms, full %.3f ms per query%n",
+                n, bad, over, worst, com.realterra.worldgen.BaseHeightScan.MARGIN, com.realterra.worldgen.BaseHeightScan.FAST.get(), tFast / 1e6 / m, tFull / 1e6 / m);
     }
 
     private static void cellChecks(ServerLevel level, PrintWriter rep) {

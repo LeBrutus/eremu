@@ -329,6 +329,28 @@ final class Shapes {
     }
 
     // ---------------------------------------------------------------- pillar field (3D: density, not height)
+    /** B10: highest Y a pillar can reach at column (x, z) (exact, from the same cell values), or -inf if none there. */
+    static double pillarsTop(Landform f, double x, double z, double m) {
+        if (m <= 0) return Double.NEGATIVE_INFINITY;
+        double hs = hs(), sea = Landform.sea();
+        double cell = f.p("cell", 64) * hs;
+        Cells.Hit hit = Cells.nearest(f.seed(), x, z, cell, 0.85, new Cells.Hit());
+        long seed = f.seed(), a = hit.ix, b = hit.iz;
+        if (Cells.rand(seed, a, b, 2) > f.p("chance", 0.6) * smooth(0.2, 0.8, m)) return Double.NEGATIVE_INFINITY;
+        double rad = Mth.lerp(Cells.rand(seed, a, b, 3), f.p("min_radius", 7), f.p("max_radius", 22)) * hs;
+        if (hit.f1 > rad * (1.3 + f.p("flare", 0)) + (f.p("flare", 0) > 0 ? 10 : 2)) return Double.NEGATIVE_INFINITY;
+        final double cx = hit.cx, cz = hit.cz;
+        double base = f.cell(a, b, 1, () -> f.heightAt(cx, cz));
+        if (f.p("sea", 0) > 0) base = Math.max(base, sea);
+        return base + Mth.lerp(Math.pow(Cells.rand(seed, a, b, 4), 1.5), f.p("min_height", 40), f.p("max_height", 300)) * Landform.vs();
+    }
+
+    /** B10: upper bound of fin tops at column (x, z) given the input height h, or -inf where there are none. */
+    static double finsTop(Landform f, double h, double m) {
+        if (m <= 0.15) return Double.NEGATIVE_INFINITY;
+        return h + f.p("max_height", 80) * Landform.vs() + 1;
+    }
+
     static double pillars(Landform f, FunctionContext c, double h, double m) {
         if (m <= 0) return -1;
         double x = c.blockX(), y = c.blockY(), z = c.blockZ(), hs = hs(), sea = Landform.sea();

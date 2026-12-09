@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "com.realterra.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["NoiseBasedChunkGeneratorMixin", "BaseHeightScanMixin", "AquiferAirMixin", "SurfaceBiomeSourceMixin", "ServerLevelSnowMixin", "SlabSeatMixin", "SnowLayerSlabMixin"],
+  "mixins": ["NoiseBasedChunkGeneratorMixin", "BaseHeightScanMixin", "DeepFillMixin", "SurfaceDeepslateMixin", "AquiferAirMixin", "SurfaceBiomeSourceMixin", "ServerLevelSnowMixin", "SlabSeatMixin", "SnowLayerSlabMixin"],
   "injectors": {"defaultRequire": 1}
 }

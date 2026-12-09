@@ -145,6 +145,16 @@ public final class Landform implements DensityFunction {
         return Shapes.oasis(this, c, input.compute(c), mask.compute(c), true);
     }
 
+    /** B10: for 3D kinds, the highest Y their rock can reach at a column (-inf where none); NaN for 2D kinds. */
+    public double topBound(int x, int z) {
+        var c = new SinglePointContext(x, 0, z);
+        return switch (kind) {
+            case PILLARS -> Shapes.pillarsTop(this, x, z, mask.compute(c));
+            case FINS -> Shapes.finsTop(this, input.compute(c), mask.compute(c));
+            default -> Double.NaN;
+        };
+    }
+
     double heightAt(double x, double z) { return input.compute(new SinglePointContext((int) x, 0, (int) z)); }
 
     @Override

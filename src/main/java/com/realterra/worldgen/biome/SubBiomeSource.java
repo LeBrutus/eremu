@@ -143,6 +143,8 @@ public class SubBiomeSource extends BiomeSource {
     /** The river network behind this sampler: its depth function runs through realterra:river_carve. */
     private com.realterra.worldgen.water.RiverNetwork rivers(Climate.Sampler sampler) {
         if (sampler == riverSampler) return riverNet;
+        com.realterra.worldgen.water.RiverNetwork only = com.realterra.worldgen.water.RiverNetwork.only();   // B10: see CellBiomeSource.layout
+        if (only != null) return only;
         com.realterra.worldgen.water.RiverCarve[] c = new com.realterra.worldgen.water.RiverCarve[1];
         com.realterra.worldgen.density.ColumnCache.walk(sampler.depth(), f -> {
             if (c[0] == null && f instanceof com.realterra.worldgen.water.RiverCarve r) c[0] = r;
