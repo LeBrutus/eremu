@@ -55,7 +55,10 @@ biome('aso_grasslands', band='temperate', base='plains', temperature=0.7, downfa
       ground=dict(top=B + 'grass_block', patches=[], under=B + 'dirt', underwater=B + 'gravel'),
       cliff=dict(palette=[(B + 'andesite', 4), (B + 'tuff', 2), (B + 'stone', 2)], wet=False),
       veg=['minecraft:patch_grass_plain', 'minecraft:flower_plains'],
-      plants=[('realterra:pampas_grass', 6, 48, dict(clump=-0.1, scale=160))],
+      # spec 4 / 3.3: mostly susuki in dense clumps with gaps, white pampas patches, short grass, wildflowers
+      plants=[('realterra:susuki_grass', 9, 56, dict(clump=-0.25, scale=140)),
+              ('realterra:pampas_grass', 4, 40, dict(clump=0.35, scale=90, salt=77))],
+      trees=[('red_pine', 0.04, dict(clump=0.3, salt=13))],
       boulders=dict(rock=[(B + 'andesite', 3), (B + 'tuff', 1), (B + 'stone', 1)], rarity=30), small_stones=10,
       tags=['minecraft:is_overworld', 'c:is_plains', 'c:is_temperate', 'c:is_temperate/overworld', 'cobblemon:is_grassland', 'cobblemon:is_plains',
             'cobblemon:is_temperate', 'cobblemon:is_hills', 'minecraft:has_structure/village_plains', 'minecraft:has_structure/mineshaft',

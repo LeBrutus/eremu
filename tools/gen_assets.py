@@ -257,7 +257,21 @@ def petal_particles():
 def plant_assets(pid, kind, texs, lang):
     t = tex_dir()
     lang['block.realterra.' + pid] = title(pid)
-    if kind == 'tall':
+    if kind == 'tall' and 'drawn' in texs:
+        import draw_plants
+        draw = getattr(draw_plants, texs['drawn'])
+        models = {'bottom': [], 'top': []}
+        for v in range(3):
+            lower, upper = draw(v)
+            for half, im in (('bottom', lower), ('top', upper)):
+                name = '%s_%s_%d' % (pid, half, v)
+                im.save(os.path.join(t, name + '.png'))
+                block_model(name, 'minecraft:block/cross', {'cross': 'realterra:block/' + name})
+                models[half].append({'model': 'realterra:block/' + name})
+        write(os.path.join(A, 'blockstates', pid + '.json'), {'variants': {'half=lower': models['bottom'], 'half=upper': models['top']}})
+        write(os.path.join(A, 'models/item', pid + '.json'), {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'realterra:block/%s_top_0' % pid}})
+        simple_loot(pid, shears=True)
+    elif kind == 'tall':
         for half in ('bottom', 'top'):
             src, lohi = texs[half]
             recolour(src + '.png', *lohi).save(os.path.join(t, '%s_%s.png' % (pid, half)))

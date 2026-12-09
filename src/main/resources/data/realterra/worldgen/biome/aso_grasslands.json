@@ -189,7 +189,9 @@
       "minecraft:patch_grass_plain",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "realterra:aso_grasslands/plant_0_pampas_grass",
+      "realterra:aso_grasslands/plant_0_susuki_grass",
+      "realterra:aso_grasslands/plant_1_pampas_grass",
+      "realterra:aso_grasslands/tree_red_pine",
       "realterra:small_stones_10"
     ],
     [

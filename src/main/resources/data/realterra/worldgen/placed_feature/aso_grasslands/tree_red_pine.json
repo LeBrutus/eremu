@@ -1,0 +1,40 @@
+{
+  "feature": "realterra:tree_variant/japanese_red_pine",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 25
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "realterra:noise_mask",
+      "noise": "realterra:ground_cover",
+      "scale": 96.0,
+      "salt": 13.0,
+      "min": 0.3
+    },
+    {
+      "type": "minecraft:surface_water_depth_filter",
+      "max_water_depth": 0
+    },
+    {
+      "type": "realterra:altitude",
+      "min_y": 64,
+      "full_below": 220,
+      "none_above": 420
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "realterra:outside_structures",
+      "margin": 4
+    }
+  ]
+}

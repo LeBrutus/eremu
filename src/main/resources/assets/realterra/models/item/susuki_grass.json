@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "realterra:block/susuki_grass_top_0"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "realterra:block/pampas_grass_bottom_0"
+  }
+}

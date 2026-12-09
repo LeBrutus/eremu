@@ -33,7 +33,7 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
 | B5 templates | `claude/round2-b5-templates` | DONE; look in a client UNVERIFIED |
 | B6 shared geology, erosion filter, data maps, gradients, contours | `claude/round2-b6-geology` | DONE in two parts (filter, gradients, soil depth, contours, checks; snow line by aspect, talus fans, steep snow); open items listed in the B6 sections |
 | B7 biome bands | `claude/round2-b7-biomes` | DONE (arid lists, rock hills, oasis, 4 new biomes, tree lists); landmarks OPEN; see B7 section |
-| B8 plants | | TODO |
+| B8 plants | `claude/round2-b8-plants` | DONE (pampas redrawn, susuki added, Aso Grasslands placement); client look UNVERIFIED |
 | B9 full regression | | TODO |
 
 ## Decisions recorded (provisional, spec A says record them here)
@@ -208,6 +208,24 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
   (cobblestone, andesite), toe (mossy cobblestone in wet biomes); the fan thins with distance. Only on ground below
   the repose angle (steeper ground stays rock).
 - **Steep snow (B6, spec A4.7).** The slab pass removes snow layers where the ground rises more than tan 50 degrees.
+
+## B8 plants — evidence `docs/round2/b8_plants/<seed>/`
+
+Spec section 4. Textures are original, drawn by `tools/draw_plants.py` (procedural, no copied art).
+
+| Item | Status | Evidence / notes |
+|---|---|---|
+| Pampas grass redrawn | DONE | two-block plant, 3 drawn variants (lower and upper halves); blockstate picks a random model per placement; old single textures and models removed |
+| Susuki (Japanese silver grass) | DONE | new block `realterra:susuki_grass` (two-block, 3 drawn variants), on the generation whitelist and in the replaceable / sword tags |
+| Aso Grasslands placement | DONE | susuki in wide drifts (count 9, clump noise scale 140), pampas in smaller patches (count 4, scale 90), rare red pine; seed 12345 area 26928,19248: susuki 21591 blocks, pampas 777 blocks |
+| Look in a client (colour, sway, variant mix) | UNVERIFIED | needs a client; maps `docs/round2/b8_plants/12345/area_26928_19248_*.png` |
+
+Gate (extra centres on seed 12345: Sagano 22032,18576; Aso 26928,19248):
+
+| Check | 12345 | 777 | 20261206 | Status |
+| --- | --- | --- | --- | --- |
+| Perf p95 vs B7 (gate) / vs B0 | -7.3% / +0.3% | -10.2% / +19.5% | +8.6% / +65.6% | DONE (gate); vs B0 FAILED on 20261206: perf pass in B9 |
+| Log errors / whitelist / slab support | 0 / none / 91 of 91 | 0 / none / 91 of 91 | 0 / none / 91 of 91 | DONE |
 
 ## B7 biome bands — evidence `docs/round2/b7_biomes/<seed>/`
 
@@ -411,3 +429,4 @@ switch for A/B: `RT_NOSEAL=1 python3 tools/gen_worldgen.py`.
 - B6 part 1: analytic erosion filter, rock gradients, soil depth rule, bump and pit removal, geology checks; gate on 3 seeds.
 - B6 part 2: snow line by aspect, talus fans sorted by size, steep snow removal, talus counters; gate on 3 seeds.
 - B7: arid lists, rock hills (inselberg/dome), Saharan oasis, Black Forest, Karelian Birch Forest, Sagano Bamboo Grove (bamboo feature, canopy leaves), Alabaster Coast, tree lists, snow slab check fix; gate on 3 seeds.
+- B8: pampas redrawn (3 variants), susuki grass, Aso Grasslands placement; gate on 3 seeds.

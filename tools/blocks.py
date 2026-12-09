@@ -43,8 +43,9 @@ LEAVES = [
 # kinds: tall (two-block grass), flower, shrub (on dirt, grass, moss or sand, like a dead bush), rice (two-block,
 # lower half in water, ages 0-3)
 PLANTS = [
-    ('pampas_grass', 'tall', {'bottom': ('tall_grass_bottom', ((96, 104, 58), (182, 186, 124))),
-                              'top': ('tall_grass_top', ((168, 160, 138), (246, 242, 232)))}),
+    # spec 4: original drawn art (tools/draw_plants.py), 3 variants picked at random per block
+    ('pampas_grass', 'tall', {'drawn': 'pampas'}),
+    ('susuki_grass', 'tall', {'drawn': 'susuki'}),
     ('golden_tall_grass', 'tall', {'bottom': ('tall_grass_bottom', ((132, 100, 30), (226, 190, 86))),
                                    'top': ('tall_grass_top', ((146, 110, 32), (240, 206, 96)))}),
     ('red_spider_lily', 'flower', {'flower': ('allium', 'red')}),
