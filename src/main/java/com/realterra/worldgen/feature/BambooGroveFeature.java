@@ -73,7 +73,12 @@ public class BambooGroveFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
         int[][] top = new int[18][18];
         for (int i = 0; i < 18; i++) for (int j = 0; j < 18; j++)
-            top[i][j] = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, cx + i - 1, cz + j - 1) - 1;
+        {
+            int y = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, cx + i - 1, cz + j - 1) - 1;
+            // B9: the grove runs after trees and small plants: find the ground under plants and crowns
+            for (int d = 0; d < 48 && soft(level.getBlockState(mp.set(cx + i - 1, y, cz + j - 1))); d++) y--;
+            top[i][j] = y;
+        }
         boolean placed = false;
         int[][] stalkTop = new int[18][18];          // top Y of the stalk placed in a column (0 = none)
         java.util.List<int[]> canopyCols = new java.util.ArrayList<>();
@@ -81,7 +86,7 @@ public class BambooGroveFeature extends Feature<NoneFeatureConfiguration> {
             int x = cx + i - 1, z = cz + j - 1, y = top[i][j];
             BlockState ground = level.getBlockState(mp.set(x, y, z));
             if (!(ground.is(BlockTags.DIRT) || ground.is(Blocks.GRAVEL))) continue;
-            if (!level.getBlockState(mp.set(x, y + 1, z)).isAir()) continue;
+            if (!free(level.getBlockState(mp.set(x, y + 1, z)))) continue;
             int slope = Math.max(Math.abs(top[i + 1][j] - top[i - 1][j]), Math.abs(top[i][j + 1] - top[i][j - 1]));
             double pd = pathDist(n, x, z);
             double width = 1.0 + 1.0 * (0.5 + 0.5 * n[1].getValue(x / 40.0, z / 40.0));      // half width 1..2 -> 3-5 wide
@@ -90,6 +95,8 @@ public class BambooGroveFeature extends Feature<NoneFeatureConfiguration> {
                 BlockState surf = r < 0.5 ? Blocks.COARSE_DIRT.defaultBlockState() : r < 0.8 ? Blocks.GRAVEL.defaultBlockState()
                         : Blocks.MOSS_BLOCK.defaultBlockState();
                 level.setBlock(mp.set(x, y, z), surf, 2);
+                for (int k = 1; k <= 2 && !level.getBlockState(mp.set(x, y + k, z)).isAir() && free(level.getBlockState(mp)); k++)
+                    level.setBlock(mp, Blocks.AIR.defaultBlockState(), 2);      // no ferns left standing on gravel
                 if (pd > width - 0.8 && rnd(x, z, 2) < 0.35) level.setBlock(mp.set(x, y + 1, z), Blocks.MOSS_CARPET.defaultBlockState(), 2);
                 placed = true;
                 continue;
@@ -101,7 +108,7 @@ public class BambooGroveFeature extends Feature<NoneFeatureConfiguration> {
                 int h = 20 + (int) (rnd(x, z, 4) * 11);                              // 20-30 tall, uneven
                 if (y + h + 2 >= level.getMaxBuildHeight()) continue;
                 boolean clear = true;
-                for (int k = 1; k <= h && clear; k++) clear = level.getBlockState(mp.set(x, y + k, z)).isAir();
+                for (int k = 1; k <= h && clear; k++) clear = free(level.getBlockState(mp.set(x, y + k, z)));
                 if (!clear) continue;
                 int large = 2 + (int) (rnd(x, z, 5) * 2), small = 2 + (int) (rnd(x, z, 6) * 3);   // top 4-6 segments leafy
                 for (int k = 1; k <= h; k++) {
@@ -127,5 +134,15 @@ public class BambooGroveFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
         return placed;
+    }
+
+    /** Air or a small plant a stalk or a path may replace (grass, ferns, moss carpet). */
+    private static boolean free(BlockState s) {
+        return s.isAir() || (s.canBeReplaced() && s.getFluidState().isEmpty() && !s.is(BlockTags.LEAVES));
+    }
+
+    /** Above the ground: air, plants, leaves, logs, bamboo (walked down through to find the ground). */
+    private static boolean soft(BlockState s) {
+        return free(s) || s.is(BlockTags.LEAVES) || s.is(BlockTags.LOGS) || s.is(Blocks.BAMBOO);
     }
 }

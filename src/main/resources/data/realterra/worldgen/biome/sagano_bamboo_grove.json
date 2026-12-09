@@ -204,10 +204,10 @@
       "minecraft:glow_lichen",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "realterra:bamboo_grove",
       "realterra:sagano_bamboo_grove/plant_0_fern",
       "realterra:sagano_bamboo_grove/plant_1_moss_carpet",
-      "realterra:sagano_bamboo_grove/tree_red_pine"
+      "realterra:sagano_bamboo_grove/tree_red_pine",
+      "realterra:bamboo_grove"
     ],
     [
       "minecraft:freeze_top_layer"

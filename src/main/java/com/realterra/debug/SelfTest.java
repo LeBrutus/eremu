@@ -88,6 +88,7 @@ public final class SelfTest {
         for (String c : System.getProperty("realterra.selftest.centers", "0,0").split(";")) {
             if (c.trim().startsWith("biome:")) {
                 String id = c.trim().substring(6);
+                if (!id.contains(":")) id = "realterra:" + id;      // B9: a bare name means a RealTerra biome
                 int[] f = findBiome(level, id);
                 rep.printf("Biome %s: %s%n", id, f == null ? "not found within 24000 blocks" : "inner point " + f[0] + "," + f[1]);
                 if (f != null) centers.add(f);

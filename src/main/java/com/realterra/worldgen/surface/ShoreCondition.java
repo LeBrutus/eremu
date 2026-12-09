@@ -30,7 +30,6 @@ public record ShoreCondition(int minWidth, int maxWidth, int above, int below) i
     @Override
     public SurfaceRules.Condition apply(SurfaceRules.Context ctx) {
         NormalNoise n = ctx.randomState.getOrCreateNoise(DitheredBiomeCondition.NOISE);
-        DensityFunction height = com.realterra.worldgen.placement.WiredMasks.height(ctx.randomState);
         int sea = TerrainConstants.SEA_LEVEL;
         return new SurfaceRules.Condition() {
             long lastXZ = Long.MIN_VALUE;
@@ -56,7 +55,8 @@ public record ShoreCondition(int minWidth, int maxWidth, int above, int below) i
                     int dd = d;
                     for (int[] v : DIRS) {
                         int step = v[0] != 0 && v[1] != 0 ? (int) Math.round(dd * 0.7071) : dd;
-                        if (height.compute(new DensityFunction.SinglePointContext(x + v[0] * step, 0, z + v[1] * step)) < sea - 0.5) return true;
+                        // B9: nearest point of the shared 2-block height lattice (at most 1 block from the sample)
+                        if (com.realterra.worldgen.placement.HeightLattice.nearest(ctx.randomState, 2, x + v[0] * step, z + v[1] * step) < sea - 0.5) return true;
                     }
                 }
                 return false;

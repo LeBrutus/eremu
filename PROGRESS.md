@@ -1,5 +1,52 @@
 # RealTerra Round 2 — progress
 
+## Final summary (Round 2, unattended run)
+
+All 10 batches from A9 were run in order, each on its own branch (`claude/round2-b0-baseline` … `claude/round2-b9-regression`).
+The dev branch `claude/trusting-rubin-5gmilv` holds every committed batch, fast-forwarded after each gate passed. Every
+picture is a headless render: nothing here has been seen in a real client yet.
+
+**Done (automated gate passed)**
+- B1 climate bands and continents, /locate by cell, caves sealed under the surface, arid nival zone without snow.
+- B2 our own river network (depression breaching, lakes, river biomes), canyons with rivers at the bottom, water containment.
+- B3 islands (Socotra, Azores, Aeolian, islets, atolls).
+- B4 slab seating and shapes, fallen leaves, brine pools, carry-over checks.
+- B5 your v8 templates installed and placed; procedural trees and rocks removed; galleries in `docs/round2/b5_templates/gallery/`.
+- B6 (A4) analytic erosion filter, rock gradients, soil depth, contour smoothing (bump and pit removal), snow line by aspect,
+  talus fans, steep snow removal, data-map checks.
+- B7 biome bands: arid lists, inselbergs and domes from your rock file, Saharan oasis, Black Forest, Karelian Birch
+  Forest, Sagano Bamboo Grove, Alabaster Coast, tree lists checked against section 3.
+- B8 plants: pampas redrawn (3 variants), new susuki grass, Aso Grasslands placement.
+- B9 full regression: all 3 seeds pass the batch gate with no log errors, nothing off the whitelist, 91/91 slab checks; one bug found and fixed (bamboo cutting through red pines)
+
+**Failed (evidence kept)**
+- Cave openings on seed 777 (since B1): more sky-lit cave voxels than vanilla on that seed, so the cave-seal gate fails there.
+- Speed against the B0 baseline: seed 777 +29.1% and seed 20261206 +54.3% at p95 (seed 12345 +7.4%, passes). The per-batch gate (each batch against the one before) passed every time. The
+  benchmark areas sit at fixed coordinates, and B1 moved the continents, so after B1 the same areas hold different
+  terrain. A profile (B9) shows most time in vanilla noise sampling (3D caves and the terrain volume), and garbage
+  collection about 1%. Our own height chain is about 15% of samples. No single hot spot is left to cut.
+
+**Blocked**
+- Colorado buttes inside the canyon: the river network cuts the canyon after the landforms, so a hill would stand on the
+  rim. A river-aware butte pass is needed.
+- Streams Reflowing compatibility matrix: no SR jar in this environment (our rivers carry SR's `minecraft:is_river` tag).
+
+**Open / unverified**
+- Most section 3 landmarks per biome; Sagano paths follow noise, not contours, and there are no fords.
+- Lakes are near-round discs, not true basin outlines.
+- Black Forest clearings may be too small from above.
+- Small A4.8 gradient skips on sea floor and shore faces.
+- Oasis: built and gated, but none fell inside a test area.
+
+**Test first when you're back (in a client, new world, seed 12345)**
+1. A5 rivers and canyons: `/tp` to a river from `docs/round2/b2_drainage/12345/rivers_*.png`; check the banks, the water
+   surface and whether the canyon floor carries its river.
+2. A4 cliffs and gradients: Alabaster Coast 27192,11016 (chalk cliff, flint bands), then a mountain with talus and snow.
+3. Slabs in the client (B4): rendering of the seated slabs and snow on slabs.
+4. Templates (B5): your v8 trees, rocks and logs as placed in the world.
+5. New biomes: Sagano 22032,18576; Black Forest 21360,-13488; Karelia 20016,-16080; Aso 26928,19248 (pampas, susuki).
+6. If you want more speed, tell me which areas feel slow. The benchmark numbers alone don't show where to cut.
+
 Spec: `docs/round2/RealTerra Master Spec v3.md` (the only spec). Batch order from A9:
 baseline → climate/caves → drainage/coast → islands → slabs/compatibility → templates → shared geology/erosion/detail →
 biome bands → plants → full regression.
@@ -34,7 +81,7 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
 | B6 shared geology, erosion filter, data maps, gradients, contours | `claude/round2-b6-geology` | DONE in two parts (filter, gradients, soil depth, contours, checks; snow line by aspect, talus fans, steep snow); open items listed in the B6 sections |
 | B7 biome bands | `claude/round2-b7-biomes` | DONE (arid lists, rock hills, oasis, 4 new biomes, tree lists); landmarks OPEN; see B7 section |
 | B8 plants | `claude/round2-b8-plants` | DONE (pampas redrawn, susuki added, Aso Grasslands placement); client look UNVERIFIED |
-| B9 full regression | | TODO |
+| B9 full regression | `claude/round2-b9-regression` | DONE (3-seed regression gate passed; shared height lattice; bamboo after trees; `biome:` centre names); speed vs B0 FAILED on 777 and 20261206, see B9 section |
 
 ## Decisions recorded (provisional, spec A says record them here)
 
@@ -208,6 +255,30 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
   (cobblestone, andesite), toe (mossy cobblestone in wet biomes); the fan thins with distance. Only on ground below
   the repose angle (steeper ground stays rock).
 - **Steep snow (B6, spec A4.7).** The slab pass removes snow layers where the ground rises more than tan 50 degrees.
+
+## B9 full regression — evidence `docs/round2/b9_regression/<seed>/`, profile notes below
+
+Gate run on all 3 seeds with every extra centre used in B7 and B8 (Black Forest, Karelia, Sagano, Alabaster shore,
+Saharan inselberg, Malagasy dome, Aso) plus `biome:alabaster_coast` (centre found by name).
+
+| Item | Status | Evidence / notes |
+|---|---|---|
+| Speed: shared height lattice (`HeightLattice`) | DONE | talus fans and beach widths read the terrain height from shared 32x32 lattice tiles instead of evaluating the height chain per sample; talus values are exact, beach samples move at most 1 block. Effect small: seed 20261206 p95 444.4 -> 440.2 ms/chunk (`docs/round2/b9_perf/`) |
+| Speed profile (JFR, seed 20261206) | DONE | garbage collection about 1% of the run; most time is vanilla noise sampling (3D caves, aquifers, the terrain volume from Y -512 to 1024); our column cache chain about 15% of samples; no single hot spot left. The slow benchmark areas are the tall-terrain ones |
+| Speed vs B0 | FAILED on 777 (+29.1%) and 20261206 (+54.3%) | the benchmark areas are fixed coordinates and B1 moved the continents, so after B1 they hold different terrain (decision recorded under B1). Every batch-to-batch gate passed |
+| Floating red pine in Sagano | DONE | bamboo ran before the trees and cut through red pine templates (5 floating pieces). The grove now runs after trees and plants (`LATE` in `tools/biomes.py`), finds the ground under plants and crowns, and replaces small plants. After the fix: 0 floating; bamboo 233,700 blocks (was 238,323) |
+| Self-test `biome:<name>` centres | DONE | a name without a namespace means a RealTerra biome; `biome:alabaster_coast` found on all 3 seeds |
+| Black Forest floating spruce (B7) | DONE | no floating wood inside the areas in this run (all floating groups on seed 12345 are cut by the area edge) |
+| Seed 777: 3 single dark oak logs on water | OPEN | `-12077,20,-9074`, `-12072,20,-9074`, `19971,-308,-15984`: fallen logs over water (a river and a cavern lake) |
+
+| Check | 12345 | 777 | 20261206 | Status |
+| --- | --- | --- | --- | --- |
+| Perf p95 vs B8 (gate) / vs B0 | +7.0% / +7.4% | +8.1% / +29.1% | -6.8% / +54.3% | DONE (gate); vs B0 FAILED on 777 and 20261206 |
+| Log errors (far-chunk, exceptions, ERROR) | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | DONE |
+| Whitelist / slab support | none / 91 of 91 | none / 91 of 91 | none / 91 of 91 | DONE |
+| Cave openings voxels/km^2 RealTerra vs vanilla | 6.6k vs 73.9k | 45.8k vs 25.1k | 29.8k vs 155.6k | 777 still FAILED (from B1) |
+
+Seed 12345 was run a second time after the bamboo fix; the first run is replaced (only the Sagano area changed).
 
 ## B8 plants — evidence `docs/round2/b8_plants/<seed>/`
 
@@ -430,3 +501,4 @@ switch for A/B: `RT_NOSEAL=1 python3 tools/gen_worldgen.py`.
 - B6 part 2: snow line by aspect, talus fans sorted by size, steep snow removal, talus counters; gate on 3 seeds.
 - B7: arid lists, rock hills (inselberg/dome), Saharan oasis, Black Forest, Karelian Birch Forest, Sagano Bamboo Grove (bamboo feature, canopy leaves), Alabaster Coast, tree lists, snow slab check fix; gate on 3 seeds.
 - B8: pampas redrawn (3 variants), susuki grass, Aso Grasslands placement; gate on 3 seeds.
+- B9: shared height lattice, speed profile, bamboo after trees, `biome:` centre names; full regression on 3 seeds (12345 run twice).

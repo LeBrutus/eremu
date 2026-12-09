@@ -45,7 +45,6 @@ public record TalusRule(List<BlockState> apex, List<BlockState> mid, List<BlockS
 
     @Override
     public SurfaceRules.SurfaceRule apply(SurfaceRules.Context ctx) {
-        DensityFunction height = com.realterra.worldgen.placement.WiredMasks.height(ctx.randomState);
         NormalNoise n = ctx.randomState.getOrCreateNoise(noise);
         int cx = ctx.chunk.getPos().getMinBlockX(), cz = ctx.chunk.getPos().getMinBlockZ();
         int reach = (maxLength + STEP - 1) / STEP;
@@ -65,7 +64,7 @@ public record TalusRule(List<BlockState> apex, List<BlockState> mid, List<BlockS
             colKnown[k] = true;
             if (!built[0]) {
                 for (int i = 0; i < size; i++) for (int j = 0; j < size; j++)
-                    lat[i][j] = height.compute(new DensityFunction.SinglePointContext(cx + (i - reach) * STEP, 0, cz + (j - reach) * STEP));
+                    lat[i][j] = com.realterra.worldgen.placement.HeightLattice.at(ctx.randomState, STEP, cx / STEP + i - reach, cz / STEP + j - reach);
                 built[0] = true;
             }
             double h = ColumnHeights.height(ctx.chunk, x, z) - 1;

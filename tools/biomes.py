@@ -53,6 +53,9 @@ def vanilla_feature_rank():
 _RANKS = None
 
 
+LATE = {'realterra:bamboo_grove'}
+
+
 def sort_step(step, feats):
     global _RANKS
     if _RANKS is None: _RANKS = vanilla_feature_rank()
@@ -63,8 +66,12 @@ def sort_step(step, feats):
     # biome, so moving them ahead of shared features cannot create a feature-order cycle)
     first = [f for f in own if '/plant_' in f and '_fallen_' in f]
     own = [f for f in own if f not in first]
+    # B9: features that fill the space left between trees (bamboo stands) run after the trees, so they grow around
+    # trunks and crowns instead of cutting through templates (each is used by one biome only: no order cycle)
+    late = [f for f in own if f in LATE]
+    own = [f for f in own if f not in LATE]
     seen, out = set(), []
-    for f in first + van + own:
+    for f in first + van + own + late:
         if f not in seen: seen.add(f); out.append(f)
     return out
 
