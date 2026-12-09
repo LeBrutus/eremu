@@ -68,3 +68,7 @@ the tag files are under `src/main/resources/data/{minecraft,c,cobblemon}/tags/wo
 | mariana_trench | is_ocean, is_deep_ocean, is_cold_ocean | is_ocean, is_aquatic, is_deep_ocean, is_cold, is_cold/overworld | is_ocean, is_overworld, is_deep_ocean, required_ocean_monument_surrounding | shipwreck, ocean_ruin_cold, ruined_portal_ocean, mineshaft, stronghold |
 | polar_ocean | is_ocean, is_deep_ocean, is_frozen_ocean | is_ocean, is_aquatic, is_deep_ocean, is_cold, is_cold/overworld, is_icy, is_snowy | is_ocean, is_overworld, is_deep_ocean, required_ocean_monument_surrounding | shipwreck, ocean_ruin_cold, ruined_portal_ocean, mineshaft, stronghold |
 | son_doong_caverns | is_cave | is_cave, is_underground | is_overworld | mineshaft, stronghold |
+| river_temperate | is_temperate, is_river | is_temperate, is_temperate/overworld, is_river, is_wet | is_overworld, is_river | mineshaft, stronghold, ruined_portal_standard |
+| river_cold | is_cold, is_river | is_cold, is_cold/overworld, is_river, is_wet | is_overworld, is_river | mineshaft, stronghold, ruined_portal_standard |
+| river_arid | is_arid, is_river | is_hot, is_hot/overworld, is_dry, is_dry/overworld, is_river | is_overworld, is_river | mineshaft, stronghold, ruined_portal_standard |
+| river_tropical | is_tropical, is_river, is_swamp | is_hot, is_hot/overworld, is_wet, is_wet/overworld, is_river, is_swamp | is_overworld, is_river | mineshaft, stronghold, ruined_portal_standard |

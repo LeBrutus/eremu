@@ -12,7 +12,7 @@
             "type": "minecraft:max",
             "argument1": {
               "type": "realterra:pillars",
-              "mask": "realterra:overworld/landform/35_pillars_wulingyuan_pillars_mask",
+              "mask": "realterra:overworld/landform/32_pillars_wulingyuan_pillars_mask",
               "noise": "realterra:landform_a",
               "noise2": "realterra:landform_b",
               "params": {
@@ -28,7 +28,7 @@
             },
             "argument2": {
               "type": "realterra:pillars",
-              "mask": "realterra:overworld/landform/36_pillars_ha_long_bay_mask",
+              "mask": "realterra:overworld/landform/33_pillars_ha_long_bay_mask",
               "noise": "realterra:landform_a",
               "noise2": "realterra:landform_b",
               "params": {
@@ -46,7 +46,7 @@
           },
           "argument2": {
             "type": "realterra:pillars",
-            "mask": "realterra:overworld/landform/37_pillars_phang_nga_bay_mask",
+            "mask": "realterra:overworld/landform/34_pillars_phang_nga_bay_mask",
             "noise": "realterra:landform_a",
             "noise2": "realterra:landform_b",
             "params": {
@@ -64,7 +64,7 @@
         },
         "argument2": {
           "type": "realterra:pillars",
-          "mask": "realterra:overworld/landform/39_pillars_guilin_karst_mask",
+          "mask": "realterra:overworld/landform/36_pillars_guilin_karst_mask",
           "noise": "realterra:landform_a",
           "noise2": "realterra:landform_b",
           "params": {
@@ -83,7 +83,7 @@
       },
       "argument2": {
         "type": "realterra:fins",
-        "mask": "realterra:overworld/landform/41_fins_moab_red_rock_country_mask",
+        "mask": "realterra:overworld/landform/38_fins_moab_red_rock_country_mask",
         "noise": "realterra:landform_a",
         "noise2": "realterra:landform_b",
         "params": {},
@@ -92,7 +92,7 @@
     },
     "argument2": {
       "type": "realterra:pillars",
-      "mask": "realterra:overworld/landform/43_pillars_socotra_coast_mask",
+      "mask": "realterra:overworld/landform/40_pillars_socotra_coast_mask",
       "noise": "realterra:landform_a",
       "noise2": "realterra:landform_b",
       "params": {
@@ -110,7 +110,7 @@
   },
   "argument2": {
     "type": "realterra:pillars",
-    "mask": "realterra:overworld/landform/44_pillars_south_iceland_coast_mask",
+    "mask": "realterra:overworld/landform/41_pillars_south_iceland_coast_mask",
     "noise": "realterra:landform_a",
     "noise2": "realterra:landform_b",
     "params": {

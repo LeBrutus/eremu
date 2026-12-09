@@ -1,0 +1,478 @@
+{
+ "threshold": 14,
+ "saturation": 260,
+ "min_width": 4,
+ "max_width": 36,
+ "lake_threshold": 14,
+ "jitter": 0.35,
+ "defaults": {
+  "rain": 1.0,
+  "kind": "valley",
+  "valley_slope": 0.35,
+  "incision": 0,
+  "width": 1,
+  "depth": 1,
+  "banks": "temperate"
+ },
+ "biomes": {
+  "realterra:antarctic_ice_sheet": {
+   "rain": 0,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "cold"
+  },
+  "realterra:antarctic_ice_shelf": {
+   "rain": 0,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "cold"
+  },
+  "realterra:antarctic_peninsula": {
+   "rain": 0.2,
+   "kind": "braided",
+   "valley_slope": 0.6,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "cold"
+  },
+  "realterra:chukotka_tundra": {
+   "rain": 0.8,
+   "kind": "floodplain",
+   "valley_slope": 0.12,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "cold"
+  },
+  "realterra:siberian_tundra": {
+   "rain": 1.0,
+   "kind": "floodplain",
+   "valley_slope": 0.1,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "cold"
+  },
+  "realterra:south_iceland_coast": {
+   "rain": 1.0,
+   "kind": "braided",
+   "valley_slope": 0.3,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "cold"
+  },
+  "realterra:icelandic_highlands": {
+   "rain": 1.2,
+   "kind": "braided",
+   "valley_slope": 0.4,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "cold"
+  },
+  "realterra:norwegian_fjords": {
+   "rain": 1.2,
+   "kind": "valley",
+   "valley_slope": 0.55,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "cold"
+  },
+  "realterra:patagonian_andes": {
+   "rain": 0.8,
+   "kind": "braided",
+   "valley_slope": 0.6,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "cold"
+  },
+  "realterra:patagonian_steppe": {
+   "rain": 0.4,
+   "kind": "valley",
+   "valley_slope": 0.25,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "cold"
+  },
+  "realterra:fiordland": {
+   "rain": 1.5,
+   "kind": "valley",
+   "valley_slope": 0.6,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "cold"
+  },
+  "realterra:southern_alps": {
+   "rain": 1.0,
+   "kind": "braided",
+   "valley_slope": 0.5,
+   "incision": 0,
+   "width": 1.4,
+   "depth": 1,
+   "banks": "cold"
+  },
+  "realterra:hokkaido_volcanic_plain": {
+   "rain": 1.0,
+   "kind": "valley",
+   "valley_slope": 0.3,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "cold"
+  },
+  "realterra:black_forest": {
+   "rain": 1.1,
+   "kind": "valley",
+   "valley_slope": 0.4,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "cold"
+  },
+  "realterra:karelian_birch_forest": {
+   "rain": 1.0,
+   "kind": "floodplain",
+   "valley_slope": 0.2,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "cold"
+  },
+  "realterra:scandinavian_taiga": {
+   "rain": 1.0,
+   "kind": "valley",
+   "valley_slope": 0.3,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "cold"
+  },
+  "realterra:patagonian_forest": {
+   "rain": 1.0,
+   "kind": "valley",
+   "valley_slope": 0.4,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "cold"
+  },
+  "realterra:aso_grasslands": {
+   "rain": 0.9,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "temperate"
+  },
+  "realterra:japanese_ginkgo_forest": {
+   "rain": 1.0,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "temperate"
+  },
+  "realterra:japanese_lily_fields": {
+   "rain": 1.0,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "temperate"
+  },
+  "realterra:takachiho_gorge": {
+   "rain": 1.2,
+   "kind": "gorge",
+   "valley_slope": 0.35,
+   "incision": 50,
+   "width": 1,
+   "depth": 1,
+   "banks": "temperate"
+  },
+  "realterra:rocky_mountain_geyser_basin": {
+   "rain": 0.5,
+   "kind": "valley",
+   "valley_slope": 0.25,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "temperate"
+  },
+  "realterra:rocky_mountain_lakes": {
+   "rain": 1.0,
+   "kind": "valley",
+   "valley_slope": 0.5,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "cold"
+  },
+  "realterra:northern_california_redwoods": {
+   "rain": 1.3,
+   "kind": "valley",
+   "valley_slope": 0.45,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "temperate"
+  },
+  "realterra:wulingyuan_pillars": {
+   "rain": 1.3,
+   "kind": "valley",
+   "valley_slope": 0.5,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "temperate"
+  },
+  "realterra:sichuan_travertine_lakes": {
+   "rain": 1.2,
+   "kind": "valley",
+   "valley_slope": 0.45,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "temperate"
+  },
+  "realterra:guilin_karst": {
+   "rain": 1.3,
+   "kind": "floodplain",
+   "valley_slope": 0.12,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "tropical"
+  },
+  "realterra:sagano_bamboo_grove": {
+   "rain": 1.2,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "temperate"
+  },
+  "realterra:alabaster_coast": {
+   "rain": 0.8,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "temperate"
+  },
+  "realterra:saharan_erg": {
+   "rain": 0.05,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "arid"
+  },
+  "realterra:namib_coast": {
+   "rain": 0.03,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "arid"
+  },
+  "realterra:maranhao_dunes": {
+   "rain": 0,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "arid"
+  },
+  "realterra:tuwaiq_escarpment": {
+   "rain": 0.1,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "arid"
+  },
+  "realterra:najd_rocky_desert": {
+   "rain": 0.08,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "arid"
+  },
+  "realterra:hejaz_wadis": {
+   "rain": 0.15,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "arid"
+  },
+  "realterra:colorado_plateau": {
+   "rain": 1.0,
+   "kind": "canyon",
+   "valley_slope": 0.35,
+   "incision": 6,
+   "width": 1,
+   "depth": 1,
+   "banks": "arid"
+  },
+  "realterra:moab_red_rock_country": {
+   "rain": 0.6,
+   "kind": "gorge",
+   "valley_slope": 0.35,
+   "incision": 25,
+   "width": 0.7,
+   "depth": 1,
+   "banks": "arid"
+  },
+  "realterra:bungle_bungle_range": {
+   "rain": 0.3,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "arid"
+  },
+  "realterra:hamersley_gorges": {
+   "rain": 0.8,
+   "kind": "gorge",
+   "valley_slope": 0.35,
+   "incision": 35,
+   "width": 1,
+   "depth": 1,
+   "banks": "arid"
+  },
+  "realterra:exmouth_peninsula": {
+   "rain": 0.5,
+   "kind": "gorge",
+   "valley_slope": 0.35,
+   "incision": 20,
+   "width": 1,
+   "depth": 1,
+   "banks": "arid"
+  },
+  "realterra:socotra_highlands": {
+   "rain": 0.15,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "arid"
+  },
+  "realterra:socotra_coast": {
+   "rain": 0.15,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "arid"
+  },
+  "realterra:sahel_scrub": {
+   "rain": 0.3,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "arid"
+  },
+  "realterra:kimberley_scrubland": {
+   "rain": 0.35,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "arid"
+  },
+  "realterra:great_rift_valley_savanna": {
+   "rain": 0.6,
+   "kind": "floodplain",
+   "valley_slope": 0.15,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "tropical"
+  },
+  "realterra:menabe_baobab_plains": {
+   "rain": 0.8,
+   "kind": "floodplain",
+   "valley_slope": 0.12,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "tropical"
+  },
+  "realterra:malagasy_highlands": {
+   "rain": 1.2,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "tropical"
+  },
+  "realterra:northern_thai_rice_terraces": {
+   "rain": 1.3,
+   "kind": "valley",
+   "valley_slope": 0.45,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "tropical"
+  },
+  "realterra:mu_cang_chai_terraces": {
+   "rain": 1.3,
+   "kind": "valley",
+   "valley_slope": 0.5,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "tropical"
+  },
+  "realterra:ha_long_bay": {
+   "rain": 1.0,
+   "kind": "valley",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "tropical"
+  },
+  "realterra:phang_nga_bay": {
+   "rain": 1.0,
+   "kind": "floodplain",
+   "valley_slope": 0.35,
+   "incision": 0,
+   "width": 1,
+   "depth": 1,
+   "banks": "tropical"
+  }
+ }
+}

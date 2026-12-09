@@ -9,11 +9,8 @@
       "noise2": "realterra:landform_b",
       "params": {
         "lift": 150.0,
-        "canyon_size": 600.0,
-        "canyon_depth": 240.0,
-        "canyon_width": 0.13,
-        "floor": 17.0,
-        "river_depth": 4.0
+        "step": 14.0,
+        "canyon_depth": 0.0
       },
       "input": "realterra:overworld/base_height"
     }

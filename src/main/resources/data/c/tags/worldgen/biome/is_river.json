@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "realterra:river_arid",
+    "realterra:river_cold",
+    "realterra:river_temperate",
+    "realterra:river_tropical"
+  ]
+}

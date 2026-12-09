@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "realterra:phang_nga_bay"
+    "realterra:phang_nga_bay",
+    "realterra:river_tropical"
   ]
 }

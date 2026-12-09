@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:flatten",
+      "mask": "realterra:overworld/landform/35_flatten_guilin_karst_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "floor": 5.0,
+        "keep": 0.15
+      },
+      "input": "realterra:overworld/landform/31_ice_shelf_antarctic_ice_shelf"
+    }
+  }
+}

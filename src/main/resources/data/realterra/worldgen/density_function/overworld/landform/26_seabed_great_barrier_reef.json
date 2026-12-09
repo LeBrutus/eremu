@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:seabed",
+      "mask": "realterra:overworld/landform/26_seabed_great_barrier_reef_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "floor_lo": 22.0,
+        "floor_hi": 50.0,
+        "wavelength": 500.0,
+        "terrace": 7.0,
+        "channels": 16.0
+      },
+      "input": "realterra:overworld/landform/25_seabed_coral_triangle_shallows"
+    }
+  }
+}

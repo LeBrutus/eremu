@@ -99,6 +99,77 @@
               "host": "realterra:maldivian_atolls",
               "biome": "realterra:maldivian_atoll_lagoon",
               "min_surface": 40
+            },
+            {
+              "kind": "river",
+              "host": [
+                "realterra:saharan_erg",
+                "realterra:namib_coast",
+                "realterra:tuwaiq_escarpment",
+                "realterra:najd_rocky_desert",
+                "realterra:hejaz_wadis",
+                "realterra:colorado_plateau",
+                "realterra:hamersley_gorges",
+                "realterra:exmouth_peninsula",
+                "realterra:socotra_coast",
+                "realterra:moab_red_rock_country",
+                "realterra:socotra_highlands",
+                "realterra:bungle_bungle_range",
+                "realterra:maranhao_dunes",
+                "realterra:sahel_scrub",
+                "realterra:kimberley_scrubland"
+              ],
+              "biome": "realterra:river_arid"
+            },
+            {
+              "kind": "river",
+              "host": [
+                "realterra:antarctic_ice_sheet",
+                "realterra:antarctic_ice_shelf",
+                "realterra:antarctic_peninsula",
+                "realterra:siberian_tundra",
+                "realterra:chukotka_tundra",
+                "realterra:south_iceland_coast",
+                "realterra:icelandic_highlands",
+                "realterra:norwegian_fjords",
+                "realterra:patagonian_andes",
+                "realterra:patagonian_steppe",
+                "realterra:fiordland",
+                "realterra:southern_alps",
+                "realterra:hokkaido_volcanic_plain",
+                "realterra:rocky_mountain_lakes",
+                "realterra:scandinavian_taiga",
+                "realterra:patagonian_forest"
+              ],
+              "biome": "realterra:river_cold"
+            },
+            {
+              "kind": "river",
+              "host": [
+                "realterra:aso_grasslands",
+                "realterra:takachiho_gorge",
+                "realterra:japanese_ginkgo_forest",
+                "realterra:japanese_lily_fields",
+                "realterra:northern_california_redwoods",
+                "realterra:sichuan_travertine_lakes",
+                "realterra:rocky_mountain_geyser_basin",
+                "realterra:wulingyuan_pillars"
+              ],
+              "biome": "realterra:river_temperate"
+            },
+            {
+              "kind": "river",
+              "host": [
+                "realterra:great_rift_valley_savanna",
+                "realterra:menabe_baobab_plains",
+                "realterra:malagasy_highlands",
+                "realterra:northern_thai_rice_terraces",
+                "realterra:mu_cang_chai_terraces",
+                "realterra:ha_long_bay",
+                "realterra:phang_nga_bay",
+                "realterra:guilin_karst"
+              ],
+              "biome": "realterra:river_tropical"
             }
           ]
         },

@@ -139,6 +139,7 @@ KIND_TAGS = {
     'dense': ['c:is_dense_vegetation'],
     'wet': ['c:is_wet'],
     'magical': ['cobblemon:is_magical'],
+    'river': ['minecraft:is_river', 'c:is_river', 'cobblemon:is_river'],
 }
 STRUCT = {
     'default': ['mineshaft', 'stronghold', 'ruined_portal_standard'],
@@ -638,3 +639,32 @@ for _bid in ['socotra_coast', 'maranhao_dunes', 'south_iceland_coast', 'namib_co
 for _bid, _ss in EXTRA_STRUCTURES.items():
     _t = BIOMES[_bid]['tags']
     _t += ['minecraft:has_structure/' + s for s in _ss if 'minecraft:has_structure/' + s not in _t]
+
+# ---------------------------------------------------------------- river biomes (round 2, Part B 1.4)
+# Swapped in over the river network's channels, lakes and the 3 blocks of bank beside them (realterra:sub_biomes rule
+# 'river', by the host biome's bank group in tools/rivers.py). Tagged #minecraft:is_river, so Streams Reflowing ends
+# its streams in them (its outletBiomes setting).
+land('river_temperate', 'temperate', ['river', 'wet'], base='river', temperature=0.6, downfall=0.6, precipitation=True,
+     sky=0x7BA4E8, fog=0xC0D8FF, water=0x3F76E4, water_fog=0x050533, grass=0x7CB45A, foliage=0x5C9A3C,
+     ground=dict(top=B + 'sand', patches=[('minecraft:surface', 0.35, 0.6, B + 'coarse_dirt'), ('minecraft:surface', -0.6, -0.3, GRASS)],
+                 under=B + 'sand', underwater=B + 'gravel', beach=B + 'sand'),
+     cliff=dict(palette=rock(('stone', 3), ('andesite', 1)), wet=True),
+     veg=['minecraft:seagrass_river', 'minecraft:patch_grass_plain', 'minecraft:patch_sugar_cane'], sub_biome=True)
+land('river_cold', 'cold', ['river', 'wet'], base='river', temperature=0.2, downfall=0.6, precipitation=True,
+     sky=0x839EC8, fog=0xC0D0E0, water=0x3D6EA8, water_fog=0x050533, grass=0x6E9A60, foliage=0x5A8550,
+     ground=dict(top=B + 'gravel', patches=[('minecraft:surface', 0.3, 0.6, B + 'cobblestone'), ('minecraft:surface', 0.6, 1e6, B + 'mossy_cobblestone')],
+                 under=B + 'gravel', underwater=B + 'gravel', beach=B + 'gravel'),
+     cliff=dict(palette=rock(('stone', 3), ('cobblestone', 1)), wet=True),
+     veg=['minecraft:seagrass_river'], boulders=dict(rock=rock(('mossy_cobblestone', 2), ('cobblestone', 1)), rarity=10), sub_biome=True)
+land('river_arid', 'arid', ['river'], base='river', temperature=1.2, downfall=0.3, precipitation=True,
+     sky=0x7FA9E0, fog=0xD6D8D0, water=0x3A8FBF, water_fog=0x07263A, grass=0x8FB04A, foliage=0x7AA040,
+     ground=dict(top=B + 'sand', patches=[('minecraft:surface', 0.3, 1e6, B + 'red_sand'), ('minecraft:surface', -0.6, -0.35, GRASS)],
+                 under=B + 'sand', underwater=B + 'sand', beach=B + 'sand'),
+     cliff=dict(palette=rock(('sandstone', 2), ('terracotta', 1)), wet=False),
+     veg=['minecraft:patch_grass_plain', 'minecraft:patch_sugar_cane'], sub_biome=True)
+land('river_tropical', 'tropical', ['river', 'wet', 'swamp'], base='river', temperature=1.0, downfall=0.9, precipitation=True,
+     sky=0x77A8FF, fog=0xC0D8FF, water=0x3A7A6A, water_fog=0x0A2A24, grass=0x59C93C, foliage=0x30BB0B,
+     ground=dict(top=B + 'mud', patches=[('minecraft:surface', 0.35, 1e6, B + 'muddy_mangrove_roots'), ('minecraft:surface', -0.6, -0.3, GRASS)],
+                 under=B + 'mud', underwater=B + 'mud', beach=B + 'mud'),
+     cliff=dict(palette=rock(('stone', 2), ('mossy_cobblestone', 1)), wet=True),
+     veg=['minecraft:seagrass_river', 'minecraft:patch_sugar_cane', 'minecraft:patch_grass_jungle'], sub_biome=True)

@@ -10,11 +10,11 @@ LAND = -0.13
 INSTANCES = [
     # layered plateau and canyon
     # Colorado: deep stepped canyons with a river held at one level on their floor (realterra:canyon_river)
-    ('plateau_canyon', ['colorado_plateau'], {'lift': 150, 'canyon_size': 600, 'canyon_depth': 240, 'canyon_width': 0.13, 'floor': 17, 'river_depth': 4}, {}),
+    ('plateau_canyon', ['colorado_plateau'], {'lift': 150, 'step': 14, 'canyon_depth': 0}, {}),   # round 2: canyons cut by the river network (realterra_rivers.json)
     ('plateau_canyon', ['tuwaiq_escarpment'], {'lift': 160, 'mesa_size': 3200, 'canyon_depth': 60, 'step': 24}, {}),
     ('plateau_canyon', ['hejaz_wadis'], {'lift': 60, 'canyon_depth': 70, 'canyon_width': 0.1, 'step': 10}, {}),
     ('plateau_canyon', ['hamersley_gorges'], {'lift': 50, 'step': 12, 'canyon_depth': 0}, {}),
-    ('plateau_canyon', ['exmouth_peninsula'], {'lift': 40, 'step': 10, 'canyon_depth': 50}, {}),
+    ('plateau_canyon', ['exmouth_peninsula'], {'lift': 40, 'step': 10, 'canyon_depth': 0}, {}),   # round 2: gorges from the river network
     # dune fields (Maranhao's interdune lagoons are a feature after terrain: realterra:dune_lagoons)
     ('dunes', ['saharan_erg'], {}, {}),
     ('dunes', ['namib_coast'], {'max_height': 50, 'angle': 1.9, 'wavelength': 260}, {}),
@@ -33,9 +33,6 @@ INSTANCES = [
     ('contour_terraces', ['northern_thai_rice_terraces'], {'step': 3}, {}),
     ('contour_terraces', ['mu_cang_chai_terraces'], {'step': 4, 'riser': 0.3}, {}),
     # gorges
-    ('gorge', ['takachiho_gorge'], {'min_depth': 30, 'max_depth': 80, 'width': 0.016}, {}),
-    ('gorge', ['hamersley_gorges'], {'min_depth': 30, 'max_depth': 100}, {}),
-    ('gorge', ['icelandic_highlands'], {'min_depth': 40, 'max_depth': 120, 'size': 900}, {}),
     # sea floors (spec "Ocean biomes": floor depth per biome); the atoll rings stand on the Maldives floor
     ('seabed', ['abyssal_plain'], {'floor_lo': -300, 'floor_hi': -255, 'wavelength': 900, 'crags': 14}, {}),
     ('seabed', ['polar_ocean'], {'floor_lo': -150, 'floor_hi': -55, 'wavelength': 700}, {}),
@@ -66,7 +63,7 @@ INSTANCES = [
     ('pillars', ['guilin_karst'], {'cell': 120, 'min_radius': 16, 'max_radius': 36, 'min_height': 60, 'max_height': 200,
                                    'chance': 0.55, 'round': 1, 'dome': 0.9, 'flare': 0.25}, {}),
     # slickrock plateau with sandstone fins and arches (3D)
-    ('plateau_canyon', ['moab_red_rock_country'], {'lift': 50, 'step': 12, 'canyon_depth': 40, 'canyon_width': 0.06}, {}),
+    ('plateau_canyon', ['moab_red_rock_country'], {'lift': 50, 'step': 12, 'canyon_depth': 0}, {}),   # round 2: slot canyons from the river network
     ('fins', ['moab_red_rock_country'], {}, {}),
     # Socotra coast: low stepped limestone benches with rounded calcite and diorite outcrops
     ('plateau_canyon', ['socotra_coast'], {'lift': 40, 'mesa_size': 500, 'step': 7, 'riser': 0.4, 'canyon_depth': 0}, {}),
@@ -106,11 +103,9 @@ def mask_json(biomes, opts, RT):
 
 # Archetype features: placed in every Overworld biome (RealTerraFeatures) and gated by the archetype masks.
 FEATURES = {
-    'gorge_water': (['takachiho_gorge', 'hamersley_gorges', 'icelandic_highlands'], 'gorge'),
     'terrace_paddies': (['northern_thai_rice_terraces', 'mu_cang_chai_terraces'], 'contour_terraces'),
     'basalt_columns': (['south_iceland_coast', 'takachiho_gorge'], None),
     'dune_lagoons': (['maranhao_dunes'], 'dunes'),
-    'canyon_river': (['colorado_plateau'], 'plateau_canyon'),
 }
 
 

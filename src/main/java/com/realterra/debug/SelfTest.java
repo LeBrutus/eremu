@@ -222,6 +222,7 @@ public final class SelfTest {
             scan(level, order, rep, out, "area_" + c[0] + "_" + c[1], notWhitelisted);
             glowCheck(level, order, rep);
             streamCheck(level, order, rep);
+            riverCheck(level, c[0], c[1], order, rep);
             double[] co = caveOpenings(level, cx, cz, radius);
             rep.printf("  cave openings: %.0f sky-lit cave voxels, %.0f columns, %.1f entrances per km^2%n", co[0], co[1], co[2]);
             int[] sd = SHORE_DIRS.get(c[0] + "," + c[1]);
@@ -391,6 +392,79 @@ public final class SelfTest {
      * those of them that Streams Reflowing marked as a stream or river biome, and the connected stream channels
      * (4-connected, at least 24 columns), scaled to 1000x1000 blocks.
      */
+    /**
+     * Round 2 river network gates (spec A5, A9, Part B 1.4). Network (2000 x 2000 blocks around the area centre):
+     * rivers (sources: river nodes with no river flowing in), river nodes, lakes, and every river node traced
+     * downstream: it must reach the sea or a lake ("dead ends" otherwise) without its water level ever rising
+     * ("uphill links"). Blocks (the generated area): water blocks with air beside or under them ("open water faces",
+     * would leak), and flowing water.
+     */
+    private static void riverCheck(ServerLevel level, int ax, int az, List<ChunkPos> chunks, PrintWriter rep) {
+        var rnet = com.realterra.worldgen.placement.WiredMasks.rivers(level.getChunkSource().randomState());
+        if (rnet == null) { rep.println("  rivers: no river network in this world"); return; }
+        int G = com.realterra.worldgen.water.RiverNetwork.G;
+        double thr = com.realterra.worldgen.water.RiverNetwork.CONFIG.threshold;
+        long i0 = Math.floorDiv(ax - 1000, G), i1 = Math.floorDiv(ax + 1000, G), j0 = Math.floorDiv(az - 1000, G), j1 = Math.floorDiv(az + 1000, G);
+        int nodes = 0, sources = 0, lakes = 0, deadEnds = 0, uphill = 0, toSea = 0, toLake = 0;
+        double length = 0;
+        for (long i = i0; i <= i1; i++) for (long j = j0; j <= j1; j++) {
+            var n = rnet.node(i, j);
+            if (!Double.isNaN(n.lake())) lakes++;
+            if (n.down() < 0 || n.acc() < thr) continue;
+            nodes++;
+            var d = rnet.node(n.di(), n.dj());
+            length += Math.hypot(d.x() - n.x(), d.z() - n.z());
+            boolean fed = false;
+            for (long a = i - 1; a <= i + 1 && !fed; a++) for (long b = j - 1; b <= j + 1; b++) {
+                if (a == i && b == j) continue;
+                var m = rnet.node(a, b);
+                if (m.down() >= 0 && m.di() == i && m.dj() == j && m.acc() >= thr) { fed = true; break; }
+            }
+            if (!fed) sources++;
+            // downstream trace
+            var cur = n;
+            double lv = n.level();
+            boolean ok = false;
+            for (int step = 0; step < 4000; step++) {
+                if (!Double.isNaN(cur.lake())) { ok = true; toLake++; break; }
+                if (cur.down() == com.realterra.worldgen.water.RiverNetwork.OUTLET_MARK) {
+                    if (cur.h() < 63) { ok = true; toSea++; }
+                    break;
+                }
+                if (cur.down() < 0) break;   // pit without a lake
+                cur = rnet.node(cur.di(), cur.dj());
+                if (cur.h() < 63) { ok = true; toSea++; break; }
+                if (!Double.isNaN(cur.level()) && cur.level() > lv + 1e-3) uphill++;
+                if (!Double.isNaN(cur.level())) lv = Math.min(lv, cur.level());
+            }
+            if (!ok) deadEnds++;
+        }
+        // blocks
+        long open = 0, flowing = 0, water = 0;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(), q = new BlockPos.MutableBlockPos();
+        int sea = level.getSeaLevel();
+        for (ChunkPos cp : chunks) for (int x = cp.getMinBlockX(); x <= cp.getMaxBlockX(); x++) for (int z = cp.getMinBlockZ(); z <= cp.getMaxBlockZ(); z++) {
+            int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+            int floor = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, x, z);
+            for (int y = floor; y <= top; y++) {
+                p.set(x, y, z);
+                var fs = level.getFluidState(p);
+                if (!fs.is(net.minecraft.tags.FluidTags.WATER)) continue;
+                water++;
+                if (!fs.isSource()) flowing++;
+                if (y < sea - 1) continue;   // the sea and water under it cannot leak sideways into air at sea level
+                boolean leak = level.getBlockState(q.set(x, y - 1, z)).isAir();
+                for (int[] o : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}})
+                    if (level.getBlockState(q.set(x + o[0], y, z + o[1])).isAir()) leak = true;
+                if (leak) open++;
+            }
+        }
+        rep.printf("  rivers (network, 2000x2000 around the area): %d rivers (sources), %d river nodes, %.0f blocks of river, %d lakes;"
+                + " downstream ends: %d sea, %d lake, %d dead ends; uphill links %d%n", sources, nodes, length, lakes, toSea, toLake, deadEnds, uphill);
+        rep.printf("  river water (blocks, this area): %d water blocks, %d flowing, %d open water faces (air beside or under water above Y %d)%n",
+                water, flowing, open, sea - 2);
+    }
+
     private static void streamCheck(ServerLevel level, List<ChunkPos> chunks, PrintWriter rep) {
         int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
         for (ChunkPos cp : chunks) { minX = Math.min(minX, cp.getMinBlockX()); minZ = Math.min(minZ, cp.getMinBlockZ()); maxX = Math.max(maxX, cp.getMaxBlockX()); maxZ = Math.max(maxZ, cp.getMaxBlockZ()); }

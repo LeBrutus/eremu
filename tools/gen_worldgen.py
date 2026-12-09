@@ -123,6 +123,11 @@ def density_functions():
         else:
             df[name] = c2d(cc(dict(f, input=h)))
             h = RT + name
+    # round 2 rivers and lakes (spec A5, Part B 1.4-1.5): the drainage network routes over the landform-shaped
+    # terrain and carves channels, valleys, canyons and lake basins into it; beaches are shaped after, so river
+    # mouths meet the shore
+    df['rivers'] = c2d(cc({'type': 'realterra:river_carve', 'noise': 'realterra:landform_a', 'input': h, 'base': RT + 'base_height'}))
+    h = RT + 'rivers'
     # beaches: every coast gets a low flat strip 4-12 blocks wide before the land rises, except the cliff coasts
     df['cliff_coast_mask'] = c2d(cc({'type': 'realterra:cell_mask', 'noise': 'realterra:landform_a', 'height': RT + 'base_height',
                                      'biomes': ['realterra:' + b for b in sorted(biomes.CLIFF_COASTS)], 'fade': 48.0,
@@ -171,13 +176,9 @@ def archetype_features():
     """Masks for biomes whose archetype is a feature only (basalt columns), then the placed archetype features."""
     P, C = 'realterra/worldgen/placed_feature/landform/', 'realterra/worldgen/configured_feature/landform/'
     gate = lambda biomes, kind, mn: {'type': 'realterra:landform_mask', 'min': mn, 'masks': archetypes.mask_ids(biomes, kind)}
-    bs, kind = archetypes.FEATURES['gorge_water']
-    write(C + 'gorge_water.json', {'type': 'realterra:gorge_water', 'config': {'reach': 10, 'min_depth': 18}})
-    write(P + 'gorge_water.json', {'feature': 'realterra:landform/gorge_water', 'placement': [gate(bs, kind, 0.3)]})
-    # Colorado: the river on the canyon floors (archetypes: floor 17 above sea level, water one below it)
-    bs, kind = archetypes.FEATURES['canyon_river']
-    write(C + 'canyon_river.json', {'type': 'realterra:canyon_river', 'config': {'level': 63 + 17 - 1, 'reach': 24}})
-    write(P + 'canyon_river.json', {'feature': 'realterra:landform/canyon_river', 'placement': [gate(bs, kind, 0.5)]})
+    # round 2: river and lake water of the river network (once per chunk, every Overworld biome, LAKES step)
+    write('realterra/worldgen/configured_feature/river_water.json', {'type': 'realterra:river_water', 'config': {}})
+    write('realterra/worldgen/placed_feature/river_water.json', {'feature': 'realterra:river_water', 'placement': []})
     bs, kind = archetypes.FEATURES['terrace_paddies']
     write(C + 'terrace_paddies.json', {'type': 'realterra:terrace_paddies', 'config': {}})
     write(P + 'terrace_paddies.json', {'feature': 'realterra:landform/terrace_paddies', 'placement': [gate(bs, kind, 0.6)]})
@@ -360,6 +361,9 @@ def biome_source():
     biomes deep down; wrapped in realterra:sub_biomes for the small sub-biomes."""
     import json, os
     cfg = biome_cells.config(biome_defs_all())
+    import rivers
+    with open(os.path.join(os.path.dirname(__file__), '..', 'src/main/resources/realterra_rivers.json'), 'w') as f:
+        json.dump(rivers.config(), f, indent=1)
     with open(os.path.join(os.path.dirname(__file__), '..', 'src/main/resources/realterra_cells.json'), 'w') as f:
         json.dump(cfg, f, indent=1)
     src = {'type': 'realterra:cells', 'biomes': [e['id'] for e in cfg['biomes']], 'dither': 24,
@@ -370,7 +374,19 @@ def biome_source():
         {'kind': 'layer', 'biome': 'realterra:son_doong_caverns', 'min_y': -400, 'max_y': -150, 'min_depth': 50},
         {'kind': 'pools', 'pools': 'hot_springs', 'host': 'realterra:rocky_mountain_geyser_basin', 'biome': 'realterra:rocky_mountain_hot_spring'},
         {'kind': 'pools', 'pools': 'brine_pools', 'host': 'realterra:gulf_of_mexico_brine_pools', 'biome': 'realterra:gulf_of_mexico_brine_pool'},
-        {'kind': 'shallow', 'host': 'realterra:maldivian_atolls', 'biome': 'realterra:maldivian_atoll_lagoon', 'min_surface': 40}]}
+        {'kind': 'shallow', 'host': 'realterra:maldivian_atolls', 'biome': 'realterra:maldivian_atoll_lagoon', 'min_surface': 40}]
+        + river_rules(cfg)}
+
+
+def river_rules(cfg):
+    """Round 2: the river biome of each bank group over the network's rivers and lakes, in the land biomes of that group."""
+    import rivers
+    groups = {}
+    for e in cfg['biomes']:
+        if e.get('ocean'): continue
+        st = rivers.config()['biomes'].get(e['id'], rivers.config()['defaults'])
+        groups.setdefault(st['banks'], []).append(e['id'])
+    return [{'kind': 'river', 'host': groups[g], 'biome': 'realterra:river_' + g} for g in sorted(groups)]
 
 
 def biome_defs_all():

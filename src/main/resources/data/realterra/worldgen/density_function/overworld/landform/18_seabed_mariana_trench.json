@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:seabed",
+      "mask": "realterra:overworld/landform/18_seabed_mariana_trench_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "floor_lo": -330.0,
+        "floor_hi": -300.0,
+        "wavelength": 400.0,
+        "trench": 165.0,
+        "trench_step": 20.0
+      },
+      "input": "realterra:overworld/landform/17_seabed_polar_ocean"
+    }
+  }
+}

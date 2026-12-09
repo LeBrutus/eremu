@@ -48,4 +48,21 @@ public final class WiredMasks {
         if (c == null) throw new IllegalStateException("cell mask is not part of this world's noise router");
         return c;
     }
+
+    private static final Map<RandomState, Object> RIVERS = new WeakHashMap<>();
+
+    /** The river network of this world's noise router, or null if the router has no realterra:river_carve. */
+    public static com.realterra.worldgen.water.RiverNetwork rivers(RandomState state) {
+        Object n;
+        synchronized (RIVERS) {
+            n = RIVERS.computeIfAbsent(state, s -> {
+                com.realterra.worldgen.water.RiverCarve[] c = new com.realterra.worldgen.water.RiverCarve[1];
+                s.router().finalDensity().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
+                    if (f instanceof com.realterra.worldgen.water.RiverCarve r && c[0] == null) c[0] = r; return f; });
+                com.realterra.worldgen.water.RiverNetwork net = c[0] == null ? null : c[0].network();
+                return net == null ? Boolean.FALSE : net;
+            });
+        }
+        return n instanceof com.realterra.worldgen.water.RiverNetwork r ? r : null;
+    }
 }

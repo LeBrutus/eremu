@@ -19,6 +19,7 @@ public final class RealTerraDensityFunctions {
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("soft_cap"), SoftCap.DATA_CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("uniform"), Uniform.DATA_CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("giant_caverns"), GiantCaverns.DATA_CODEC);
+        Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("river_carve"), com.realterra.worldgen.water.RiverCarve.DATA_CODEC);
         for (var k : com.realterra.worldgen.density.archetype.Landform.Kind.values())
             Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id(k.id), com.realterra.worldgen.density.archetype.Landform.mapCodec(k));
     }

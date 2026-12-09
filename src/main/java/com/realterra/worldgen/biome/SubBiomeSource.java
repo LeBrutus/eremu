@@ -26,6 +26,7 @@ import java.util.stream.Stream;
  * <li>{@code cells}: inside a host biome, every warped hexagonal cell of colour {@code colour} (1 or 2; colour 0 keeps
  * the host). With three colours no two cells of one colour touch, so each patch is one cell, about {@code cell} blocks
  * across. Splits regions where every climate parameter sits near its extreme (the deep-polar land).</li>
+ * <li>{@code river}: inside a host biome, over the rivers and lakes of the river network (river biomes)</li>
  * <li>{@code layer}: anywhere between {@code min_y} and {@code max_y} at least {@code min_depth} blocks below the surface
  * (the giant cavern layer's cave biome)</li>
  * </ul>
@@ -124,6 +125,9 @@ public class SubBiomeSource extends BiomeSource {
                 case "cells" -> {
                     if (r.hosts(b) && HexCells.colour(x, z, r.cell) == r.colour) return r.biome;
                 }
+                case "river" -> {
+                    if (r.hosts(b) && riverAt(x, y, z, sampler)) return r.biome;
+                }
                 case "shallow" -> {
                     if (r.hosts(b) && surface(qx, 63 >> 2, qz, sampler) >= r.minSurface) return r.biome;
                 }
@@ -131,6 +135,36 @@ public class SubBiomeSource extends BiomeSource {
             }
         }
         return b;
+    }
+
+    private volatile Climate.Sampler riverSampler;
+    private volatile com.realterra.worldgen.water.RiverNetwork riverNet;
+
+    /** The river network behind this sampler: its depth function runs through realterra:river_carve. */
+    private com.realterra.worldgen.water.RiverNetwork rivers(Climate.Sampler sampler) {
+        if (sampler == riverSampler) return riverNet;
+        com.realterra.worldgen.water.RiverCarve[] c = new com.realterra.worldgen.water.RiverCarve[1];
+        com.realterra.worldgen.density.ColumnCache.walk(sampler.depth(), f -> {
+            if (c[0] == null && f instanceof com.realterra.worldgen.water.RiverCarve r) c[0] = r;
+        });
+        com.realterra.worldgen.water.RiverNetwork n = c[0] == null ? null : c[0].network();
+        riverNet = n; riverSampler = sampler;
+        return n;
+    }
+
+    /**
+     * A river or lake of the network covers (x, z) (its water, or the 3 blocks of bank), and y is no more than 16
+     * blocks under its water: the river biome tags the channel for other mods (Streams Reflowing ends its streams in
+     * #minecraft:is_river) and gives the water its colour.
+     */
+    private boolean riverAt(int x, int y, int z, Climate.Sampler sampler) {
+        com.realterra.worldgen.water.RiverNetwork net = rivers(sampler);
+        if (net == null) return false;
+        com.realterra.worldgen.water.RiverNetwork.Hit h = net.query(x, z);
+        double lv = Double.NaN;
+        if (h.dist < h.half + 3 && !Double.isNaN(h.level)) lv = h.level;
+        if (h.lakeR < 1 && !Double.isNaN(h.lakeLevel)) lv = Double.isNaN(lv) ? h.lakeLevel : Math.max(lv, h.lakeLevel);
+        return !Double.isNaN(lv) && y >= lv - 16;
     }
 
     @Override

@@ -25,6 +25,7 @@ public final class RealTerraFeatures {
     public static final Feature<WaterfallFeature.Config> WATERFALL = new WaterfallFeature();
     public static final Feature<TravertinePoolsFeature.Config> TRAVERTINE_POOLS = new TravertinePoolsFeature();
     public static final Feature<NoneFeatureConfiguration> HOT_SPRING = new HotSpringFeature();
+    public static final Feature<NoneFeatureConfiguration> RIVER_WATER = new RiverWaterFeature();
     public static final Feature<GiantKelpFeature.Config> GIANT_KELP = new GiantKelpFeature();
     public static final Feature<SargassumFeature.Config> SARGASSUM = new SargassumFeature();
     public static final Feature<NoneFeatureConfiguration> VENT = new VentFeature();
@@ -39,6 +40,7 @@ public final class RealTerraFeatures {
 
     public static void register() {
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("slab_smoothing"), SLAB_SMOOTHING);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("river_water"), RIVER_WATER);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("boulder"), BOULDER);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("basalt_columns"), BASALT_COLUMNS);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("terrace_paddies"), TERRACE_PADDIES);
@@ -77,14 +79,14 @@ public final class RealTerraFeatures {
         }
         // Landform archetype features follow their archetype's cell mask (realterra:landform_mask), whichever
         // biome is there, so they are added to every Overworld biome; the generated placed features list them.
-        for (String id : new String[]{"landform/gorge_water", "landform/terrace_paddies"})
+        for (String id : new String[]{"landform/terrace_paddies"})
             BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.FLUID_SPRINGS,
                     ResourceKey.create(Registries.PLACED_FEATURE, RealTerra.id(id)));
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.LOCAL_MODIFICATIONS,
                 ResourceKey.create(Registries.PLACED_FEATURE, RealTerra.id("landform/basalt_columns")));
-        // The river on Colorado's canyon floors
+        // Round 2: water of the river network's rivers and lakes (canyon and gorge rivers included)
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.LAKES,
-                ResourceKey.create(Registries.PLACED_FEATURE, RealTerra.id("landform/canyon_river")));
+                ResourceKey.create(Registries.PLACED_FEATURE, RealTerra.id("river_water")));
         // Interdune lagoons: after terrain, before vegetation and slab smoothing
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.LAKES,
                 ResourceKey.create(Registries.PLACED_FEATURE, RealTerra.id("landform/dune_lagoons")));

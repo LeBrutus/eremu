@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:river_carve",
+      "noise": "realterra:landform_a",
+      "input": "realterra:overworld/landform/39_plateau_canyon_socotra_coast",
+      "base": "realterra:overworld/base_height"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "type": "realterra:giant_caverns",
   "height": "realterra:overworld/height",
-  "hole_mask": "realterra:overworld/landform/31_blue_hole_great_blue_hole_mask",
+  "hole_mask": "realterra:overworld/landform/28_blue_hole_great_blue_hole_mask",
   "noise": "realterra:cavern_a",
   "noise2": "realterra:cavern_b",
   "params": {

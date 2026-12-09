@@ -10,7 +10,7 @@
       "params": {
         "lift": 40.0,
         "step": 10.0,
-        "canyon_depth": 50.0
+        "canyon_depth": 0.0
       },
       "input": "realterra:overworld/landform/03_plateau_canyon_hamersley_gorges"
     }

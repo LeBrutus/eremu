@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:seabed",
+      "mask": "realterra:overworld/landform/20_seabed_gulf_of_mexico_brine_pools_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "floor_lo": -290.0,
+        "floor_hi": -210.0,
+        "wavelength": 500.0
+      },
+      "input": "realterra:overworld/landform/19_seabed_mid_atlantic_ridge"
+    }
+  }
+}
