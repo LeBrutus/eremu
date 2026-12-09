@@ -183,13 +183,13 @@
     [],
     [],
     [
+      "realterra:guilin_karst/plant_0_fallen_red_leaves",
+      "realterra:guilin_karst/plant_1_fallen_gold_leaves",
       "minecraft:glow_lichen",
       "minecraft:patch_grass_forest",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "realterra:guilin_karst/fallen_log",
-      "realterra:guilin_karst/plant_0_fallen_red_leaves",
-      "realterra:guilin_karst/plant_1_fallen_gold_leaves",
       "realterra:guilin_karst/tree_autumn_gold",
       "realterra:guilin_karst/tree_autumn_orange",
       "realterra:guilin_karst/tree_autumn_red"

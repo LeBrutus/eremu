@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "realterra:grass_slab",
+    "realterra:dirt_slab",
+    "realterra:coarse_dirt_slab",
+    "realterra:rooted_dirt_slab",
+    "realterra:podzol_slab",
+    "realterra:mud_slab",
+    "realterra:moss_slab"
+  ]
+}

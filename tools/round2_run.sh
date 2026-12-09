@@ -20,6 +20,11 @@ for S in $SEEDS; do
   BENCH=${BENCH:-5:3:4000} tools/selftest.sh "$S" "${R:-6}" "${MAPS:-60000:96}" "$CENTERS" > "$OUT/run_$S.log" 2>&1
   mkdir -p "$OUT/$S"
   W=run/selftest/world/realterra-selftest
+  # Part B 1.11: features writing outside their chunk area, and any errors in the server log
+  { echo "far-chunk setBlock: $(grep -c 'far chunk' "$OUT/run_$S.log")";
+    echo "exceptions: $(grep -cE 'Exception|Caused by' "$OUT/run_$S.log")";
+    echo "ERROR lines: $(grep -c '/ERROR\]' "$OUT/run_$S.log")";
+    grep -E 'far chunk|Exception|/ERROR\]' "$OUT/run_$S.log" | sort | uniq -c | sort -rn | head -20; } > "$OUT/log_errors_$S.txt" 2>/dev/null
   cp "$W/report.txt" "$OUT/$S/report.txt" 2>/dev/null || echo "no report for $S"
   for f in "$W"/noise_*_biome*.png "$W"/noise_*_height.png "$W"/noise_*legend* "$W"/area_*_iso.png "$W"/area_*_top.png "$W"/area_*_section*.png "$W"/*.csv "$W"/rivers_*.png "$W"/bands_*.png "$W"/island_*.png; do
     [ -f "$f" ] && cp "$f" "$OUT/$S/"

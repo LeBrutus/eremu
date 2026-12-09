@@ -108,7 +108,7 @@ public final class RealTerraBlocks {
             PLANTS.add(b);
         }
         for (var e : root.getAsJsonArray("fallen_leaves")) {
-            Block b = new net.minecraft.world.level.block.CarpetBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_CARPET)
+            Block b = new FallenLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.MOSS_CARPET)
                     .sound(net.minecraft.world.level.block.SoundType.AZALEA_LEAVES).noOcclusion());
             add(e.getAsString(), b);
             FlammableBlockRegistry.getDefaultInstance().add(b, 30, 60);

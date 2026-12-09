@@ -244,6 +244,7 @@ public final class SelfTest {
                     (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) >> 20);
             scan(level, order, rep, out, "area_" + c[0] + "_" + c[1], notWhitelisted);
             glowCheck(level, order, rep);
+            brineCheck(level, order, rep);
             streamCheck(level, order, rep);
             riverCheck(level, c[0], c[1], order, rep);
             riverMap(level, c[0], c[1], out, rep);
@@ -273,6 +274,7 @@ public final class SelfTest {
             }
         }
         snowSlabCheck(level, centers, rep);
+        slabSeatCheck(level, rep);
         String bench = System.getProperty("realterra.selftest.bench", "");
         if (!bench.isBlank()) benchmark(level.getServer(), bench, rep);
         rep.printf("%nTotal: %d chunks, %.1f ms/chunk%n", totalChunks, totalNanos / 1e6 / Math.max(1, totalChunks));
@@ -446,6 +448,30 @@ public final class SelfTest {
                 rep.printf("  island map %s: radius %.0f, height %.0f, %d blocks per pixel%n", p.getFileName(), best.r(), best.height(), bpp);
             } catch (java.io.IOException ex) { rep.println("  island map failed: " + ex); }
         }
+    }
+
+    /** Spec Part B 1.9: brine pool blocks (mussel bed, tuff of the ring and basin floor) with water or air under them. */
+    private static void brineCheck(ServerLevel level, List<ChunkPos> chunks, PrintWriter rep) {
+        Block mussel = com.realterra.block.RealTerraBlocks.get("mussel_bed");
+        int blocks = 0, floating = 0, lips = 0;
+        String first = null;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (ChunkPos cp : chunks) for (int x = cp.getMinBlockX(); x <= cp.getMaxBlockX(); x++) for (int z = cp.getMinBlockZ(); z <= cp.getMaxBlockZ(); z++) {
+            int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, x, z);
+            for (int y = top + 4; y >= top - 12; y--) {
+                if (!level.getBlockState(p.set(x, y, z)).is(mussel)) continue;
+                blocks++;
+                BlockState under = level.getBlockState(p.set(x, y - 1, z));
+                if (!under.isAir() && !under.is(Blocks.WATER)) continue;
+                // a lip overhanging its basin (by design, cave-like rims) has the basin floor within 10 blocks below
+                boolean floor = false;
+                for (int k = 2; k <= 10 && !floor; k++) { BlockState b = level.getBlockState(p.set(x, y - k, z)); floor = !b.isAir() && !b.is(Blocks.WATER); }
+                if (floor) { lips++; continue; }
+                floating++; if (first == null) first = x + "," + y + "," + z;
+            }
+        }
+        if (blocks > 0) rep.printf("  brine pools: %d mussel bed blocks, %d overhanging their basin (designed lip), %d floating (nothing within 10 below)%s%n",
+                blocks, lips, floating, first == null ? "" : " (first at " + first + ")");
     }
 
     private static void glowCheck(ServerLevel level, List<ChunkPos> chunks, PrintWriter rep) {
@@ -706,6 +732,71 @@ public final class SelfTest {
      * surface, let it snow on them through vanilla's precipitation tick, check they became snow slabs that remember
      * the slab, then melt them back.
      */
+    /**
+     * Spec Part B 1.7 (B4): every bottom slab used in terrain supports what a full block supports, and what sits on it
+     * is drawn and collides half a block lower. Built in the air at Y 400 over 0,0 (restored after): for each slab,
+     * each sitter is placed with updates, then the slab gets a neighbour update; it must survive, report an offset of
+     * -0.5 and (where it has a shape) a shape starting 0.5 under its block.
+     */
+    private static void slabSeatCheck(ServerLevel level, PrintWriter rep) {
+        java.util.function.Function<String, Block> rt = id -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.realterra.RealTerra.id(id));
+        String[] soil = {"grass_slab", "dirt_slab", "coarse_dirt_slab", "podzol_slab", "moss_slab", "mud_slab", "rooted_dirt_slab"};
+        String[] sand = {"sand_slab", "red_sand_slab", "black_sand_slab", "white_sand_slab"};
+        String[] rock = {"calcite_slab", "basalt_slab", "terracotta_slab", "deepslate_slab"};
+        Block fallen = com.realterra.block.RealTerraBlocks.FALLEN_LEAVES.isEmpty() ? Blocks.MOSS_CARPET : com.realterra.block.RealTerraBlocks.FALLEN_LEAVES.get(0);
+        Block[] onSoil = {Blocks.POPPY, Blocks.OAK_SAPLING, Blocks.SHORT_GRASS, Blocks.FERN, Blocks.TALL_GRASS, fallen, Blocks.MOSS_CARPET, Blocks.WHITE_CARPET, Blocks.SNOW};
+        Block[] onSand = {Blocks.DEAD_BUSH, fallen, Blocks.SNOW, Blocks.WHITE_CARPET};
+        Block[] onRock = {fallen, Blocks.SNOW, Blocks.WHITE_CARPET};
+        int pass = 0, fail = 0;
+        List<String> fails = new ArrayList<>();
+        BlockPos base = new BlockPos(0, 400, 0);
+        level.getChunk(0, 0);
+        for (String[] group : new String[][]{soil, sand, rock}) for (String id : group) {
+            Block slab = rt.apply(id);
+            if (slab == Blocks.AIR) { fails.add(id + " missing"); fail++; continue; }
+            Block[] sitters = group == soil ? onSoil : group == sand ? onSand : onRock;
+            for (Block sit : sitters) {
+                BlockPos at = base, up = at.above();
+                level.setBlock(at, slab.defaultBlockState(), 3);
+                BlockState st = sit.defaultBlockState();
+                String why = null;
+                if (!st.canSurvive(level, up)) why = "cannot be placed";
+                else {
+                    if (sit instanceof net.minecraft.world.level.block.DoublePlantBlock) net.minecraft.world.level.block.DoublePlantBlock.placeAt(level, st, up, 3);
+                    else level.setBlock(up, st, 3);
+                    level.updateNeighborsAt(at, slab);
+                    level.getBlockState(up).updateShape(net.minecraft.core.Direction.DOWN, level.getBlockState(at), level, up, at);
+                    BlockState now = level.getBlockState(up);
+                    if (!now.is(sit)) why = "did not stay";
+                    else if (now.getOffset(level, up).y > -0.5 + 1e-6 || now.getOffset(level, up).y < -0.7 - 1e-6) why = "offset " + now.getOffset(level, up).y;   // vanilla XYZ plants add 0..-0.2
+                    else {
+                        var shape = now.getShape(level, up);
+                        if (!shape.isEmpty() && (shape.min(net.minecraft.core.Direction.Axis.Y) > -0.5 + 1e-6 || shape.min(net.minecraft.core.Direction.Axis.Y) < -0.7 - 1e-6)) why = "shape starts at " + shape.min(net.minecraft.core.Direction.Axis.Y);
+                        var col = now.getCollisionShape(level, up, net.minecraft.world.phys.shapes.CollisionContext.empty());
+                        if (why == null && !col.isEmpty() && (col.min(net.minecraft.core.Direction.Axis.Y) > -0.5 + 1e-6 || col.min(net.minecraft.core.Direction.Axis.Y) < -0.7 - 1e-6)) why = "collision starts at " + col.min(net.minecraft.core.Direction.Axis.Y);
+                        if (why == null && sit instanceof net.minecraft.world.level.block.DoublePlantBlock) {
+                            BlockState top = level.getBlockState(up.above());
+                            if (top.getOffset(level, up.above()).y > -0.5 + 1e-6) why = "upper half offset " + top.getOffset(level, up.above()).y;
+                        }
+                    }
+                }
+                if (why == null) pass++; else { fail++; if (fails.size() < 20) fails.add(BuiltInRegistries.BLOCK.getKey(sit).getPath() + " on " + id + ": " + why); }
+                level.setBlock(up.above(), Blocks.AIR.defaultBlockState(), 18);
+                level.setBlock(up, Blocks.AIR.defaultBlockState(), 18);
+            }
+            level.setBlock(base, Blocks.AIR.defaultBlockState(), 18);
+        }
+        // the same sitter on a full block is not lowered
+        level.setBlock(base, Blocks.GRASS_BLOCK.defaultBlockState(), 3);
+        level.setBlock(base.above(), Blocks.OAK_SAPLING.defaultBlockState(), 3);
+        boolean fullOk = level.getBlockState(base.above()).getOffset(level, base.above()).y == 0;
+        level.setBlock(base.above(), Blocks.AIR.defaultBlockState(), 18);
+        level.setBlock(base, Blocks.AIR.defaultBlockState(), 18);
+        rep.printf("%nSlab support (Part B 1.7): %d pass, %d fail%s; on a full block not lowered: %s%n", pass, fail,
+                fails.isEmpty() ? "" : " -> " + String.join("; ", fails), fullOk ? "pass" : "FAIL");
+        rep.println("  drawing (model offset) is client-side: UNVERIFIED in the headless test; persistence: nothing is stored (read from the block below)");
+    }
+
     private static void snowSlabCheck(ServerLevel level, List<int[]> centers, PrintWriter rep) {
         var snow = com.realterra.block.RealTerraBlocks.SNOW_SLAB;
         for (int[] c : centers) {

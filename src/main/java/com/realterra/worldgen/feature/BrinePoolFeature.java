@@ -43,12 +43,31 @@ public class BrinePoolFeature extends Feature<NoneFeatureConfiguration> {
                 HotSprings.Spring s = P.poolInCell(i, j);
                 if (s == null || s.x() + s.radius() + 3 < cx || s.x() - s.radius() - 3 > cx + 15
                         || s.z() + s.radius() + 3 < cz || s.z() - s.radius() - 3 > cz + 15) continue;
-                int lv = (int) Math.floor(height.compute(new DensityFunction.SinglePointContext(s.x(), 0, s.z())));
+                int lv = seabed(rs, height, s);
                 if (!level.getLevel().getChunkSource().getGenerator().getBiomeSource().getNoiseBiome(s.x() >> 2, (lv + 2) >> 2, s.z() >> 2,
                         rs.sampler()).is(pool.get().unwrapKey().get())) continue;
                 any |= build(level, s, lv, cx, cz);
             }
         return any;
+    }
+
+    /**
+     * Spec Part B 1.9: the real sea floor under the pool (the final density, so seabed landforms and 3D detail count,
+     * not the 2D height): the lowest of the centre and 8 rim points, so the ring and basin are built into the floor
+     * everywhere and never stand in open water. Every chunk the pool touches computes the same value.
+     */
+    static int seabed(net.minecraft.world.level.levelgen.RandomState rs, DensityFunction height, HotSprings.Spring s) {
+        DensityFunction fd = rs.router().finalDensity();
+        int lv = Integer.MAX_VALUE;
+        for (int k = 0; k <= 8; k++) {
+            double ang = k * Math.PI / 4, r = k == 0 ? 0 : s.radius();
+            int x = s.x() + (int) Math.round(r * Math.cos(ang)), z = s.z() + (int) Math.round(r * Math.sin(ang));
+            int y = (int) Math.floor(height.compute(new DensityFunction.SinglePointContext(x, 0, z))) + 24;
+            int stop = y - 96;
+            while (y > stop && fd.compute(new DensityFunction.SinglePointContext(x, y, z)) <= 0) y--;
+            lv = Math.min(lv, y);
+        }
+        return lv;
     }
 
     private boolean build(WorldGenLevel level, HotSprings.Spring s, int lv, int cx, int cz) {
@@ -74,6 +93,7 @@ public class BrinePoolFeature extends Feature<NoneFeatureConfiguration> {
                     for (int y = lv + 3; y > bottom; y--) level.setBlock(mp.set(x, y, z), water, 2);
                     level.setBlock(mp.set(x, bottom, z), tuff, 2);
                     level.setBlock(mp.set(x, bottom - 1, z), tuff, 2);
+                    footing(level, mp, x, bottom - 2, z, tuff);
                     if (s.geyser() && t > 0.6) {   // overhanging lip: cave-like rim
                         level.setBlock(mp.set(x, lv + 1, z), pick ? tuff : mussel, 2);
                         level.setBlock(mp.set(x, lv + 2, z), mussel, 2);
@@ -82,6 +102,7 @@ public class BrinePoolFeature extends Feature<NoneFeatureConfiguration> {
                     // the ring: 1-2 blocks proud of the floor
                     int top = lv + (t < 0.9 ? 2 : 1);
                     for (int y = lv - 2; y <= top; y++) level.setBlock(mp.set(x, y, z), y == top || pick ? mussel : tuff, 2);
+                    footing(level, mp, x, lv - 3, z, tuff);
                     if ((hh >>> 11 & 7) == 0) level.setBlock(mp.set(x, top + 1, z), lichen, 2);
                 } else {
                     // glowing mats on the floor just outside
@@ -92,5 +113,14 @@ public class BrinePoolFeature extends Feature<NoneFeatureConfiguration> {
                 placed = true;
             }
         return placed;
+    }
+
+    /** Spec Part B 1.9: never in open water. Fills water or air under the basin and ring down to real ground (at most 48). */
+    private static void footing(net.minecraft.world.level.WorldGenLevel level, BlockPos.MutableBlockPos mp, int x, int y, int z, BlockState fill) {
+        for (int k = 0; k < 48; k++, y--) {
+            BlockState b = level.getBlockState(mp.set(x, y, z));
+            if (!b.isAir() && b.getFluidState().isEmpty() && !b.canBeReplaced()) return;
+            level.setBlock(mp, fill, 2);
+        }
     }
 }

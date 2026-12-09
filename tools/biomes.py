@@ -58,8 +58,12 @@ def sort_step(step, feats):
     r = _RANKS[step]
     van = sorted((f for f in feats if f in r), key=lambda f: r[f])
     own = sorted(f for f in feats if f not in r)
+    # Part B 1.8: fallen leaves go down first, on bare ground, before any grass or flowers (their feature ids are per
+    # biome, so moving them ahead of shared features cannot create a feature-order cycle)
+    first = [f for f in own if '/plant_' in f and '_fallen_' in f]
+    own = [f for f in own if f not in first]
     seen, out = set(), []
-    for f in van + own:
+    for f in first + van + own:
         if f not in seen: seen.add(f); out.append(f)
     return out
 
