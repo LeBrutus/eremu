@@ -157,14 +157,27 @@ public class SubBiomeSource extends BiomeSource {
      * blocks under its water: the river biome tags the channel for other mods (Streams Reflowing ends its streams in
      * #minecraft:is_river) and gives the water its colour.
      */
+    private static final class RiverColumn { Object net; int x = Integer.MIN_VALUE, z; double level; }
+    /** One slot per quart column of a chunk: biome fills walk x, y, then z, so a single slot would always miss. */
+    private static final ThreadLocal<RiverColumn[]> RIVER_COLUMN = ThreadLocal.withInitial(() -> {
+        RiverColumn[] a = new RiverColumn[16];
+        for (int k = 0; k < 16; k++) a[k] = new RiverColumn();
+        return a;
+    });
+
     private boolean riverAt(int x, int y, int z, Climate.Sampler sampler) {
         com.realterra.worldgen.water.RiverNetwork net = rivers(sampler);
         if (net == null) return false;
-        com.realterra.worldgen.water.RiverNetwork.Hit h = net.query(x, z);
-        double lv = Double.NaN;
-        if (h.dist < h.half + 3 && !Double.isNaN(h.level)) lv = h.level;
-        if (h.lakeR < 1 && !Double.isNaN(h.lakeLevel)) lv = Double.isNaN(lv) ? h.lakeLevel : Math.max(lv, h.lakeLevel);
-        return !Double.isNaN(lv) && y >= lv - 16;
+        // biome samples come as whole columns (every quart in Y): one network query per column and thread
+        RiverColumn c = RIVER_COLUMN.get()[((x >> 2) & 3) * 4 + ((z >> 2) & 3)];
+        if (c.net != net || c.x != x || c.z != z) {
+            com.realterra.worldgen.water.RiverNetwork.Hit h = net.query(x, z);
+            double lv = Double.NaN;
+            if (h.dist < h.half + 3 && !Double.isNaN(h.level)) lv = h.level;
+            if (h.lakeR < 1 && !Double.isNaN(h.lakeLevel)) lv = Double.isNaN(lv) ? h.lakeLevel : Math.max(lv, h.lakeLevel);
+            c.net = net; c.x = x; c.z = z; c.level = lv;
+        }
+        return !Double.isNaN(c.level) && y >= c.level - 16;
     }
 
     @Override

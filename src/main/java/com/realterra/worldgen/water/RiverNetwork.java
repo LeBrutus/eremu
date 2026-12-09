@@ -172,6 +172,8 @@ public final class RiverNetwork {
     }
     private final NodeCache nodes = new NodeCache();
 
+    private static double sq(double v) { return v * v; }
+
     /** Pit marker in {@link Tile#down}. */
     static final int PIT = -2, OUTLET = -1;
     /** {@link Node#down()} of a node that drains off the lattice (sea or the window edge). */
@@ -230,7 +232,7 @@ public final class RiverNetwork {
                     int na = a + da, nb = b + db;
                     if (na < 0 || nb < 0 || na >= W || nb >= W) continue;
                     int m = na * W + nb;
-                    double dist = Math.hypot(x[m] - x[k], z[m] - z[k]);
+                    double dist = Math.sqrt(sq(x[m] - x[k]) + sq(z[m] - z[k]));
                     double s = (h[k] - h[m]) / dist;
                     if (s > bestSlope) { bestSlope = s; best = m; }
                 }
@@ -294,9 +296,9 @@ public final class RiverNetwork {
             for (int k = 0; k < n; k++) if (down[k] == PIT) pits.add(k);
             pits.sort((a, b) -> Float.compare(h[a], h[b]));
             int[] root = new int[n];
+            roots(root);
             for (int p : pits) {
                 if (down[p] != PIT) continue;
-                roots(root);
                 int bestK = -1, bestM = -1;
                 double bestSaddle = Double.MAX_VALUE;
                 for (int k = 0; k < n; k++) {
@@ -322,6 +324,9 @@ public final class RiverNetwork {
                     if (cur == p) break;
                     prev = cur; cur = next;
                 }
+                // the basin now drains over the saddle: its nodes share the root beyond it
+                int r2 = root[bestM];
+                for (int k = 0; k < n; k++) if (root[k] == p) root[k] = r2;
             }
         }
 
@@ -443,7 +448,7 @@ public final class RiverNetwork {
     }
 
     private void lakeHit(Node n, double px, double pz, Hit out) {
-        double dx = px - n.x, dz = pz - n.z, d = Math.hypot(dx, dz);
+        double dx = px - n.x, dz = pz - n.z, d = Math.sqrt(sq(dx) + sq(dz));
         if (d > 150) return;
         double r = d / lakeRadius(n, Math.atan2(dz, dx));
         if (r < out.lakeR) { out.lakeR = r; out.lakeLevel = n.lake; }
@@ -453,7 +458,7 @@ public final class RiverNetwork {
     private double[] tangent(Node n) {
         if (n.down < 0) return null;
         Node d = near(n.di, n.dj);
-        double ox = d.x - n.x, oz = d.z - n.z, ol = Math.hypot(ox, oz);
+        double ox = d.x - n.x, oz = d.z - n.z, ol = Math.sqrt(sq(ox) + sq(oz));
         ox /= ol; oz /= ol;
         // main inflow: the upstream neighbour with the most flow
         Node main = null;
@@ -463,9 +468,9 @@ public final class RiverNetwork {
             if (m.down >= 0 && m.di == n.i && m.dj == n.j && m.acc >= CONFIG.threshold && (main == null || m.acc > main.acc)) main = m;
         }
         if (main != null) {
-            double ix = n.x - main.x, iz = n.z - main.z, il = Math.hypot(ix, iz);
+            double ix = n.x - main.x, iz = n.z - main.z, il = Math.sqrt(sq(ix) + sq(iz));
             ox += ix / il; oz += iz / il;
-            double l = Math.hypot(ox, oz);
+            double l = Math.sqrt(sq(ox) + sq(oz));
             if (l > 1e-6) { ox /= l; oz /= l; }
         }
         return new double[]{ox, oz};
@@ -473,10 +478,10 @@ public final class RiverNetwork {
 
     private void edgeHit(Node n, double px, double pz, Hit out) {
         Node d = near(n.di, n.dj);
-        double ex = d.x - n.x, ez = d.z - n.z, len = Math.hypot(ex, ez);
+        double ex = d.x - n.x, ez = d.z - n.z, len = Math.sqrt(sq(ex) + sq(ez));
         // quick reject: farther than the edge length plus the widest valley reach
         double mx = (n.x + d.x) / 2, mz = (n.z + d.z) / 2;
-        if (Math.hypot(px - mx, pz - mz) > len / 2 + 0.35 * len + 160) return;
+        if (Math.sqrt(sq(px - mx) + sq(pz - mz)) > len / 2 + 0.35 * len + 160) return;
         double[] t0 = tangent(n);
         double[] t1 = d.down >= 0 ? tangent(d) : new double[]{ex / len, ez / len};
         // meander: a lateral bend vanishing at both nodes, size by hash, limited by the edge length
@@ -492,7 +497,7 @@ public final class RiverNetwork {
             double sx = p[0] - t0x, sz = p[1] - t0z, sl2 = sx * sx + sz * sz;
             double u = sl2 < 1e-9 ? 0 : Math.max(0, Math.min(1, ((px - t0x) * sx + (pz - t0z) * sz) / sl2));
             double qx = t0x + u * sx, qz = t0z + u * sz;
-            double dd = Math.hypot(px - qx, pz - qz);
+            double dd = Math.sqrt(sq(px - qx) + sq(pz - qz));
             if (dd < bestD) {
                 bestD = dd;
                 bestT = (s - 1 + u) / S;
