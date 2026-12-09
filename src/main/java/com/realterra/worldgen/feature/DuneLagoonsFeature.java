@@ -188,6 +188,24 @@ public class DuneLagoonsFeature extends Feature<DuneLagoonsFeature.Config> {
             }
             placed = true;
         }
+        // containment (spec Part B 1.11, closed rim), after all of this chunk's water is in: the heightmap can stand
+        // above an overhang or a gap, so any air beside or under lagoon water becomes sand (sandstone where nothing
+        // holds the sand up), as river banks do (B2)
+        if (placed) for (int i = B; i < 16 + B; i++) for (int j = B; j < 16 + B; j++) {
+            if (!wet[i][j]) continue;
+            int x = cx + i - B, z = cz + j - B;
+            for (int y = top[i][j] + 1; y <= lv[i][j]; y++) {
+                if (!level.getBlockState(mp.set(x, y, z)).is(Blocks.WATER)) continue;
+                for (int[] o : new int[][]{{1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}, {0, -1, 0}}) {
+                    BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos(x + o[0], y + o[1], z + o[2]);
+                    if (!level.ensureCanWrite(q)) continue;
+                    BlockState side = level.getBlockState(q);
+                    if (!(side.isAir() || side.canBeReplaced() && side.getFluidState().isEmpty())) continue;
+                    boolean held = level.getBlockState(q.below()).isSolid();
+                    level.setBlock(q, held ? whiteSand.defaultBlockState() : Blocks.SANDSTONE.defaultBlockState(), 2);
+                }
+            }
+        }
         return placed;
     }
 }

@@ -29,7 +29,7 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
 | B1 climate, biome definition, caves | `claude/round2-b1-climate` | DONE, except cave gate FAILED on seed 777 |
 | B2 drainage, rivers, lakes, canyons, coast | `claude/round2-b2-drainage` | DONE (rivers, lakes, canyons); beach profile 1.6 deferred to B6; Streams Reflowing matrix UNVERIFIED |
 | B3 islands | `claude/round2-b3-islands` | DONE (Socotra, Azores, Aeolian, islets, atolls via existing landform); visual review UNVERIFIED |
-| B4 slabs, fallen leaves, brine pools, carry-over checks | | TODO |
+| B4 slabs, fallen leaves, brine pools, carry-over checks | `claude/round2-b4-slabs` | DONE; slab drawing on the client UNVERIFIED |
 | B5 templates | | TODO |
 | B6 shared geology, erosion filter, data maps, gradients, contours | | TODO |
 | B7 biome bands | | TODO |
@@ -114,6 +114,49 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
   after B3 p95 is +27.7% (12345), +27.7% (777), +51.2% (20261206) over the B0 baseline. Part of it is real work
   (rivers, islands add land where there was ocean). A dedicated perf pass is planned for B9 before the final
   regression; see B3 next steps.
+- **Seated on slabs (B4).** Plants, saplings, carpets, fallen leaves and snow layers on a bottom slab are moved 0.5
+  down: the model offset (`getOffset`) for drawing, and their outline, collision and visual shapes, moved once
+  (shapes that already follow the lowered offset are left alone). Nothing is stored: it is read from the block below,
+  so it also holds for blocks players place. Soil slabs are in `#minecraft:dirt` and sand slabs in
+  `#minecraft:sand`, so everything that may grow on dirt or sand may grow on them; snow layers survive on any bottom
+  slab except ice.
+- **Fallen leaves (B4).** Their own block (`FallenLeavesBlock`): survives only on a sturdy top face or a bottom slab,
+  never in fluid. Biome feature order puts fallen leaves first in their step, before grass and flowers, so they are
+  only placed on bare ground and never replace a plant.
+- **Brine pools (B4).** The pool finds the real seabed (first solid density, lowest of the centre and 8 rim points)
+  and fills any water or air under its basin and ring down to the ground (at most 48), so it never floats. The
+  overhanging lip of some pools is by design (cave-like rims); the check reports it separately.
+- **No particles (B4).** White blossom leaves no longer drop petal particles and the geyser steam particles are gone
+  (spec Part B 0.5). Player-action sounds (tilling a grass slab) stay: they are not ambient.
+- **Lagoon containment (B4).** Maranhao lagoon water had 64 open faces in the carry-over run: the hollow test reads
+  the heightmap, which can stand above an overhang or a gap. After placing its water, each chunk now turns any air
+  beside or under lagoon water into white sand (sandstone where nothing holds the sand up). 0 leaks after.
+
+## B4 slabs, fallen leaves, brine pools, carry-over — evidence `docs/round2/b4_slabs/<seed>/`, `docs/round2/b4_slabs/carryover_12345/`
+
+| Check | 12345 | 777 | 20261206 | Status |
+| --- | --- | --- | --- | --- |
+| 1.7 Slab support: 15 slabs x their sitters survive, offset -0.5, shapes and collision lowered once; not lowered on a full block | 91 / 91 | 91 / 91 | 91 / 91 | DONE (server side); drawing UNVERIFIED (client) |
+| 1.8 Fallen leaves first in their step; own block survives only on sturdy ground or a bottom slab | ok | ok | ok | DONE (in the slab test: fallen leaves on soil, sand, rock slabs) |
+| 1.9 Brine pools: mussel blocks floating (nothing within 10 below) | 0 | 0 | 0 | DONE (overhanging lips by design, reported apart) |
+| 1.11 Glow kelp and glowing ocean blocks emit light (block light 10-12 at the block) | ok | ok | ok | DONE |
+| 1.11 Sargassum flat on the sea surface (carry-over run) | 3103 / 3103 | | | DONE |
+| 1.11 Water features closed (open water faces at Y 63+: Maranhao, travertine, geyser basin, brine) | 0 | | | DONE after the lagoon containment fix |
+| 1.11 Maranhao dunes 10-40 tall (sand surface relief) | 36 | | | DONE |
+| 1.11 No far-chunk writes, exceptions, ERROR lines in the server log | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 | DONE |
+| 1.11 Villagers inside blocks (2 villages) | 0 of 11 | | | DONE |
+| 1.11 /locate fast | mean 1 ms | mean 1 ms | mean 1 ms | DONE |
+| No particles (white blossom petals, geyser steam removed) | | | | DONE |
+| Perf p95 vs B3 (gate) / vs B0 | -1.3% / +26.0% | -1.3% / +26.0% | -4.6% / +44.3% | DONE (gate) |
+| Biomes absent, blocks outside the whitelist | none, none | none, none | none, none | DONE |
+| Cave openings voxels/km^2 RealTerra vs vanilla | 7k vs 78k | 52k vs 31k | 28k vs 162k | 777 still FAILED (carried over from B1) |
+
+Notes: the 3-seed gate ran before the lagoon containment fix (a Maranhao-only change, run after it: carry-over run).
+Hot spring and atoll lagoon sub-biomes are not found by /locate (they are sub-biomes of their parent; the geyser basin
+and travertine areas cover them).
+
+Next steps: check in a client that plants on slabs are drawn on the slab surface (F3 + look), the only part the
+headless test cannot see.
 
 ## B3 islands — evidence `docs/round2/b3_islands/<seed>/` (island maps `island_<type>_<x>_<z>.png`)
 
@@ -181,3 +224,4 @@ switch for A/B: `RT_NOSEAL=1 python3 tools/gen_worldgen.py`.
 - B1: climate bands, continents, cave seal, /locate, humidity fold; gate run on 3 seeds (see B1 table).
 - B2: river network with depression breaching, lakes, river biomes, canyons carry rivers, water containment, perf (node cache, per-column biome query cache); gate run on 3 seeds (see B2 table).
 - B3: island field (big and small grids by climate band), islands density function, island biomes and /locate, island check and maps; perf fix (per-thread neighbourhood cache); gate run on 3 seeds (see B3 table).
+- B4: slab seating (offset and shapes), soil and sand slab tags, fallen leaves block and order, brine pool seabed and footing, no particles, carry-over checks (sargassum, dunes, water features, villagers), lagoon containment; gate run on 3 seeds plus a carry-over run.

@@ -245,6 +245,7 @@ public final class SelfTest {
             scan(level, order, rep, out, "area_" + c[0] + "_" + c[1], notWhitelisted);
             glowCheck(level, order, rep);
             brineCheck(level, order, rep);
+            carryOverCheck(level, order, rep);
             streamCheck(level, order, rep);
             riverCheck(level, c[0], c[1], order, rep);
             riverMap(level, c[0], c[1], out, rep);
@@ -451,6 +452,37 @@ public final class SelfTest {
     }
 
     /** Spec Part B 1.9: brine pool blocks (mussel bed, tuff of the ring and basin floor) with water or air under them. */
+    /**
+     * Spec Part B 1.11 carry-over checks in a test area: sargassum mats lie flat on the water surface (water under,
+     * air over, at sea level); Maranhao dune relief (sand surface highest minus lowest above sea level); water features
+     * by biome (water above sea level in hot spring, geyser, travertine and lagoon biomes).
+     */
+    private static void carryOverCheck(ServerLevel level, List<ChunkPos> chunks, PrintWriter rep) {
+        Block sarg = com.realterra.block.RealTerraBlocks.get("sargassum");
+        int mats = 0, flat = 0, duneCols = 0, duneLo = Integer.MAX_VALUE, duneHi = Integer.MIN_VALUE;
+        java.util.Map<String, Integer> featureWater = new java.util.TreeMap<>();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        int sea = TerrainConstants.SEA_LEVEL;
+        for (ChunkPos cp : chunks) for (int x = cp.getMinBlockX(); x <= cp.getMaxBlockX(); x++) for (int z = cp.getMinBlockZ(); z <= cp.getMaxBlockZ(); z++) {
+            int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z) - 1;
+            BlockState st = level.getBlockState(p.set(x, top, z));
+            if (st.is(sarg)) {
+                mats++;
+                // water fills up to sea level - 1; a flat mat lies in the first air layer above it, like a lily pad
+                if (top == sea && level.getBlockState(p.set(x, top - 1, z)).is(Blocks.WATER)) flat++;
+            }
+            String b = level.getBiome(p.set(x, top, z)).unwrapKey().map(k -> k.location().getPath()).orElse("");
+            if (b.equals("maranhao_dunes") && top > sea && (st.is(Blocks.SAND) || st.getBlock() == com.realterra.block.RealTerraBlocks.get("white_sand"))) {
+                duneCols++; duneLo = Math.min(duneLo, top); duneHi = Math.max(duneHi, top);
+            }
+            if (top >= sea && st.is(Blocks.WATER) && (b.contains("hot_spring") || b.contains("geyser") || b.contains("travertine") || b.contains("lagoon") || b.contains("maranhao")))
+                featureWater.merge(b, 1, Integer::sum);
+        }
+        if (mats > 0) rep.printf("  sargassum: %d mats on top, %d flat on the sea surface (water under, at sea level)%n", mats, flat);
+        if (duneCols > 0) rep.printf("  maranhao dunes: %d sand columns above sea level, surface %d..%d (relief %d; spec 10-40)%n", duneCols, duneLo, duneHi, duneHi - duneLo);
+        if (!featureWater.isEmpty()) rep.printf("  water-feature biomes, water columns at sea level or above: %s%n", featureWater);
+    }
+
     private static void brineCheck(ServerLevel level, List<ChunkPos> chunks, PrintWriter rep) {
         Block mussel = com.realterra.block.RealTerraBlocks.get("mussel_bed");
         int blocks = 0, floating = 0, lips = 0;
@@ -649,6 +681,12 @@ public final class SelfTest {
                                     hh.dist, hh.half, hh.level, hh.lakeR, hh.lakeLevel, hh.kind));
                         }
                         detail.add(sb.toString());
+                    }
+                    if (leaks.size() < 3) {
+                        StringBuilder nb = new StringBuilder("    neighbours of " + x + "," + y + "," + z + ":");
+                        for (int[] o : new int[][]{{1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}, {0, -1, 0}, {0, 1, 0}})
+                            nb.append(String.format(" [%+d,%+d,%+d] %s", o[0], o[1], o[2], BuiltInRegistries.BLOCK.getKey(level.getBlockState(q.set(x + o[0], y + o[1], z + o[2])).getBlock()).getPath()));
+                        detail.add(nb.toString());
                     }
                     if (leaks.size() < 12) leaks.add(x + "," + y + "," + z + (y - 1 >= floor && level.getBlockState(q.set(x, y - 1, z)).isAir() ? " (air under)" : " (air beside)")
                             + " " + level.getBiome(p).unwrapKey().map(k -> k.location().getPath()).orElse("?"));

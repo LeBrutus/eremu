@@ -1,0 +1,61 @@
+[10:39:52] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0065 97 97 16 32 interpolated false false
+[10:39:52] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0066 50 50 32 886 banded CPU
+[10:39:52] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0067 on 652 2360 28
+[10:39:55] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0055 PlateKey[cx=-17, cz=17] 0 0 0 12886 11725750 909
+[10:39:55] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0056 PlateKey[cx=-17, cz=17] 18283 150 6255 12028 34
+[10:39:55] [streamsreflowing-prefetch/INFO] (StreamsReflowing) [SR-NETHASH] plate PlateKey[cx=-17, cz=17] segs=7326 lakes=1 shape=3c563cea0a08f2f6
+[10:40:02] [Worker-Main-2/INFO] (StreamsReflowing) SR-D0065 98 98 16 32 interpolated false false
+[10:40:02] [Worker-Main-2/INFO] (StreamsReflowing) SR-D0066 50 50 32 780 banded CPU
+[10:40:03] [Worker-Main-2/INFO] (StreamsReflowing) SR-D0067 on 1069 2064 52
+[10:40:03] [Worker-Main-2/INFO] (StreamsReflowing) SR-D0055 PlateKey[cx=-17, cz=16] 0 0 0 2010 1710824 851
+[10:40:03] [Worker-Main-2/INFO] (StreamsReflowing) SR-D0056 PlateKey[cx=-17, cz=16] 2243 0 267 1976 11
+[10:40:03] [Worker-Main-2/INFO] (StreamsReflowing) [SR-NETHASH] plate PlateKey[cx=-17, cz=16] segs=270 lakes=1 shape=733d0881c8abc4f8
+[10:40:08] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0065 97 98 16 32 interpolated false false
+[10:40:08] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0066 50 50 32 852 banded CPU
+[10:40:09] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0067 on 1827 2235 82
+[10:40:09] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0055 PlateKey[cx=4, cz=5] 0 0 0 811 800802 987
+[10:40:09] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0056 PlateKey[cx=4, cz=5] 811 1866 0 811 0
+[10:40:09] [streamsreflowing-prefetch/INFO] (StreamsReflowing) [SR-NETHASH] plate PlateKey[cx=4, cz=5] segs=0 lakes=0 shape=cbf29ce484222325
+[10:40:09] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0065 98 98 16 32 interpolated false false
+[10:40:09] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0066 50 50 32 757 banded CPU
+[10:40:09] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0067 on 1928 1928 100
+[10:40:09] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0055 PlateKey[cx=5, cz=4] 0 0 0 3 3235 1078
+[10:40:09] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0056 PlateKey[cx=5, cz=4] 3 2681 0 3 0
+[10:40:09] [streamsreflowing-prefetch/INFO] (StreamsReflowing) [SR-NETHASH] plate PlateKey[cx=5, cz=4] segs=0 lakes=0 shape=cbf29ce484222325
+[10:40:09] [Worker-Main-2/INFO] (StreamsReflowing) SR-D0065 98 97 16 32 interpolated false false
+[10:40:09] [Worker-Main-2/INFO] (StreamsReflowing) SR-D0066 50 50 32 511 banded CPU
+[10:40:10] [Worker-Main-2/INFO] (StreamsReflowing) SR-D0067 on 863 1261 68
+[10:40:10] [Worker-Main-2/INFO] (StreamsReflowing) SR-D0055 PlateKey[cx=4, cz=6] 0 0 0 1308 1274461 974
+[10:40:10] [Worker-Main-2/INFO] (StreamsReflowing) SR-D0056 PlateKey[cx=4, cz=6] 1374 0 66 1308 4
+[10:40:10] [Worker-Main-2/INFO] (StreamsReflowing) [SR-NETHASH] plate PlateKey[cx=4, cz=6] segs=0 lakes=0 shape=cbf29ce484222325
+[10:40:10] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0065 98 97 16 32 interpolated false false
+[10:40:10] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0066 50 50 32 769 banded CPU
+[10:40:10] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0067 on 1585 2015 79
+[10:40:10] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0055 PlateKey[cx=5, cz=5] 0 0 0 1243 1262608 1015
+[10:40:10] [Worker-Main-1/INFO] (StreamsReflowing) SR-D0056 PlateKey[cx=5, cz=5] 1289 1064 46 1243 3
+[10:40:10] [Worker-Main-1/INFO] (StreamsReflowing) [SR-NETHASH] plate PlateKey[cx=5, cz=5] segs=0 lakes=0 shape=cbf29ce484222325
+[10:40:13] [Worker-Main-2/INFO] (StreamsReflowing) SR-D0065 99 97 16 32 interpolated false false
+[10:40:13] [Worker-Main-2/INFO] (StreamsReflowing) SR-D0066 51 50 32 423 banded CPU
+[10:40:13] [Worker-Main-2/INFO] (StreamsReflowing) SR-D0067 on 998 998 100
+[10:40:13] [Worker-Main-2/INFO] (StreamsReflowing) SR-D0056 PlateKey[cx=4, cz=4] 0 1415 0 0 0
+[10:40:13] [Worker-Main-2/INFO] (StreamsReflowing) [SR-NETHASH] plate PlateKey[cx=4, cz=4] segs=0 lakes=0 shape=cbf29ce484222325
+[10:40:18] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0065 97 98 16 32 interpolated false false
+[10:40:18] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0066 50 50 32 611 banded CPU
+[10:40:18] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0067 on 1439 1570 92
+[10:40:18] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0055 PlateKey[cx=-1, cz=2] 0 0 0 562 553145 984
+[10:40:18] [streamsreflowing-prefetch/INFO] (StreamsReflowing) SR-D0056 PlateKey[cx=-1, cz=2] 572 1478 10 562 1
+[10:40:18] [streamsreflowing-prefetch/INFO] (StreamsReflowing) [SR-NETHASH] plate PlateKey[cx=-1, cz=2] segs=0 lakes=0 shape=cbf29ce484222325
+[10:40:42] [Server thread/INFO] (RealTerra) Self test written to /home/user/rt-b4/run/selftest/./world/./realterra-selftest
+[10:40:42] [Server thread/INFO] (Minecraft) Stopping server
+[10:40:42] [Server thread/INFO] (Minecraft) Saving players
+[10:40:42] [Server thread/INFO] (Minecraft) Saving worlds
+[10:40:44] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[10:40:44] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[10:40:44] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[10:40:44] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/realterra:vanilla_benchmark
+[10:40:44] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[10:40:44] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[10:40:44] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[10:40:44] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (vanilla_benchmark): All chunks are saved
+[10:40:44] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+---- report: run/selftest/world/realterra-selftest/report.txt
