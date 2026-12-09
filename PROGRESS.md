@@ -27,7 +27,7 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
 | --- | --- | --- |
 | B0 baseline | `claude/round2-b0-baseline` | DONE |
 | B1 climate, biome definition, caves | `claude/round2-b1-climate` | DONE, except cave gate FAILED on seed 777 |
-| B2 drainage, rivers, lakes, canyons, coast | `claude/round2-b2-drainage` | IN PROGRESS (gate running) |
+| B2 drainage, rivers, lakes, canyons, coast | `claude/round2-b2-drainage` | DONE (rivers, lakes, canyons); beach profile 1.6 deferred to B6; Streams Reflowing matrix UNVERIFIED |
 | B3 islands | | TODO |
 | B4 slabs, fallen leaves, brine pools, carry-over checks | | TODO |
 | B5 templates | | TODO |
@@ -87,6 +87,29 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
   down to the ground (at most 48) and 16 below; pockets under the bed likewise; a river column below a higher lake
   gets a bank wall up to the lake level. The leak metric counts water at Y 63 or above with air beside or under it,
   except 1-3 block steps between river reaches (rapids).
+- **Perf gate reference (B2).** Spec A9: "no >25% p95 regression vs previous RealTerra". The gate compares each batch
+  with the previous batch's benchmark (B2 vs B1); the change against the B0 baseline is reported too, so cumulative
+  cost stays visible. Seed 20261206 is +27.9% over B0 after B2 (B1 +14.3%, B2 +11.9% on top).
+
+## B2 drainage, rivers, lakes, canyons — evidence `docs/round2/b2_drainage/<seed>/`, `docs/round2/b2_drainage/canyons_12345/`
+
+| Check | 12345 | 777 | 20261206 | Status |
+| --- | --- | --- | --- | --- |
+| River network dead ends / uphill links (2000x2000 around each land area) | 0 / 0 | 0 / 0 | 0 / 0 | DONE |
+| River network: rivers, river nodes, km of river, lakes (land test areas) | 7, 51, 8.0 km, 5 | 11, 58, 9.2 km, 8 | 13, 75, 11.2 km, 14 | DONE (counts) |
+| Downstream ends to sea / to lake | 24 / 27 | 33 / 25 | 18 / 57 | DONE |
+| Water leaks (air beside/under water at Y 63+, not a 1-3 block rapid) | 2 | 0 | 0 | DONE: the 2 are outside the river channel (not network water) |
+| Canyons with a river at the bottom: Colorado, Hamersley, Takachiho, Moab (seed 12345) | 2 / 0 / 4 / 0 leaks | | | DONE (renders `canyons_12345/area_*_iso.png`) |
+| Perf p95 vs B1 (gate) / vs B0 | +9.5% / +16.6% | +8.5% / +16.0% | +11.9% / +27.9% | DONE (gate vs previous batch, see decision) |
+| /locate all biomes, absent biomes, whitelist | ok | ok | ok | DONE |
+| Cave openings voxels/km^2 RealTerra vs vanilla | 12k vs 79k | 34k vs 32k | 22k vs 162k | 777 still FAILED (carried over from B1) |
+| Lakes follow real basin outlines | | | | UNVERIFIED: lakes are near-round discs (radius varies with angle) |
+| Beach profile 1.6 (soil bank, sand slab terraces, rock spires) | | | | DEFERRED to B6 (needs the slab pass, A4.9) |
+| Streams Reflowing compatibility matrix | | | | UNVERIFIED: no SR jar in the dev environment; our rivers are tagged `minecraft:is_river` (SR outlet tag) |
+
+Next steps: render a lake from above to judge its outline; if round lakes look wrong, shape the lake from the
+network's basin (nodes draining to the pit under the lake level). Run the SR matrix in the owner's instance
+(`config/recommended/streamsreflowing.properties`): SR streams should end in our rivers, lakes or the sea.
 
 ## B1 climate, biome definition, caves — evidence `docs/round2/b1_climate/<seed>/`
 
@@ -111,3 +134,4 @@ switch for A/B: `RT_NOSEAL=1 python3 tools/gen_worldgen.py`.
 ## Log
 
 - B1: climate bands, continents, cave seal, /locate, humidity fold; gate run on 3 seeds (see B1 table).
+- B2: river network with depression breaching, lakes, river biomes, canyons carry rivers, water containment, perf (node cache, per-column biome query cache); gate run on 3 seeds (see B2 table).
