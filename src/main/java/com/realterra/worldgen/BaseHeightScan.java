@@ -15,4 +15,28 @@ public final class BaseHeightScan {
     /** Noise cells filled with the limit, and the cells a full fill would have used (diagnostics). */
     public static final java.util.concurrent.atomic.AtomicLong FILL_CELLS = new java.util.concurrent.atomic.AtomicLong(),
             FILL_CELLS_FULL = new java.util.concurrent.atomic.AtomicLong();
+
+    /** Calls answered with the 2D estimate for Streams Reflowing (diagnostics). */
+    public static final java.util.concurrent.atomic.AtomicLong SR_FAST = new java.util.concurrent.atomic.AtomicLong();
+    private static final StackWalker WALKER = StackWalker.getInstance();
+
+    /** True when the current getBaseHeight call comes from Streams Reflowing's stream planning (a few frames up). */
+    public static boolean fromStreamsReflowing() {
+        return WALKER.walk(s -> s.skip(2).limit(6).anyMatch(f -> f.getClassName().startsWith("dev.streamsreflowing.")));
+    }
+
+    /**
+     * B10: cheap answer to getBaseHeight from the 2D terrain height alone (no 3D density, aquifer or caves): the
+     * height above the top solid block, raised to the sea level for heightmaps that count water. Null when the
+     * router is not RealTerra's.
+     */
+    public static Integer estimate(net.minecraft.world.level.levelgen.RandomState state,
+                                   net.minecraft.world.level.levelgen.Heightmap.Types type, int x, int z, int seaLevel) {
+        var h = com.realterra.worldgen.placement.WiredMasks.heightOrNull(state);
+        if (h == null) return null;
+        int top = (int) Math.ceil(h.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z)));
+        boolean water = type != net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG
+                && type != net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR;
+        return water ? Math.max(top, seaLevel) : top;
+    }
 }
