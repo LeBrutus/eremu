@@ -31,7 +31,7 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
 | B3 islands | `claude/round2-b3-islands` | DONE (Socotra, Azores, Aeolian, islets, atolls via existing landform); visual review UNVERIFIED |
 | B4 slabs, fallen leaves, brine pools, carry-over checks | `claude/round2-b4-slabs` | DONE; slab drawing on the client UNVERIFIED |
 | B5 templates | `claude/round2-b5-templates` | DONE; look in a client UNVERIFIED |
-| B6 shared geology, erosion filter, data maps, gradients, contours | `claude/round2-b6-geology` | PART 1 DONE (filter, gradients, soil depth, contours, checks); rest TODO |
+| B6 shared geology, erosion filter, data maps, gradients, contours | `claude/round2-b6-geology` | DONE in two parts (filter, gradients, soil depth, contours, checks; snow line by aspect, talus fans, steep snow); open items listed in the B6 sections |
 | B7 biome bands | | TODO |
 | B8 plants | | TODO |
 | B9 full regression | | TODO |
@@ -198,6 +198,33 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
 - **Geology checks (B6, spec A9).** Per test area: gradient step-skips on 40+ degree faces within the biome's own
   gradient, isolated accents, snow on faces over 50 degrees, terrace area ratio of consecutive levels on soil, soil
   slope spread per 16 x 16 window, and remaining bumps / pits.
+- **Snow line by aspect (B6, spec A4.7).** `realterra:snow_line` replaces the fixed nival line in non-arid biomes:
+  north-facing slopes hold snow 12 blocks lower, sunny ridges lose it up to 8 blocks higher, hollows keep it longer;
+  the cover thins in three steps over a 24-block band (patchy, broken, full), dithered by `rock_patches` noise.
+  Aspect comes from the chunk heights (north = -Z).
+- **Talus fans (B6, spec A4.3).** `realterra:talus` replaces the round 1 scree and moss base below cliffs. It walks 8
+  directions on the wired height (4-block lattice) to the nearest cliff foot (slope >= 1.5 that climbs at least 8
+  blocks); fan length 0.6 x the cliff rise (8-40 blocks). Sorted by distance from the foot: apex (gravel, tuff), mid
+  (cobblestone, andesite), toe (mossy cobblestone in wet biomes); the fan thins with distance. Only on ground below
+  the repose angle (steeper ground stays rock).
+- **Steep snow (B6, spec A4.7).** The slab pass removes snow layers where the ground rises more than tan 50 degrees.
+
+## B6 part 2: snow line by aspect, talus fans, steep snow — evidence `docs/round2/b6b_geology/<seed>/`
+
+Extra land centres: mountain -2100,10850, redwoods 14352,-25104, Antarctic Peninsula -17345,12872 (seed 12345 map).
+
+| Check | 12345 | 777 | 20261206 | Status |
+| --- | --- | --- | --- | --- |
+| A4.3 talus sorting (rule counters: mean blocks from the cliff foot, apex / mid / toe) | 3.6 / 17.4 / 21.1 | no cliffs in the areas | 2.5 / 9.8 / 17.5 | DONE |
+| A4.7 snow line by aspect, three-step cover | Antarctic Peninsula and mountain areas | | | DONE (judge by eye in a client) |
+| A4.7 snow on faces over 50 degrees | 124 of 4577 snow columns (2.7%) | | | DONE: the rest is snow blocks as ground on 1-block steps (the cliff rule needs 2 blocks) |
+| Snow slab check (first run: a cold test area exists now) | grass slab pass, andesite slab FAIL | not run | not run | FAILED: snow does not take an andesite slab at -17345,416,12872 though it is a snow base; to debug in B7 |
+| Slab support / whitelist / log errors | 91/91, none, 0 | 91/91, none, 0 | 91/91, none, 0 | DONE |
+| Perf p95 vs B6 part 1 (gate) / vs B0 | -1.9% / +13.8% | +10.3% / +36.1% | +0.8% / +39.3% | DONE (gate); vs B0 FAILED on 777 and 20261206: perf pass planned before B9 |
+
+Still open from B6: grass lip at cliff rims, tree line warp, flow / aspect / occlusion maps, shared strata coordinate
+q (A4.2), rim splines and ledges, hybrid-multifractal base, U-then-V valleys, beach profile 1.6, small-face gradient
+skips. Dome and inselberg are now terrain shapes in B7 (`realterra:rock_hills`).
 
 ## B6 shared geology, erosion filter, data maps, gradients, contours (part 1) — evidence `docs/round2/b6_geology/<seed>/`
 
@@ -348,3 +375,4 @@ switch for A/B: `RT_NOSEAL=1 python3 tools/gen_worldgen.py`.
 - B4: slab seating (offset and shapes), soil and sand slab tags, fallen leaves block and order, brine pool seabed and footing, no particles, carry-over checks (sargassum, dunes, water features, villagers), lagoon containment; gate run on 3 seeds plus a carry-over run.
 - B5: owner's v8 templates installed and placed (tree variants, rocks, logs), procedural trees and rocks removed, 5 leaf blocks, white concrete whitelisted, galleries, vegetation check; gate on 3 seeds.
 - B6 part 1: analytic erosion filter, rock gradients, soil depth rule, bump and pit removal, geology checks; gate on 3 seeds.
+- B6 part 2: snow line by aspect, talus fans sorted by size, steep snow removal, talus counters; gate on 3 seeds.

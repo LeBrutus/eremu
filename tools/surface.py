@@ -66,12 +66,14 @@ def cliff_rules(rock, wet=False, scree=True, slope_min=CLIFF_SLOPE, face_depth=1
     # spec A4.7: below the cliff slope, worn and convex ground above the angle of repose loses its soil (soil depth
     # under 1): the rock shows through, so grass does not end in a straight line at the cliff edge
     rules.append(cond(slope(REPOSE, slope_min), cond(soil_depth(0.0, 1.0), cond(near_surface(2), cond(floor(), rock)))))
-    base = cond(NOT(steep), cond(near_surface(1), cond(floor(0, False), cond(near_cliff(4, 5), None))))
-    if wet:
-        base['then_run']['then_run']['then_run']['then_run'] = seq(
-            cond(nthresh('realterra:cliff_streaks', -0.15, 1e6), block('minecraft:moss_block')), SCREE)
-        rules.append(base)
-    elif scree:
-        base['then_run']['then_run']['then_run']['then_run'] = SCREE
-        rules.append(base)
+    if wet or scree:
+        # spec A4.3: talus fan at the cliff foot, sorted fine (apex) to coarse (toe), length from the cliff's rise
+        rules.append(cond(NOT(steep), cond(near_surface(1), cond(floor(0, False), talus(wet)))))
     return rules
+
+
+def talus(wet):
+    toe = ['minecraft:mossy_cobblestone', 'minecraft:cobblestone'] if wet else ['minecraft:cobblestone', 'minecraft:andesite']
+    return {'type': 'realterra:talus', 'apex': [state('minecraft:gravel'), state('minecraft:tuff')],
+            'mid': [state('minecraft:cobblestone'), state('minecraft:andesite')], 'toe': [state(b) for b in toe],
+            'max_length': 40, 'min_rise': 8, 'noise': 'realterra:rock_patches'}

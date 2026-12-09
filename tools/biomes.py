@@ -339,7 +339,9 @@ def altitude_rules(b):
     dry = b.get('band') == 'arid' or b['ground']['top'] not in (B + 'grass_block', B + 'podzol', B + 'moss_block')
     rock = b.get('montane_rock', B + 'stone')
     # Part B 1.2: no snow in deserts; arid peaks stay bare rock and gravel above the alpine line
-    rules = [cond(y_above(niv, 2), ground_rules(ALPINE_DRY if b.get('band') == 'arid' else NIVAL)),
+    # spec A4.7: the nival line by aspect and in three coverage steps (realterra:snow_line); arid peaks keep the plain line
+    niv_c = y_above(niv, 2) if b.get('band') == 'arid' else {'type': 'realterra:snow_line', 'y': int(niv), 'noise': 'realterra:rock_patches'}
+    rules = [cond(niv_c, ground_rules(ALPINE_DRY if b.get('band') == 'arid' else NIVAL)),
              cond(y_above(alp, 2), ground_rules(ALPINE_DRY if dry else ALPINE))]
     if not b.get('no_montane_rock'):
         rules.append(cond(y_above(mont, 2), ground_rules(dict(b['ground'], patches=[('minecraft:surface', 0.45, 1e6, rock)] + b['ground'].get('patches', [])))))

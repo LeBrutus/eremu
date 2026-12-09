@@ -1224,58 +1224,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -1283,12 +1259,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 340
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 340,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -2063,58 +2036,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -2122,12 +2071,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 480
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 480,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -2768,38 +2714,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -2807,12 +2749,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 600
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 600,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -4211,38 +4150,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -4933,38 +4868,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -4972,12 +4903,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 680
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 680,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -5637,12 +5565,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 340
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 340,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -6175,12 +6100,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 340
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 340,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -6685,38 +6607,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -6724,12 +6642,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 340
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 340,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -7313,38 +7228,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -7352,12 +7263,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 340
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 340,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -8102,58 +8010,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -8161,12 +8045,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 480
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 480,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -8890,58 +8771,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -8949,12 +8806,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 480
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 480,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -9677,38 +9531,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -9716,12 +9566,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 480
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 480,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -10438,38 +10285,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -10477,12 +10320,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 480
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 480,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -11197,58 +11037,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -11256,12 +11072,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 480
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 480,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -11881,38 +11694,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -11920,12 +11729,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 480
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 480,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -12627,38 +12433,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -12666,12 +12468,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 480
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 480,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -13386,58 +13185,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -13445,12 +13220,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 480
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 480,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -14195,58 +13967,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -14254,12 +14002,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 480
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 480,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -14983,58 +14728,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -15042,12 +14763,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 600
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 600,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -15731,38 +15449,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -15770,12 +15484,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 600
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 600,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -16459,38 +16170,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -16498,12 +16205,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 600
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 600,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -17171,38 +16875,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -17210,12 +16910,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 600
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 600,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -17962,38 +17659,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -18001,12 +17694,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 600
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 600,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -18744,38 +18434,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -18783,12 +18469,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 600
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 600,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -19503,58 +19186,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -19562,12 +19221,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 600
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 600,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -20330,58 +19986,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -20389,12 +20021,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 600
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 600,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -21136,58 +20765,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -21195,12 +20800,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 600
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 600,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -21897,58 +21499,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -21956,12 +21534,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 600
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 600,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -23770,38 +23345,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -24513,38 +24084,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -25256,38 +24823,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -26050,38 +25613,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -26826,38 +26385,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -27602,38 +27157,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -28351,38 +27902,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -29082,38 +28629,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -29843,38 +29386,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -30686,58 +30225,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -30745,12 +30260,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 600
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 600,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -31473,38 +30985,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -32264,38 +31772,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -33007,38 +32511,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -33720,38 +33220,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -33759,12 +33255,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 680
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 680,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -34478,38 +33971,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -34517,12 +34006,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 680
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 680,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -35202,58 +34688,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -35261,12 +34723,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 680
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 680,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -35981,58 +35440,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -36040,12 +35475,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 680
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 680,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -36778,58 +36210,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -36837,12 +36245,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 680
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 680,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -37579,58 +36984,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -37638,12 +37019,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 680
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 680,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -42808,58 +42186,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -42867,12 +42221,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 600
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 600,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -43602,58 +42953,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -43661,12 +42988,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 480
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 480,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -44374,38 +43698,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -45148,58 +44468,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "minecraft:sequence",
-                            "sequence": [
-                              {
-                                "type": "minecraft:condition",
-                                "if_true": {
-                                  "type": "minecraft:noise_threshold",
-                                  "noise": "realterra:cliff_streaks",
-                                  "min_threshold": -0.15,
-                                  "max_threshold": 1000000.0
-                                },
-                                "then_run": {
-                                  "type": "minecraft:block",
-                                  "result_state": {
-                                    "Name": "minecraft:moss_block"
-                                  }
-                                }
-                              },
-                              {
-                                "type": "realterra:palette",
-                                "entries": [
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:gravel"
-                                    },
-                                    "weight": 4
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:cobblestone"
-                                    },
-                                    "weight": 2
-                                  },
-                                  {
-                                    "state": {
-                                      "Name": "minecraft:andesite"
-                                    },
-                                    "weight": 1
-                                  }
-                                ],
-                                "noise": "realterra:cliff_streaks",
-                                "xz_scale": 0.35,
-                                "y_scale": 0.35
-                              }
-                            ]
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:mossy_cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }
@@ -45207,12 +44503,9 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:y_above",
-                      "anchor": {
-                        "absolute": 680
-                      },
-                      "surface_depth_multiplier": 2,
-                      "add_stone_depth": false
+                      "type": "realterra:snow_line",
+                      "y": 680,
+                      "noise": "realterra:rock_patches"
                     },
                     "then_run": {
                       "type": "minecraft:condition",
@@ -46088,58 +45381,34 @@
                             "secondary_depth_range": 0
                           },
                           "then_run": {
-                            "type": "minecraft:condition",
-                            "if_true": {
-                              "type": "realterra:near_cliff",
-                              "radius": 4,
-                              "rise": 5
-                            },
-                            "then_run": {
-                              "type": "minecraft:sequence",
-                              "sequence": [
-                                {
-                                  "type": "minecraft:condition",
-                                  "if_true": {
-                                    "type": "minecraft:noise_threshold",
-                                    "noise": "realterra:cliff_streaks",
-                                    "min_threshold": -0.15,
-                                    "max_threshold": 1000000.0
-                                  },
-                                  "then_run": {
-                                    "type": "minecraft:block",
-                                    "result_state": {
-                                      "Name": "minecraft:moss_block"
-                                    }
-                                  }
-                                },
-                                {
-                                  "type": "realterra:palette",
-                                  "entries": [
-                                    {
-                                      "state": {
-                                        "Name": "minecraft:gravel"
-                                      },
-                                      "weight": 4
-                                    },
-                                    {
-                                      "state": {
-                                        "Name": "minecraft:cobblestone"
-                                      },
-                                      "weight": 2
-                                    },
-                                    {
-                                      "state": {
-                                        "Name": "minecraft:andesite"
-                                      },
-                                      "weight": 1
-                                    }
-                                  ],
-                                  "noise": "realterra:cliff_streaks",
-                                  "xz_scale": 0.35,
-                                  "y_scale": 0.35
-                                }
-                              ]
-                            }
+                            "type": "realterra:talus",
+                            "apex": [
+                              {
+                                "Name": "minecraft:gravel"
+                              },
+                              {
+                                "Name": "minecraft:tuff"
+                              }
+                            ],
+                            "mid": [
+                              {
+                                "Name": "minecraft:cobblestone"
+                              },
+                              {
+                                "Name": "minecraft:andesite"
+                              }
+                            ],
+                            "toe": [
+                              {
+                                "Name": "minecraft:mossy_cobblestone"
+                              },
+                              {
+                                "Name": "minecraft:cobblestone"
+                              }
+                            ],
+                            "max_length": 40,
+                            "min_rise": 8,
+                            "noise": "realterra:rock_patches"
                           }
                         }
                       }
@@ -46423,38 +45692,34 @@
                             "secondary_depth_range": 0
                           },
                           "then_run": {
-                            "type": "minecraft:condition",
-                            "if_true": {
-                              "type": "realterra:near_cliff",
-                              "radius": 4,
-                              "rise": 5
-                            },
-                            "then_run": {
-                              "type": "realterra:palette",
-                              "entries": [
-                                {
-                                  "state": {
-                                    "Name": "minecraft:gravel"
-                                  },
-                                  "weight": 4
-                                },
-                                {
-                                  "state": {
-                                    "Name": "minecraft:cobblestone"
-                                  },
-                                  "weight": 2
-                                },
-                                {
-                                  "state": {
-                                    "Name": "minecraft:andesite"
-                                  },
-                                  "weight": 1
-                                }
-                              ],
-                              "noise": "realterra:cliff_streaks",
-                              "xz_scale": 0.35,
-                              "y_scale": 0.35
-                            }
+                            "type": "realterra:talus",
+                            "apex": [
+                              {
+                                "Name": "minecraft:gravel"
+                              },
+                              {
+                                "Name": "minecraft:tuff"
+                              }
+                            ],
+                            "mid": [
+                              {
+                                "Name": "minecraft:cobblestone"
+                              },
+                              {
+                                "Name": "minecraft:andesite"
+                              }
+                            ],
+                            "toe": [
+                              {
+                                "Name": "minecraft:cobblestone"
+                              },
+                              {
+                                "Name": "minecraft:andesite"
+                              }
+                            ],
+                            "max_length": 40,
+                            "min_rise": 8,
+                            "noise": "realterra:rock_patches"
                           }
                         }
                       }
@@ -46665,38 +45930,34 @@
                           "secondary_depth_range": 0
                         },
                         "then_run": {
-                          "type": "minecraft:condition",
-                          "if_true": {
-                            "type": "realterra:near_cliff",
-                            "radius": 4,
-                            "rise": 5
-                          },
-                          "then_run": {
-                            "type": "realterra:palette",
-                            "entries": [
-                              {
-                                "state": {
-                                  "Name": "minecraft:gravel"
-                                },
-                                "weight": 4
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:cobblestone"
-                                },
-                                "weight": 2
-                              },
-                              {
-                                "state": {
-                                  "Name": "minecraft:andesite"
-                                },
-                                "weight": 1
-                              }
-                            ],
-                            "noise": "realterra:cliff_streaks",
-                            "xz_scale": 0.35,
-                            "y_scale": 0.35
-                          }
+                          "type": "realterra:talus",
+                          "apex": [
+                            {
+                              "Name": "minecraft:gravel"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "mid": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "toe": [
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            }
+                          ],
+                          "max_length": 40,
+                          "min_rise": 8,
+                          "noise": "realterra:rock_patches"
                         }
                       }
                     }

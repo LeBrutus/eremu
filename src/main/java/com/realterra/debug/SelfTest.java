@@ -610,6 +610,44 @@ public final class SelfTest {
                 if (seen >= 3 && same == 0) isolated++;
             }
         }
+        // talus size sorting (A4.3): mean distance from the nearest rise of 8+ blocks (steeper than 1.2) for fine
+        // (gravel, tuff), cobble (cobblestone, andesite) and toe (mossy cobblestone) fan blocks
+        double[] tSum = new double[3]; long[] tN = new long[3]; long[][] bins = new long[3][4];
+        int[][] dir8 = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, -1}, {1, -1}, {-1, 1}};
+        for (int i = 0; i < w; i++) for (int j = 0; j < d; j++) {
+            BlockState ts = topState[i][j];
+            int cat = ts.is(Blocks.GRAVEL) || ts.is(Blocks.TUFF) ? 0 : ts.is(Blocks.COBBLESTONE) || ts.is(Blocks.ANDESITE) ? 1 : ts.is(Blocks.MOSSY_COBBLESTONE) ? 2 : -1;
+            if (cat < 0) continue;
+            double best = Double.MAX_VALUE;
+            for (int[] o : dir8) {
+                double unit = (o[0] != 0 && o[1] != 0) ? 1.414 : 1.0;
+                for (int s2 = 1; s2 <= 40; s2++) {
+                    int a = i + o[0] * s2, b = j + o[1] * s2;
+                    if (a < 0 || b < 0 || a >= w || b >= d) break;
+                    // the foot: the first block that climbs steeper than 1.5 per block, 8+ blocks within 8 blocks out
+                    if ((top[a][b] - top[a - o[0]][b - o[1]]) / unit >= 1.5) {
+                        int hi2 = top[a][b];
+                        for (int t2 = s2 + 1; t2 <= s2 + 8; t2++) {
+                            int a2 = i + o[0] * t2, b2 = j + o[1] * t2;
+                            if (a2 < 0 || b2 < 0 || a2 >= w || b2 >= d) break;
+                            hi2 = Math.max(hi2, top[a2][b2]);
+                        }
+                        if (hi2 - top[i][j] >= 8) best = Math.min(best, (s2 - 1) * unit);
+                        break;
+                    }
+                }
+            }
+            if (best == Double.MAX_VALUE) continue;
+            tSum[cat] += best; tN[cat]++;
+            bins[cat][best < 4 ? 0 : best < 12 ? 1 : best < 24 ? 2 : 3]++;
+        }
+        rep.printf("  talus sorting (A4.3): mean distance from the cliff foot: fine %.1f (%d cols), cobble %.1f (%d), toe %.1f (%d)%n",
+                tN[0] == 0 ? 0 : tSum[0] / tN[0], tN[0], tN[1] == 0 ? 0 : tSum[1] / tN[1], tN[1], tN[2] == 0 ? 0 : tSum[2] / tN[2], tN[2]);
+        var tc = com.realterra.worldgen.surface.TalusRule.COUNT; var td = com.realterra.worldgen.surface.TalusRule.DIST;
+        rep.printf("    talus rule so far (world): apex %d columns at mean %.1f blocks from the foot, mid %d at %.1f, toe %d at %.1f%n",
+                tc.get(0), tc.get(0) == 0 ? 0 : td.get(0) / (double) tc.get(0), tc.get(1), tc.get(1) == 0 ? 0 : td.get(1) / (double) tc.get(1),
+                tc.get(2), tc.get(2) == 0 ? 0 : td.get(2) / (double) tc.get(2));
+        rep.printf("    by distance 0-4 / 4-12 / 12-24 / 24-40: fine %s, cobble %s, toe %s%n", java.util.Arrays.toString(bins[0]), java.util.Arrays.toString(bins[1]), java.util.Arrays.toString(bins[2]));
         // single-block bumps and pits left on soil (A4.9)
         long soilCols = 0, bumpsLeft = 0;
         for (int i = 1; i < w - 1; i++) for (int j = 1; j < d - 1; j++) {

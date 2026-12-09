@@ -74,6 +74,14 @@ public class SlabSmoothingFeature extends Feature<NoneFeatureConfiguration> {
             bumps++;
             any = true;
         }
+        // spec A4.7: snow never sits on faces steeper than about 50 degrees (snow layers dropped on every top block)
+        for (int i = 1; i <= 16; i++) for (int j = 1; j <= 16; j++) {
+            int g = ground[i][j];
+            if (g == UNKNOWN || ground[i - 1][j] == UNKNOWN || ground[i + 1][j] == UNKNOWN || ground[i][j - 1] == UNKNOWN || ground[i][j + 1] == UNKNOWN) continue;
+            double gx = (ground[i + 1][j] - ground[i - 1][j]) / 2.0, gz = (ground[i][j + 1] - ground[i][j - 1]) / 2.0;
+            if (gx * gx + gz * gz <= 1.19 * 1.19) continue;   // tan 50 degrees
+            if (level.getBlockState(mp.set(x0 + i, g + 1, z0 + j)).is(Blocks.SNOW)) { level.setBlock(mp, Blocks.AIR.defaultBlockState(), 2); any = true; }
+        }
         for (int i = 1; i <= 16; i++) {
             for (int j = 1; j <= 16; j++) {
                 int g = ground[i][j];
