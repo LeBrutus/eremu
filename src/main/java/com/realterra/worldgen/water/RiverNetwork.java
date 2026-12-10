@@ -107,6 +107,9 @@ public final class RiverNetwork {
     public static RiverNetwork forSeed(long seed) { return BY_SEED.get(seed); }
 
     /** B10: the network when exactly one world seed is loaded (null otherwise). */
+    /** B13: the network of a world seed (as RiverCarve keys it), or null if it is not built yet. */
+    public static RiverNetwork bySeed(long seed) { return BY_SEED.get(seed); }
+
     public static RiverNetwork only() {
         if (BY_SEED.size() != 1) return null;
         for (RiverNetwork n : BY_SEED.values()) return n;

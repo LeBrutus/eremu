@@ -423,6 +423,10 @@ def biome_surface_rule(b):
     import archetypes
     if any(k == 'rock_hills' and b['id'] in bs for k, bs, *_ in archetypes.INSTANCES):
         rules.insert(0, cond({'type': 'realterra:rock_hill', 'min': 4.0}, cond(near_surface(3), cond(floor(), rock))))
+    # B13: rock landmarks (granite towers, domes, spires, stacks, tors) are bare rock where they rise 3+ blocks
+    import landmarks
+    if 'realterra:' + b['id'] in landmarks.rock_biomes():
+        rules.insert(0, cond({'type': 'realterra:landmark_rock', 'min': 3.0}, cond(near_surface(3), cond(floor(), rock))))
     rules += altitude_rules(b) + beach_rules(b)
     return cond(dithered(['realterra:' + b['id']] + b.get('surface_also', []), b.get('dither', 40)), seq(*(rules + [ground_rules(b['ground'])])))
 

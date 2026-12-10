@@ -150,6 +150,9 @@ def density_functions():
     df['shore'] = c2d(cc({'type': 'realterra:shore_shelf', 'input': h, 'sea': RT + 'base_height', 'mask': RT + 'cliff_coast_mask',
                           'min_width': 5, 'max_width': 12, 'reach': 39, 'rise': 0.3}))
     h = RT + 'shore'
+    # B13: terrain landmarks (Part B section 3), about one per million blocks of their biome (tools/landmarks.py)
+    df['landmarks'] = c2d(cc({'type': 'realterra:landmarks', 'noise': 'realterra:landform_a', 'input': h, 'base': RT + 'base_height'}))
+    h = RT + 'landmarks'
     # stacked landforms (a cone on a high plateau) bend smoothly below the build limit
     df['height_raw'] = c2d(cc({'type': 'realterra:soft_cap', 'input': h, 'knee': float(MAX_Y - 144), 'limit': float(MAX_Y - 34)}, tiled=True))
     archetype_features()
@@ -393,6 +396,9 @@ def biome_source():
     import rivers
     with open(os.path.join(os.path.dirname(__file__), '..', 'src/main/resources/realterra_rivers.json'), 'w') as f:
         json.dump(rivers.config(), f, indent=1)
+    import landmarks
+    with open(os.path.join(os.path.dirname(__file__), '..', 'src/main/resources/realterra_landmarks.json'), 'w') as f:
+        json.dump(landmarks.config(), f, indent=1)
     with open(os.path.join(os.path.dirname(__file__), '..', 'src/main/resources/realterra_cells.json'), 'w') as f:
         json.dump(cfg, f, indent=1)
     src = {'type': 'realterra:cells', 'biomes': [e['id'] for e in cfg['biomes']], 'dither': 24,

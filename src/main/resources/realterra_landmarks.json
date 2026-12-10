@@ -1,0 +1,138 @@
+{
+ "grid": 1000,
+ "margin": 40,
+ "landmarks": [
+  {
+   "biome": "realterra:patagonian_andes",
+   "shape": "towers3",
+   "sea": 0,
+   "step": 0,
+   "ridge": 70,
+   "saddle": 0.35,
+   "rock": 1,
+   "radius": 70,
+   "height": 230
+  },
+  {
+   "biome": "realterra:antarctic_peninsula",
+   "shape": "twin",
+   "sea": 0,
+   "step": 0,
+   "ridge": 0,
+   "saddle": 0.35,
+   "rock": 1,
+   "radius": 90,
+   "height": 200
+  },
+  {
+   "biome": "realterra:antarctic_ice_sheet",
+   "shape": "spire",
+   "sea": 0,
+   "step": 0,
+   "ridge": 0,
+   "saddle": 0.35,
+   "rock": 1,
+   "radius": 26,
+   "height": 170
+  },
+  {
+   "biome": "realterra:phang_nga_bay",
+   "shape": "spire",
+   "sea": 1,
+   "step": 0,
+   "ridge": 0,
+   "saddle": 0.35,
+   "rock": 1,
+   "radius": 16,
+   "height": 110
+  },
+  {
+   "biome": "realterra:ha_long_bay",
+   "shape": "twin",
+   "sea": 1,
+   "step": 0,
+   "ridge": 0,
+   "saddle": 0.25,
+   "rock": 1,
+   "radius": 34,
+   "height": 95
+  },
+  {
+   "biome": "realterra:fiordland",
+   "shape": "dome",
+   "sea": 1,
+   "step": 0,
+   "ridge": 0,
+   "saddle": 0.35,
+   "rock": 1,
+   "radius": 150,
+   "height": 260
+  },
+  {
+   "biome": "realterra:malagasy_highlands",
+   "shape": "dome",
+   "sea": 0,
+   "step": 0,
+   "ridge": 0,
+   "saddle": 0.35,
+   "rock": 1,
+   "radius": 120,
+   "height": 150
+  },
+  {
+   "biome": "realterra:patagonian_steppe",
+   "shape": "mesa",
+   "sea": 0,
+   "step": 10,
+   "ridge": 0,
+   "saddle": 0.35,
+   "rock": 0,
+   "radius": 110,
+   "height": 70
+  },
+  {
+   "biome": "realterra:south_iceland_coast",
+   "shape": "stacks",
+   "sea": 1,
+   "step": 0,
+   "ridge": 0,
+   "saddle": 0.35,
+   "rock": 1,
+   "radius": 60,
+   "height": 55
+  },
+  {
+   "biome": "realterra:chukotka_tundra",
+   "shape": "pingo",
+   "sea": 0,
+   "step": 0,
+   "ridge": 0,
+   "saddle": 0.35,
+   "rock": 0,
+   "radius": 34,
+   "height": 26
+  },
+  {
+   "biome": "realterra:great_rift_valley_savanna",
+   "shape": "kopje",
+   "sea": 0,
+   "step": 0,
+   "ridge": 0,
+   "saddle": 0.35,
+   "rock": 1,
+   "radius": 40,
+   "height": 24
+  },
+  {
+   "biome": "realterra:black_forest",
+   "shape": "tor",
+   "sea": 0,
+   "step": 0,
+   "ridge": 0,
+   "saddle": 0.35,
+   "rock": 1,
+   "radius": 18,
+   "height": 22
+  }
+ ]
+}

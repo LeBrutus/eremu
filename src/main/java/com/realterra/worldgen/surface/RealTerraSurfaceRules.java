@@ -11,6 +11,7 @@ public final class RealTerraSurfaceRules {
         Registry.register(BuiltInRegistries.MATERIAL_CONDITION, RealTerra.id("slope"), SlopeCondition.CODEC);
         Registry.register(BuiltInRegistries.MATERIAL_CONDITION, RealTerra.id("soil_depth"), SoilDepthCondition.CODEC);
         Registry.register(BuiltInRegistries.MATERIAL_CONDITION, RealTerra.id("rock_hill"), RockHillCondition.CODEC);
+        Registry.register(BuiltInRegistries.MATERIAL_CONDITION, RealTerra.id("landmark_rock"), LandmarkRockCondition.CODEC);
         Registry.register(BuiltInRegistries.MATERIAL_CONDITION, RealTerra.id("snow_line"), SnowLineCondition.CODEC);
         Registry.register(BuiltInRegistries.MATERIAL_CONDITION, RealTerra.id("exposed"), ExposedCondition.CODEC);
         Registry.register(BuiltInRegistries.MATERIAL_CONDITION, RealTerra.id("near_cliff"), NearCliffCondition.CODEC);

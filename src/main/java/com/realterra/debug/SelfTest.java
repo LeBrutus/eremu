@@ -94,6 +94,14 @@ public final class SelfTest {
                 if (f != null) centers.add(f);
                 continue;
             }
+            if (c.trim().startsWith("landmark:")) {           // B13: the nearest placed landmark of a biome
+                String id = c.trim().substring(9);
+                if (!id.contains(":")) id = "realterra:" + id;
+                int[] hit = findLandmark(level, id);
+                rep.printf("Landmark of %s: %s%n", id, hit == null ? "none within 40 grid squares" : "at " + hit[0] + "," + hit[1]);
+                if (hit != null) centers.add(hit);
+                continue;
+            }
             if (c.trim().startsWith("canyon:")) {             // B12: a canyon river (Colorado), near the biome's inner point
                 String id = c.trim().substring(7);
                 if (!id.contains(":")) id = "realterra:" + id;
@@ -299,6 +307,7 @@ public final class SelfTest {
         }
         snowSlabCheck(level, centers, rep);
         baseHeightCheck(level, centers, rep);
+        { var ls = com.realterra.worldgen.density.Landmarks.STATS; rep.printf("Landmarks (B13): candidates by outcome: no landmark biome %d, near the biome edge %d, river %d, ground %d, placed %d; placed so far %s%n", ls.get(0), ls.get(1), ls.get(2), ls.get(3), ls.get(4), com.realterra.worldgen.density.Landmarks.PLACED); }
         { var bs = com.realterra.worldgen.water.RiverCarve.BUTTE_STATS; rep.printf("Canyon buttes (B12): candidates by outcome: chance %d, not in a canyon %d, no room %d, too low %d, too wide %d, placed %d; first placed %s%n", bs.get(0), bs.get(1), bs.get(2), bs.get(3), bs.get(4), bs.get(5), com.realterra.worldgen.water.RiverCarve.BUTTE_PLACED); }
         slabSeatCheck(level, rep);
         templateCheck(level, out, rep);
@@ -318,6 +327,29 @@ public final class SelfTest {
      * radius 6400, step 32), same-biome neighbours, and distinct biomes along 3000-block walks.
      */
     /** B10: the fast getBaseHeight start (BaseHeightScanMixin) must give the same heights as the full top-down scan. */
+    /** B13: the landmarks density function of the router, or null. */
+    static com.realterra.worldgen.density.Landmarks landmarks(ServerLevel level) {
+        com.realterra.worldgen.density.Landmarks[] out = new com.realterra.worldgen.density.Landmarks[1];
+        level.getChunkSource().randomState().router().finalDensity().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
+            if (f instanceof com.realterra.worldgen.density.Landmarks l && out[0] == null) out[0] = l;
+            return f;
+        });
+        return out[0];
+    }
+
+    /** B13: centre of the nearest placed landmark of biome id, spiralling over the landmark grid from 0,0. */
+    static int[] findLandmark(ServerLevel level, String id) {
+        var lm = landmarks(level);
+        if (lm == null) return null;
+        for (int ring = 0; ring <= 40; ring++)
+            for (long a = -ring; a <= ring; a++) for (long b = -ring; b <= ring; b++) {
+                if (Math.max(Math.abs(a), Math.abs(b)) != ring) continue;
+                var s = lm.site(a, b);
+                if (s != null && s.def().biome.equals(id)) return new int[]{(int) s.x(), (int) s.z()};
+            }
+        return null;
+    }
+
     private static void baseHeightCheck(ServerLevel level, List<int[]> centers, PrintWriter rep) {
         var gen = level.getChunkSource().getGenerator();
         var rs = level.getChunkSource().randomState();

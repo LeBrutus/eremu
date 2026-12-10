@@ -89,6 +89,22 @@ public final class WiredMasks {
         }
     }
 
+    private static final Map<RandomState, com.realterra.worldgen.density.Landmarks[]> LANDMARKS = new WeakHashMap<>();
+
+    /** B13: the landmarks function(s) of this world's noise router. */
+    public static com.realterra.worldgen.density.Landmarks[] landmarks(RandomState state) {
+        synchronized (LANDMARKS) {
+            return LANDMARKS.computeIfAbsent(state, s -> {
+                java.util.List<com.realterra.worldgen.density.Landmarks> l = new java.util.ArrayList<>();
+                java.util.Set<Object> seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+                s.router().finalDensity().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
+                    if (f instanceof com.realterra.worldgen.density.Landmarks x && seen.add(x)) l.add(x);
+                    return f; });
+                return l.toArray(new com.realterra.worldgen.density.Landmarks[0]);
+            });
+        }
+    }
+
     private static final Map<RandomState, DensityFunction> HEIGHT = new WeakHashMap<>();
 
     /** The seed-wired terrain height (2D, before 3D detail and caves) of this world's noise router. */

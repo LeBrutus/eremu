@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:landmarks",
+      "noise": "realterra:landform_a",
+      "input": "realterra:overworld/shore",
+      "base": "realterra:overworld/base_height"
+    }
+  }
+}

@@ -4,7 +4,7 @@
     "type": "realterra:column_cache",
     "argument": {
       "type": "realterra:soft_cap",
-      "input": "realterra:overworld/shore",
+      "input": "realterra:overworld/landmarks",
       "knee": 880.0,
       "limit": 990.0
     },
