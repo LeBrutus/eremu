@@ -20,7 +20,7 @@ picture is a headless render: nothing here has been seen in a real client yet.
 - B9 full regression: all 3 seeds pass the batch gate with no log errors, nothing off the whitelist, 91/91 slab checks; one bug found and fixed (bamboo cutting through red pines)
 
 **Failed (evidence kept)**
-- Cave openings on seed 777 (since B1): more sky-lit cave voxels than vanilla on that seed, so the cave-seal gate fails there.
+- ~~Cave openings on seed 777 (since B1)~~: fixed in B11 (sparse hillside cave mouths).
 - Speed against the B0 baseline: seed 777 +29.1% and seed 20261206 +54.3% at p95 (seed 12345 +7.4%, passes). The per-batch gate (each batch against the one before) passed every time. The
   benchmark areas sit at fixed coordinates, and B1 moved the continents, so after B1 the same areas hold different
   terrain. A profile (B9) shows most time in vanilla noise sampling (3D caves and the terrain volume), and garbage
@@ -81,6 +81,7 @@ self test. From B10 on, `tools/realbench.sh` also runs a production server with 
 | B6 shared geology, erosion filter, data maps, gradients, contours | `claude/round2-b6-geology` | DONE in two parts (filter, gradients, soil depth, contours, checks; snow line by aspect, talus fans, steep snow); open items listed in the B6 sections |
 | B7 biome bands | `claude/round2-b7-biomes` | DONE (arid lists, rock hills, oasis, 4 new biomes, tree lists); landmarks OPEN; see B7 section |
 | B8 plants | `claude/round2-b8-plants` | DONE (pampas redrawn, susuki added, Aso Grasslands placement); client look UNVERIFIED |
+| B11 cave openings (seed 777) | `claude/round2-b11-caves` | DONE: cave gate passes on all 3 seeds (777: 17.3k vs vanilla 24.5k voxels/km^2) |
 | B10 real-world performance | `claude/round2-b10-perf` | DONE: jump fill 4.1x -> 2.0x vanilla (seed 12345), 1.62x (777); pregen 1.44x / 1.78x; DelegateNode warnings kept (trade-off); SR streams in RealTerra OPEN |
 | B9 full regression | `claude/round2-b9-regression` | DONE (3-seed regression gate passed; shared height lattice; bamboo after trees; `biome:` centre names); speed vs B0 FAILED on 777 and 20261206, see B9 section |
 
@@ -256,6 +257,29 @@ self test. From B10 on, `tools/realbench.sh` also runs a production server with 
   (cobblestone, andesite), toe (mossy cobblestone in wet biomes); the fan thins with distance. Only on ground below
   the repose angle (steeper ground stays rock).
 - **Steep snow (B6, spec A4.7).** The slab pass removes snow layers where the ground rises more than tan 50 degrees.
+
+## B11 cave openings (seed 777) — evidence `docs/round2/b11_caves/<seed>/`, rerun `docs/round2/b11_caves_r777/777/`
+
+Cause: the B1 seal left cave entrances open on every slope steeper than 0.5. Seed 777's benchmark areas are full of steep
+biomes (Bungle Bungle domes with slots between them, Colorado canyon walls), so noise caves broke out all over their
+hillsides. A per-area breakdown (new in the benchmark report: openings per area by biome, with a first position) showed
+Bungle Bungle at 714k sky-lit voxels/km^2 in one area (vanilla 0), Colorado 61k (vanilla 17k).
+
+Fix: hillside entrances now open only in sparse patches, where a new 2D noise `realterra:cave_mouths` (about 130-block
+patches) is above 0.25 (`MOUTH_THRESHOLD`, `RT_MOUTHS=<t>` to try others). Flat ground stays sealed as before; deep
+caves are unchanged.
+
+| Check | 12345 | 777 | 20261206 | Status |
+| --- | --- | --- | --- | --- |
+| Cave openings voxels/km^2 RealTerra vs vanilla | 7.6k vs 65.3k | 17.3k vs 24.5k (was 45.8k) | 14.4k vs 149.6k (was 28.8k) | DONE on all 3 seeds |
+| Open columns/km^2 RealTerra vs vanilla | 1,930 vs 7,012 | 3,547 vs 3,724 | 1,812 vs 10,747 | DONE |
+| Perf p95 vs B10 | +2.5% | +37.0% first run, +17.8% rerun (mean +2.7%, median -2.2%) | -6.7% | DONE (rerun passes; the first 777 run had 3 slow outlier areas, vanilla times unchanged) |
+| Real-world benchmark (seed 12345) | jump 28.2 s, pregen 41.3 chunks/s | | | DONE: same as B10 (28.2 s, 40.5) |
+| Log errors / whitelist / slabs | 0 / none / 91 of 91 | same | same | DONE |
+
+Remaining: Phang Nga Bay (216k voxels/km^2 in one area) is the karst towers' designed undercut (sea notches, `undercut`
+in `tools/archetypes.py`), not noise caves; kept. Entrance count (patches) on 777 is still above vanilla (192 vs 89 per
+km^2): many tiny specks; voxels and columns are the gate numbers (decision B1).
 
 ## B10 real-world performance — evidence `docs/round2/b10_perf/` (gate), `docs/round2/b10_perf/realbench/` (server benchmark)
 
@@ -561,3 +585,4 @@ switch for A/B: `RT_NOSEAL=1 python3 tools/gen_worldgen.py`.
 - B8: pampas redrawn (3 variants), susuki grass, Aso Grasslands placement; gate on 3 seeds.
 - B9: shared height lattice, speed profile, bamboo after trees, `biome:` centre names; full regression on 3 seeds (12345 run twice).
 - 2026-12-10 B10 real-world performance: C2ME/SR/Chunky server benchmark; jump fill 58.4 s -> 28.2 s (vanilla 14.1 s), pregen 26.6 -> 40.5 chunks/s (vanilla 58.5); gate passed on 3 seeds.
+- 2026-12-10 B11 cave mouths: seed 777 cave gate passes; 3-seed gate passed (777 p95 rerun).

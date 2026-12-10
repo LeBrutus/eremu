@@ -1,0 +1,722 @@
+RealTerra self test, seed 20261206
+Dimension: minY -512 height 1536, sea level 63
+Climate spread over 262 km (percentiles 5 / 25 / 50 / 75 / 95; std dev):
+  temperature       -0.85  -0.19  -0.04   0.11   1.00   sd 0.421
+  humidity          -1.00   0.00   0.00   0.20   0.80   sd 0.423
+  continentalness   -0.71  -0.40  -0.16   0.06   0.35   sd 0.325
+  erosion           -0.51  -0.22  -0.00   0.21   0.52   sd 0.313
+  weirdness         -0.43  -0.18   0.00   0.18   0.42   sd 0.259
+Noise map 60000:96: base height -490..983 (65.1s) -> noise_60000_height.png
+    minecraft:deep_dark                              473
+    minecraft:lush_caves                             35
+    realterra:abyssal_plain                          23563
+    realterra:aeolian_volcanic_islands               843
+    realterra:alabaster_coast                        1665
+    realterra:antarctic_ice_sheet                    1203
+    realterra:antarctic_ice_shelf                    1462
+    realterra:antarctic_peninsula                    1527
+    realterra:aso_grasslands                         3087
+    realterra:azores_volcanic_islands                2712
+    realterra:black_forest                           3901
+    realterra:bungle_bungle_range                    2864
+    realterra:chukotka_tundra                        1159
+    realterra:colorado_plateau                       4990
+    realterra:coral_triangle_shallows                16156
+    realterra:emperor_seamounts                      20253
+    realterra:exmouth_peninsula                      5885
+    realterra:fiordland                              1977
+    realterra:great_barrier_reef                     15127
+    realterra:great_blue_hole                        15572
+    realterra:great_rift_valley_savanna              3933
+    realterra:guilin_karst                           4278
+    realterra:gulf_of_mexico_brine_pool              465
+    realterra:gulf_of_mexico_brine_pools             18769
+    realterra:ha_long_bay                            8784
+    realterra:hamersley_gorges                       3772
+    realterra:hejaz_wadis                            3571
+    realterra:hokkaido_volcanic_plain                3237
+    realterra:icelandic_highlands                    2099
+    realterra:japanese_ginkgo_forest                 2500
+    realterra:japanese_lily_fields                   6284
+    realterra:karelian_birch_forest                  4354
+    realterra:kimberley_scrubland                    4750
+    realterra:malagasy_highlands                     5320
+    realterra:maldivian_atoll_lagoon                 1653
+    realterra:maldivian_atolls                       14734
+    realterra:maranhao_dunes                         4937
+    realterra:mariana_trench                         22921
+    realterra:menabe_baobab_plains                   8045
+    realterra:mid_atlantic_ridge                     16591
+    realterra:moab_red_rock_country                  1591
+    realterra:monterey_kelp_forest                   16728
+    realterra:mu_cang_chai_terraces                  4363
+    realterra:najd_rocky_desert                      3085
+    realterra:namib_coast                            6768
+    realterra:northern_california_redwoods           1974
+    realterra:northern_thai_rice_terraces            4702
+    realterra:norwegian_fjords                       504
+    realterra:patagonian_andes                       807
+    realterra:patagonian_forest                      340
+    realterra:patagonian_steppe                      2402
+    realterra:phang_nga_bay                          6573
+    realterra:polar_ocean                            4793
+    realterra:river_arid                             724
+    realterra:river_cold                             1128
+    realterra:river_temperate                        1300
+    realterra:river_tropical                         1523
+    realterra:rocky_mountain_geyser_basin            1075
+    realterra:rocky_mountain_hot_spring              48
+    realterra:rocky_mountain_lakes                   1624
+    realterra:sagano_bamboo_grove                    2492
+    realterra:saharan_erg                            2269
+    realterra:sahel_scrub                            8319
+    realterra:sargasso_sea                           23958
+    realterra:scandinavian_taiga                     1935
+    realterra:siberian_tundra                        1709
+    realterra:sichuan_travertine_lakes               5015
+    realterra:socotra_coast                          2172
+    realterra:socotra_highlands                      1150
+    realterra:south_iceland_coast                    2911
+    realterra:southern_alps                          938
+    realterra:takachiho_gorge                        4335
+    realterra:tuwaiq_escarpment                      3826
+    realterra:wulingyuan_pillars                     2093
+  biomes absent from this map: none
+
+/locate biome from 0,0 (radius 6400, step 32):
+  realterra:antarctic_ice_sheet                 24139 blocks (at 21722,10530)  4 ms
+  realterra:antarctic_ice_shelf                 20841 blocks (at 20109,5477)  2 ms
+  realterra:antarctic_peninsula                 22327 blocks (at 21385,6417)  1 ms
+  realterra:siberian_tundra                     23479 blocks (at 23070,4365)  1 ms
+  realterra:chukotka_tundra                     26266 blocks (at 22161,14101)  1 ms
+  realterra:south_iceland_coast                 25209 blocks (at 25091,2439)  2 ms
+  realterra:icelandic_highlands                 21055 blocks (at 18353,10319)  1 ms
+  realterra:norwegian_fjords                    30101 blocks (at -7135,-29244)  1 ms
+  realterra:patagonian_andes                    21722 blocks (at 17742,12534)  0 ms
+  realterra:patagonian_steppe                   19361 blocks (at 19357,421)  1 ms
+  realterra:fiordland                           25524 blocks (at 24029,8610)  1 ms
+  realterra:southern_alps                       30340 blocks (at 24031,18522)  0 ms
+  realterra:hokkaido_volcanic_plain             25056 blocks (at 20108,14949)  0 ms
+  realterra:black_forest                        21986 blocks (at 21951,1243)  0 ms
+  realterra:karelian_birch_forest               20409 blocks (at 20142,3292)  0 ms
+  realterra:aso_grasslands                      17734 blocks (at 17728,-465)  0 ms
+  realterra:takachiho_gorge                     17737 blocks (at 16880,5449)  0 ms
+  realterra:japanese_ginkgo_forest              17322 blocks (at 17003,3311)  0 ms
+  realterra:japanese_lily_fields                14437 blocks (at 14219,2502)  0 ms
+  realterra:rocky_mountain_lakes                20452 blocks (at 15597,13230)  0 ms
+  realterra:northern_california_redwoods        27185 blocks (at -26772,-4725)  17 ms
+  realterra:sichuan_travertine_lakes            16885 blocks (at 14479,8687)  1 ms
+  realterra:sagano_bamboo_grove                 16395 blocks (at 15311,5864)  0 ms
+  realterra:alabaster_coast                     23041 blocks (at 20915,-9669)  1 ms
+  realterra:saharan_erg                          2786 blocks (at -2628,-925)  0 ms
+  realterra:namib_coast                          9556 blocks (at -6290,7194)  1 ms
+  realterra:tuwaiq_escarpment                    1020 blocks (at 270,984)  0 ms
+  realterra:najd_rocky_desert                    3297 blocks (at 3244,-589)  0 ms
+  realterra:hejaz_wadis                          2997 blocks (at 2656,-1390)  0 ms
+  realterra:colorado_plateau                     2194 blocks (at -2055,769)  0 ms
+  realterra:hamersley_gorges                     4870 blocks (at -978,-4771)  0 ms
+  realterra:exmouth_peninsula                    6144 blocks (at 5779,2087)  0 ms
+  realterra:great_rift_valley_savanna           10298 blocks (at 8603,-5661)  0 ms
+  realterra:menabe_baobab_plains                 7340 blocks (at -7127,-1759)  0 ms
+  realterra:malagasy_highlands                   8295 blocks (at -7891,2560)  0 ms
+  realterra:northern_thai_rice_terraces          3862 blocks (at -3455,-1726)  0 ms
+  realterra:mu_cang_chai_terraces                5812 blocks (at -3369,-4737)  0 ms
+  realterra:ha_long_bay                          6184 blocks (at -1520,5995)  0 ms
+  realterra:phang_nga_bay                        4108 blocks (at 1206,3928)  0 ms
+  realterra:rocky_mountain_geyser_basin         19917 blocks (at 19474,-4180)  0 ms
+  realterra:wulingyuan_pillars                  16143 blocks (at 16037,1850)  0 ms
+  realterra:guilin_karst                        22258 blocks (at 21905,-3951)  1 ms
+  realterra:moab_red_rock_country                3525 blocks (at 3265,1330)  0 ms
+  realterra:bungle_bungle_range                  4439 blocks (at 2917,-3347)  0 ms
+  realterra:maranhao_dunes                       6211 blocks (at -2625,5630)  0 ms
+  realterra:socotra_coast                       12760 blocks (at -46,-12760)  0 ms
+  realterra:socotra_highlands                   12824 blocks (at -1285,-12760)  0 ms
+  realterra:azores_volcanic_islands             18398 blocks (at -3116,18133)  0 ms
+  realterra:aeolian_volcanic_islands             7743 blocks (at 1361,7623)  0 ms
+  realterra:polar_ocean                         24208 blocks (at -9020,22465)  0 ms
+  realterra:monterey_kelp_forest                16767 blocks (at 16456,-3217)  1 ms
+  realterra:abyssal_plain                        7665 blocks (at -2276,7320)  1 ms
+  realterra:mid_atlantic_ridge                  17666 blocks (at -10255,-14386)  0 ms
+  realterra:mariana_trench                      12241 blocks (at -1565,12141)  0 ms
+  realterra:emperor_seamounts                   11137 blocks (at -6686,-8907)  0 ms
+  realterra:gulf_of_mexico_brine_pools           9711 blocks (at -1704,-9561)  0 ms
+  realterra:sargasso_sea                         6855 blocks (at 6356,2568)  1 ms
+  realterra:coral_triangle_shallows              7310 blocks (at 1973,7039)  1 ms
+  realterra:great_barrier_reef                   4067 blocks (at -376,4050)  1 ms
+  realterra:maldivian_atolls                     3388 blocks (at -762,3302)  1 ms
+  realterra:great_blue_hole                      7356 blocks (at -982,-7291)  1 ms
+  realterra:scandinavian_taiga                  20548 blocks (at 19126,7512)  1 ms
+  realterra:sahel_scrub                          2552 blocks (at 986,2354)  1 ms
+  realterra:patagonian_forest                   21370 blocks (at 18036,11463)  0 ms
+  realterra:kimberley_scrubland                  3203 blocks (at -1146,-2992)  1 ms
+  not found: 0; slowest 17 ms, mean 1 ms
+Cell borders sampled over 20000x20000 (land and ocean grids): 52816, between two cells of one biome: 0
+25000-block transects (2000, random start in 60000x60000, random angle): crossing 3+ climate bands 81.6%; bands crossed 1:5 2:364 3:667 4:577 5:387
+Islands per 20000x20000 block of the 60k map (ocean share from the base height):
+  block -30000,-30000: ocean  76%; socotra 1, azores 6, aeolian 4, atoll groups 3 (larger islands 14); rocky islets 10
+  block -30000,-10000: ocean  39%; socotra 0, azores 0, aeolian 3, atoll groups 10 (larger islands 13); rocky islets 27
+  block -30000, 10000: ocean  38%; socotra 0, azores 0, aeolian 5, atoll groups 5 (larger islands 10); rocky islets 22
+  block -10000,-30000: ocean  84%; socotra 2, azores 4, aeolian 3, atoll groups 7 (larger islands 16); rocky islets 2
+  block -10000,-10000: ocean  47%; socotra 0, azores 0, aeolian 10, atoll groups 9 (larger islands 19); rocky islets 19
+  block -10000, 10000: ocean  93%; socotra 1, azores 3, aeolian 9, atoll groups 7 (larger islands 20); rocky islets 1
+  block  10000,-30000: ocean  90%; socotra 0, azores 0, aeolian 0, atoll groups 4 (larger islands 4); rocky islets 0
+  block  10000,-10000: ocean  36%; socotra 0, azores 0, aeolian 0, atoll groups 2 (larger islands 2); rocky islets 0
+  block  10000, 10000: ocean  29%; socotra 0, azores 0, aeolian 0, atoll groups 6 (larger islands 6); rocky islets 0
+  total: socotra 4, azores 13, aeolian 34, atoll groups 53, rocky islets 81; blocks over 60% ocean with 3+ larger islands: 4 of 4
+  island map island_socotra_-1284_-12759.png: radius 1457, height 90, 9 blocks per pixel
+  island map island_azores_-3115_18133.png: radius 742, height 55, 5 blocks per pixel
+  island map island_aeolian_1361_7623.png: radius 531, height 327, 3 blocks per pixel
+Land by climate band over 60000x60000: polar 5%, cold 15%, temperate 25%, arid 32%, tropical 24% -> bands_60000.png
+  land regions not touching the map edge: 19 (7 of 2000+ blocks across); largest (equal-area diameter): 1505 2241 2501 2503 2618 2957 3732 6828
+  sea regions not touching the map edge: 4 (2 of 2000+ blocks across); largest (equal-area diameter): 932 1469 3873 4667
+Giant cavern layer, open fraction over 4096x4096 blocks: Y-380 0% Y-350 23% Y-300 33% Y-275 30% Y-250 27% Y-200 17% Y-170 0%
+
+Area around 0,0: 169 chunks in 20.8s (123.3 ms/chunk)
+  column-cache wirings so far 35157; heap used 1134 MB
+  surface Y range 127..263; bedrock at floor in 43264/43264 columns
+  one-block steps on grass/sand/snow: 3784, smoothed 3780 (99.9%)
+  blocks inside structure pieces (not terrain, not checked): 11 kinds, 4791 blocks
+    minecraft:deepslate                              18046464
+    minecraft:stone                                   7518086
+    minecraft:tuff                                    1598284
+    minecraft:gravel                                   470652
+    minecraft:andesite                                 240117
+    minecraft:diorite                                  222966
+    minecraft:granite                                  221989
+    minecraft:dirt                                     155812
+    minecraft:bedrock                                  107971
+    minecraft:dripstone_block                          100325
+    minecraft:coal_ore                                  75309
+    minecraft:red_sandstone                             74404
+    minecraft:deepslate_redstone_ore                    51109
+    minecraft:water                                     41940
+    minecraft:deepslate_iron_ore                        40462
+    minecraft:gold_ore                                  38701
+    minecraft:copper_ore                                35934
+    minecraft:lava                                      29890
+    minecraft:deepslate_diamond_ore                     28904
+    minecraft:deepslate_gold_ore                        26602
+    minecraft:red_sand                                  20887
+    minecraft:red_terracotta                            20200
+    minecraft:deepslate_lapis_ore                       18314
+    minecraft:pointed_dripstone                         18189
+    minecraft:iron_ore                                  16721
+    minecraft:deepslate_copper_ore                      15894
+    minecraft:orange_terracotta                          8677
+    minecraft:brown_terracotta                           7767
+    minecraft:sand                                       6541
+    minecraft:smooth_basalt                              6365
+    minecraft:calcite                                    5448
+    minecraft:sandstone                                  5121
+    realterra:juniper_leaves                             4510
+    minecraft:white_terracotta                           4440
+    minecraft:terracotta                                 4435
+    minecraft:amethyst_block                             4309
+    minecraft:coarse_dirt                                4282
+    realterra:red_terracotta_slab                        3178
+    realterra:red_sand_slab                              3123
+    minecraft:spruce_wood                                2411
+    minecraft:dead_bush                                  1949
+    minecraft:lapis_ore                                  1898
+    realterra:dry_grass                                  1708
+    minecraft:light_gray_terracotta                      1469
+    realterra:orange_terracotta_slab                     1386
+    realterra:brown_terracotta_slab                      1193
+    minecraft:cobblestone                                1111
+    minecraft:redstone_ore                                969
+    minecraft:glow_lichen                                 801
+    realterra:terracotta_slab                             787
+    realterra:coarse_dirt_slab                            771
+    realterra:sand_slab                                   744
+    realterra:gravel_slab                                 623
+    realterra:white_terracotta_slab                       594
+    minecraft:budding_amethyst                            379
+    minecraft:andesite_slab                               354
+    minecraft:spruce_leaves                               281
+    minecraft:cobblestone_slab                            253
+    minecraft:sandstone_slab                              205
+    minecraft:tuff_slab                                   180
+    minecraft:mossy_cobblestone                            87
+    realterra:spruce_bark_slab                             81
+    minecraft:magma_block                                  47
+    minecraft:diamond_ore                                  27
+    minecraft:black_terracotta                             27
+    realterra:dirt_slab                                    24
+    minecraft:raw_copper_block                             20
+    minecraft:medium_amethyst_bud                          19
+    minecraft:large_amethyst_bud                           14
+    minecraft:yellow_terracotta                            14
+    minecraft:small_amethyst_bud                           14
+    minecraft:amethyst_cluster                              9
+    minecraft:deepslate_coal_ore                            3
+    minecraft:red_sandstone_slab                            1
+    minecraft:stone_slab                                    1
+  trees and logs: 25 wood groups (largest 254 blocks), 4 floating (no wood on the ground; 4 of them within 6 blocks of the area edge, cut by it), 4791 leaf blocks, 0 unswapped marker blocks
+  talus sorting (A4.3): mean distance from the cliff foot: fine 4.6 (893 cols), cobble 6.3 (1149), toe 0.0 (0)
+    talus rule so far (world): apex 2862 columns at mean 1.9 blocks from the foot, mid 5633 at 5.9, toe 567 at 11.3
+    by distance 0-4 / 4-12 / 12-24 / 24-40: fine [424, 424, 41, 4], cobble [388, 626, 120, 15], toe [0, 0, 0, 0]
+  geology (A4.6-A4.9): 292 exposed gradient blocks on faces (40+ deg; 13468 strata-biome face columns not counted), 1135 neighbour pairs, 0 skip a step (0.00%); isolated accents 0.34%; snow on faces > 50 deg 0 of 0 snow columns; terrace area ratio within 0.5-2: 46 of 92 level pairs (50%); soil slope sd per 16x16 median 0.37 (p90 2.67, 9 windows); single-block bumps/pits on soil 22 of 26687 columns (11 removed so far)
+  streams: 43264 of 43264 columns land; inland water above sea level 0 columns; 0 columns marked stream/river (any height); 0 channels -> per 1000x1000: 0 channels, 0 stream columns
+  rivers (network, 2000x2000 around the area): 0 rivers (sources), 0 river nodes, 0 blocks of river, 0 lakes; downstream ends: 0 sea, 0 lake, 0 dead ends; uphill links 0
+  river water (blocks, this area): 0 water blocks, 0 flowing, 0 leaks (air beside or under water at Y 63 or above, not a step), 0 steps (water beside air over a lower reach: a 1-block rapid)
+  river map rivers_0_0.png: 16000 blocks square, 713 river edges, 111 lakes, 0 dead-end pits (red)
+  cave openings: 0 sky-lit cave voxels, 0 columns, 0.0 entrances per km^2
+
+Area around 3000,-2000: 169 chunks in 30.4s (179.8 ms/chunk)
+  column-cache wirings so far 35157; heap used 1137 MB
+  surface Y range 55..121; bedrock at floor in 43264/43264 columns
+  one-block steps on grass/sand/snow: 2310, smoothed 2298 (99.5%)
+  blocks inside structure pieces (not terrain, not checked): 2 kinds, 5 blocks
+    minecraft:deepslate                              16265522
+    minecraft:stone                                   3295191
+    minecraft:tuff                                    1444967
+    minecraft:gravel                                   353457
+    minecraft:dripstone_block                          262184
+    minecraft:andesite                                 208952
+    minecraft:diorite                                  194001
+    minecraft:granite                                  186309
+    minecraft:lava                                     180751
+    minecraft:water                                    111259
+    minecraft:bedrock                                  108327
+    minecraft:sandstone                                 71300
+    minecraft:dirt                                      66574
+    minecraft:sand                                      48026
+    minecraft:deepslate_redstone_ore                    45645
+    minecraft:deepslate_iron_ore                        40267
+    minecraft:pointed_dripstone                         30074
+    minecraft:copper_ore                                26183
+    minecraft:deepslate_diamond_ore                     25263
+    minecraft:deepslate_gold_ore                        23688
+    minecraft:deepslate_lapis_ore                       17332
+    minecraft:deepslate_copper_ore                      15663
+    minecraft:coal_ore                                  14706
+    minecraft:acacia_leaves                             14506
+    minecraft:red_sandstone                             12488
+    minecraft:basalt                                    10479
+    minecraft:terracotta                                 8696
+    minecraft:iron_ore                                   6443
+    minecraft:smooth_basalt                              5553
+    minecraft:calcite                                    4757
+    minecraft:coarse_dirt                                3740
+    minecraft:amethyst_block                             3698
+    minecraft:acacia_wood                                3219
+    realterra:sand_slab                                  2360
+    minecraft:red_sandstone_slab                         2079
+    minecraft:lapis_ore                                  1752
+    minecraft:cobblestone                                1638
+    minecraft:jungle_leaves                              1565
+    minecraft:redstone_ore                               1046
+    realterra:terracotta_slab                             989
+    minecraft:glow_lichen                                 890
+    minecraft:budding_amethyst                            363
+    minecraft:orange_terracotta                           332
+    realterra:gravel_slab                                 304
+    realterra:palm_wood                                   298
+    realterra:coarse_dirt_slab                            292
+    minecraft:gold_ore                                    278
+    minecraft:tuff_slab                                   180
+    minecraft:mossy_cobblestone                           144
+    minecraft:andesite_slab                               100
+    realterra:acacia_bark_slab                             74
+    minecraft:diamond_ore                                  49
+    minecraft:cobblestone_slab                             49
+    minecraft:magma_block                                  43
+    minecraft:dead_bush                                    36
+    minecraft:stone_slab                                   34
+    minecraft:raw_iron_block                               20
+    minecraft:sandstone_slab                               20
+    minecraft:large_amethyst_bud                           17
+    minecraft:medium_amethyst_bud                          15
+    realterra:orange_terracotta_slab                       15
+    minecraft:small_amethyst_bud                           13
+    minecraft:amethyst_cluster                             11
+    realterra:dirt_slab                                    11
+    minecraft:diorite_slab                                  3
+    minecraft:deepslate_coal_ore                            2
+    minecraft:granite_slab                                  2
+  trees and logs: 45 wood groups (largest 377 blocks), 4 floating (no wood on the ground; 4 of them within 6 blocks of the area edge, cut by it), 16063 leaf blocks, 0 unswapped marker blocks
+  talus sorting (A4.3): mean distance from the cliff foot: fine 6.4 (1311 cols), cobble 20.5 (2431), toe 0.0 (0)
+    talus rule so far (world): apex 6446 columns at mean 2.9 blocks from the foot, mid 9700 at 8.8, toe 1577 at 16.8
+    by distance 0-4 / 4-12 / 12-24 / 24-40: fine [339, 884, 57, 31], cobble [32, 678, 1083, 638], toe [0, 0, 0, 0]
+  geology (A4.6-A4.9): 6618 exposed gradient blocks on faces (40+ deg; 0 strata-biome face columns not counted), 25638 neighbour pairs, 64 skip a step (0.25%); isolated accents 2.45%; snow on faces > 50 deg 0 of 0 snow columns; terrace area ratio within 0.5-2: 16 of 26 level pairs (62%); soil slope sd per 16x16 median 0.97 (p90 3.64, 10 windows); single-block bumps/pits on soil 10 of 27977 columns (15 removed so far)
+  streams: 35057 of 43264 columns land; inland water above sea level 0 columns; 0 columns marked stream/river (any height); 0 channels -> per 1000x1000: 0 channels, 0 stream columns
+  rivers (network, 2000x2000 around the area): 1 rivers (sources), 11 river nodes, 1757 blocks of river, 1 lakes; downstream ends: 4 sea, 7 lake, 0 dead ends; uphill links 0
+  river water (blocks, this area): 0 water blocks, 0 flowing, 0 leaks (air beside or under water at Y 63 or above, not a step), 0 steps (water beside air over a lower reach: a 1-block rapid)
+  river map rivers_3000_-2000.png: 16000 blocks square, 757 river edges, 116 lakes, 0 dead-end pits (red)
+  cave openings: 925 sky-lit cave voxels, 425 columns, 25.0 entrances per km^2
+
+Area around -6000,4000: 169 chunks in 23.9s (141.5 ms/chunk)
+  column-cache wirings so far 35157; heap used 1287 MB
+  surface Y range 179..548; bedrock at floor in 43264/43264 columns
+  one-block steps on grass/sand/snow: 750, smoothed 750 (100.0%)
+  blocks inside structure pieces (not terrain, not checked): 46 kinds, 49667 blocks
+    minecraft:deepslate                              16551076
+    minecraft:stone                                  13825548
+    minecraft:tuff                                    1495910
+    minecraft:gravel                                   526039
+    minecraft:diorite                                  236846
+    minecraft:dirt                                     234275
+    minecraft:andesite                                 226154
+    minecraft:dripstone_block                          219964
+    minecraft:granite                                  215737
+    minecraft:coal_ore                                 195700
+    minecraft:bedrock                                  108032
+    minecraft:iron_ore                                  74100
+    minecraft:deepslate_iron_ore                        46345
+    minecraft:deepslate_redstone_ore                    46128
+    minecraft:sculk                                     34369
+    minecraft:copper_ore                                33661
+    minecraft:deepslate_diamond_ore                     25904
+    minecraft:pointed_dripstone                         24589
+    minecraft:deepslate_gold_ore                        24586
+    minecraft:stone_slab                                18809
+    minecraft:deepslate_lapis_ore                       16750
+    minecraft:deepslate_copper_ore                      15792
+    minecraft:sculk_vein                                14048
+    minecraft:cobblestone                                8552
+    minecraft:lava                                       6571
+    minecraft:smooth_basalt                              3317
+    minecraft:mossy_cobblestone                          3134
+    minecraft:calcite                                    2846
+    minecraft:amethyst_block                             2265
+    minecraft:cobblestone_slab                           2096
+    minecraft:lapis_ore                                  2035
+    minecraft:water                                      2015
+    minecraft:tuff_slab                                  1969
+    minecraft:mossy_cobblestone_slab                     1723
+    minecraft:grass_block                                1696
+    minecraft:glow_lichen                                1125
+    minecraft:redstone_ore                                907
+    realterra:grass_slab                                  767
+    realterra:gravel_slab                                 678
+    minecraft:short_grass                                 497
+    minecraft:gold_ore                                    400
+    minecraft:budding_amethyst                            207
+    minecraft:deepslate_coal_ore                          194
+    minecraft:fern                                        193
+    minecraft:mud                                         179
+    minecraft:moss_block                                  169
+    minecraft:clay                                        147
+    minecraft:raw_iron_block                              144
+    minecraft:sculk_sensor                                 92
+    minecraft:andesite_slab                                89
+    realterra:dirt_slab                                    69
+    minecraft:diamond_ore                                  56
+    realterra:rice_plant                                   54
+    realterra:moss_slab                                    54
+    minecraft:diorite_slab                                 28
+    minecraft:sculk_catalyst                               27
+    minecraft:granite_slab                                 22
+    minecraft:seagrass                                     13
+    minecraft:sculk_shrieker                                9
+    minecraft:medium_amethyst_bud                           9
+    minecraft:amethyst_cluster                              7
+    minecraft:large_amethyst_bud                            7
+    minecraft:coarse_dirt                                   3
+    minecraft:small_amethyst_bud                            2
+  trees and logs: 0 wood groups (largest 0 blocks), 0 floating (no wood on the ground; 0 of them within 6 blocks of the area edge, cut by it), 0 leaf blocks, 0 unswapped marker blocks
+  talus sorting (A4.3): mean distance from the cliff foot: fine 2.7 (1856 cols), cobble 2.3 (1271), toe 1.2 (746)
+    talus rule so far (world): apex 8432 columns at mean 3.1 blocks from the foot, mid 10705 at 9.5, toe 1742 at 17.3
+    by distance 0-4 / 4-12 / 12-24 / 24-40: fine [1378, 337, 130, 11], cobble [1024, 168, 67, 12], toe [673, 38, 33, 2]
+  geology (A4.6-A4.9): 48144 exposed gradient blocks on faces (40+ deg; 0 strata-biome face columns not counted), 185444 neighbour pairs, 38 skip a step (0.02%); isolated accents 2.76%; snow on faces > 50 deg 0 of 0 snow columns; terrace area ratio within 0.5-2: 87 of 117 level pairs (74%); soil slope sd per 16x16 median 0.35 (p90 0.38, 4 windows); single-block bumps/pits on soil 13 of 2556 columns (25 removed so far)
+  streams: 43264 of 43264 columns land; inland water above sea level 78 columns; 0 columns marked stream/river (any height); 0 channels -> per 1000x1000: 0 channels, 0 stream columns
+  rivers (network, 2000x2000 around the area): 8 rivers (sources), 24 river nodes, 3517 blocks of river, 8 lakes; downstream ends: 6 sea, 18 lake, 0 dead ends; uphill links 0
+  river water (blocks, this area): 106 water blocks, 0 flowing, 9 leaks (air beside or under water at Y 63 or above, not a step), 0 steps (water beside air over a lower reach: a 1-block rapid)
+    first open water faces: -6093,183,4106 (air beside) mu_cang_chai_terraces; -6092,183,4107 (air beside) mu_cang_chai_terraces; -6091,183,4108 (air beside) mu_cang_chai_terraces; -6036,530,3925 (air beside) mu_cang_chai_terraces; -6035,530,3924 (air beside) mu_cang_chai_terraces; -5990,384,4082 (air beside) mu_cang_chai_terraces; -5989,384,4083 (air beside) mu_cang_chai_terraces; -5935,306,4014 (air beside) mu_cang_chai_terraces; -5934,306,4015 (air beside) mu_cang_chai_terraces
+    leak -6093,183,4106: [+0,+0] ground 183 dist 199.1 half 6.3 level 83.26 lakeR 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00 lakeLv NaN kind 0; [+1,+0] ground 183 dist 200.0 half 6.3 level 83.26 lakeR 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00 lakeLv NaN kind 0; [-1,+0] ground 184 dist 198.2 half 6.3 level 83.26 lakeR 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00 lakeLv NaN kind 0; [+0,+1] ground 183 dist 198.7 half 6.3 level 83.26 lakeR 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00 lakeLv NaN kind 0; [+0,-1] ground 185 dist 199.6 half 6.3 level 83.26 lakeR 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00 lakeLv NaN kind 0;
+    neighbours of -6093,183,4106: [+1,+0,+0] rice_plant [-1,+0,+0] grass_block [+0,+0,+1] air [+0,+0,-1] grass_block [+0,-1,+0] mud [+0,+1,+0] rice_plant
+    leak -6092,183,4107: [+0,+0] ground 183 dist 199.6 half 6.3 level 83.26 lakeR 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00 lakeLv NaN kind 0; [+1,+0] ground 183 dist 200.5 half 6.3 level 83.26 lakeR 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00 lakeLv NaN kind 0; [-1,+0] ground 183 dist 198.7 half 6.3 level 83.26 lakeR 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00 lakeLv NaN kind 0; [+0,+1] ground 183 dist 199.1 half 6.3 level 83.26 lakeR 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00 lakeLv NaN kind 0; [+0,-1] ground 183 dist 200.0 half 6.3 level 83.26 lakeR 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00 lakeLv NaN kind 0;
+    neighbours of -6092,183,4107: [+1,+0,+0] water [-1,+0,+0] air [+0,+0,+1] air [+0,+0,-1] rice_plant [+0,-1,+0] mud [+0,+1,+0] air
+    leak -6091,183,4108: [+0,+0] ground 183 dist 200.0 half 6.3 level 83.26 lakeR 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00 lakeLv NaN kind 0; [+1,+0] ground 183 dist 200.9 half 6.3 level 83.26 lakeR 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00 lakeLv NaN kind 0; [-1,+0] ground 183 dist 199.1 half 6.3 level 83.26 lakeR 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00 lakeLv NaN kind 0; [+0,+1] ground 184 dist 199.6 half 6.3 level 83.27 lakeR 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00 lakeLv NaN kind 0; [+0,-1] ground 183 dist 200.5 half 6.3 level 83.26 lakeR 179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.00 lakeLv NaN kind 0;
+    neighbours of -6091,183,4108: [+1,+0,+0] rice_plant [-1,+0,+0] air [+0,+0,+1] grass_block [+0,+0,-1] water [+0,-1,+0] mud [+0,+1,+0] air
+  river map rivers_-6000_4000.png: 16000 blocks square, 699 river edges, 80 lakes, 0 dead-end pits (red)
+  cave openings: 150 sky-lit cave voxels, 100 columns, 25.0 entrances per km^2
+
+Area around 8000,8000: 169 chunks in 16.5s (97.4 ms/chunk)
+  column-cache wirings so far 35157; heap used 1875 MB
+  surface Y range 62..62; bedrock at floor in 43264/43264 columns
+  one-block steps on grass/sand/snow: 0, smoothed 0 (100.0%)
+  blocks inside structure pieces (not terrain, not checked): 22 kinds, 145359 blocks
+    minecraft:water                                  10665792
+    minecraft:deepslate                               9049484
+    minecraft:tuff                                     795892
+    minecraft:dripstone_block                          320455
+    minecraft:stone                                    210582
+    realterra:white_sand                               166593
+    minecraft:gravel                                   166303
+    minecraft:bedrock                                  107937
+    minecraft:lava                                      54764
+    minecraft:deepslate_redstone_ore                    34496
+    minecraft:pointed_dripstone                         20759
+    minecraft:deepslate_diamond_ore                     17462
+    minecraft:deepslate_gold_ore                        15039
+    minecraft:deepslate_lapis_ore                        6905
+    minecraft:seagrass                                   6476
+    minecraft:deepslate_iron_ore                         6053
+    minecraft:tall_seagrass                              5364
+    minecraft:tube_coral_block                           2084
+    minecraft:bubble_coral_block                         2031
+    minecraft:brain_coral_block                          1964
+    minecraft:fire_coral_block                           1813
+    minecraft:horn_coral_block                           1681
+    minecraft:smooth_basalt                              1269
+    minecraft:brain_coral_wall_fan                       1228
+    minecraft:tube_coral_wall_fan                        1224
+    minecraft:bubble_coral_wall_fan                      1209
+    minecraft:fire_coral_wall_fan                        1206
+    minecraft:horn_coral_wall_fan                        1169
+    minecraft:calcite                                    1005
+    minecraft:amethyst_block                              817
+    minecraft:glow_lichen                                 662
+    minecraft:sea_pickle                                  508
+    minecraft:bubble_coral_fan                            207
+    minecraft:cobblestone                                 205
+    minecraft:horn_coral_fan                              189
+    minecraft:brain_coral_fan                             182
+    minecraft:fire_coral                                  178
+    minecraft:brain_coral                                 175
+    minecraft:fire_coral_fan                              169
+    minecraft:tube_coral                                  166
+    minecraft:horn_coral                                  162
+    minecraft:tube_coral_fan                              153
+    minecraft:bubble_coral                                141
+    minecraft:magma_block                                 114
+    minecraft:oak_log                                      75
+    minecraft:mossy_cobblestone                            69
+    minecraft:budding_amethyst                             65
+    minecraft:diamond_ore                                  41
+    minecraft:gold_ore                                     39
+    minecraft:diorite                                      35
+    minecraft:redstone_ore                                 31
+    minecraft:lapis_ore                                    28
+    minecraft:iron_ore                                     15
+    minecraft:andesite                                     12
+    minecraft:small_amethyst_bud                            5
+    minecraft:large_amethyst_bud                            3
+    minecraft:medium_amethyst_bud                           3
+  trees and logs: 0 wood groups (largest 0 blocks), 0 floating (no wood on the ground; 0 of them within 6 blocks of the area edge, cut by it), 0 leaf blocks, 0 unswapped marker blocks
+  talus sorting (A4.3): mean distance from the cliff foot: fine 0.0 (0 cols), cobble 0.0 (0), toe 0.0 (0)
+    talus rule so far (world): apex 8435 columns at mean 3.1 blocks from the foot, mid 10705 at 9.5, toe 1742 at 17.3
+    by distance 0-4 / 4-12 / 12-24 / 24-40: fine [0, 0, 0, 0], cobble [0, 0, 0, 0], toe [0, 0, 0, 0]
+  geology (A4.6-A4.9): 0 exposed gradient blocks on faces (40+ deg; 0 strata-biome face columns not counted), 0 neighbour pairs, 0 skip a step (0.00%); isolated accents 0.00%; snow on faces > 50 deg 0 of 0 snow columns; terrace area ratio within 0.5-2: 0 of 0 level pairs (0%); soil slope sd per 16x16 median 0.00 (p90 0.00, 0 windows); single-block bumps/pits on soil 0 of 0 columns (26 removed so far)
+  streams: 0 of 43264 columns land; inland water above sea level 0 columns; 0 columns marked stream/river (any height); 0 channels -> per 1000x1000: 0 channels, 0 stream columns
+  rivers (network, 2000x2000 around the area): 0 rivers (sources), 0 river nodes, 0 blocks of river, 0 lakes; downstream ends: 0 sea, 0 lake, 0 dead ends; uphill links 0
+  river water (blocks, this area): 10445898 water blocks, 0 flowing, 0 leaks (air beside or under water at Y 63 or above, not a step), 0 steps (water beside air over a lower reach: a 1-block rapid)
+  river map rivers_8000_8000.png: 16000 blocks square, 732 river edges, 90 lakes, 0 dead-end pits (red)
+  cave openings: 0 sky-lit cave voxels, 0 columns, 0.0 entrances per km^2
+
+Area around -12000,-9000: 169 chunks in 15.6s (92.4 ms/chunk)
+  column-cache wirings so far 35157; heap used 1800 MB
+  surface Y range 62..62; bedrock at floor in 43264/43264 columns
+  one-block steps on grass/sand/snow: 0, smoothed 0 (100.0%)
+  blocks inside structure pieces (not terrain, not checked): 17 kinds, 65624 blocks
+    minecraft:water                                  16447147
+    minecraft:deepslate                               7165902
+    minecraft:tuff                                     596459
+    minecraft:gravel                                   132188
+    minecraft:bedrock                                  108060
+    minecraft:deepslate_redstone_ore                    35392
+    minecraft:sculk                                     27287
+    minecraft:deepslate_diamond_ore                     15317
+    minecraft:lava                                      14235
+    minecraft:sculk_vein                                10541
+    minecraft:deepslate_gold_ore                        10146
+    minecraft:blackstone                                 5882
+    minecraft:deepslate_iron_ore                         4702
+    minecraft:deepslate_lapis_ore                        4460
+    minecraft:dripstone_block                            2788
+    minecraft:smooth_basalt                              1276
+    minecraft:calcite                                    1091
+    minecraft:amethyst_block                              802
+    minecraft:pointed_dripstone                           769
+    minecraft:tall_seagrass                               342
+    minecraft:seagrass                                    154
+    minecraft:cobblestone                                 140
+    minecraft:glow_lichen                                  99
+    minecraft:budding_amethyst                             80
+    minecraft:sculk_sensor                                 76
+    minecraft:mossy_cobblestone                            61
+    minecraft:magma_block                                  45
+    minecraft:sculk_catalyst                               27
+    realterra:glowing_violet_coral_fan                     16
+    realterra:glowing_blue_coral_fan                       12
+    minecraft:sculk_shrieker                               10
+    minecraft:medium_amethyst_bud                           4
+    minecraft:basalt                                        4
+    minecraft:large_amethyst_bud                            4
+    minecraft:small_amethyst_bud                            4
+    realterra:glowing_tube_worms                            3
+    minecraft:amethyst_cluster                              3
+    realterra:glowing_blue_coral_block                      1
+  glow realterra:glowing_blue_coral_block            1 blocks, emits 10, mean block light at it 10.0, 3 blocks away 0.0
+  glow realterra:glowing_blue_coral_fan             12 blocks, emits 10, mean block light at it 10.0, 3 blocks away 5.6
+  glow realterra:glowing_tube_worms                  3 blocks, emits 12, mean block light at it 12.0, 3 blocks away 6.0
+  glow realterra:glowing_violet_coral_fan           16 blocks, emits 10, mean block light at it 10.0, 3 blocks away 4.9
+  trees and logs: 0 wood groups (largest 0 blocks), 0 floating (no wood on the ground; 0 of them within 6 blocks of the area edge, cut by it), 0 leaf blocks, 0 unswapped marker blocks
+  talus sorting (A4.3): mean distance from the cliff foot: fine 0.0 (0 cols), cobble 0.0 (0), toe 0.0 (0)
+    talus rule so far (world): apex 8435 columns at mean 3.1 blocks from the foot, mid 10705 at 9.5, toe 1742 at 17.3
+    by distance 0-4 / 4-12 / 12-24 / 24-40: fine [0, 0, 0, 0], cobble [0, 0, 0, 0], toe [0, 0, 0, 0]
+  geology (A4.6-A4.9): 0 exposed gradient blocks on faces (40+ deg; 0 strata-biome face columns not counted), 0 neighbour pairs, 0 skip a step (0.00%); isolated accents 0.00%; snow on faces > 50 deg 0 of 0 snow columns; terrace area ratio within 0.5-2: 0 of 0 level pairs (0%); soil slope sd per 16x16 median 0.00 (p90 0.00, 0 windows); single-block bumps/pits on soil 0 of 0 columns (26 removed so far)
+  streams: 0 of 43264 columns land; inland water above sea level 0 columns; 0 columns marked stream/river (any height); 0 channels -> per 1000x1000: 0 channels, 0 stream columns
+  rivers (network, 2000x2000 around the area): 0 rivers (sources), 0 river nodes, 0 blocks of river, 0 lakes; downstream ends: 0 sea, 0 lake, 0 dead ends; uphill links 0
+  river water (blocks, this area): 16467610 water blocks, 0 flowing, 0 leaks (air beside or under water at Y 63 or above, not a step), 0 steps (water beside air over a lower reach: a 1-block rapid)
+  river map rivers_-12000_-9000.png: 16000 blocks square, 154 river edges, 12 lakes, 0 dead-end pits (red)
+  cave openings: 0 sky-lit cave voxels, 0 columns, 0.0 entrances per km^2
+
+Area around 15000,-6000: 169 chunks in 28.4s (167.9 ms/chunk)
+  column-cache wirings so far 35157; heap used 2632 MB
+  surface Y range 152..464; bedrock at floor in 43264/43264 columns
+  one-block steps on grass/sand/snow: 893, smoothed 893 (100.0%)
+  blocks inside structure pieces (not terrain, not checked): 67 kinds, 395714 blocks
+    minecraft:deepslate                              14659169
+    minecraft:stone                                  13444889
+    minecraft:tuff                                    1304502
+    minecraft:gravel                                   488225
+    minecraft:dripstone_block                          404131
+    minecraft:andesite                                 268847
+    minecraft:diorite                                  236665
+    minecraft:dirt                                     234292
+    minecraft:granite                                  233487
+    minecraft:coal_ore                                 190457
+    minecraft:sculk                                    111533
+    minecraft:bedrock                                  108148
+    minecraft:iron_ore                                  64166
+    minecraft:sculk_vein                                46178
+    minecraft:deepslate_redstone_ore                    45088
+    minecraft:cobblestone                               42956
+    minecraft:deepslate_iron_ore                        36279
+    minecraft:copper_ore                                35571
+    minecraft:pointed_dripstone                         24332
+    minecraft:deepslate_diamond_ore                     23859
+    minecraft:white_terracotta                          22175
+    minecraft:deepslate_gold_ore                        20911
+    minecraft:mud                                       15353
+    minecraft:deepslate_lapis_ore                       14859
+    minecraft:light_gray_terracotta                     14442
+    minecraft:deepslate_copper_ore                      14372
+    minecraft:cobblestone_slab                           8853
+    minecraft:lava                                       6607
+    minecraft:sandstone                                  5127
+    minecraft:stone_slab                                 5127
+    realterra:white_terracotta_slab                      4407
+    minecraft:andesite_slab                              4198
+    minecraft:water                                      3038
+    minecraft:yellow_terracotta                          2736
+    minecraft:smooth_basalt                              2543
+    minecraft:grass_block                                2312
+    minecraft:calcite                                    1984
+    minecraft:lapis_ore                                  1957
+    minecraft:mangrove_leaves                            1620
+    minecraft:short_grass                                1580
+    minecraft:amethyst_block                             1462
+    minecraft:mossy_cobblestone                          1339
+    minecraft:mangrove_wood                              1276
+    minecraft:sandstone_slab                             1143
+    minecraft:redstone_ore                               1052
+    minecraft:glow_lichen                                 854
+    realterra:grass_slab                                  625
+    minecraft:mossy_cobblestone_slab                      543
+    minecraft:sand                                        499
+    minecraft:fern                                        488
+    minecraft:tuff_slab                                   463
+    minecraft:basalt                                      463
+    realterra:yellow_terracotta_slab                      377
+    minecraft:sculk_sensor                                290
+    realterra:sand_slab                                   279
+    minecraft:gold_ore                                    268
+    realterra:gravel_slab                                 191
+    minecraft:budding_amethyst                            154
+    minecraft:diorite_slab                                149
+    minecraft:coarse_dirt                                 142
+    minecraft:sculk_catalyst                              137
+    minecraft:diamond_ore                                 122
+    realterra:dirt_slab                                    86
+    realterra:coarse_dirt_slab                             52
+    realterra:calcite_slab                                 42
+    minecraft:deepslate_coal_ore                           28
+    minecraft:sculk_shrieker                               27
+    minecraft:granite_slab                                 26
+    minecraft:orange_terracotta                            19
+    realterra:golden_tall_grass                            18
+    minecraft:oak_log                                      10
+    minecraft:red_sandstone_slab                            8
+    minecraft:large_amethyst_bud                            8
+    minecraft:amethyst_cluster                              7
+    minecraft:terracotta                                    7
+    minecraft:medium_amethyst_bud                           5
+    minecraft:red_sandstone                                 4
+    minecraft:small_amethyst_bud                            4
+    realterra:mangrove_bark_slab                            3
+    realterra:orange_terracotta_slab                        3
+    minecraft:raw_copper_block                              1
+    realterra:terracotta_slab                               1
+    minecraft:raw_iron_block                                1
+  trees and logs: 11 wood groups (largest 344 blocks), 3 floating (no wood on the ground; 3 of them within 6 blocks of the area edge, cut by it), 1620 leaf blocks, 0 unswapped marker blocks
+  talus sorting (A4.3): mean distance from the cliff foot: fine 5.4 (453 cols), cobble 5.3 (3537), toe 3.9 (201)
+    talus rule so far (world): apex 11049 columns at mean 2.5 blocks from the foot, mid 11055 at 9.7, toe 1792 at 17.4
+    by distance 0-4 / 4-12 / 12-24 / 24-40: fine [171, 250, 28, 4], cobble [2390, 463, 436, 248], toe [166, 8, 13, 14]
+  geology (A4.6-A4.9): 24265 exposed gradient blocks on faces (40+ deg; 0 strata-biome face columns not counted), 90523 neighbour pairs, 542 skip a step (0.60%); isolated accents 2.64%; snow on faces > 50 deg 0 of 0 snow columns; terrace area ratio within 0.5-2: 158 of 201 level pairs (79%); soil slope sd per 16x16 median 0.39 (p90 2.95, 12 windows); single-block bumps/pits on soil 12 of 5437 columns (35 removed so far)
+  streams: 43264 of 43264 columns land; inland water above sea level 0 columns; 0 columns marked stream/river (any height); 0 channels -> per 1000x1000: 0 channels, 0 stream columns
+  rivers (network, 2000x2000 around the area): 2 rivers (sources), 8 river nodes, 1287 blocks of river, 0 lakes; downstream ends: 8 sea, 0 lake, 0 dead ends; uphill links 0
+  river water (blocks, this area): 0 water blocks, 0 flowing, 0 leaks (air beside or under water at Y 63 or above, not a step), 0 steps (water beside air over a lower reach: a 1-block rapid)
+  river map rivers_15000_-6000.png: 16000 blocks square, 870 river edges, 87 lakes, 0 dead-end pits (red)
+  cave openings: 4900 sky-lit cave voxels, 1800 columns, 100.0 entrances per km^2
+
+Snow slab check: no cold test area, not run
+Streams Reflowing 2D height estimate (B10): 3600 queries (76 inside karst towers answered exactly), |answer - exact| median 1, p90 4, p99 9, max 15 blocks; 82.7% within 2 blocks
+Noise fill limit (B10): 27864 cell corners above the cut checked, 0 solid
+Base height fast scan (B10): 3600 queries, 0 mismatches; highest ground above max(2D height, sea) 10.9 blocks at 463,-599 (margin 48, fast starts 5531); cold-column time fast 9.082 ms, full 9.000 ms per query
+
+Slab support (Part B 1.7): 91 pass, 0 fail; on a full block not lowered: pass
+  drawing (model offset) is client-side: UNVERIFIED in the headless test; persistence: nothing is stored (read from the block below)
+
+Templates (Part B 6): 363 trees in 22 folders, 22 logs, 65 rocks; 38 tree variants, 16 rock palettes, 54 rock biomes; problems: none
+
+Benchmark: 5x5 areas of 49 chunks, 4000 blocks apart (RealTerra Overworld vs vanilla 1.21.1 generator, same machine)
+   12000, 12000: RealTerra 320.6 ms/chunk, vanilla 69.5 ms/chunk, ratio 4.61
+    cave openings per km^2: RealTerra 0 voxels 0 columns, vanilla 39109 voxels 13129 columns; RealTerra open columns by biome (@) and a first position per biome {}
+   12000, 16000: RealTerra 192.3 ms/chunk, vanilla 67.7 ms/chunk, ratio 2.84
+    cave openings per km^2: RealTerra 0 voxels 0 columns, vanilla 35133 voxels 14885 columns; RealTerra open columns by biome (@) and a first position per biome {}
+   12000, 20000: RealTerra 147.9 ms/chunk, vanilla 55.7 ms/chunk, ratio 2.65
+   12000, 24000: RealTerra 118.8 ms/chunk, vanilla 77.1 ms/chunk, ratio 1.54
+   12000, 28000: RealTerra 107.8 ms/chunk, vanilla 54.4 ms/chunk, ratio 1.98
+    cave openings per km^2: RealTerra 0 voxels 0 columns, vanilla 647 voxels 555 columns; RealTerra open columns by biome (@) and a first position per biome {}
+   16000, 12000: RealTerra 178.9 ms/chunk, vanilla 58.1 ms/chunk, ratio 3.08
+   16000, 16000: RealTerra 195.9 ms/chunk, vanilla 64.4 ms/chunk, ratio 3.04
+    cave openings per km^2: RealTerra 146635 voxels 6287 columns, vanilla 416328 voxels 57877 columns; RealTerra open columns by biome (@) and a first position per biome {@japanese_lily_fields=68, at 15956,280,16048 japanese_lily_fields=0}
+   16000, 20000: RealTerra 157.4 ms/chunk, vanilla 68.7 ms/chunk, ratio 2.29
+   16000, 24000: RealTerra 123.4 ms/chunk, vanilla 67.6 ms/chunk, ratio 1.83
+    cave openings per km^2: RealTerra 0 voxels 0 columns, vanilla 3883 voxels 3143 columns; RealTerra open columns by biome (@) and a first position per biome {}
+   16000, 28000: RealTerra 212.4 ms/chunk, vanilla 64.7 ms/chunk, ratio 3.28
+    cave openings per km^2: RealTerra 1664 voxels 647 columns, vanilla 75166 voxels 13868 columns; RealTerra open columns by biome (@) and a first position per biome {@great_rift_valley_savanna=7, at 16055,262,28016 great_rift_valley_savanna=0}
+   20000, 12000: RealTerra 153.6 ms/chunk, vanilla 57.6 ms/chunk, ratio 2.67
+    cave openings per km^2: RealTerra 38924 voxels 13868 columns, vanilla 92 voxels 92 columns; RealTerra open columns by biome (@) and a first position per biome {@black_forest=150, at 19957,172,11969 black_forest=0}
+   20000, 16000: RealTerra 230.1 ms/chunk, vanilla 62.6 ms/chunk, ratio 3.67
+   20000, 20000: RealTerra 147.6 ms/chunk, vanilla 69.5 ms/chunk, ratio 2.12
+    cave openings per km^2: RealTerra 10170 voxels 4161 columns, vanilla 0 voxels 0 columns; RealTerra open columns by biome (@) and a first position per biome {@aso_grasslands=45, at 19956,64,20030 aso_grasslands=0}
+   20000, 24000: RealTerra 114.8 ms/chunk, vanilla 58.4 ms/chunk, ratio 1.96
+   20000, 28000: RealTerra 191.3 ms/chunk, vanilla 63.4 ms/chunk, ratio 3.02
+   24000, 12000: RealTerra 165.0 ms/chunk, vanilla 55.4 ms/chunk, ratio 2.98
+    cave openings per km^2: RealTerra 82655 voxels 5547 columns, vanilla 0 voxels 0 columns; RealTerra open columns by biome (@) and a first position per biome {@black_forest=60, at 23956,74,12011 black_forest=0}
+   24000, 16000: RealTerra 155.2 ms/chunk, vanilla 69.6 ms/chunk, ratio 2.23
+    cave openings per km^2: RealTerra 0 voxels 0 columns, vanilla 277 voxels 277 columns; RealTerra open columns by biome (@) and a first position per biome {}
+   24000, 20000: RealTerra 141.2 ms/chunk, vanilla 58.2 ms/chunk, ratio 2.43
+    cave openings per km^2: RealTerra 1109 voxels 925 columns, vanilla 1177607 voxels 63609 columns; RealTerra open columns by biome (@) and a first position per biome {@southern_alps=10, at 23997,78,20003 southern_alps=0}
+   24000, 24000: RealTerra 208.1 ms/chunk, vanilla 73.6 ms/chunk, ratio 2.83
+    cave openings per km^2: RealTerra 0 voxels 0 columns, vanilla 248983 voxels 31897 columns; RealTerra open columns by biome (@) and a first position per biome {}
+   24000, 28000: RealTerra 117.9 ms/chunk, vanilla 58.2 ms/chunk, ratio 2.03
+   28000, 12000: RealTerra 162.3 ms/chunk, vanilla 55.5 ms/chunk, ratio 2.93
+    cave openings per km^2: RealTerra 0 voxels 0 columns, vanilla 3976 voxels 1664 columns; RealTerra open columns by biome (@) and a first position per biome {}
+   28000, 16000: RealTerra 164.6 ms/chunk, vanilla 74.5 ms/chunk, ratio 2.21
+   28000, 20000: RealTerra 158.3 ms/chunk, vanilla 66.6 ms/chunk, ratio 2.37
+    cave openings per km^2: RealTerra 2126 voxels 832 columns, vanilla 0 voxels 0 columns; RealTerra open columns by biome (@) and a first position per biome {@black_forest=9, at 27983,194,19988 black_forest=0}
+   28000, 24000: RealTerra 168.8 ms/chunk, vanilla 66.8 ms/chunk, ratio 2.53
+    cave openings per km^2: RealTerra 76738 voxels 13036 columns, vanilla 0 voxels 0 columns; RealTerra open columns by biome (@) and a first position per biome {@guilin_karst=141, at 27966,87,23987 guilin_karst=0}
+   28000, 28000: RealTerra 112.7 ms/chunk, vanilla 58.0 ms/chunk, ratio 1.94
+    cave openings per km^2: RealTerra 0 voxels 0 columns, vanilla 1737703 voxels 67678 columns; RealTerra open columns by biome (@) and a first position per biome {}
+  total 1225 chunks each: RealTerra 165.9 ms/chunk, vanilla 63.8 ms/chunk, ratio 2.60 (budget 3.0)
+  cave openings (sky-lit air 8+ below the surface within 4 blocks), mean per km^2: RealTerra 14401 voxels, 1812 columns, 118.3 entrances; vanilla 149556 voxels, 10747 columns, 184.9 entrances
+
+Total: 1014 chunks, 133.7 ms/chunk
+Column caches made by seed wiring: 35157 (about one set per world expected); heap used 6605 MB of 8192 MB
+Blocks outside #realterra:generation_whitelist: none
