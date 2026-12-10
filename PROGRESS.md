@@ -11,12 +11,13 @@ is a headless render: nothing here has been seen in a real client yet.
 Reflowing 2.17.5, Chunky 1.4.23, Fabric API 0.116.6 (4 cores here, slower than your 3700X):
 
 | Seed 12345 | Vanilla + same mods | Before B10 (B9) | B10 | B13 | B14 | B15 | B16 (latest) |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | Fill render distance 12 after a 20,000-block jump | 14.1 s | 58.4 s (4.1x) | 28.2 s | 29.2 s | 28.2 s | 29.2 s (2.07x) | 31.2 s (2.21x) |
 | Chunky pregeneration, chunks/s | 58.5 | 26.6 (2.2x slower) | 40.5 | 39.8 | 42.2 | 41.3 (1.42x slower) | 40.5 (1.44x slower) |
 
 Seed 777 final: jump 20.1 s vs vanilla 13.1 s (1.53x), pregen 42.1 vs 78.0 chunks/s (1.85x slower). Target was 2x
-vanilla (stretch 1.5x): met on seed 777 and on pregeneration, just over on the seed-12345 jump (2.07x). No visual feature
+vanilla (stretch 1.5x): met on seed 777 and on pregeneration; the seed-12345 jump is over (2.07x after B15, 2.21x
+after B16's arches, each batch inside its 10% budget). No visual feature
 was removed. The biggest win: Streams Reflowing's terrain sampling now gets a cached 2D height estimate instead of the
 full 3D terrain (exact inside karst towers). The C2ME DelegateNode warnings stay (trade-off explained in B10). No batch
 after B10 slowed the real benchmark by more than 10%.
