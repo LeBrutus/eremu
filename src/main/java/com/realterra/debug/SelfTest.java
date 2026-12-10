@@ -94,6 +94,36 @@ public final class SelfTest {
                 if (f != null) centers.add(f);
                 continue;
             }
+            if (c.trim().startsWith("canyon:")) {             // B12: a canyon river (Colorado), near the biome's inner point
+                String id = c.trim().substring(7);
+                if (!id.contains(":")) id = "realterra:" + id;
+                int[] f = findBiome(level, id), hit = null;
+                var net = com.realterra.worldgen.water.RiverNetwork.only();
+                var hf = com.realterra.worldgen.placement.WiredMasks.height(level.getChunkSource().randomState());
+                double best = 0;
+                if (f != null && net != null)
+                    for (int r = 0; r <= 6000; r += 32) for (int k = 0; k < Math.max(1, r / 16); k++) {
+                        double a = 6.283 * k / Math.max(1, r / 16);
+                        int x = f[0] + (int) (r * Math.cos(a)), z = f[1] + (int) (r * Math.sin(a));
+                        var q = net.query(x, z);
+                        if (q.kind != com.realterra.worldgen.water.RiverNetwork.CANYON || q.dist > q.half + 20) continue;
+                        double rim = 0;                     // deepest: the lowest of the 4 terrain heights 150 blocks away
+                        rim = Math.min(Math.min(hf.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x + 150, 0, z)),
+                                        hf.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x - 150, 0, z))),
+                                Math.min(hf.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z + 150)),
+                                        hf.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z - 150))));
+                        if (rim - q.level > best) { best = rim - q.level; hit = new int[]{x, z}; }
+                    }
+                rep.printf("Canyon river in %s: %s%n", id, hit == null ? "not found" : "at " + hit[0] + "," + hit[1]);
+                if (hit != null) {                          // the canyon depth around: rim (routing height) over the water
+                    var q = net.query(hit[0], hit[1]);
+                    double rim = com.realterra.worldgen.placement.WiredMasks.height(level.getChunkSource().randomState())
+                            .compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(hit[0] + 150, 0, hit[1]));
+                    rep.printf("  water level %.1f, half width %.1f; terrain 150 blocks east %.1f; depth (lowest side) %.0f%n", q.level, q.half, rim, best);
+                }
+                if (hit != null) centers.add(hit);
+                continue;
+            }
             if (c.trim().startsWith("shore:")) {
                 String id = c.trim().substring(6);
                 int[] f = findShore(level, id);
@@ -269,6 +299,7 @@ public final class SelfTest {
         }
         snowSlabCheck(level, centers, rep);
         baseHeightCheck(level, centers, rep);
+        { var bs = com.realterra.worldgen.water.RiverCarve.BUTTE_STATS; rep.printf("Canyon buttes (B12): candidates by outcome: chance %d, not in a canyon %d, no room %d, too low %d, too wide %d, placed %d; first placed %s%n", bs.get(0), bs.get(1), bs.get(2), bs.get(3), bs.get(4), bs.get(5), com.realterra.worldgen.water.RiverCarve.BUTTE_PLACED); }
         slabSeatCheck(level, rep);
         templateCheck(level, out, rep);
         String bench = System.getProperty("realterra.selftest.bench", "");

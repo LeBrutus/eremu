@@ -52,7 +52,10 @@ public record RiverCarve(DensityFunction.NoiseHolder noise, DensityFunction inpu
         if (net == null) return h;
         RiverNetwork.Hit r = net.query(ctx.blockX(), ctx.blockZ());
         double out = h;
-        if (r.dist < REACH && !Double.isNaN(r.level)) out = Math.min(out, river(h, r, ctx.blockX(), ctx.blockZ()));
+        if (r.dist < REACH && !Double.isNaN(r.level)) {
+            out = Math.min(out, river(h, r, ctx.blockX(), ctx.blockZ()));
+            if (r.kind == RiverNetwork.CANYON && r.dist < FULL) out = buttes(net, h, out, ctx.blockX(), ctx.blockZ());
+        }
         if (r.lakeR < 2.5) out = lake(out, r, r.dist < r.half && r.level >= r.lakeLevel);
         return out;
     }
@@ -107,6 +110,99 @@ public record RiverCarve(DensityFunction.NoiseHolder noise, DensityFunction inpu
         double k = Math.floor(y / step), frac = y / step - k;
         double s = smooth((frac - 0.62) / 0.38);
         return k * step + step * s;
+    }
+
+    // ---------------------------------------------------------------- B12: buttes and temples inside the canyon
+    /** Butte sites: one candidate per BUTTE_CELL square (jittered), kept when it fits inside the canyon. */
+    static final double BUTTE_CELL = 96;
+    /** Average outward slope of butte sides (cliff bands and talus benches, quantised like the canyon walls). */
+    static final double BUTTE_SLOPE = 2.6;
+
+    /**
+     * Colorado (canyon rivers): buttes and temples stand inside the carved canyon, in an amphitheatre cut down to the
+     * canyon wall level at their foot, so they stand free of the rim with their own stepped walls. The butte top is a
+     * flat cap one or more 14-block bands under the rim; its sides use the same absolute bands as the canyon walls, so
+     * the beds run through butte and wall alike. A butte never reaches the river or its banks.
+     */
+    double buttes(RiverNetwork net, double h, double out, int x, int z) {
+        long seed = BiomeCells.seed(noise) ^ 0x5EEDB077EL;
+        long gx = (long) Math.floor(x / BUTTE_CELL), gz = (long) Math.floor(z / BUTTE_CELL);
+        double ground = out, stand = Double.NEGATIVE_INFINITY;
+        for (long a = gx - 1; a <= gx + 1; a++) for (long b = gz - 1; b <= gz + 1; b++) {
+            double[] bt = butte(net, seed, a, b);
+            if (bt == null) continue;
+            // bt: centre x, z, radius, cap, basin, wobble phases 2..4
+            double dx = x + 0.5 - bt[0], dz = z + 0.5 - bt[1], rr = Math.sqrt(dx * dx + dz * dz);
+            if (rr > MAX_EXTENT) continue;
+            double ang = Math.atan2(dz, dx), w = 0;
+            for (int k = 2; k <= 4; k++) w += Math.sin(k * ang + bt[3 + k]) * (0.18 / (k - 1));
+            double rw = bt[2] * (1 + w), top = bt[3], basin = bt[4];
+            double foot = rw + (top - basin) / BUTTE_SLOPE;
+            // amphitheatre: down to the basin out to the foot, then stepped walls back up into the surroundings
+            ground = Math.min(ground, bands(basin + Math.max(0, rr - foot) * BOWL_SLOPE));
+            stand = Math.max(stand, rr <= rw ? top : Math.min(top, bands(top - (rr - rw) * BUTTE_SLOPE)));
+        }
+        return Math.min(h, Math.max(ground, stand));
+    }
+
+    static final double MAX_EXTENT = 80, BOWL_SLOPE = 2.4;
+    private static final java.util.Map<Long, double[]> BUTTES = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final double[] NO_BUTTE = new double[0];
+
+    /** Butte of cell (a, b), or null: placed only where it fits inside a canyon, clear of the river and the rim. */
+    private double[] butte(RiverNetwork net, long seed, long a, long b) {
+        long key = com.realterra.worldgen.density.archetype.Cells.hash(seed, a, b);   // per world (seed) and cell
+        double[] v = BUTTES.get(key);
+        if (v == null) {
+            v = computeButte(net, seed, a, b);
+            if (BUTTES.size() > 65536) BUTTES.clear();
+            BUTTES.put(key, v);
+        }
+        return v.length == 0 ? null : v;
+    }
+
+    /** Diagnostics: butte candidates by outcome (0 chance, 1 not canyon, 2 no room, 3 too low, 4 too wide, 5 placed). */
+    public static final java.util.concurrent.atomic.AtomicLongArray BUTTE_STATS = new java.util.concurrent.atomic.AtomicLongArray(6);
+    public static final java.util.Queue<String> BUTTE_PLACED = new java.util.concurrent.ConcurrentLinkedQueue<>();
+
+    private double[] computeButte(RiverNetwork net, long seed, long a, long b) {
+        double[] v = computeButte0(net, seed, a, b);
+        if (v.length > 0 && BUTTE_PLACED.size() < 40)
+            BUTTE_PLACED.add(String.format("%d,%d r%.0f top %.0f basin %.0f", (int) v[0], (int) v[1], v[2], v[3], v[4]));
+        return v;
+    }
+
+    private double[] computeButte0(RiverNetwork net, long seed, long a, long b) {
+        if (com.realterra.worldgen.density.archetype.Cells.rand(seed, a, b, 5) > 0.8) { BUTTE_STATS.incrementAndGet(0); return NO_BUTTE; }
+        double px = (a + 0.5 + (com.realterra.worldgen.density.archetype.Cells.rand(seed, a, b, 0) - 0.5) * 0.8) * BUTTE_CELL;
+        double pz = (b + 0.5 + (com.realterra.worldgen.density.archetype.Cells.rand(seed, a, b, 1) - 0.5) * 0.8) * BUTTE_CELL;
+        RiverNetwork.Hit c = net.query((int) Math.floor(px), (int) Math.floor(pz));
+        if (c.kind != RiverNetwork.CANYON || Double.isNaN(c.level) || c.lakeR < 1.5 || c.dist >= FULL) { BUTTE_STATS.incrementAndGet(1); return NO_BUTTE; }
+        double lv = Math.floor(c.level), bankW = 2 + c.half * 0.25, ec = c.dist - c.half;
+        double rad = 9 + 14 * com.realterra.worldgen.density.archetype.Cells.rand(seed, a, b, 6);
+        double room = ec - bankW - 6;                       // free distance between the river bank and the centre
+        if (room < rad * 1.3 + 16 || ec + rad > FULL - 20) { BUTTE_STATS.incrementAndGet(2); return NO_BUTTE; }
+        double rim = input.compute(new DensityFunction.SinglePointContext((int) px, 0, (int) pz));
+        double reach = Math.min(room, rad * 1.3 + 40);      // centre to the basin edge on the river side
+        double basin = canyonWall(lv, Math.max(bankW + 4, ec - reach), bankW);
+        double top = rim - 14 * (1 + Math.floor(3 * com.realterra.worldgen.density.archetype.Cells.rand(seed, a, b, 7)));
+        top = Math.min(top, basin + (reach - rad * 1.3) * BUTTE_SLOPE);
+        top = 14 * Math.floor(top / 14) + 13.5;             // caps sit on a resistant bed (top of a band)
+        if (top < basin + 28) { BUTTE_STATS.incrementAndGet(3); return NO_BUTTE; }
+        // the amphitheatre must close within MAX_EXTENT, or a neighbouring cell boundary would show
+        double foot = rad * 1.3 + (top - basin) / BUTTE_SLOPE;
+        if (foot + (rim - basin) / BOWL_SLOPE > MAX_EXTENT) { BUTTE_STATS.incrementAndGet(4); return NO_BUTTE; }
+        BUTTE_STATS.incrementAndGet(5);
+        return new double[]{px, pz, rad, top, basin,
+                com.realterra.worldgen.density.archetype.Cells.rand(seed, a, b, 12) * 6.283,
+                com.realterra.worldgen.density.archetype.Cells.rand(seed, a, b, 13) * 6.283,
+                com.realterra.worldgen.density.archetype.Cells.rand(seed, a, b, 14) * 6.283};
+    }
+
+    /** Absolute 14-block bands as on the canyon walls: cliff over the last 38% of each band, bench below. */
+    static double bands(double y) {
+        double step = 14, k = Math.floor(y / step), frac = y / step - k;
+        return k * step + step * smooth((frac - 0.62) / 0.38);
     }
 
     static double lake(double h, RiverNetwork.Hit r, boolean inflow) {

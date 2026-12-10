@@ -224,6 +224,10 @@ public final class RiverNetwork {
                     if (s.kindId == CANYON) inc = Math.max(0, hr - bh) + s.incision;
                     else if (s.kindId == GORGE) inc = s.incision;
                     raw[k] = (float) Math.max(sea, hr - 1 - inc);
+                    // B12 (spec G10): canyon rivers are antecedent, routed on the land before the plateau rose
+                    // (the base height), so they run straight through the mesas and cut the canyon down to their
+                    // level, instead of winding around the plateaus through the lowlands
+                    if (s.kindId == CANYON && hr >= sea) h[k] = (float) Math.max(sea, Math.min(hr, bh));
                     nodes.put(i, j, h[k], raw[k], biome[k]);
                 }
                 rain[k] = (float) (h[k] >= sea ? style((biome[k] & 0xFF) - 1).rain : 0);
