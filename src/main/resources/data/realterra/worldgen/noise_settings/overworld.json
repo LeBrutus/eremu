@@ -142,15 +142,57 @@
                                     "type": "minecraft:cache_once",
                                     "argument": {
                                       "type": "minecraft:range_choice",
-                                      "input": "realterra:overworld/steepness",
-                                      "min_inclusive": 0.5,
+                                      "input": {
+                                        "type": "minecraft:flat_cache",
+                                        "argument": {
+                                          "type": "minecraft:cache_2d",
+                                          "argument": {
+                                            "type": "minecraft:noise",
+                                            "noise": "realterra:cave_mouths",
+                                            "xz_scale": 1.0,
+                                            "y_scale": 0.0
+                                          }
+                                        }
+                                      },
+                                      "min_inclusive": 0.25,
                                       "max_exclusive": 1000.0,
                                       "when_in_range": {
                                         "type": "minecraft:range_choice",
-                                        "input": "realterra:overworld/sloped",
-                                        "min_inclusive": -1000000.0,
-                                        "max_exclusive": 1.5625,
-                                        "when_in_range": -1000000.0,
+                                        "input": "realterra:overworld/steepness",
+                                        "min_inclusive": 0.5,
+                                        "max_exclusive": 1000.0,
+                                        "when_in_range": {
+                                          "type": "minecraft:range_choice",
+                                          "input": "realterra:overworld/sloped",
+                                          "min_inclusive": -1000000.0,
+                                          "max_exclusive": 1.5625,
+                                          "when_in_range": -1000000.0,
+                                          "when_out_of_range": {
+                                            "type": "minecraft:add",
+                                            "argument1": {
+                                              "type": "minecraft:mul",
+                                              "argument1": 0.25,
+                                              "argument2": "realterra:overworld/y"
+                                            },
+                                            "argument2": {
+                                              "type": "minecraft:mul",
+                                              "argument1": -0.25,
+                                              "argument2": {
+                                                "type": "minecraft:add",
+                                                "argument1": "realterra:overworld/height",
+                                                "argument2": {
+                                                  "type": "minecraft:add",
+                                                  "argument1": {
+                                                    "type": "minecraft:mul",
+                                                    "argument1": -36.0,
+                                                    "argument2": "realterra:overworld/steepness"
+                                                  },
+                                                  "argument2": -12.0
+                                                }
+                                              }
+                                            }
+                                          }
+                                        },
                                         "when_out_of_range": {
                                           "type": "minecraft:add",
                                           "argument1": {
@@ -213,15 +255,57 @@
                                       "type": "minecraft:cache_once",
                                       "argument": {
                                         "type": "minecraft:range_choice",
-                                        "input": "realterra:overworld/steepness",
-                                        "min_inclusive": 0.5,
+                                        "input": {
+                                          "type": "minecraft:flat_cache",
+                                          "argument": {
+                                            "type": "minecraft:cache_2d",
+                                            "argument": {
+                                              "type": "minecraft:noise",
+                                              "noise": "realterra:cave_mouths",
+                                              "xz_scale": 1.0,
+                                              "y_scale": 0.0
+                                            }
+                                          }
+                                        },
+                                        "min_inclusive": 0.25,
                                         "max_exclusive": 1000.0,
                                         "when_in_range": {
                                           "type": "minecraft:range_choice",
-                                          "input": "realterra:overworld/sloped",
-                                          "min_inclusive": -1000000.0,
-                                          "max_exclusive": 1.5625,
-                                          "when_in_range": -1000000.0,
+                                          "input": "realterra:overworld/steepness",
+                                          "min_inclusive": 0.5,
+                                          "max_exclusive": 1000.0,
+                                          "when_in_range": {
+                                            "type": "minecraft:range_choice",
+                                            "input": "realterra:overworld/sloped",
+                                            "min_inclusive": -1000000.0,
+                                            "max_exclusive": 1.5625,
+                                            "when_in_range": -1000000.0,
+                                            "when_out_of_range": {
+                                              "type": "minecraft:add",
+                                              "argument1": {
+                                                "type": "minecraft:mul",
+                                                "argument1": 0.25,
+                                                "argument2": "realterra:overworld/y"
+                                              },
+                                              "argument2": {
+                                                "type": "minecraft:mul",
+                                                "argument1": -0.25,
+                                                "argument2": {
+                                                  "type": "minecraft:add",
+                                                  "argument1": "realterra:overworld/height",
+                                                  "argument2": {
+                                                    "type": "minecraft:add",
+                                                    "argument1": {
+                                                      "type": "minecraft:mul",
+                                                      "argument1": -36.0,
+                                                      "argument2": "realterra:overworld/steepness"
+                                                    },
+                                                    "argument2": -12.0
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
                                           "when_out_of_range": {
                                             "type": "minecraft:add",
                                             "argument1": {
@@ -371,15 +455,57 @@
                                         "type": "minecraft:cache_once",
                                         "argument": {
                                           "type": "minecraft:range_choice",
-                                          "input": "realterra:overworld/steepness",
-                                          "min_inclusive": 0.5,
+                                          "input": {
+                                            "type": "minecraft:flat_cache",
+                                            "argument": {
+                                              "type": "minecraft:cache_2d",
+                                              "argument": {
+                                                "type": "minecraft:noise",
+                                                "noise": "realterra:cave_mouths",
+                                                "xz_scale": 1.0,
+                                                "y_scale": 0.0
+                                              }
+                                            }
+                                          },
+                                          "min_inclusive": 0.25,
                                           "max_exclusive": 1000.0,
                                           "when_in_range": {
                                             "type": "minecraft:range_choice",
-                                            "input": "realterra:overworld/sloped",
-                                            "min_inclusive": -1000000.0,
-                                            "max_exclusive": 1.5625,
-                                            "when_in_range": -1000000.0,
+                                            "input": "realterra:overworld/steepness",
+                                            "min_inclusive": 0.5,
+                                            "max_exclusive": 1000.0,
+                                            "when_in_range": {
+                                              "type": "minecraft:range_choice",
+                                              "input": "realterra:overworld/sloped",
+                                              "min_inclusive": -1000000.0,
+                                              "max_exclusive": 1.5625,
+                                              "when_in_range": -1000000.0,
+                                              "when_out_of_range": {
+                                                "type": "minecraft:add",
+                                                "argument1": {
+                                                  "type": "minecraft:mul",
+                                                  "argument1": 0.25,
+                                                  "argument2": "realterra:overworld/y"
+                                                },
+                                                "argument2": {
+                                                  "type": "minecraft:mul",
+                                                  "argument1": -0.25,
+                                                  "argument2": {
+                                                    "type": "minecraft:add",
+                                                    "argument1": "realterra:overworld/height",
+                                                    "argument2": {
+                                                      "type": "minecraft:add",
+                                                      "argument1": {
+                                                        "type": "minecraft:mul",
+                                                        "argument1": -36.0,
+                                                        "argument2": "realterra:overworld/steepness"
+                                                      },
+                                                      "argument2": -12.0
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
                                             "when_out_of_range": {
                                               "type": "minecraft:add",
                                               "argument1": {
@@ -451,15 +577,57 @@
                                       "type": "minecraft:cache_once",
                                       "argument": {
                                         "type": "minecraft:range_choice",
-                                        "input": "realterra:overworld/steepness",
-                                        "min_inclusive": 0.5,
+                                        "input": {
+                                          "type": "minecraft:flat_cache",
+                                          "argument": {
+                                            "type": "minecraft:cache_2d",
+                                            "argument": {
+                                              "type": "minecraft:noise",
+                                              "noise": "realterra:cave_mouths",
+                                              "xz_scale": 1.0,
+                                              "y_scale": 0.0
+                                            }
+                                          }
+                                        },
+                                        "min_inclusive": 0.25,
                                         "max_exclusive": 1000.0,
                                         "when_in_range": {
                                           "type": "minecraft:range_choice",
-                                          "input": "realterra:overworld/sloped",
-                                          "min_inclusive": -1000000.0,
-                                          "max_exclusive": 1.5625,
-                                          "when_in_range": -1000000.0,
+                                          "input": "realterra:overworld/steepness",
+                                          "min_inclusive": 0.5,
+                                          "max_exclusive": 1000.0,
+                                          "when_in_range": {
+                                            "type": "minecraft:range_choice",
+                                            "input": "realterra:overworld/sloped",
+                                            "min_inclusive": -1000000.0,
+                                            "max_exclusive": 1.5625,
+                                            "when_in_range": -1000000.0,
+                                            "when_out_of_range": {
+                                              "type": "minecraft:add",
+                                              "argument1": {
+                                                "type": "minecraft:mul",
+                                                "argument1": 0.25,
+                                                "argument2": "realterra:overworld/y"
+                                              },
+                                              "argument2": {
+                                                "type": "minecraft:mul",
+                                                "argument1": -0.25,
+                                                "argument2": {
+                                                  "type": "minecraft:add",
+                                                  "argument1": "realterra:overworld/height",
+                                                  "argument2": {
+                                                    "type": "minecraft:add",
+                                                    "argument1": {
+                                                      "type": "minecraft:mul",
+                                                      "argument1": -36.0,
+                                                      "argument2": "realterra:overworld/steepness"
+                                                    },
+                                                    "argument2": -12.0
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          },
                                           "when_out_of_range": {
                                             "type": "minecraft:add",
                                             "argument1": {
@@ -522,15 +690,57 @@
                                         "type": "minecraft:cache_once",
                                         "argument": {
                                           "type": "minecraft:range_choice",
-                                          "input": "realterra:overworld/steepness",
-                                          "min_inclusive": 0.5,
+                                          "input": {
+                                            "type": "minecraft:flat_cache",
+                                            "argument": {
+                                              "type": "minecraft:cache_2d",
+                                              "argument": {
+                                                "type": "minecraft:noise",
+                                                "noise": "realterra:cave_mouths",
+                                                "xz_scale": 1.0,
+                                                "y_scale": 0.0
+                                              }
+                                            }
+                                          },
+                                          "min_inclusive": 0.25,
                                           "max_exclusive": 1000.0,
                                           "when_in_range": {
                                             "type": "minecraft:range_choice",
-                                            "input": "realterra:overworld/sloped",
-                                            "min_inclusive": -1000000.0,
-                                            "max_exclusive": 1.5625,
-                                            "when_in_range": -1000000.0,
+                                            "input": "realterra:overworld/steepness",
+                                            "min_inclusive": 0.5,
+                                            "max_exclusive": 1000.0,
+                                            "when_in_range": {
+                                              "type": "minecraft:range_choice",
+                                              "input": "realterra:overworld/sloped",
+                                              "min_inclusive": -1000000.0,
+                                              "max_exclusive": 1.5625,
+                                              "when_in_range": -1000000.0,
+                                              "when_out_of_range": {
+                                                "type": "minecraft:add",
+                                                "argument1": {
+                                                  "type": "minecraft:mul",
+                                                  "argument1": 0.25,
+                                                  "argument2": "realterra:overworld/y"
+                                                },
+                                                "argument2": {
+                                                  "type": "minecraft:mul",
+                                                  "argument1": -0.25,
+                                                  "argument2": {
+                                                    "type": "minecraft:add",
+                                                    "argument1": "realterra:overworld/height",
+                                                    "argument2": {
+                                                      "type": "minecraft:add",
+                                                      "argument1": {
+                                                        "type": "minecraft:mul",
+                                                        "argument1": -36.0,
+                                                        "argument2": "realterra:overworld/steepness"
+                                                      },
+                                                      "argument2": -12.0
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            },
                                             "when_out_of_range": {
                                               "type": "minecraft:add",
                                               "argument1": {
@@ -680,15 +890,57 @@
                                           "type": "minecraft:cache_once",
                                           "argument": {
                                             "type": "minecraft:range_choice",
-                                            "input": "realterra:overworld/steepness",
-                                            "min_inclusive": 0.5,
+                                            "input": {
+                                              "type": "minecraft:flat_cache",
+                                              "argument": {
+                                                "type": "minecraft:cache_2d",
+                                                "argument": {
+                                                  "type": "minecraft:noise",
+                                                  "noise": "realterra:cave_mouths",
+                                                  "xz_scale": 1.0,
+                                                  "y_scale": 0.0
+                                                }
+                                              }
+                                            },
+                                            "min_inclusive": 0.25,
                                             "max_exclusive": 1000.0,
                                             "when_in_range": {
                                               "type": "minecraft:range_choice",
-                                              "input": "realterra:overworld/sloped",
-                                              "min_inclusive": -1000000.0,
-                                              "max_exclusive": 1.5625,
-                                              "when_in_range": -1000000.0,
+                                              "input": "realterra:overworld/steepness",
+                                              "min_inclusive": 0.5,
+                                              "max_exclusive": 1000.0,
+                                              "when_in_range": {
+                                                "type": "minecraft:range_choice",
+                                                "input": "realterra:overworld/sloped",
+                                                "min_inclusive": -1000000.0,
+                                                "max_exclusive": 1.5625,
+                                                "when_in_range": -1000000.0,
+                                                "when_out_of_range": {
+                                                  "type": "minecraft:add",
+                                                  "argument1": {
+                                                    "type": "minecraft:mul",
+                                                    "argument1": 0.25,
+                                                    "argument2": "realterra:overworld/y"
+                                                  },
+                                                  "argument2": {
+                                                    "type": "minecraft:mul",
+                                                    "argument1": -0.25,
+                                                    "argument2": {
+                                                      "type": "minecraft:add",
+                                                      "argument1": "realterra:overworld/height",
+                                                      "argument2": {
+                                                        "type": "minecraft:add",
+                                                        "argument1": {
+                                                          "type": "minecraft:mul",
+                                                          "argument1": -36.0,
+                                                          "argument2": "realterra:overworld/steepness"
+                                                        },
+                                                        "argument2": -12.0
+                                                      }
+                                                    }
+                                                  }
+                                                }
+                                              },
                                               "when_out_of_range": {
                                                 "type": "minecraft:add",
                                                 "argument1": {

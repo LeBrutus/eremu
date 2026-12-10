@@ -68,6 +68,7 @@ NOISES = {
     'warp_x': (-10, [1, 0.5, 0.25]),
     'warp_z': (-10, [1, 0.5, 0.25]),
     'terrain_detail': (-5, [1, 0.6, 0.3]),
+    'cave_mouths': (-7, [1, 0.5]),   # B11: patches (~130 blocks) of hillside where cave entrances may open
     'cliff_streaks': (-4, [1, 1, 0.5]),
     'rock_patches': (-5, [1, 0.6]),   # spec A4.8 gradient patches (8-40 blocks)
     'strata_offset': (-8, [1, 1]),
@@ -224,6 +225,7 @@ def archetype_features():
 
 SEAL_DEPTH = 12   # blocks of rock kept over noise caves (Part B 1.3)
 ENTRANCE_STEEPNESS = 0.5   # cave entrances only on slopes steeper than this (hillsides)
+MOUTH_THRESHOLD = float(os.environ.get('RT_MOUTHS', '0.25'))   # B11: ... and only where the cave_mouths noise is above this
 
 
 # Round-1 final density without the cave seal; `RT_NOSEAL=1 python3 tools/gen_worldgen.py` builds it for A/B checks.
@@ -263,7 +265,11 @@ def final_density():
     # caverns 60 blocks deeper).
     env = lambda depth: add(mul(0.25, RT + 'y'), mul(-0.25, add(RT + 'height', add(mul(-36.0, RT + 'steepness'), -float(depth)))))
     near_surface = choice(sloped, -1000000.0, 1.5625, -1000000.0, env(SEAL_DEPTH))
-    seal = {'type': 'minecraft:cache_once', 'argument': choice(RT + 'steepness', ENTRANCE_STEEPNESS, 1000.0, near_surface, env(SEAL_DEPTH))}
+    # B11 (seed 777 gate): in steep biomes (Bungle Bungle domes, tower bays, canyon walls) every hillside was open, so
+    # those biomes had several times vanilla's cave openings. Entrances now open only in sparse 2D patches of hillside.
+    mouths = flat(c2d(noise('realterra:cave_mouths', 1.0, 0.0)))
+    hillside = choice(RT + 'steepness', ENTRANCE_STEEPNESS, 1000.0, near_surface, env(SEAL_DEPTH))
+    seal = {'type': 'minecraft:cache_once', 'argument': choice(mouths, MOUTH_THRESHOLD, 1000.0, hillside, env(SEAL_DEPTH))}
     # deep inside the sealed envelope the cave noises cannot matter: skip them
     if os.environ.get('RT_NOSEAL'): return _old_final()
     caves = choice(seal, 0.5, 1000000.0, mn(sloped, seal), mx(caves, mn(sloped, seal)))

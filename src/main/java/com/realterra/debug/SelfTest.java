@@ -1388,8 +1388,11 @@ public final class SelfTest {
             int cnt = (2 * r + 1) * (2 * r + 1);
             tOurs += a; tVan += b; n += cnt;
             rep.printf("  %6d,%6d: RealTerra %.1f ms/chunk, vanilla %.1f ms/chunk, ratio %.2f%n", bx, bz, a / 1e6 / cnt, b / 1e6 / cnt, (double) a / b);
-            double[] co = caveOpenings(ours, bx >> 4, bz >> 4, r), cv = caveOpenings(van, bx >> 4, bz >> 4, r);
+            java.util.Map<String, Integer> where = new java.util.TreeMap<>();
+            double[] co = caveOpenings(ours, bx >> 4, bz >> 4, r, where), cv = caveOpenings(van, bx >> 4, bz >> 4, r, null);
             for (int q = 0; q < 3; q++) { caveOurs[q] += co[q]; caveVan[q] += cv[q]; }
+            if (co[0] > 0 || cv[0] > 0)
+                rep.printf("    cave openings per km^2: RealTerra %.0f voxels %.0f columns, vanilla %.0f voxels %.0f columns; RealTerra open columns by biome (@) and a first position per biome %s%n", co[0], co[1], cv[0], cv[1], where);
         }
         rep.printf("  total %d chunks each: RealTerra %.1f ms/chunk, vanilla %.1f ms/chunk, ratio %.2f (budget 3.0)%n",
                 n, tOurs / 1e6 / n, tVan / 1e6 / n, (double) tOurs / tVan);
@@ -1408,7 +1411,13 @@ public final class SelfTest {
      * overhangs and cliff faces do not count), down 64 blocks. Returns per km^2: {voxels, columns, entrances}, where
      * an entrance is a 4-connected patch of such columns.
      */
-    static double[] caveOpenings(ServerLevel level, int cx, int cz, int radius) {
+    static double[] caveOpenings(ServerLevel level, int cx, int cz, int radius) { return caveOpenings(level, cx, cz, radius, null); }
+
+    /**
+     * As above; {@code where} (optional) counts open columns by biome and by what is above the opening: "sky" (open
+     * straight up: a shaft or pit), "roof" (rock above: lit from the side, an overhang, arch or cave mouth).
+     */
+    static double[] caveOpenings(ServerLevel level, int cx, int cz, int radius, java.util.Map<String, Integer> where) {
         final int R = 4, D = 8;
         int x0 = (cx - radius) << 4, z0 = (cz - radius) << 4, w = (2 * radius + 1) << 4;
         int[][] top = new int[w][w];
@@ -1428,7 +1437,15 @@ public final class SelfTest {
                 if (!st.isAir()) continue;
                 if (level.getBrightness(net.minecraft.world.level.LightLayer.SKY, pos) > 0) { voxels++; any = true; }
             }
-            if (any) { cols++; open[i][j] = true; }
+            if (any) {
+                cols++; open[i][j] = true;
+                if (where != null) {
+                    int y0 = low - D;
+                    pos.set(x0 + i, y0, z0 + j);
+                    String b = level.getBiome(pos).unwrapKey().map(k -> k.location().getPath()).orElse("?");
+                    if (where.merge("@" + b, 1, Integer::sum) == 1) where.put("at " + (x0 + i) + "," + y0 + "," + (z0 + j) + " " + b, 0);
+                }
+            }
         }
         long patches = 0;
         int[] stack = new int[w * w];
