@@ -2,7 +2,7 @@
 
 ## Final summary (Round 2 and the Round 2 extension, unattended run)
 
-Round 2 ran the 10 A9 batches (B0-B9); the extension ran B10-B15, each on its own branch (`claude/round2-b10-perf` …
+Round 2 ran the 10 A9 batches (B0-B9); the extension ran B10-B15, then B16 from the open items, each on its own branch (`claude/round2-b10-perf` …
 `claude/round2-b15-regression`). The dev branch `claude/trusting-rubin-5gmilv` holds every committed batch,
 fast-forwarded after each gate passed; the mod jar is in `dist/realterra-0.1.0.jar` (rebuilt after B15). Every picture
 is a headless render: nothing here has been seen in a real client yet.
@@ -10,10 +10,10 @@ is a headless render: nothing here has been seen in a real client yet.
 **Speed with your mods (B10, re-checked after every batch)** — dedicated server with C2ME 0.4.0-alpha.0.30, Streams
 Reflowing 2.17.5, Chunky 1.4.23, Fabric API 0.116.6 (4 cores here, slower than your 3700X):
 
-| Seed 12345 | Vanilla + same mods | Before B10 (B9) | B10 | B13 | B14 | B15 (final) |
+| Seed 12345 | Vanilla + same mods | Before B10 (B9) | B10 | B13 | B14 | B15 | B16 (latest) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Fill render distance 12 after a 20,000-block jump | 14.1 s | 58.4 s (4.1x) | 28.2 s | 29.2 s | 28.2 s | 29.2 s (2.07x) |
-| Chunky pregeneration, chunks/s | 58.5 | 26.6 (2.2x slower) | 40.5 | 39.8 | 42.2 | 41.3 (1.42x slower) |
+| Fill render distance 12 after a 20,000-block jump | 14.1 s | 58.4 s (4.1x) | 28.2 s | 29.2 s | 28.2 s | 29.2 s (2.07x) | 31.2 s (2.21x) |
+| Chunky pregeneration, chunks/s | 58.5 | 26.6 (2.2x slower) | 40.5 | 39.8 | 42.2 | 41.3 (1.42x slower) | 40.5 (1.44x slower) |
 
 Seed 777 final: jump 20.1 s vs vanilla 13.1 s (1.53x), pregen 42.1 vs 78.0 chunks/s (1.85x slower). Target was 2x
 vanilla (stretch 1.5x): met on seed 777 and on pregeneration, just over on the seed-12345 jump (2.07x). No visual feature
@@ -32,6 +32,8 @@ after B10 slowed the real benchmark by more than 10%.
   Antarctic twin peaks and nunatak, Phang Nga needle, Ha Long twin-tower island, Fiordland dome rising from the water,
   Malagasy granite dome, Patagonian lone mesa, Iceland sea stacks, Chukotka pingo, Rift kopje, Black Forest tor.
 - B14 Sagano: bamboo corridors follow the contours, small clearings on them, rocky fords where they cross streams.
+- B16 3D landmarks: Moab huge arch, Hejaz rock arch, Alabaster sea arch with a needle (Étretat), Wulingyuan natural
+  bridge high between two pillars.
 - B15 full regression: all 3 seeds pass with every extra centre from B7-B14, no log errors, nothing off the whitelist,
   91/91 slab checks.
 
@@ -45,10 +47,11 @@ after B10 slowed the real benchmark by more than 10%.
 - Streams Reflowing places 0 stream segments in RealTerra worlds (vanilla: 700-6300 per plate), already in the B9
   baseline; cause unknown without reading SR's code (B10).
 - Hillside streams that come down in steps of more than one block leave open water faces (56 at the Alabaster Coast
-  point on seed 12345, also before this round): in game these become small spills (B15).
+  point on seed 12345, also before this round): in game these become small spills (B15). A small stream spills down
+  the Wulingyuan bridge pillar on seed 12345 (B16, source not found).
 
 **Open / unverified**
-- Landmarks not built yet: arches and stone bridges (need a 3D term), waterfalls (need a fixed drop in the river
+- Landmarks not built yet: Ha Long island arch, Guilin tower with a hole, waterfalls (need a fixed drop in the river
   network), lake, tree and ice landmarks (full list in B13).
 - The Sagano inner point on seed 12345 (4128,17280) is a steep stone hillside, not gentle hills; a Sagano river
   descends a staircase between sand walls at 4526,18895.
@@ -59,11 +62,13 @@ after B10 slowed the real benchmark by more than 10%.
 1. Speed: `/tp 20000 400 0` and watch the chunks fill; then run Chunky. Compare with the table above.
 2. Landmarks: Patagonian towers `/tp 3833 400 20748`; Ha Long twin island `/tp -8813 400 -9358`; Iceland sea stacks
    `/tp -16198 400 24617`; Antarctic twin peaks `/tp -16678 400 12218`; Fiordland dome `/tp 21659 400 16610`.
-3. Colorado canyon with buttes: `/tp 1619 400 8466` (butte), canyon river `/tp 1722 400 8354`.
-4. Sagano: grove `/tp 22032 400 18576`; a ford at the stream `/tp 4526 400 18895`.
-5. A5 rivers and A4 cliffs: Alabaster Coast chalk cliff `/tp 27192 400 11016`; any river from
+3. Arches (B16): Moab `/tp 5566 400 -2418`; Alabaster sea arch `/tp -3351 400 -13578`; Wulingyuan bridge
+   `/tp -18635 400 -1404`.
+4. Colorado canyon with buttes: `/tp 1619 400 8466` (butte), canyon river `/tp 1722 400 8354`.
+5. Sagano: grove `/tp 22032 400 18576`; a ford at the stream `/tp 4526 400 18895`.
+6. A5 rivers and A4 cliffs: Alabaster Coast chalk cliff `/tp 27192 400 11016`; any river from
    `docs/round2/b2_drainage/12345/rivers_*.png`.
-6. Templates, slabs and the new biomes (Black Forest 20928,-13536; Karelia 19872,-16128; Aso 26928,19248).
+7. Templates, slabs and the new biomes (Black Forest 20928,-13536; Karelia 19872,-16128; Aso 26928,19248).
 
 Spec: `docs/round2/RealTerra Master Spec v3.md` (the only spec). Batch order from A9:
 baseline → climate/caves → drainage/coast → islands → slabs/compatibility → templates → shared geology/erosion/detail →
@@ -99,6 +104,7 @@ self test. From B10 on, `tools/realbench.sh` also runs a production server with 
 | B6 shared geology, erosion filter, data maps, gradients, contours | `claude/round2-b6-geology` | DONE in two parts (filter, gradients, soil depth, contours, checks; snow line by aspect, talus fans, steep snow); open items listed in the B6 sections |
 | B7 biome bands | `claude/round2-b7-biomes` | DONE (arid lists, rock hills, oasis, 4 new biomes, tree lists); landmarks OPEN; see B7 section |
 | B8 plants | `claude/round2-b8-plants` | DONE (pampas redrawn, susuki added, Aso Grasslands placement); client look UNVERIFIED |
+| B16 3D landmarks | `claude/round2-b16-arches` | DONE: Moab and Hejaz arches, Alabaster sea arch with needle, Wulingyuan natural bridge; Ha Long arch OPEN |
 | B15 full regression (extension) | `claude/round2-b15-regression` | DONE: 3 seeds with all extra centres pass; real benchmark 2.07x / 1.53x vanilla jump fill; summary rewritten |
 | B14 Sagano corridors and fords | `claude/round2-b14-sagano` | DONE: contour corridors, clearings on corridors, rocky fords on flat stream stretches |
 | B13 Part B landmarks | `claude/round2-b13-landmarks` | DONE: 12 terrain landmarks (towers, twin peaks, nunatak, needles, domes, mesa, sea stacks, pingo, kopje, tor); arches, waterfalls and lake landmarks OPEN |
@@ -279,6 +285,40 @@ self test. From B10 on, `tools/realbench.sh` also runs a production server with 
   (cobblestone, andesite), toe (mossy cobblestone in wet biomes); the fan thins with distance. Only on ground below
   the repose angle (steeper ground stays rock).
 - **Steep snow (B6, spec A4.7).** The slab pass removes snow layers where the ground rises more than tan 50 degrees.
+
+## B16 3D landmarks: arches and a natural bridge — evidence `docs/round2/b16_arches/<seed>/` (extra centres `landmark:` Moab, Wulingyuan, Alabaster Coast, Hejaz Wadis)
+
+After B15, continuing with open items by visual impact. The B13 landmarks only raise the ground (2D), so arches and
+bridges were left out. B16 adds `realterra:landmark_solids` (`LandmarkSolids.java`), a 3D term max-combined with the
+karst towers and fins. It uses the same sites as the 2D landmarks (same grid, input and base), so the 2D parts (bridge
+pillars, the needle beside a sea arch) and the 3D parts always agree. It is registered with the fast height scan and the
+Streams Reflowing estimate through a new `Solid3D` interface: inside an arch or bridge footprint the exact scan is used.
+Arches need level ground (8 points on the span within 25% of the rise), and no river across the whole footprint.
+
+| Biome | Landmark (Part B §3) | Shape | Status |
+| --- | --- | --- | --- |
+| Moab Red Rock Country | a huge arch | `arch` span 68, rise 50, band 9 | DONE, `12345/area_5566_-2418_iso.png` |
+| Alabaster Coast | a large arch with a needle stack beside it | `sea_arch` span 44, rise 40, needle beside it | DONE (Étretat-like), `12345/area_-3351_-13578_iso.png` |
+| Hejaz Wadis | a rock arch | `arch` span 40, rise 36 | DONE, `12345/area_8427_-25758_iso.png` |
+| Wulingyuan Pillars | a natural stone bridge high up | `bridge`: two pillars 60 apart, deck about 110 blocks above the ground | DONE (deck checked by profile; hard to see in the iso renders among the pillars) |
+| Ha Long Bay | an island with an arch | — | OPEN: the bay's karst towers swallow it (tried and removed) |
+
+The self-test now prints, for every 3D landmark centre, the solid runs of the final density along its axis and the
+number of columns with an opening under rock (`3D landmark ... columns with an opening under rock N`): 6-17 on every
+seed, so every arch and bridge has its opening.
+
+| Check | 12345 | 777 | 20261206 | Status |
+| --- | --- | --- | --- | --- |
+| Perf p95 vs B15 | +15.3% | +9.6% | +6.0% | DONE (gate < 25%) |
+| Real benchmark (seed 12345): jump fill / pregen | 31.2 s / 40.5 chunks/s (B15: 29.2 / 41.3) | | | DONE (+6.8% / -1.9%, inside the 10% budget); `docs/round2/b10_perf/realbench/b16/` |
+| Fast height scan | 0 mismatches | 0 | 0 | DONE |
+| Cave openings (mean, voxels/km², RealTerra vs vanilla) | 10.6k vs 90.8k | 25.6k vs 36.3k | 22.5k vs 233.7k | DONE (same as B15) |
+| Log errors / whitelist / slabs | 0 / none / 91 of 91 | same | same | DONE |
+| River leaks | 47 at the bridge site -18635,-1404 (B15 build there: 1) | 3 (B15 build: 3) | 9 (B15: 9) | OPEN: a small stream runs down the new bridge pillar's flared foot; not the river network (161 blocks from it) and not the waterfall feature (same count with waterfalls off); source not found |
+
+Open: Wulingyuan pillars (the archetype, before B16) look broken in the renders, with gaps and floating fragments
+(`12345/area_-18635_-1404_iso.png`); worth a look in a client. Speed creep: the jump fill went 28.2 s (B14) -> 29.2 s
+(B15) -> 31.2 s (B16), each step inside the 10% budget.
 
 ## B15 full regression (extension) — evidence `docs/round2/b15_regression/<seed>/`, real benchmark `docs/round2/b10_perf/realbench/b15/`
 
@@ -740,5 +780,6 @@ switch for A/B: `RT_NOSEAL=1 python3 tools/gen_worldgen.py`.
 - 2026-12-10 B11 cave mouths: seed 777 cave gate passes; 3-seed gate passed (777 p95 rerun).
 - 2026-12-10 B12 Colorado: antecedent canyon rivers, buttes; 3-seed gate passed.
 - 2026-12-10 B13 landmarks: 12 Part B terrain landmarks; 3-seed gate passed.
+- 2026-12-10 B16 3D landmarks: arches and a natural bridge; 3-seed gate passed (rerun after the footprint river check).
 - 2026-12-10 B15 full regression: all 3 seeds pass; whitelist checker reads structures around the areas; summary rewritten; dist jar rebuilt.
 - 2026-12-10 B14 Sagano: contour corridors, clearings, fords; 3-seed gate passed (second run after the cascade-step fix).
