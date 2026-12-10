@@ -153,7 +153,8 @@ public class BambooGroveFeature extends Feature<NoneFeatureConfiguration> {
 
     public static final java.util.concurrent.atomic.AtomicLong FORDS = new java.util.concurrent.atomic.AtomicLong(),
             PATH_COLS = new java.util.concurrent.atomic.AtomicLong(), CLEARINGS = new java.util.concurrent.atomic.AtomicLong(),
-            FORD_SEA = new java.util.concurrent.atomic.AtomicLong(), FORD_DEEP = new java.util.concurrent.atomic.AtomicLong();
+            FORD_SEA = new java.util.concurrent.atomic.AtomicLong(), FORD_DEEP = new java.util.concurrent.atomic.AtomicLong(),
+            FORD_STEP = new java.util.concurrent.atomic.AtomicLong();
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
@@ -205,8 +206,9 @@ public class BambooGroveFeature extends Feature<NoneFeatureConfiguration> {
                 BlockState surf = r < 0.5 ? Blocks.COARSE_DIRT.defaultBlockState() : r < 0.8 ? Blocks.GRAVEL.defaultBlockState()
                         : Blocks.MOSS_BLOCK.defaultBlockState();
                 level.setBlock(mp.set(x, y, z), surf, 2);
-                for (int k = 1; k <= 2 && !level.getBlockState(mp.set(x, y + k, z)).isAir() && free(level.getBlockState(mp)); k++)
-                    level.setBlock(mp, Blocks.AIR.defaultBlockState(), 2);      // no ferns left standing on gravel
+                for (int k = 1; k <= 2 && !level.getBlockState(mp.set(x, y + k, z)).isAir() && free(level.getBlockState(mp))
+                        && !besideWater(level, x, y + k, z); k++)                // B14: never open a gap beside a stream
+                    level.setBlock(mp.set(x, y + k, z), Blocks.AIR.defaultBlockState(), 2);      // no ferns left standing on gravel
                 if (pd > width - 0.8 && rnd(x, z, 2) < 0.35) level.setBlock(mp.set(x, y + 1, z), Blocks.MOSS_CARPET.defaultBlockState(), 2);
                 placed = true;
                 continue;
@@ -263,6 +265,15 @@ public class BambooGroveFeature extends Feature<NoneFeatureConfiguration> {
         while (bed > ySurf - 6 && level.getBlockState(mp.set(x, bed, z)).getFluidState().is(net.minecraft.tags.FluidTags.WATER)) bed--;
         int depth = ySurf - bed;                                      // water blocks above the bed
         if (depth < 1 || depth > 4 || level.getBlockState(mp.set(x, bed, z)).getFluidState().is(net.minecraft.tags.FluidTags.WATER)) { FORD_DEEP.incrementAndGet(); return false; }
+        // flat stretches only: no air beside the water column and no higher water beside it (a cascade step, where a
+        // raised bed would leave the step's air over stone)
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+            for (int y = bed; y <= ySurf; y++)
+                if (level.getBlockState(m.set(x + d[0], y, z + d[1])).isAir()) { FORD_STEP.incrementAndGet(); return false; }
+            if (level.getBlockState(m.set(x + d[0], ySurf + 1, z + d[1])).getFluidState().is(net.minecraft.tags.FluidTags.WATER)) {
+                FORD_STEP.incrementAndGet(); return false; }
+        }
         for (int y = bed; y < ySurf; y++) {
             double r = rnd(x * 31 + y, z, 17);
             level.setBlock(mp.set(x, y, z), r < 0.4 ? Blocks.COBBLESTONE.defaultBlockState() : r < 0.75
@@ -271,6 +282,13 @@ public class BambooGroveFeature extends Feature<NoneFeatureConfiguration> {
         if (rnd(x, z, 18) < 0.22) level.setBlock(mp.set(x, ySurf, z), Blocks.MOSSY_COBBLESTONE.defaultBlockState(), 2);
         FORDS.incrementAndGet();
         return true;
+    }
+
+    private static boolean besideWater(WorldGenLevel level, int x, int y, int z) {
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}})
+            if (level.getBlockState(m.set(x + d[0], y, z + d[1])).getFluidState().is(net.minecraft.tags.FluidTags.WATER)) return true;
+        return level.getBlockState(m.set(x, y + 1, z)).getFluidState().is(net.minecraft.tags.FluidTags.WATER);
     }
 
     /** Air or a small plant a stalk or a path may replace (grass, ferns, moss carpet). */
