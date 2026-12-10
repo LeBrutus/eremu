@@ -32,6 +32,7 @@ loom {
             property 'realterra.selftest.areamap', (project.findProperty('stAreaMap') ?: '').toString()
             property 'realterra.selftest.gallery', (project.findProperty('stGallery') ?: 'false').toString()
             property 'realterra.selftest.bench', (project.findProperty('stBench') ?: '').toString()
+            if (project.hasProperty('stGroveDebug')) property 'realterra.groveDebug', 'true'
         }
     }
 }

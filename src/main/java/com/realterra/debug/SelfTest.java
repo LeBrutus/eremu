@@ -102,6 +102,35 @@ public final class SelfTest {
                 if (hit != null) centers.add(hit);
                 continue;
             }
+            if (c.trim().startsWith("stream:")) {             // B14: the nearest small stream inside the biome (fords)
+                String id = c.trim().substring(7);
+                if (!id.contains(":")) id = "realterra:" + id;
+                final String bid = id;
+                int[] f = findBiome(level, id), hit = null;
+                var net = com.realterra.worldgen.water.RiverNetwork.only();
+                var hf = com.realterra.worldgen.placement.WiredMasks.height(level.getChunkSource().randomState());
+                var src = level.getChunkSource().getGenerator().getBiomeSource();
+                var sampler = level.getChunkSource().randomState().sampler();
+                int[] why = new int[4];
+                if (f != null && net != null)
+                    search:
+                    for (int r = 0; r <= 4000; r += 16) for (int k = 0; k < Math.max(1, r / 8); k++) {
+                        double a = 6.283 * k / Math.max(1, r / 8);
+                        int x = f[0] + (int) (r * Math.cos(a)), z = f[1] + (int) (r * Math.sin(a));
+                        var q = net.query(x, z);
+                        if (q.dist > q.half) { why[0]++; continue; }
+                        if (q.half > 6) { why[1]++; continue; }
+                        if (!(q.level > TerrainConstants.SEA_LEVEL + 1)) { why[2]++; continue; }
+                        int y = (int) hf.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z));
+                        boolean in = src.getNoiseBiome(x >> 2, y >> 2, z >> 2, sampler).unwrapKey().map(kk -> kk.location().toString().equals(bid)).orElse(false);
+                        if (in) { hit = new int[]{x, z}; break search; }
+                        why[3]++;
+                    }
+                rep.printf("Stream in %s: %s (start %s, net %s; points off a river %d, too wide %d, at sea level %d, other biome %d)%n", id,
+                        hit == null ? "not found" : "at " + hit[0] + "," + hit[1], f == null ? "none" : f[0] + "," + f[1], net != null, why[0], why[1], why[2], why[3]);
+                if (hit != null) centers.add(hit);
+                continue;
+            }
             if (c.trim().startsWith("canyon:")) {             // B12: a canyon river (Colorado), near the biome's inner point
                 String id = c.trim().substring(7);
                 if (!id.contains(":")) id = "realterra:" + id;
@@ -308,6 +337,7 @@ public final class SelfTest {
         snowSlabCheck(level, centers, rep);
         baseHeightCheck(level, centers, rep);
         { var ls = com.realterra.worldgen.density.Landmarks.STATS; rep.printf("Landmarks (B13): candidates by outcome: no landmark biome %d, near the biome edge %d, river %d, ground %d, placed %d; placed so far %s%n", ls.get(0), ls.get(1), ls.get(2), ls.get(3), ls.get(4), com.realterra.worldgen.density.Landmarks.PLACED); }
+        { rep.printf("Sagano corridors (B14): path columns %d, ford columns %d (path over water skipped: sea level %d, deeper than 4 %d), clearings %d%n", com.realterra.worldgen.feature.BambooGroveFeature.PATH_COLS.get(), com.realterra.worldgen.feature.BambooGroveFeature.FORDS.get(), com.realterra.worldgen.feature.BambooGroveFeature.FORD_SEA.get(), com.realterra.worldgen.feature.BambooGroveFeature.FORD_DEEP.get(), com.realterra.worldgen.feature.BambooGroveFeature.CLEARINGS.get()); }
         { var bs = com.realterra.worldgen.water.RiverCarve.BUTTE_STATS; rep.printf("Canyon buttes (B12): candidates by outcome: chance %d, not in a canyon %d, no room %d, too low %d, too wide %d, placed %d; first placed %s%n", bs.get(0), bs.get(1), bs.get(2), bs.get(3), bs.get(4), bs.get(5), com.realterra.worldgen.water.RiverCarve.BUTTE_PLACED); }
         slabSeatCheck(level, rep);
         templateCheck(level, out, rep);

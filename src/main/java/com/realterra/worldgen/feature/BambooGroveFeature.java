@@ -62,6 +62,99 @@ public class BambooGroveFeature extends Feature<NoneFeatureConfiguration> {
         return Math.abs(v) / g;
     }
 
+    /** B14: vertical spacing of the contour levels the corridors follow (blocks). */
+    static final double CONTOUR = 12.0;
+    /** Debug (renders only): paths, clearings and fords without stalks and canopy, so they can be seen from above. */
+    static final boolean DEBUG_BARE = Boolean.getBoolean("realterra.groveDebug");
+
+    /**
+     * B14: the terrain's own 2D height (the router's height function, no caves or water) on a 4-block world lattice
+     * covering the chunk and 8 blocks around it, so neighbouring chunks see the same contours. Null when the world's
+     * router is not RealTerra's (the corridors then follow the noise lines only, as before).
+     */
+    static double[][] lattice(WorldGenLevel level, int cx, int cz) {
+        net.minecraft.world.level.levelgen.DensityFunction h = null;
+        try {
+            h = com.realterra.worldgen.placement.WiredMasks.heightOrNull(level.getLevel().getChunkSource().randomState());
+        } catch (RuntimeException e) { return null; }
+        if (h == null) return null;
+        double[][] g = new double[9][9];
+        for (int a = 0; a < 9; a++) for (int b = 0; b < 9; b++)
+            g[a][b] = h.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(cx - 8 + 4 * a, 0, cz - 8 + 4 * b));
+        return g;
+    }
+
+    /** Bilinear height from the lattice; x, z within cx-8 .. cx+24. */
+    static double latticeH(double[][] g, int cx, int cz, double x, double z) {
+        double u = Math.max(0, Math.min(7.999, (x - cx + 8) / 4.0)), v = Math.max(0, Math.min(7.999, (z - cz + 8) / 4.0));
+        int a = (int) u, b = (int) v; double fu = u - a, fv = v - b;
+        return (g[a][b] * (1 - fu) + g[a + 1][b] * fu) * (1 - fv) + (g[a][b + 1] * (1 - fu) + g[a + 1][b + 1] * fu) * fv;
+    }
+
+    /**
+     * B14 (spec 3.3: "corridors that follow contours"): blocks to the nearest corridor centre line. On slopes the
+     * centre lines are contour lines of the terrain (every {@link #CONTOUR} blocks of height, the levels wobbling
+     * slowly with a noise), so the corridors wind around hills and into every side valley, and cross each stream
+     * where the stream bed is at the contour's height (the ford). On flat ground, where contours are far apart and
+     * meaningless, the old noise lines take over; they fade out as the slope rises.
+     */
+    static double corridorDist(SimplexNoise[] n, double[][] g, int cx, int cz, double x, double z) {
+        double noisePd = pathDist(n, x, z);
+        if (g == null) return noisePd;
+        double h = latticeH(g, cx, cz, x, z);
+        double gx = (latticeH(g, cx, cz, x + 2, z) - latticeH(g, cx, cz, x - 2, z)) / 4;
+        double gz = (latticeH(g, cx, cz, x, z + 2) - latticeH(g, cx, cz, x, z - 2)) / 4;
+        double grad = Math.sqrt(gx * gx + gz * gz);
+        double lv = (h + 0.45 * CONTOUR * n[2].getValue(x / 320.0, z / 320.0)) / CONTOUR;
+        double contour = grad < 0.02 ? Double.MAX_VALUE : Math.abs(lv - Math.rint(lv)) * CONTOUR / grad;
+        return Math.min(contour, noisePd + Math.max(0, grad - 0.025) * 400);
+    }
+
+    /** B14 clearings per 72-block cell (seed-keyed, computed once): {x, z, r}, or an empty array for none. */
+    private static final java.util.Map<Long, double[]> CLEARING_CACHE = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * B14: a small clearing (radius 5-9) on a corridor, at most one per 72-block cell (60% of cells): the point of a
+     * 6x6 sample grid in the cell nearest to a corridor centre line, kept when it is within 2.5 blocks of it and the
+     * slope is gentle. {x, z, r} or null.
+     */
+    static double[] clearing(long seed, SimplexNoise[] n, net.minecraft.world.level.levelgen.DensityFunction h, int a, int b) {
+        long key = hash(a, b, (int) (seed ^ (seed >>> 32)));
+        double[] c = CLEARING_CACHE.get(key);
+        if (c == null) {
+            if (CLEARING_CACHE.size() > 65536) CLEARING_CACHE.clear();
+            c = computeClearing(n, h, a, b);
+            if (c != null) CLEARINGS.incrementAndGet();
+            CLEARING_CACHE.put(key, c == null ? new double[0] : c);
+        }
+        return c == null || c.length == 0 ? null : c;
+    }
+
+    private static double[] computeClearing(SimplexNoise[] n, net.minecraft.world.level.levelgen.DensityFunction h, int a, int b) {
+        if (rnd(a, b, 13) > 0.6) return null;
+        double r = 5 + 4 * rnd(a, b, 14), best = 2.5;
+        double[] out = null;
+        for (int i = 0; i < 6; i++) for (int j = 0; j < 6; j++) {
+            double x = a * 72 + 6 + 12 * i, z = b * 72 + 6 + 12 * j, pd, grad;
+            if (h == null) { pd = pathDist(n, x, z); grad = 0; }
+            else {
+                java.util.function.BiFunction<Double, Double, Double> H = (px, pz) -> h.compute(
+                        new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext((int) Math.floor(px), 0, (int) Math.floor(pz)));
+                double c = H.apply(x, z), gx = (H.apply(x + 4, z) - H.apply(x - 4, z)) / 8, gz = (H.apply(x, z + 4) - H.apply(x, z - 4)) / 8;
+                grad = Math.sqrt(gx * gx + gz * gz);
+                double lv = (c + 0.45 * CONTOUR * n[2].getValue(x / 320.0, z / 320.0)) / CONTOUR;
+                double contour = grad < 0.02 ? Double.MAX_VALUE : Math.abs(lv - Math.rint(lv)) * CONTOUR / grad;
+                pd = Math.min(contour, pathDist(n, x, z) + Math.max(0, grad - 0.025) * 400);
+            }
+            if (grad <= 0.35 && pd < best) { best = pd; out = new double[]{x, z, r}; }
+        }
+        return out;
+    }
+
+    public static final java.util.concurrent.atomic.AtomicLong FORDS = new java.util.concurrent.atomic.AtomicLong(),
+            PATH_COLS = new java.util.concurrent.atomic.AtomicLong(), CLEARINGS = new java.util.concurrent.atomic.AtomicLong(),
+            FORD_SEA = new java.util.concurrent.atomic.AtomicLong(), FORD_DEEP = new java.util.concurrent.atomic.AtomicLong();
+
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
         WorldGenLevel level = ctx.level();
@@ -71,6 +164,16 @@ public class BambooGroveFeature extends Feature<NoneFeatureConfiguration> {
         BlockState stalk = Blocks.BAMBOO.defaultBlockState().setValue(BambooStalkBlock.AGE, 1);
         BlockState leafState = canopy == null ? null : canopy.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true);
         BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
+        double[][] lat = lattice(level, cx, cz);
+        net.minecraft.world.level.levelgen.DensityFunction hf = null;
+        try { hf = com.realterra.worldgen.placement.WiredMasks.heightOrNull(level.getLevel().getChunkSource().randomState()); }
+        catch (RuntimeException ignored) { }
+        java.util.List<double[]> clearings = new java.util.ArrayList<>();
+        for (int a = Math.floorDiv(cx - 9, 72); a <= Math.floorDiv(cx + 25, 72); a++)
+            for (int b = Math.floorDiv(cz - 9, 72); b <= Math.floorDiv(cz + 25, 72); b++) {
+                double[] c = clearing(level.getSeed(), n, hf, a, b);
+                if (c != null) clearings.add(c);
+            }
         int[][] top = new int[18][18];
         for (int i = 0; i < 18; i++) for (int j = 0; j < 18; j++)
         {
@@ -85,12 +188,19 @@ public class BambooGroveFeature extends Feature<NoneFeatureConfiguration> {
         for (int i = 1; i <= 16; i++) for (int j = 1; j <= 16; j++) {
             int x = cx + i - 1, z = cz + j - 1, y = top[i][j];
             BlockState ground = level.getBlockState(mp.set(x, y, z));
+            double pd = corridorDist(n, lat, cx, cz, x, z);
+            double width = 1.0 + 1.0 * (0.5 + 0.5 * n[1].getValue(x / 40.0, z / 40.0));      // half width 1..2 -> 3-5 wide
+            if (pd < width + 0.5 && ground.getFluidState().is(net.minecraft.tags.FluidTags.WATER)) {
+                if (ford(level, mp, x, y, z)) placed = true;
+                continue;
+            }
             if (!(ground.is(BlockTags.DIRT) || ground.is(Blocks.GRAVEL))) continue;
             if (!free(level.getBlockState(mp.set(x, y + 1, z)))) continue;
             int slope = Math.max(Math.abs(top[i + 1][j] - top[i - 1][j]), Math.abs(top[i][j + 1] - top[i][j - 1]));
-            double pd = pathDist(n, x, z);
-            double width = 1.0 + 1.0 * (0.5 + 0.5 * n[1].getValue(x / 40.0, z / 40.0));      // half width 1..2 -> 3-5 wide
-            if (pd < width && slope <= 2) {
+            double cl = Double.MAX_VALUE;                                             // clearing: <0 inside
+            for (double[] c : clearings) cl = Math.min(cl, Math.hypot(x - c[0], z - c[1]) - c[2]);
+            if (pd < width && slope <= 3) {
+                PATH_COLS.incrementAndGet();
                 double r = rnd(x, z, 1);
                 BlockState surf = r < 0.5 ? Blocks.COARSE_DIRT.defaultBlockState() : r < 0.8 ? Blocks.GRAVEL.defaultBlockState()
                         : Blocks.MOSS_BLOCK.defaultBlockState();
@@ -101,10 +211,16 @@ public class BambooGroveFeature extends Feature<NoneFeatureConfiguration> {
                 placed = true;
                 continue;
             }
+            if (cl < 0) {                                                            // clearing: open ground, moss
+                if (cl > -1.5 && rnd(x, z, 15) < 0.3 && free(level.getBlockState(mp.set(x, y + 1, z))))
+                    level.setBlock(mp, Blocks.MOSS_CARPET.defaultBlockState(), 2);
+                if (ground.is(Blocks.PODZOL) && rnd(x, z, 16) < 0.4) level.setBlock(mp.set(x, y, z), Blocks.MOSS_BLOCK.defaultBlockState(), 2);
+                continue;
+            }
             double stand = n[1].getValue(x / 70.0, z / 70.0);                       // stand density: -1..1
-            double edge = Math.max(0, 1.0 - (pd - width) / 4.0);                     // densest along the path edges
+            double edge = Math.max(0, 1.0 - (Math.min(pd - width, cl) ) / 4.0);     // densest along path and clearing edges
             double p = 0.22 + 0.18 * stand + 0.3 * edge;
-            if (rnd(x, z, 3) < p) {
+            if (!DEBUG_BARE && rnd(x, z, 3) < p) {
                 int h = 20 + (int) (rnd(x, z, 4) * 11);                              // 20-30 tall, uneven
                 if (y + h + 2 >= level.getMaxBuildHeight()) continue;
                 boolean clear = true;
@@ -134,6 +250,27 @@ public class BambooGroveFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
         return placed;
+    }
+
+    /**
+     * B14 ford (spec 3.3: "corridors cross streams at shallow, rocky fords"): where a corridor meets water no deeper
+     * than 4, the bed is raised to one block under the surface with cobblestone, mossy cobblestone and gravel, and
+     * some mossy stepping stones stand at the surface. Deeper water (a real river) is left alone.
+     */
+    private static boolean ford(WorldGenLevel level, BlockPos.MutableBlockPos mp, int x, int ySurf, int z) {
+        if (ySurf <= level.getSeaLevel()) { FORD_SEA.incrementAndGet(); return false; }   // streams only, never the sea shallows
+        int bed = ySurf;
+        while (bed > ySurf - 6 && level.getBlockState(mp.set(x, bed, z)).getFluidState().is(net.minecraft.tags.FluidTags.WATER)) bed--;
+        int depth = ySurf - bed;                                      // water blocks above the bed
+        if (depth < 1 || depth > 4 || level.getBlockState(mp.set(x, bed, z)).getFluidState().is(net.minecraft.tags.FluidTags.WATER)) { FORD_DEEP.incrementAndGet(); return false; }
+        for (int y = bed; y < ySurf; y++) {
+            double r = rnd(x * 31 + y, z, 17);
+            level.setBlock(mp.set(x, y, z), r < 0.4 ? Blocks.COBBLESTONE.defaultBlockState() : r < 0.75
+                    ? Blocks.MOSSY_COBBLESTONE.defaultBlockState() : Blocks.GRAVEL.defaultBlockState(), 2);
+        }
+        if (rnd(x, z, 18) < 0.22) level.setBlock(mp.set(x, ySurf, z), Blocks.MOSSY_COBBLESTONE.defaultBlockState(), 2);
+        FORDS.incrementAndGet();
+        return true;
     }
 
     /** Air or a small plant a stalk or a path may replace (grass, ferns, moss carpet). */
