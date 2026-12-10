@@ -231,7 +231,7 @@ public record Landmarks(DensityFunction.NoiseHolder noise, DensityFunction input
             case "pingo": {
                 double rr = r / (R * wob);
                 if (rr >= 1) return Double.NEGATIVE_INFINITY;
-                double y = base + H * (1 - rr * rr) * (1 - rr * rr) * (2 - rr);   // smooth mound
+                double y = base + H * 0.5 * (1 - rr * rr) * (1 - rr * rr) * (2 - rr);   // smooth mound, peak H
                 if (rr < 0.18) y -= H * 0.25 * (1 - rr / 0.18);                  // collapsed crater on top
                 return y;
             }

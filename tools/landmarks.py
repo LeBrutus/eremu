@@ -34,7 +34,7 @@ LANDMARKS = [
     ('malagasy_highlands', 'dome', dict(radius=120, height=150)),                       # large granite dome
     ('patagonian_steppe', 'mesa', dict(radius=110, height=70, step=10)),                # lone flat-topped mesa
     ('south_iceland_coast', 'stacks', dict(radius=60, height=55, sea=1)),               # tall sea-stack group
-    ('chukotka_tundra', 'pingo', dict(radius=34, height=26)),                           # ice-cored pingo
+    ('chukotka_tundra', 'pingo', dict(radius=50, height=24)),                           # ice-cored pingo
     ('great_rift_valley_savanna', 'kopje', dict(radius=40, height=24)),                 # kopje
     ('black_forest', 'tor', dict(radius=18, height=22)),                                # granite tor
 ]

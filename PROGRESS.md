@@ -31,7 +31,7 @@ picture is a headless render: nothing here has been seen in a real client yet.
 - Streams Reflowing compatibility matrix: SR 2.17.5 is in the dev runtime (an earlier note here said it was missing; that was wrong). The matrix itself is still open; see B10 for SR streams in RealTerra worlds.
 
 **Open / unverified**
-- Most section 3 landmarks per biome; Sagano paths follow noise, not contours, and there are no fords.
+- Section 3 landmarks: 12 terrain landmarks done in B13; arches, bridges, waterfalls, lake and tree landmarks OPEN (list in B13). Sagano paths follow noise, not contours, and there are no fords.
 - Lakes are near-round discs, not true basin outlines.
 - Black Forest clearings may be too small from above.
 - Small A4.8 gradient skips on sea floor and shore faces.
@@ -80,6 +80,7 @@ self test. From B10 on, `tools/realbench.sh` also runs a production server with 
 | B6 shared geology, erosion filter, data maps, gradients, contours | `claude/round2-b6-geology` | DONE in two parts (filter, gradients, soil depth, contours, checks; snow line by aspect, talus fans, steep snow); open items listed in the B6 sections |
 | B7 biome bands | `claude/round2-b7-biomes` | DONE (arid lists, rock hills, oasis, 4 new biomes, tree lists); landmarks OPEN; see B7 section |
 | B8 plants | `claude/round2-b8-plants` | DONE (pampas redrawn, susuki added, Aso Grasslands placement); client look UNVERIFIED |
+| B13 Part B landmarks | `claude/round2-b13-landmarks` | DONE: 12 terrain landmarks (towers, twin peaks, nunatak, needles, domes, mesa, sea stacks, pingo, kopje, tor); arches, waterfalls and lake landmarks OPEN |
 | B12 Colorado canyon and buttes | `claude/round2-b12-colorado` | DONE: antecedent canyon rivers (75-81 deep), buttes in amphitheatres on the canyon floor |
 | B11 cave openings (seed 777) | `claude/round2-b11-caves` | DONE: cave gate passes on all 3 seeds (777: 17.3k vs vanilla 24.5k voxels/km^2) |
 | B10 real-world performance | `claude/round2-b10-perf` | DONE: jump fill 4.1x -> 2.0x vanilla (seed 12345), 1.62x (777); pregen 1.44x / 1.78x; DelegateNode warnings kept (trade-off); SR streams in RealTerra OPEN |
@@ -257,6 +258,53 @@ self test. From B10 on, `tools/realbench.sh` also runs a production server with 
   (cobblestone, andesite), toe (mossy cobblestone in wet biomes); the fan thins with distance. Only on ground below
   the repose angle (steeper ground stays rock).
 - **Steep snow (B6, spec A4.7).** The slab pass removes snow layers where the ground rises more than tan 50 degrees.
+
+## B13 Part B landmarks — evidence `docs/round2/b13_landmarks/<seed>/` (extra centres `landmark:patagonian_andes`, `landmark:ha_long_bay`, `landmark:south_iceland_coast`), renders `docs/round2/b13_landmarks/renders/`
+
+What was built (spec A10: about one per million blocks² of eligible biome; Part B §3 per biome; the most visible
+terrain landmarks first):
+- `realterra:landmarks` density function (`Landmarks.java`), in the height chain after the shore and before the soft
+  cap, inside `cache_2d`/`column_cache` (2D only, so the B10 fast paths keep working). One candidate per 1000x1000
+  block square (jittered), kept only when the biome matches at the centre and at 8 points on radius + 40, no river or
+  lake is near, and the ground suits the shape (land landmarks above the sea, sea landmarks at least 4 below it).
+  Placed per seed run: 159 / 204 / 181. Rejections: not a landmark biome (most), biome edge 65-99, river 17-33,
+  ground 83-107. The shapes and their sizes come from `tools/landmarks.py` (written to `realterra_landmarks.json`).
+- Surface rule `realterra:landmark_rock`: bare rock (the biome's cliff palette) where a rock landmark rises 3+ blocks
+  over the terrain; soft landmarks (pingo, mesa) keep the biome's ground.
+- Self-test: `landmark:<biome>` centre finder and the `Landmarks (B13)` counter line.
+
+| Biome | Landmark (Part B §3) | Shape | Status / render |
+| --- | --- | --- | --- |
+| Patagonian Andes | group of three granite towers | `towers3` r70 h230 on a ridge | DONE, `renders/` and `12345/area_3833_20748_iso.png` |
+| Antarctic Peninsula | twin rock peaks | `twin` r90 h200 | DONE, `renders/antarctic_twin_*` (peaks separate; the glacier between them is OPEN) |
+| Antarctic Ice Sheet | tall nunatak spire | `spire` r26 h170 | DONE, `renders/antarctic_nunatak_*` |
+| Phang Nga Bay | needle-shaped tower in open water | `spire` r16 h110, sea | DONE (the needle can stand among the existing towers, so it is less striking there) |
+| Ha Long Bay | twin-tower island | `twin` r34 h95, sea, low saddle | DONE, `12345/area_-8813_-9358_iso.png` |
+| Fiordland | dome mountain rising from the water | `dome` r150 h260, sea | DONE, `renders/fiordland_dome_*` |
+| Malagasy Highlands | large granite dome | `dome` r120 h150 | DONE (granite surface via `landmark_rock`) |
+| Patagonian Steppe | lone mesa with a flat top | `mesa` r110 h70, 10-block steps | DONE; the render centre falls on the mesa top, so the cliff edge is hard to see: UNVERIFIED visually |
+| South Iceland Coast | tall sea-stack group | `stacks` r60 h55, sea | DONE, `renders/iceland_stacks_*` |
+| Chukotka Tundra | pingo, 15-30 tall, grass-covered | `pingo` r50 h24 | DONE; first version was twice too tall (stone cone), profile halved and widened after the gate (max slope about 0.7, so it keeps grass); re-render pending |
+| Great Rift Valley Savanna | large kopje | `kopje` r40 h24 | DONE, `renders/rift_kopje_*` |
+| Black Forest | granite tor | `tor` r18 h22 | DONE (small; hidden by the forest in the iso render) |
+
+Not built yet (OPEN, in the order of visual impact): arches and bridges (Alabaster Coast arch with needle, Moab huge
+and delicate arches, Wulingyuan natural bridge, karst tower with a hole, island with an arch, Mount Augustus/Uluru
+rock arch); waterfalls (Iceland two-step, fjord very tall waterfall, Takachiho rim waterfall, Milford sound with three
+waterfalls, Sichuan curtain, Azores coastal waterfall); the Colorado horseshoe bend and rim prow; the "edge of the
+world" prow and the fjord cliff pulpit; lake landmarks (crater lakes, glacier and forest lakes, twin-coloured crater
+lake, birch island lake, Yellowstone prismatic spring); feature/tree landmarks (giant ginkgo, cathedral grove, baobab
+avenue, lone giant acacia, dragon's blood grove, lily hillside, oasis star dune); ice landmarks (ice arch, tabular
+iceberg, blue-ice meltwater lake). Arches, bridges and holes need a 3D term (the landmark function is 2D on purpose,
+for the B10 speed paths); the waterfalls need the river network to accept a fixed drop.
+
+| Check | 12345 | 777 | 20261206 | Status |
+| --- | --- | --- | --- | --- |
+| Perf p95 vs B12 (mean) | +5.4% (+7.4%) | +14.0% (+11.7%) | +15.7% (+11.2%) | DONE (gate < 25%); landmarks cost about 10% in the self-test benchmark |
+| Real-world benchmark (seed 12345) | jump 29.2 s, pregen 39.8 chunks/s | | | DONE (B12: 27.2 s, 40.5; +7.4% / -1.8%, inside the 10% budget; `docs/round2/b10_perf/realbench/b13/`) |
+| Cave openings (mean of areas, voxels/km², RealTerra vs vanilla) | 10.6k vs 90.8k | 25.4k vs 36.3k | 22.5k vs 233.7k | DONE (identical to B12) |
+| River leaks (all areas) | 0 | 0 | 8 (pre-existing area, B12: 9) | DONE |
+| Log errors / whitelist / slabs | 0 / none / 91 of 91 | same | same | DONE |
 
 ## B12 Colorado: canyon before the landforms, buttes on the canyon floor — evidence `docs/round2/b12_colorado/<seed>/` (extra centre `canyon:colorado_plateau`: the deepest canyon river near the biome)
 
@@ -618,3 +666,4 @@ switch for A/B: `RT_NOSEAL=1 python3 tools/gen_worldgen.py`.
 - 2026-12-10 B10 real-world performance: C2ME/SR/Chunky server benchmark; jump fill 58.4 s -> 28.2 s (vanilla 14.1 s), pregen 26.6 -> 40.5 chunks/s (vanilla 58.5); gate passed on 3 seeds.
 - 2026-12-10 B11 cave mouths: seed 777 cave gate passes; 3-seed gate passed (777 p95 rerun).
 - 2026-12-10 B12 Colorado: antecedent canyon rivers, buttes; 3-seed gate passed.
+- 2026-12-10 B13 landmarks: 12 Part B terrain landmarks; 3-seed gate passed.

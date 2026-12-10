@@ -109,8 +109,8 @@
    "ridge": 0,
    "saddle": 0.35,
    "rock": 0,
-   "radius": 34,
-   "height": 26
+   "radius": 50,
+   "height": 24
   },
   {
    "biome": "realterra:great_rift_valley_savanna",
