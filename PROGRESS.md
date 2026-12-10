@@ -27,8 +27,7 @@ picture is a headless render: nothing here has been seen in a real client yet.
   collection about 1%. Our own height chain is about 15% of samples. No single hot spot is left to cut.
 
 **Blocked**
-- Colorado buttes inside the canyon: the river network cuts the canyon after the landforms, so a hill would stand on the
-  rim. A river-aware butte pass is needed.
+- ~~Colorado buttes inside the canyon~~: done in B12 (antecedent canyon rivers and a river-aware butte pass).
 - Streams Reflowing compatibility matrix: SR 2.17.5 is in the dev runtime (an earlier note here said it was missing; that was wrong). The matrix itself is still open; see B10 for SR streams in RealTerra worlds.
 
 **Open / unverified**
@@ -81,6 +80,7 @@ self test. From B10 on, `tools/realbench.sh` also runs a production server with 
 | B6 shared geology, erosion filter, data maps, gradients, contours | `claude/round2-b6-geology` | DONE in two parts (filter, gradients, soil depth, contours, checks; snow line by aspect, talus fans, steep snow); open items listed in the B6 sections |
 | B7 biome bands | `claude/round2-b7-biomes` | DONE (arid lists, rock hills, oasis, 4 new biomes, tree lists); landmarks OPEN; see B7 section |
 | B8 plants | `claude/round2-b8-plants` | DONE (pampas redrawn, susuki added, Aso Grasslands placement); client look UNVERIFIED |
+| B12 Colorado canyon and buttes | `claude/round2-b12-colorado` | DONE: antecedent canyon rivers (75-81 deep), buttes in amphitheatres on the canyon floor |
 | B11 cave openings (seed 777) | `claude/round2-b11-caves` | DONE: cave gate passes on all 3 seeds (777: 17.3k vs vanilla 24.5k voxels/km^2) |
 | B10 real-world performance | `claude/round2-b10-perf` | DONE: jump fill 4.1x -> 2.0x vanilla (seed 12345), 1.62x (777); pregen 1.44x / 1.78x; DelegateNode warnings kept (trade-off); SR streams in RealTerra OPEN |
 | B9 full regression | `claude/round2-b9-regression` | DONE (3-seed regression gate passed; shared height lattice; bamboo after trees; `biome:` centre names); speed vs B0 FAILED on 777 and 20261206, see B9 section |
@@ -258,6 +258,37 @@ self test. From B10 on, `tools/realbench.sh` also runs a production server with 
   the repose angle (steeper ground stays rock).
 - **Steep snow (B6, spec A4.7).** The slab pass removes snow layers where the ground rises more than tan 50 degrees.
 
+## B12 Colorado: canyon before the landforms, buttes on the canyon floor — evidence `docs/round2/b12_colorado/<seed>/` (extra centre `canyon:colorado_plateau`: the deepest canyon river near the biome)
+
+Cause of the old problem: the rivers were routed on the landform-shaped terrain, so they wound around the lifted
+plateaus through the lowlands, and the "canyon" was rarely more than 20-35 blocks deep (the deepest canyon within 6 km
+of the seed-12345 Colorado inner point was 17 blocks). Buttes could not be added, as they would have stood on the rim.
+
+Fix (spec G10, Part B Colorado "very deep layered canyon", "buttes and temples stand inside the canyon"):
+1. Canyon rivers are antecedent: in canyon-style biomes (Colorado) the river network routes on the base height, the
+   land before the plateau rose, so rivers run straight through the mesas and the carve cuts the canyon down to them
+   (`RiverNetwork`, B12 comment). Canyons now reach 75-81 blocks on seeds 777 and 20261206 (rim to water at the test
+   centre; the walls keep the B2 stepped profile, 14-block bands with talus benches).
+2. Buttes and temples (`RiverCarve.buttes`): one candidate per 96-block cell inside the carved canyon; kept when it fits
+   between the river bank and the rim. Each butte has a flat cap on a resistant bed, 1-3 bands below the rim, stepped
+   sides on the same absolute 14-block bands as the canyon walls (continuous beds through butte and wall), and stands
+   in an amphitheatre cut down to the canyon wall level at its foot, which opens towards the river. Never on the river
+   or its banks. Placed per seed: 11 / 33 / 39 (self-test counters: `Canyon buttes (B12)` line in each report).
+
+| Check | 12345 | 777 | 20261206 | Status |
+| --- | --- | --- | --- | --- |
+| Canyon depth at the test centre (rim on the lowest side to water) | 21 (near the coast) | 81 | 75 | DONE |
+| Buttes placed (whole run) | 11 | 33 | 39 | DONE; renders `docs/round2/b12_colorado/<seed>/area_<canyon>_iso.png`, seed 12345 butte close-up below |
+| River leaks (all areas) | 0 | 0 | 9 (same as B11, not a canyon area) | DONE |
+| Perf p95 vs B11 | -2.7% | -11.4% | +8.4% | DONE |
+| Real-world benchmark (seed 12345) | jump 27.2 s, pregen 40.5 chunks/s | | | DONE (B11: 28.2 s, 41.3) |
+| Log errors / whitelist / slabs / cave gate | 0 / none / 91 of 91 / pass | same | same | DONE |
+
+Butte close-up (seed 12345, 1619,8466): `docs/round2/b12_colorado/butte_12345_1619_8466_iso.png`.
+
+Open: the horseshoe bend and the rim viewpoint prow (Colorado landmarks) are B13 items. Some canyon walls have small
+see-through holes where the 3D detail noise thins a steep wall (visible in the iso renders); pre-existing, not from B12.
+
 ## B11 cave openings (seed 777) — evidence `docs/round2/b11_caves/<seed>/`, rerun `docs/round2/b11_caves_r777/777/`
 
 Cause: the B1 seal left cave entrances open on every slope steeper than 0.5. Seed 777's benchmark areas are full of steep
@@ -389,7 +420,7 @@ Spec Part B section 3 catalogue, one band at a time (spec 5.1). Biome definition
 |---|---|---|
 | Arid: plant and tree lists per section 3.4 | DONE | Sahara gravel pans, rare dead bush; Namib gravel plains, dead bush, `dead_acacia`; Maranhao edge grass; Tuwaiq/Najd/Hejaz dead bush (+ wadi grass, rare acacia); Moab dry grass; Bungle Bungle `fan_palm` (was date palm), dry grass; Exmouth `eucalyptus_white`, scrub; Socotra Highlands `frankincense`, dry grass, dead bush, succulents |
 | Owner rock types `inselberg` / `dome` (terrain-level) | DONE | new archetype `realterra:rock_hills` (Shapes.rockHills) built from `realterra_rock_types.json`: Sahara, Hejaz, Patagonian Steppe (inselberg 20-60, sheer sides, rounded cap), Malagasy Highlands, Karelia (dome 15-40, onion profile); chance per cell = 0.15 + relative density |
-| Colorado inselbergs (buttes inside the canyon) | BLOCKED | the canyon is cut by the river network after the landforms, so a terrain hill would stand on the rim; needs a river-aware butte pass |
+| Colorado inselbergs (buttes inside the canyon) | DONE in B12 (was BLOCKED) | the canyon is cut by the river network after the landforms, so a terrain hill would stand on the rim; needs a river-aware butte pass |
 | Saharan oasis landmark | DONE | archetype `realterra:oasis` (one per 1500-block cell, 60%, only if ground on a 40-block ring stays above the sea): settled basin with a 4-block bowl; `realterra:dune_lagoons` (now with a `bed` block) fills it; date palms only by water |
 | Cold temperate: Black Forest (new) | DONE | dense `spruce_tall/medium/small`; clearings (noise zones) split into windthrow (felled/broken trunks and stumps, spruce wood, regrowing small spruces) and flower meadows (cornflower, oxeye daisy, allium, lily of the valley, lone spruces); ferns, berries, mushrooms, moss; owner rocks (granite_mossy, tor) |
 | Cold temperate: Karelian Birch Forest (new) | DONE | `birch` and `birch_gold` in large separate patches, `spruce_small`; many small lakes; granite domes; fallen birch |
@@ -586,3 +617,4 @@ switch for A/B: `RT_NOSEAL=1 python3 tools/gen_worldgen.py`.
 - B9: shared height lattice, speed profile, bamboo after trees, `biome:` centre names; full regression on 3 seeds (12345 run twice).
 - 2026-12-10 B10 real-world performance: C2ME/SR/Chunky server benchmark; jump fill 58.4 s -> 28.2 s (vanilla 14.1 s), pregen 26.6 -> 40.5 chunks/s (vanilla 58.5); gate passed on 3 seeds.
 - 2026-12-10 B11 cave mouths: seed 777 cave gate passes; 3-seed gate passed (777 p95 rerun).
+- 2026-12-10 B12 Colorado: antecedent canyon rivers, buttes; 3-seed gate passed.
