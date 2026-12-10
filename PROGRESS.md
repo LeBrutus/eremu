@@ -31,7 +31,7 @@ picture is a headless render: nothing here has been seen in a real client yet.
 - Streams Reflowing compatibility matrix: SR 2.17.5 is in the dev runtime (an earlier note here said it was missing; that was wrong). The matrix itself is still open; see B10 for SR streams in RealTerra worlds.
 
 **Open / unverified**
-- Section 3 landmarks: 12 terrain landmarks done in B13; arches, bridges, waterfalls, lake and tree landmarks OPEN (list in B13). Sagano paths follow noise, not contours, and there are no fords.
+- Section 3 landmarks: 12 terrain landmarks done in B13; arches, bridges, waterfalls, lake and tree landmarks OPEN (list in B13). Sagano corridors, clearings and fords done in B14; Sagano inner point on seed 12345 is a steep stone hillside (OPEN).
 - Lakes are near-round discs, not true basin outlines.
 - Black Forest clearings may be too small from above.
 - Small A4.8 gradient skips on sea floor and shore faces.
@@ -80,6 +80,7 @@ self test. From B10 on, `tools/realbench.sh` also runs a production server with 
 | B6 shared geology, erosion filter, data maps, gradients, contours | `claude/round2-b6-geology` | DONE in two parts (filter, gradients, soil depth, contours, checks; snow line by aspect, talus fans, steep snow); open items listed in the B6 sections |
 | B7 biome bands | `claude/round2-b7-biomes` | DONE (arid lists, rock hills, oasis, 4 new biomes, tree lists); landmarks OPEN; see B7 section |
 | B8 plants | `claude/round2-b8-plants` | DONE (pampas redrawn, susuki added, Aso Grasslands placement); client look UNVERIFIED |
+| B14 Sagano corridors and fords | `claude/round2-b14-sagano` | DONE: contour corridors, clearings on corridors, rocky fords on flat stream stretches |
 | B13 Part B landmarks | `claude/round2-b13-landmarks` | DONE: 12 terrain landmarks (towers, twin peaks, nunatak, needles, domes, mesa, sea stacks, pingo, kopje, tor); arches, waterfalls and lake landmarks OPEN |
 | B12 Colorado canyon and buttes | `claude/round2-b12-colorado` | DONE: antecedent canyon rivers (75-81 deep), buttes in amphitheatres on the canyon floor |
 | B11 cave openings (seed 777) | `claude/round2-b11-caves` | DONE: cave gate passes on all 3 seeds (777: 17.3k vs vanilla 24.5k voxels/km^2) |
@@ -258,6 +259,43 @@ self test. From B10 on, `tools/realbench.sh` also runs a production server with 
   (cobblestone, andesite), toe (mossy cobblestone in wet biomes); the fan thins with distance. Only on ground below
   the repose angle (steeper ground stays rock).
 - **Steep snow (B6, spec A4.7).** The slab pass removes snow layers where the ground rises more than tan 50 degrees.
+
+## B14 Sagano: contour corridors, clearings, fords — evidence `docs/round2/b14_sagano/<seed>/` (extra centres `stream:sagano_bamboo_grove`, `biome:sagano_bamboo_grove`)
+
+Spec 3.3 Sagano: "3-5 block wide corridors that follow contours and connect small clearings ... corridors cross streams
+at shallow, rocky fords". Before: corridors followed noise lines on flat ground only, no clearings, no fords.
+
+1. Contour corridors (`BambooGroveFeature.corridorDist`): the corridor centre lines are contour lines of the terrain's
+   own 2D height (the router's height function, sampled on a 4-block world lattice so neighbouring chunks agree), one
+   every 12 blocks of height, the levels wobbling slowly with a noise. The corridors wind around hills and into side
+   valleys. On flat ground (slope below about 1:40) contours are meaningless, so the old noise lines take over and fade
+   out as the slope rises. Corridors may now run across slopes up to 3 in 2 blocks (was 2).
+2. Clearings: at most one per 72-block cell (60% of cells), snapped onto a corridor (the best of a 6x6 sample grid,
+   within 2.5 blocks of the centre line, gentle slope), radius 5-9: open ground with moss and moss carpet, no stalks,
+   the bamboo densest around their edges. Cached per cell.
+3. Fords: where a corridor meets water 1-4 deep above sea level, the bed is raised to one block under the surface with
+   cobblestone, mossy cobblestone and gravel, with mossy cobblestone stepping stones (22%). Not on cascade steps (a
+   raised bed there would leave the step's air over stone, found by the leak check) and never in the sea shallows.
+   Corridors no longer clear plants beside water.
+4. Self-test: `stream:<biome>` centre (the nearest small stream inside the biome), `Sagano corridors (B14)` counter
+   line, and `GROVEDEBUG=1 tools/selftest.sh ...` to place corridors, clearings and fords without bamboo, so they can
+   be seen in the renders (the canopy hides them otherwise).
+
+| Check | 12345 | 777 | 20261206 | Status |
+| --- | --- | --- | --- | --- |
+| Corridor columns / ford columns / clearings (whole run) | 1109 / 115 / 9 | 236 / 0 / 1 | 4082 / 0 / 7 | DONE (fords need a stream inside Sagano: only seed 12345 has one near the biome's inner point) |
+| Fords skipped (sea level / deeper than 4 / cascade step) | 209 / 0 / 53 | 0 / 0 / 0 | 0 / 0 / 0 | DONE |
+| Perf p95 vs B13 | +4.4% | +11.6% | -3.8% | DONE |
+| Real-world benchmark (seed 12345) | jump 28.2 s, pregen 42.2 chunks/s | | | DONE (B13: 29.2 s, 39.8; `docs/round2/b10_perf/realbench/b14/`) |
+| River leaks | 7 (all in the new stream area; the B13 build gives 7 there too) | 13 (new Sagano area; B13 build: 13) | 9 | DONE (none added by B14) |
+| Log errors / whitelist / slabs | 0 / none / 91 of 91 | same | same | DONE |
+
+Renders without bamboo: `GROVEDEBUG=1` runs (not kept in the gate folders); the gate renders show the grove with bamboo.
+Open: one of the 7 leaks in the seed-12345 stream area sits on a ford bed (4446,69,18883; count unchanged from B13, the
+other position moved). The Sagano inner point on seed 12345 (4128,17280) is a steep stone hillside with no bamboo,
+against "gentle hills" in the spec; the cell's terrain comes from the B1 cell placement (OPEN). The stream area
+(4526,18895) shows a river descending a staircase of 1-block steps between tall sand walls (B2 cascades; looks odd,
+OPEN).
 
 ## B13 Part B landmarks — evidence `docs/round2/b13_landmarks/<seed>/` (extra centres `landmark:patagonian_andes`, `landmark:ha_long_bay`, `landmark:south_iceland_coast`), renders `docs/round2/b13_landmarks/renders/`
 
@@ -667,3 +705,4 @@ switch for A/B: `RT_NOSEAL=1 python3 tools/gen_worldgen.py`.
 - 2026-12-10 B11 cave mouths: seed 777 cave gate passes; 3-seed gate passed (777 p95 rerun).
 - 2026-12-10 B12 Colorado: antecedent canyon rivers, buttes; 3-seed gate passed.
 - 2026-12-10 B13 landmarks: 12 Part B terrain landmarks; 3-seed gate passed.
+- 2026-12-10 B14 Sagano: contour corridors, clearings, fords; 3-seed gate passed (second run after the cascade-step fix).
