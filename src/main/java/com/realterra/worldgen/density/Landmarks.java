@@ -127,6 +127,14 @@ public record Landmarks(DensityFunction.NoiseHolder noise, DensityFunction input
                 var q = net.query((int) (px + rr * Math.cos(ang)), (int) (pz + rr * Math.sin(ang)));
                 if (q.dist < q.half + 24 || q.lakeR < 1.3) { STATS.incrementAndGet(2); return NONE; }
             }
+            if (LandmarkSolids.is3d(d.shape)) {                          // B16: the whole footprint (bridge pillar feet)
+                double rr = LandmarkSolids.extent(d) + d.width;
+                for (int k = 0; k < 16; k++) {
+                    double ang = k * Math.PI / 8;
+                    var q = net.query((int) (px + rr * Math.cos(ang)), (int) (pz + rr * Math.sin(ang)));
+                    if (q.dist < q.half + 12 || q.lakeR < 1.3) { STATS.incrementAndGet(2); return NONE; }
+                }
+            }
         }
         STATS.incrementAndGet(4);
         return new Site(d, px, pz, ground, Cells.rand(seed, a, b, 3), Cells.rand(seed, a, b, 4), Cells.rand(seed, a, b, 5));
