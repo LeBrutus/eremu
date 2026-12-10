@@ -133,6 +133,58 @@
    "rock": 1,
    "radius": 18,
    "height": 22
+  },
+  {
+   "biome": "realterra:moab_red_rock_country",
+   "shape": "arch",
+   "sea": 0,
+   "step": 0,
+   "ridge": 0,
+   "saddle": 0.35,
+   "rock": 1,
+   "radius": 34,
+   "height": 50,
+   "thick": 9,
+   "width": 12
+  },
+  {
+   "biome": "realterra:wulingyuan_pillars",
+   "shape": "bridge",
+   "sea": 0,
+   "step": 0,
+   "ridge": 0,
+   "saddle": 0.35,
+   "rock": 1,
+   "radius": 30,
+   "height": 150,
+   "thick": 8,
+   "width": 14
+  },
+  {
+   "biome": "realterra:alabaster_coast",
+   "shape": "sea_arch",
+   "sea": 1,
+   "step": 0,
+   "ridge": 0,
+   "saddle": 0.35,
+   "rock": 1,
+   "radius": 22,
+   "height": 40,
+   "thick": 8,
+   "width": 10
+  },
+  {
+   "biome": "realterra:hejaz_wadis",
+   "shape": "arch",
+   "sea": 0,
+   "step": 0,
+   "ridge": 0,
+   "saddle": 0.35,
+   "rock": 1,
+   "radius": 20,
+   "height": 36,
+   "thick": 7,
+   "width": 9
   }
  ]
 }

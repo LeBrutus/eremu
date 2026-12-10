@@ -23,7 +23,7 @@ import java.util.Map;
  * </ul>
  * {@link Kind#PILLARS} and {@link Kind#FINS} are 3D: they return a density (+1 inside a pillar, -1 outside) to combine with max.
  */
-public final class Landform implements DensityFunction {
+public final class Landform implements DensityFunction, com.realterra.worldgen.density.Solid3D {
 
     public enum Kind {
         PLATEAU_CANYON("plateau_canyon", Shapes::plateauCanyon),
@@ -146,6 +146,7 @@ public final class Landform implements DensityFunction {
     }
 
     /** B10: for 3D kinds, the highest Y their rock can reach at a column (-inf where none); NaN for 2D kinds. */
+    @Override
     public double topBound(int x, int z) {
         var c = new SinglePointContext(x, 0, z);
         return switch (kind) {
@@ -156,6 +157,7 @@ public final class Landform implements DensityFunction {
     }
 
     /** B10: true for the karst tower / pillar kind (its topBound is the tower top inside the tower footprint). */
+    @Override
     public boolean isPillars() { return kind == Kind.PILLARS; }
 
     double heightAt(double x, double z) { return input.compute(new SinglePointContext((int) x, 0, (int) z)); }

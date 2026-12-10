@@ -37,7 +37,7 @@ public record Landmarks(DensityFunction.NoiseHolder noise, DensityFunction input
     // ---------------------------------------------------------------- configuration
     public static final class Def {
         public String biome, shape;
-        public double radius = 50, height = 60, sea, step, ridge, saddle = 0.35, rock;
+        public double radius = 50, height = 60, sea, step, ridge, saddle = 0.35, rock, thick = 8, width = 12;
         transient int biomeIndex;
     }
 
@@ -113,6 +113,13 @@ public record Landmarks(DensityFunction.NoiseHolder noise, DensityFunction input
         double ground = input.compute(new SinglePointContext((int) px, 0, (int) pz));
         double sea = TerrainConstants.SEA_LEVEL;
         if (d.sea <= 0 ? ground < sea + 1 : ground > sea - 4) { STATS.incrementAndGet(3); return NONE; }
+        if ("arch".equals(d.shape) || "sea_arch".equals(d.shape)) {     // B16: an arch stands on level ground (or sea floor)
+            for (int k = 0; k < 8; k++) {
+                double ang = k * Math.PI / 4;
+                double gk = input.compute(new SinglePointContext((int) (px + d.radius * Math.cos(ang)), 0, (int) (pz + d.radius * Math.sin(ang))));
+                if (Math.abs(gk - ground) > Math.max(6, d.height * 0.25)) { STATS.incrementAndGet(3); return NONE; }
+            }
+        }
         RiverNetwork net = RiverNetwork.bySeed(BiomeCells.seed(noise));
         if (net != null) {
             for (int k = 0; k < 9; k++) {
@@ -160,6 +167,14 @@ public record Landmarks(DensityFunction.NoiseHolder noise, DensityFunction input
             Site s = site(a, b);
             if (s == null || s.def.rock <= 0) continue;
             double dx = x + 0.5 - s.x, dz = z + 0.5 - s.z;
+            if (LandmarkSolids.is3d(s.def.shape)) {                    // B16: bare rock on and under an arch or bridge
+                double ext = LandmarkSolids.extent(s.def);
+                if (dx * dx + dz * dz <= ext * ext) {
+                    double ca = Math.cos(s.r3 * Math.PI), sa = Math.sin(s.r3 * Math.PI);
+                    double u = dx * ca + dz * sa, v = -dx * sa + dz * ca;
+                    if (Math.abs(u) <= s.def.radius + s.def.width && Math.abs(v) <= s.def.width) best = Math.max(best, s.def.height);
+                }
+            }
             if (dx * dx + dz * dz > sq(s.def.radius * 1.6 + 10)) continue;
             if (h != h) h = input.compute(new SinglePointContext(x, 0, z));
             best = Math.max(best, shape(s, dx, dz, h) - h);
@@ -255,7 +270,24 @@ public record Landmarks(DensityFunction.NoiseHolder noise, DensityFunction input
                 }
                 return best;
             }
-            default:
+            case "sea_arch": {
+                // B16: the arch itself is 3D (LandmarkSolids); beside it, a needle stack standing in the water
+                double ca = Math.cos(s.r3 * Math.PI), sa = Math.sin(s.r3 * Math.PI);
+                double ox = dx - ca * (R + d.width + 10), oz = dz - sa * (R + d.width + 10);
+                return spire(Math.sqrt(ox * ox + oz * oz) / wob, d.width * 0.45, base, top - H * 0.15);
+            }
+            case "bridge": {
+                // B16: the two pillars the natural bridge (3D deck, LandmarkSolids) spans, rising a little above it
+                double ca = Math.cos(s.r3 * Math.PI), sa = Math.sin(s.r3 * Math.PI);
+                double best = Double.NEGATIVE_INFINITY;
+                for (int k = -1; k <= 1; k += 2) {
+                    double ox = dx - k * ca * R, oz = dz - k * sa * R;
+                    double hk = top - (k > 0 ? 0 : H * 0.08);
+                    best = Math.max(best, spire(Math.sqrt(ox * ox + oz * oz) / wob, d.width * 0.8, base, hk));
+                }
+                return best;
+            }
+            default:                                                    // arch: 3D only (LandmarkSolids)
                 return Double.NEGATIVE_INFINITY;
         }
     }

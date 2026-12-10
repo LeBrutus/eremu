@@ -15,6 +15,10 @@ Shapes (height profiles added to the terrain, 2D; `radius` and `height` in block
   pingo      grassy rounded mound with a small collapsed crater on top
   kopje      heap of rounded boulders (bumpy low hill)
   tor        blocky stacked granite outcrop
+3D shapes (B16, realterra:landmark_solids; `radius` half the span, `height` the rise, `thick` the band, `width` across):
+  arch       free-standing natural arch: a band along a half ellipse with legs down to the ground
+  sea_arch   an arch standing in the water with a needle stack beside it
+  bridge     a natural bridge high between two pillars (the pillars are 2D, the deck 3D)
 `sea`: the landmark stands in water (the ground at its centre at least 4 blocks under the sea level); its base is the sea floor.
 `rock`: bare rock where the landmark rises 3+ blocks over the terrain (surface rule realterra:landmark_rock).
 """
@@ -37,6 +41,11 @@ LANDMARKS = [
     ('chukotka_tundra', 'pingo', dict(radius=50, height=24)),                           # ice-cored pingo
     ('great_rift_valley_savanna', 'kopje', dict(radius=40, height=24)),                 # kopje
     ('black_forest', 'tor', dict(radius=18, height=22)),                                # granite tor
+    # B16: 3D landmarks
+    ('moab_red_rock_country', 'arch', dict(radius=34, height=50, thick=9, width=12)),     # huge arch
+    ('wulingyuan_pillars', 'bridge', dict(radius=30, height=150, thick=8, width=14)),     # natural bridge high up
+    ('alabaster_coast', 'sea_arch', dict(radius=22, height=40, thick=8, width=10, sea=1)),  # arch and needle (Etretat)
+    ('hejaz_wadis', 'arch', dict(radius=20, height=36, thick=7, width=9)),               # rock arch
 ]
 
 

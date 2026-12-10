@@ -114,23 +114,24 @@ public final class WiredMasks {
         return h;
     }
 
-    private static final Map<RandomState, com.realterra.worldgen.density.archetype.Landform[]> SOLIDS = new WeakHashMap<>();
-    private record LastSolids(RandomState state, com.realterra.worldgen.density.archetype.Landform[] solids) {}
+    private static final Map<RandomState, com.realterra.worldgen.density.Solid3D[]> SOLIDS = new WeakHashMap<>();
+    private record LastSolids(RandomState state, com.realterra.worldgen.density.Solid3D[] solids) {}
     private static volatile LastSolids lastSolids;
 
-    /** B10: the wired 3D landforms (pillars, fins) of this world's router. */
-    public static com.realterra.worldgen.density.archetype.Landform[] solids3d(RandomState state) {
+    /** B10: the wired 3D landforms (pillars, fins) of this world's router; B16: and the 3D landmarks. */
+    public static com.realterra.worldgen.density.Solid3D[] solids3d(RandomState state) {
         LastSolids l = lastSolids;
         if (l != null && l.state == state) return l.solids;
-        com.realterra.worldgen.density.archetype.Landform[] r;
+        com.realterra.worldgen.density.Solid3D[] r;
         synchronized (SOLIDS) {
             r = SOLIDS.computeIfAbsent(state, s -> {
-                java.util.List<com.realterra.worldgen.density.archetype.Landform> out = new java.util.ArrayList<>();
+                java.util.List<com.realterra.worldgen.density.Solid3D> out = new java.util.ArrayList<>();
                 java.util.Set<Object> seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
                 s.router().finalDensity().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
                     if (f instanceof com.realterra.worldgen.density.archetype.Landform x && x.kind().is3d() && seen.add(x)) out.add(x);
+                    if (f instanceof com.realterra.worldgen.density.LandmarkSolids x && seen.add(x)) out.add(x);
                     return f; });
-                return out.toArray(new com.realterra.worldgen.density.archetype.Landform[0]);
+                return out.toArray(new com.realterra.worldgen.density.Solid3D[0]);
             });
         }
         lastSolids = new LastSolids(state, r);

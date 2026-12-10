@@ -19138,6 +19138,113 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
+                      "type": "realterra:landmark_rock",
+                      "min": 3.0
+                    },
+                    "then_run": {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "realterra:exposed",
+                        "depth": 3,
+                        "facing": "self"
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:stone_depth",
+                          "offset": 0,
+                          "surface_type": "floor",
+                          "add_surface_depth": true,
+                          "secondary_depth_range": 0
+                        },
+                        "then_run": {
+                          "type": "realterra:strata",
+                          "bands": [
+                            {
+                              "state": {
+                                "Name": "minecraft:calcite"
+                              },
+                              "thickness": 6
+                            },
+                            {
+                              "state": {
+                                "Name": "minecraft:andesite"
+                              },
+                              "thickness": 1
+                            },
+                            {
+                              "state": {
+                                "Name": "minecraft:white_concrete"
+                              },
+                              "thickness": 5
+                            },
+                            {
+                              "state": {
+                                "Name": "minecraft:diorite"
+                              },
+                              "thickness": 2
+                            },
+                            {
+                              "state": {
+                                "Name": "minecraft:calcite"
+                              },
+                              "thickness": 3
+                            },
+                            {
+                              "state": {
+                                "Name": "minecraft:tuff"
+                              },
+                              "thickness": 1
+                            },
+                            {
+                              "state": {
+                                "Name": "minecraft:calcite"
+                              },
+                              "thickness": 4
+                            },
+                            {
+                              "state": {
+                                "Name": "minecraft:white_concrete"
+                              },
+                              "thickness": 3
+                            },
+                            {
+                              "state": {
+                                "Name": "minecraft:andesite"
+                              },
+                              "thickness": 1
+                            },
+                            {
+                              "state": {
+                                "Name": "minecraft:diorite"
+                              },
+                              "thickness": 3
+                            },
+                            {
+                              "state": {
+                                "Name": "minecraft:calcite"
+                              },
+                              "thickness": 5
+                            },
+                            {
+                              "state": {
+                                "Name": "minecraft:tuff"
+                              },
+                              "thickness": 1
+                            }
+                          ],
+                          "noise": "realterra:strata_offset",
+                          "amplitude": 10.0,
+                          "xz_scale": 1.0,
+                          "tilt_x": 0.02,
+                          "tilt_z": 0.0
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": {
                       "type": "realterra:slope",
                       "min": 40,
                       "max": 90.0
@@ -24571,6 +24678,65 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
+                      "type": "realterra:landmark_rock",
+                      "min": 3.0
+                    },
+                    "then_run": {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "realterra:exposed",
+                        "depth": 3,
+                        "facing": "self"
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:stone_depth",
+                          "offset": 0,
+                          "surface_type": "floor",
+                          "add_surface_depth": true,
+                          "secondary_depth_range": 0
+                        },
+                        "then_run": {
+                          "type": "realterra:gradient",
+                          "steps": [
+                            {
+                              "Name": "minecraft:calcite"
+                            },
+                            {
+                              "Name": "minecraft:sandstone"
+                            },
+                            {
+                              "Name": "minecraft:diorite"
+                            },
+                            {
+                              "Name": "minecraft:andesite"
+                            },
+                            {
+                              "Name": "minecraft:cobblestone"
+                            },
+                            {
+                              "Name": "minecraft:stone"
+                            },
+                            {
+                              "Name": "minecraft:tuff"
+                            }
+                          ],
+                          "base": 3.67,
+                          "spread": 2.4,
+                          "noise": "realterra:rock_patches",
+                          "xz_scale": 0.7,
+                          "y_scale": 1.2,
+                          "ridge": 0.6,
+                          "face": 1.0,
+                          "dither": 0.2
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": {
                       "type": "realterra:slope",
                       "min": 42,
                       "max": 90.0
@@ -28702,6 +28868,56 @@
                   {
                     "type": "minecraft:condition",
                     "if_true": {
+                      "type": "realterra:landmark_rock",
+                      "min": 3.0
+                    },
+                    "then_run": {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "realterra:exposed",
+                        "depth": 3,
+                        "facing": "self"
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:stone_depth",
+                          "offset": 0,
+                          "surface_type": "floor",
+                          "add_surface_depth": true,
+                          "secondary_depth_range": 0
+                        },
+                        "then_run": {
+                          "type": "realterra:gradient",
+                          "steps": [
+                            {
+                              "Name": "minecraft:red_sandstone"
+                            },
+                            {
+                              "Name": "minecraft:terracotta"
+                            },
+                            {
+                              "Name": "minecraft:orange_terracotta"
+                            },
+                            {
+                              "Name": "minecraft:red_terracotta"
+                            }
+                          ],
+                          "base": 0.5,
+                          "spread": 1.4,
+                          "noise": "realterra:rock_patches",
+                          "xz_scale": 0.7,
+                          "y_scale": 1.2,
+                          "ridge": 0.6,
+                          "face": 1.0,
+                          "dither": 0.2
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": {
                       "type": "realterra:rock_hill",
                       "min": 4.0
                     },
@@ -29458,6 +29674,83 @@
               "then_run": {
                 "type": "minecraft:sequence",
                 "sequence": [
+                  {
+                    "type": "minecraft:condition",
+                    "if_true": {
+                      "type": "realterra:landmark_rock",
+                      "min": 3.0
+                    },
+                    "then_run": {
+                      "type": "minecraft:condition",
+                      "if_true": {
+                        "type": "realterra:exposed",
+                        "depth": 3,
+                        "facing": "self"
+                      },
+                      "then_run": {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:stone_depth",
+                          "offset": 0,
+                          "surface_type": "floor",
+                          "add_surface_depth": true,
+                          "secondary_depth_range": 0
+                        },
+                        "then_run": {
+                          "type": "realterra:strata",
+                          "bands": [
+                            {
+                              "state": {
+                                "Name": "minecraft:red_sandstone"
+                              },
+                              "thickness": 5
+                            },
+                            {
+                              "state": {
+                                "Name": "minecraft:orange_terracotta"
+                              },
+                              "thickness": 3
+                            },
+                            {
+                              "state": {
+                                "Name": "minecraft:red_terracotta"
+                              },
+                              "thickness": 3
+                            },
+                            {
+                              "state": {
+                                "Name": "minecraft:red_sandstone"
+                              },
+                              "thickness": 3
+                            },
+                            {
+                              "state": {
+                                "Name": "minecraft:sandstone"
+                              },
+                              "thickness": 1
+                            },
+                            {
+                              "state": {
+                                "Name": "minecraft:orange_terracotta"
+                              },
+                              "thickness": 2
+                            },
+                            {
+                              "state": {
+                                "Name": "minecraft:red_terracotta"
+                              },
+                              "thickness": 2
+                            }
+                          ],
+                          "noise": "realterra:strata_offset",
+                          "amplitude": 10.0,
+                          "xz_scale": 1.0,
+                          "tilt_x": 0.02,
+                          "tilt_z": 0.0
+                        }
+                      }
+                    }
+                  },
                   {
                     "type": "minecraft:condition",
                     "if_true": {

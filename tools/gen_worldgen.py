@@ -167,6 +167,10 @@ def density_functions():
     df['base_density'] = add(mul(RT + 'height', 1.0 / DENSITY_SCALE), mul(RT + 'y', -1.0 / DENSITY_SCALE))
     # 3D pillar fields: solid inside a pillar whatever the height says; applied after the caves (final_density),
     # so cave noise does not riddle the columns
+    # B16: 3D landmarks (arches, natural bridge), placed like the 2D landmarks (same input and base), legs down to
+    # the final 2D height
+    pillars.append({'type': 'realterra:landmark_solids', 'noise': 'realterra:landform_a', 'input': RT + 'shore',
+                    'base': RT + 'base_height', 'height': RT + 'height'})
     df['pillars'] = None
     for p in pillars:
         df['pillars'] = p if df['pillars'] is None else mx(df['pillars'], p)

@@ -99,6 +99,7 @@ public final class SelfTest {
                 if (!id.contains(":")) id = "realterra:" + id;
                 int[] hit = findLandmark(level, id);
                 rep.printf("Landmark of %s: %s%n", id, hit == null ? "none within 40 grid squares" : "at " + hit[0] + "," + hit[1]);
+                if (hit != null) landmarkProfile(level, hit, rep);
                 if (hit != null) centers.add(hit);
                 continue;
             }
@@ -368,14 +369,47 @@ public final class SelfTest {
     }
 
     /** B13: centre of the nearest placed landmark of biome id, spiralling over the landmark grid from 0,0. */
+    /**
+     * B16: for a 3D landmark (arch, bridge), the solid runs of the final density along its axis, so the opening under
+     * an arch or a bridge deck can be checked without a picture: "u:[from-to]..." every 4 blocks.
+     */
+    static void landmarkProfile(ServerLevel level, int[] at, PrintWriter rep) {
+        var lm = landmarks(level);
+        if (lm == null) return;
+        double g = com.realterra.worldgen.density.Landmarks.CONFIG.grid;
+        var s = lm.site((long) Math.floor(at[0] / g), (long) Math.floor(at[1] / g));
+        if (s == null || !java.util.Set.of("arch", "sea_arch", "bridge").contains(s.def().shape)) return;
+        var fd = level.getChunkSource().randomState().router().finalDensity();
+        double ca = Math.cos(s.r3() * Math.PI), sa = Math.sin(s.r3() * Math.PI);
+        int lo = (int) s.ground() - 6, hi = (int) (Math.max(s.ground(), 60) + s.def().height + 8);
+        double reach = s.def().radius + s.def().width + 4;
+        StringBuilder sb = new StringBuilder();
+        int openings = 0;
+        for (double u = -reach; u <= reach; u += 4) {
+            int x = (int) Math.floor(s.x() + u * ca), z = (int) Math.floor(s.z() + u * sa);
+            sb.append(String.format(" %+d:", (int) u));
+            int runStart = Integer.MIN_VALUE, runs = 0;
+            for (int y = lo; y <= hi + 1; y++) {
+                boolean solid = y <= hi && fd.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, y, z)) > 0;
+                if (solid && runStart == Integer.MIN_VALUE) runStart = y;
+                if (!solid && runStart != Integer.MIN_VALUE) { sb.append('[').append(runStart).append('-').append(y - 1).append(']'); runStart = Integer.MIN_VALUE; runs++; }
+            }
+            if (runs >= 2) openings++;
+        }
+        rep.printf("  3D landmark %s at %d,%d (ground %.0f, axis %.0f deg): columns with an opening under rock %d; solid runs along the axis:%s%n",
+                s.def().shape, (int) s.x(), (int) s.z(), s.ground(), s.r3() * 180, openings, sb);
+    }
+
     static int[] findLandmark(ServerLevel level, String id) {
+        String shape = null;                                  // B16: landmark:<biome>/<shape> picks one of a biome's landmarks
+        if (id.contains("/")) { shape = id.substring(id.indexOf('/') + 1); id = id.substring(0, id.indexOf('/')); }
         var lm = landmarks(level);
         if (lm == null) return null;
         for (int ring = 0; ring <= 40; ring++)
             for (long a = -ring; a <= ring; a++) for (long b = -ring; b <= ring; b++) {
                 if (Math.max(Math.abs(a), Math.abs(b)) != ring) continue;
                 var s = lm.site(a, b);
-                if (s != null && s.def().biome.equals(id)) return new int[]{(int) s.x(), (int) s.z()};
+                if (s != null && s.def().biome.equals(id) && (shape == null || shape.equals(s.def().shape))) return new int[]{(int) s.x(), (int) s.z()};
             }
         return null;
     }
