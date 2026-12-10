@@ -1,50 +1,69 @@
 # RealTerra Round 2 — progress
 
-## Final summary (Round 2, unattended run)
+## Final summary (Round 2 and the Round 2 extension, unattended run)
 
-All 10 batches from A9 were run in order, each on its own branch (`claude/round2-b0-baseline` … `claude/round2-b9-regression`).
-The dev branch `claude/trusting-rubin-5gmilv` holds every committed batch, fast-forwarded after each gate passed. Every
-picture is a headless render: nothing here has been seen in a real client yet.
+Round 2 ran the 10 A9 batches (B0-B9); the extension ran B10-B15, each on its own branch (`claude/round2-b10-perf` …
+`claude/round2-b15-regression`). The dev branch `claude/trusting-rubin-5gmilv` holds every committed batch,
+fast-forwarded after each gate passed; the mod jar is in `dist/realterra-0.1.0.jar` (rebuilt after B15). Every picture
+is a headless render: nothing here has been seen in a real client yet.
+
+**Speed with your mods (B10, re-checked after every batch)** — dedicated server with C2ME 0.4.0-alpha.0.30, Streams
+Reflowing 2.17.5, Chunky 1.4.23, Fabric API 0.116.6 (4 cores here, slower than your 3700X):
+
+| Seed 12345 | Vanilla + same mods | Before B10 (B9) | B10 | B13 | B14 | B15 (final) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Fill render distance 12 after a 20,000-block jump | 14.1 s | 58.4 s (4.1x) | 28.2 s | 29.2 s | 28.2 s | 29.2 s (2.07x) |
+| Chunky pregeneration, chunks/s | 58.5 | 26.6 (2.2x slower) | 40.5 | 39.8 | 42.2 | 41.3 (1.42x slower) |
+
+Seed 777 final: jump 20.1 s vs vanilla 13.1 s (1.53x), pregen 42.1 vs 78.0 chunks/s (1.85x slower). Target was 2x
+vanilla (stretch 1.5x): met on seed 777 and on pregeneration, just over on the seed-12345 jump (2.07x). No visual feature
+was removed. The biggest win: Streams Reflowing's terrain sampling now gets a cached 2D height estimate instead of the
+full 3D terrain (exact inside karst towers). The C2ME DelegateNode warnings stay (trade-off explained in B10). No batch
+after B10 slowed the real benchmark by more than 10%.
 
 **Done (automated gate passed)**
-- B1 climate bands and continents, /locate by cell, caves sealed under the surface, arid nival zone without snow.
-- B2 our own river network (depression breaching, lakes, river biomes), canyons with rivers at the bottom, water containment.
-- B3 islands (Socotra, Azores, Aeolian, islets, atolls).
-- B4 slab seating and shapes, fallen leaves, brine pools, carry-over checks.
-- B5 your v8 templates installed and placed; procedural trees and rocks removed; galleries in `docs/round2/b5_templates/gallery/`.
-- B6 (A4) analytic erosion filter, rock gradients, soil depth, contour smoothing (bump and pit removal), snow line by aspect,
-  talus fans, steep snow removal, data-map checks.
-- B7 biome bands: arid lists, inselbergs and domes from your rock file, Saharan oasis, Black Forest, Karelian Birch
-  Forest, Sagano Bamboo Grove, Alabaster Coast, tree lists checked against section 3.
-- B8 plants: pampas redrawn (3 variants), new susuki grass, Aso Grasslands placement.
-- B9 full regression: all 3 seeds pass the batch gate with no log errors, nothing off the whitelist, 91/91 slab checks; one bug found and fixed (bamboo cutting through red pines)
+- B1-B9 (Round 2): climate bands and continents, sealed caves, our own river network with lakes and canyons, islands,
+  slabs, your v8 templates, erosion filter and rock gradients, new biomes, plants, full regression.
+- B10 speed with C2ME and Streams Reflowing (table above).
+- B11 cave openings at or below vanilla on all 3 seeds (seed 777: 17.3k vs vanilla 24.5k voxels/km²).
+- B12 Colorado: rivers cut the canyon through the plateau (75-81 blocks deep), stepped buttes stand on the canyon floor
+  in amphitheatres beside the river.
+- B13 12 Part B landmarks, highest impact first, about one per million blocks² of their biome: Patagonian three towers,
+  Antarctic twin peaks and nunatak, Phang Nga needle, Ha Long twin-tower island, Fiordland dome rising from the water,
+  Malagasy granite dome, Patagonian lone mesa, Iceland sea stacks, Chukotka pingo, Rift kopje, Black Forest tor.
+- B14 Sagano: bamboo corridors follow the contours, small clearings on them, rocky fords where they cross streams.
+- B15 full regression: all 3 seeds pass with every extra centre from B7-B14, no log errors, nothing off the whitelist,
+  91/91 slab checks.
 
 **Failed (evidence kept)**
-- ~~Cave openings on seed 777 (since B1)~~: fixed in B11 (sparse hillside cave mouths).
-- Speed against the B0 baseline: seed 777 +29.1% and seed 20261206 +54.3% at p95 (seed 12345 +7.4%, passes). The per-batch gate (each batch against the one before) passed every time. The
-  benchmark areas sit at fixed coordinates, and B1 moved the continents, so after B1 the same areas hold different
-  terrain. A profile (B9) shows most time in vanilla noise sampling (3D caves and the terrain volume), and garbage
-  collection about 1%. Our own height chain is about 15% of samples. No single hot spot is left to cut.
+- ~~Cave openings on seed 777 (since B1)~~: fixed in B11.
+- Speed against the B0 baseline at fixed coordinates: seed 777 +28.3%, seed 20261206 +75.6% at p95 (12345 +5.4%). B1
+  moved the continents, so those areas hold different (taller) terrain now; every batch-to-batch gate passed. The real
+  server benchmark above is the better measure.
 
-**Blocked**
-- ~~Colorado buttes inside the canyon~~: done in B12 (antecedent canyon rivers and a river-aware butte pass).
-- Streams Reflowing compatibility matrix: SR 2.17.5 is in the dev runtime (an earlier note here said it was missing; that was wrong). The matrix itself is still open; see B10 for SR streams in RealTerra worlds.
+**Blocked / open problems found**
+- Streams Reflowing places 0 stream segments in RealTerra worlds (vanilla: 700-6300 per plate), already in the B9
+  baseline; cause unknown without reading SR's code (B10).
+- Hillside streams that come down in steps of more than one block leave open water faces (56 at the Alabaster Coast
+  point on seed 12345, also before this round): in game these become small spills (B15).
 
 **Open / unverified**
-- Section 3 landmarks: 12 terrain landmarks done in B13; arches, bridges, waterfalls, lake and tree landmarks OPEN (list in B13). Sagano corridors, clearings and fords done in B14; Sagano inner point on seed 12345 is a steep stone hillside (OPEN).
-- Lakes are near-round discs, not true basin outlines.
-- Black Forest clearings may be too small from above.
-- Small A4.8 gradient skips on sea floor and shore faces.
-- Oasis: built and gated, but none fell inside a test area.
+- Landmarks not built yet: arches and stone bridges (need a 3D term), waterfalls (need a fixed drop in the river
+  network), lake, tree and ice landmarks (full list in B13).
+- The Sagano inner point on seed 12345 (4128,17280) is a steep stone hillside, not gentle hills; a Sagano river
+  descends a staircase between sand walls at 4526,18895.
+- Lakes are near-round discs; Black Forest clearings may be small; small gradient skips on sea floor and shore faces;
+  no oasis fell inside a test area.
 
-**Test first when you're back (in a client, new world, seed 12345)**
-1. A5 rivers and canyons: `/tp` to a river from `docs/round2/b2_drainage/12345/rivers_*.png`; check the banks, the water
-   surface and whether the canyon floor carries its river.
-2. A4 cliffs and gradients: Alabaster Coast 27192,11016 (chalk cliff, flint bands), then a mountain with talus and snow.
-3. Slabs in the client (B4): rendering of the seated slabs and snow on slabs.
-4. Templates (B5): your v8 trees, rocks and logs as placed in the world.
-5. New biomes: Sagano 22032,18576; Black Forest 21360,-13488; Karelia 20016,-16080; Aso 26928,19248 (pampas, susuki).
-6. If you want more speed, tell me which areas feel slow. The benchmark numbers alone don't show where to cut.
+**Test first when you're back (in a client, new world, seed 12345, with your mod set; creative flight, the /tp heights are above all terrain)**
+1. Speed: `/tp 20000 400 0` and watch the chunks fill; then run Chunky. Compare with the table above.
+2. Landmarks: Patagonian towers `/tp 3833 400 20748`; Ha Long twin island `/tp -8813 400 -9358`; Iceland sea stacks
+   `/tp -16198 400 24617`; Antarctic twin peaks `/tp -16678 400 12218`; Fiordland dome `/tp 21659 400 16610`.
+3. Colorado canyon with buttes: `/tp 1619 400 8466` (butte), canyon river `/tp 1722 400 8354`.
+4. Sagano: grove `/tp 22032 400 18576`; a ford at the stream `/tp 4526 400 18895`.
+5. A5 rivers and A4 cliffs: Alabaster Coast chalk cliff `/tp 27192 400 11016`; any river from
+   `docs/round2/b2_drainage/12345/rivers_*.png`.
+6. Templates, slabs and the new biomes (Black Forest 20928,-13536; Karelia 19872,-16128; Aso 26928,19248).
 
 Spec: `docs/round2/RealTerra Master Spec v3.md` (the only spec). Batch order from A9:
 baseline → climate/caves → drainage/coast → islands → slabs/compatibility → templates → shared geology/erosion/detail →
@@ -80,6 +99,7 @@ self test. From B10 on, `tools/realbench.sh` also runs a production server with 
 | B6 shared geology, erosion filter, data maps, gradients, contours | `claude/round2-b6-geology` | DONE in two parts (filter, gradients, soil depth, contours, checks; snow line by aspect, talus fans, steep snow); open items listed in the B6 sections |
 | B7 biome bands | `claude/round2-b7-biomes` | DONE (arid lists, rock hills, oasis, 4 new biomes, tree lists); landmarks OPEN; see B7 section |
 | B8 plants | `claude/round2-b8-plants` | DONE (pampas redrawn, susuki added, Aso Grasslands placement); client look UNVERIFIED |
+| B15 full regression (extension) | `claude/round2-b15-regression` | DONE: 3 seeds with all extra centres pass; real benchmark 2.07x / 1.53x vanilla jump fill; summary rewritten |
 | B14 Sagano corridors and fords | `claude/round2-b14-sagano` | DONE: contour corridors, clearings on corridors, rocky fords on flat stream stretches |
 | B13 Part B landmarks | `claude/round2-b13-landmarks` | DONE: 12 terrain landmarks (towers, twin peaks, nunatak, needles, domes, mesa, sea stacks, pingo, kopje, tor); arches, waterfalls and lake landmarks OPEN |
 | B12 Colorado canyon and buttes | `claude/round2-b12-colorado` | DONE: antecedent canyon rivers (75-81 deep), buttes in amphitheatres on the canyon floor |
@@ -259,6 +279,21 @@ self test. From B10 on, `tools/realbench.sh` also runs a production server with 
   (cobblestone, andesite), toe (mossy cobblestone in wet biomes); the fan thins with distance. Only on ground below
   the repose angle (steeper ground stays rock).
 - **Steep snow (B6, spec A4.7).** The slab pass removes snow layers where the ground rises more than tan 50 degrees.
+
+## B15 full regression (extension) — evidence `docs/round2/b15_regression/<seed>/`, real benchmark `docs/round2/b10_perf/realbench/b15/`
+
+Gate on all 3 seeds with every extra centre used in B7-B14, found by name so they work on every seed: `biome:` Black
+Forest, Karelian Birch Forest, Sagano, Alabaster Coast, Aso Grasslands; `canyon:colorado_plateau`; `landmark:`
+Patagonian Andes, Ha Long Bay, Malagasy Highlands; `stream:sagano_bamboo_grove`.
+
+| Check | 12345 | 777 | 20261206 | Status |
+| --- | --- | --- | --- | --- |
+| Perf p95 vs B14 | -5.0% | -7.7% | +1.9% | DONE |
+| Perf p95 vs B0 (fixed coordinates, different terrain since B1) | +5.4% | +28.3% | +75.6% | FAILED vs B0 (see summary); not a regression from the extension |
+| Real benchmark: jump fill / pregen | 29.2 s / 41.3 chunks/s (vanilla 14.1 / 58.5) | 20.1 s / 42.1 (vanilla 13.1 / 78.0) | not run | DONE (within 10% of every earlier batch) |
+| Log errors / slabs | 0 / 91 of 91 | same | same | DONE |
+| Blocks off the whitelist | none | netherrack (132) at -8147,63,-7953 | none | DONE after a checker fix: a ruined portal just outside the area spreads netherrack into it; the self-test now also reads structure references from the ring of chunks around each area (rechecked: none) |
+| River leaks | 56 at the Alabaster Coast point (2592,15168), 7 at the Sagano stream | 13 (Sagano area) | 1 + 9 | OPEN, all present before (B13 build: 56 / 7 / 13); hillside streams stepping down more than 1 block |
 
 ## B14 Sagano: contour corridors, clearings, fords — evidence `docs/round2/b14_sagano/<seed>/` (extra centres `stream:sagano_bamboo_grove`, `biome:sagano_bamboo_grove`)
 
@@ -705,4 +740,5 @@ switch for A/B: `RT_NOSEAL=1 python3 tools/gen_worldgen.py`.
 - 2026-12-10 B11 cave mouths: seed 777 cave gate passes; 3-seed gate passed (777 p95 rerun).
 - 2026-12-10 B12 Colorado: antecedent canyon rivers, buttes; 3-seed gate passed.
 - 2026-12-10 B13 landmarks: 12 Part B terrain landmarks; 3-seed gate passed.
+- 2026-12-10 B15 full regression: all 3 seeds pass; whitelist checker reads structures around the areas; summary rewritten; dist jar rebuilt.
 - 2026-12-10 B14 Sagano: contour corridors, clearings, fords; 3-seed gate passed (second run after the cascade-step fix).

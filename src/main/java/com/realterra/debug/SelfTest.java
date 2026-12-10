@@ -1660,8 +1660,12 @@ public final class SelfTest {
         Map<Block, Long> structureCounts = new HashMap<>();
         List<net.minecraft.world.level.levelgen.structure.BoundingBox> boxes = new ArrayList<>();
         Set<Long> seenStarts = new HashSet<>();
-        for (ChunkPos p : chunks) {
-            for (var ref : level.getChunk(p.x, p.z).getAllReferences().entrySet()) {
+        // B15: also the ring of chunks around the area, so a structure just outside (a ruined portal spreading its
+        // netherrack up to 14 blocks) is still known
+        java.util.LinkedHashSet<ChunkPos> refChunks = new java.util.LinkedHashSet<>();
+        for (ChunkPos p : chunks) for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) refChunks.add(new ChunkPos(p.x + dx, p.z + dz));
+        for (ChunkPos p : refChunks) {
+            for (var ref : level.getChunk(p.x, p.z, ChunkStatus.STRUCTURE_REFERENCES).getAllReferences().entrySet()) {
                 for (long startChunk : ref.getValue()) {
                     if (!seenStarts.add(startChunk ^ ((long) ref.getKey().hashCode() << 1))) continue;
                     ChunkPos sp = new ChunkPos(startChunk);
