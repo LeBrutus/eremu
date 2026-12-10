@@ -1,0 +1,5 @@
+kind rt seed 12345
+startup to Done (spawn area): 37.2 s
+fill 25x25 chunks (render distance 12) after a 20000-block jump: 40.3 s
+pregen square radius 512 around 0,0 (~4225 chunks): 134.4 s, 31.45 chunks/s
+heap after GC: max 2558 MB, last 1004 MB (-Xmx 8G)

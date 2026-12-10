@@ -21,20 +21,28 @@ public final class BaseHeightScan {
     private static final StackWalker WALKER = StackWalker.getInstance();
 
     /** True when the current getBaseHeight call comes from Streams Reflowing's stream planning (a few frames up). */
+    /** Off with -Drealterra.srEstimate=false (A/B checks of Streams Reflowing's plans). */
+    public static final boolean SR_ESTIMATE = !"false".equals(System.getProperty("realterra.srEstimate"));
+
     public static boolean fromStreamsReflowing() {
+        if (!SR_ESTIMATE) return false;
         return WALKER.walk(s -> s.skip(2).limit(6).anyMatch(f -> f.getClassName().startsWith("dev.streamsreflowing.")));
     }
 
     /**
-     * B10: cheap answer to getBaseHeight from the 2D terrain height alone (no 3D density, aquifer or caves): the
-     * height above the top solid block, raised to the sea level for heightmaps that count water. Null when the
-     * router is not RealTerra's.
+     * B10: cheap answer to getBaseHeight from the 2D terrain height (no 3D density, aquifer or caves); null inside karst
+     * tower footprints, where only the exact scan is right: the
+     * height above the top solid block, raised to the sea level for heightmaps that count water. Also null when
+     * the router is not RealTerra's.
      */
     public static Integer estimate(net.minecraft.world.level.levelgen.RandomState state,
                                    net.minecraft.world.level.levelgen.Heightmap.Types type, int x, int z, int seaLevel) {
         var h = com.realterra.worldgen.placement.WiredMasks.heightOrNull(state);
         if (h == null) return null;
-        int top = (int) Math.ceil(h.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z)));
+        double t = h.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z));
+        for (var s : com.realterra.worldgen.placement.WiredMasks.solids3d(state))   // inside a karst tower footprint: no
+            if (s.isPillars() && s.topBound(x, z) > t) return null;             // estimate, the caller scans exactly
+        int top = (int) Math.ceil(t);
         boolean water = type != net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG
                 && type != net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR;
         return water ? Math.max(top, seaLevel) : top;

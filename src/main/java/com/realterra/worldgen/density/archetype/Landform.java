@@ -155,6 +155,9 @@ public final class Landform implements DensityFunction {
         };
     }
 
+    /** B10: true for the karst tower / pillar kind (its topBound is the tower top inside the tower footprint). */
+    public boolean isPillars() { return kind == Kind.PILLARS; }
+
     double heightAt(double x, double z) { return input.compute(new SinglePointContext((int) x, 0, (int) z)); }
 
     @Override

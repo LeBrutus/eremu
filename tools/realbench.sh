@@ -18,7 +18,7 @@ printf 'online-mode=false\nlevel-seed=%s\nview-distance=12\nsimulation-distance=
 echo "serverJar=server.jar" > "$S/fabric-server-launcher.properties"
 cd "$S"; mkfifo in.fifo; exec 3<>in.fifo
 T0=$(date +%s.%N)
-java -Xmx${XMX:-8G} -Xlog:gc:file=gc.log ${JFR:+-XX:StartFlightRecording=filename=$JFR,settings=profile -XX:FlightRecorderOptions=stackdepth=1024} -jar fabric-server-launch.jar nogui < in.fifo > server.log 2>&1 &
+java -Xmx${XMX:-8G} ${JAVA_EXTRA:-} -Xlog:gc:file=gc.log ${JFR:+-XX:StartFlightRecording=filename=$JFR,settings=profile -XX:FlightRecorderOptions=stackdepth=1024} -jar fabric-server-launch.jar nogui < in.fifo > server.log 2>&1 &
 PID=$!
 wait_for(){ until grep -q "$1" server.log; do sleep 1; kill -0 $PID 2>/dev/null || { echo "server died"; return 1; }; done; }
 wait_for 'Done (' || exit 1
@@ -46,5 +46,6 @@ python3 -c "
 import re,sys
 m=[float(x) for x in re.findall(r'->(\d+)M', open('gc.log').read())]
 print('heap after GC: max %d MB, last %d MB (-Xmx ${XMX:-8G})' % (max(m), m[-1]) if m else 'no gc log')" >> "$OUT/realbench_${KIND}_$SEED.txt"
-grep -E "Task finished|DelegateNode|Can't keep up|SR-D0055|Exception" server.log | head -60 > "$OUT/realbench_${KIND}_$SEED.log.txt"
+grep -E "Task finished|DelegateNode|Can't keep up|SR-D0055|SR-NETHASH|SR-D0056|Exception" server.log | head -120 > "$OUT/realbench_${KIND}_$SEED.log.txt"
+cp server.log "$OUT/server_${KIND}_$SEED.log"
 cat "$OUT/realbench_${KIND}_$SEED.txt"

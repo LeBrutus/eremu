@@ -1,0 +1,7 @@
+[22:37:03] [main/WARN]: Error loading class: ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks (java.lang.ClassNotFoundException: ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks)
+[22:37:03] [main/WARN]: Error loading class: ca/spottedleaf/starlight/common/thread/SchedulingUtil (java.lang.ClassNotFoundException: ca/spottedleaf/starlight/common/thread/SchedulingUtil)
+[22:37:10] [Server thread/WARN]: warn_once: Generating DelegateNode for type: class com.realterra.worldgen.density.ColumnCache
+[22:37:10] [Server thread/WARN]: warn_once: Generating DelegateNode for type: class com.realterra.worldgen.density.GiantCaverns
+[22:37:10] [Server thread/WARN]: warn_once: Generating DelegateNode for type: class com.realterra.worldgen.density.archetype.Landform
+[22:38:11] [Server thread/INFO]: [Chunky] Task finished for minecraft:overworld. Processed: 625 chunks (100.00%), Total time: 0:00:37
+[22:40:06] [Server thread/INFO]: [Chunky] Task finished for minecraft:overworld. Processed: 4225 chunks (100.00%), Total time: 0:01:54

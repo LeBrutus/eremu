@@ -1,0 +1,4 @@
+kind rt seed 12345
+startup to Done (spawn area): 37.2 s
+fill 25x25 chunks (render distance 12) after a 20000-block jump: 58.4 s
+pregen square radius 512 around 0,0 (~4225 chunks): 158.6 s, 26.64 chunks/s

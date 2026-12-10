@@ -29,7 +29,7 @@ picture is a headless render: nothing here has been seen in a real client yet.
 **Blocked**
 - Colorado buttes inside the canyon: the river network cuts the canyon after the landforms, so a hill would stand on the
   rim. A river-aware butte pass is needed.
-- Streams Reflowing compatibility matrix: no SR jar in this environment (our rivers carry SR's `minecraft:is_river` tag).
+- Streams Reflowing compatibility matrix: SR 2.17.5 is in the dev runtime (an earlier note here said it was missing; that was wrong). The matrix itself is still open; see B10 for SR streams in RealTerra worlds.
 
 **Open / unverified**
 - Most section 3 landmarks per biome; Sagano paths follow noise, not contours, and there are no fords.
@@ -65,8 +65,8 @@ same 6 fixed coordinates (0,0; 3000,-2000; -6000,4000; 8000,8000; -12000,-9000; 
 maps (96 blocks per pixel) and a 3x3 benchmark against the vanilla generator. Output: `docs/round2/<batch>/<seed>/`
 (report.txt, maps, iso/top/section renders), `env.txt` (commit, Java, cores, mods), `run_<seed>.log`.
 
-Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Reflowing (from the build), no C2ME
-(not available in this environment).
+Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Reflowing (from the build), no C2ME in the
+self test. From B10 on, `tools/realbench.sh` also runs a production server with C2ME, SR and Chunky (see B10).
 
 ## Batches
 
@@ -81,6 +81,7 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
 | B6 shared geology, erosion filter, data maps, gradients, contours | `claude/round2-b6-geology` | DONE in two parts (filter, gradients, soil depth, contours, checks; snow line by aspect, talus fans, steep snow); open items listed in the B6 sections |
 | B7 biome bands | `claude/round2-b7-biomes` | DONE (arid lists, rock hills, oasis, 4 new biomes, tree lists); landmarks OPEN; see B7 section |
 | B8 plants | `claude/round2-b8-plants` | DONE (pampas redrawn, susuki added, Aso Grasslands placement); client look UNVERIFIED |
+| B10 real-world performance | `claude/round2-b10-perf` | DONE: jump fill 4.1x -> 2.0x vanilla (seed 12345), 1.62x (777); pregen 1.44x / 1.78x; DelegateNode warnings kept (trade-off); SR streams in RealTerra OPEN |
 | B9 full regression | `claude/round2-b9-regression` | DONE (3-seed regression gate passed; shared height lattice; bamboo after trees; `biome:` centre names); speed vs B0 FAILED on 777 and 20261206, see B9 section |
 
 ## Decisions recorded (provisional, spec A says record them here)
@@ -255,6 +256,63 @@ Environment: 4 cores, 15 GB RAM, Java 21, heap 8 GB, Fabric API and Streams Refl
   (cobblestone, andesite), toe (mossy cobblestone in wet biomes); the fan thins with distance. Only on ground below
   the repose angle (steeper ground stays rock).
 - **Steep snow (B6, spec A4.7).** The slab pass removes snow layers where the ground rises more than tan 50 degrees.
+
+## B10 real-world performance — evidence `docs/round2/b10_perf/` (gate), `docs/round2/b10_perf/realbench/` (server benchmark)
+
+Your setup was reproduced on a dedicated Fabric 1.21.1 server: Fabric loader 0.20.1, Fabric API 0.116.6, C2ME
+0.4.0-alpha.0.30, Streams Reflowing 2.17.5 (SR config as generated: MEDIUM accuracy, 768-block watersheds), Chunky
+1.4.23, 4 cores, heap 8 GB. Sodium, Iris and ModernFix are client-side or startup-only and are not in the server
+benchmark. `tools/realbench.sh <out> rt|van <seed>` measures (1) the time to fill a 25x25-chunk square (render
+distance 12) at x=20000 right after startup (the teleport case), (2) Chunky pregeneration of a radius-512 square
+(4225 chunks) in chunks/s, (3) heap after GC. "van" is the same server and mods with the vanilla world type.
+
+Correction: earlier notes said there was no Streams Reflowing jar. SR 2.17.5 has been in the dev runtime since Phase 1
+(every self test ran with it); only C2ME was missing. Both are now in the benchmark server.
+
+| Run (seed 12345) | Jump fill (RD 12) | Pregen | Ratio jump / pregen vs vanilla | Heap max after GC |
+| --- | --- | --- | --- | --- |
+| Vanilla, same mods (2 runs) | 14.1 s / 14.1 s | 58.5 / 58.5 chunks/s | 1.0 | 1.2 GB |
+| B9 (before) | 58.4 s | 26.6 chunks/s | 4.1x / 2.2x | 4.0 GB |
+| B10 final | 28.2 s | 40.5 chunks/s | **2.0x / 1.44x** | 2.6 GB |
+| B10 final, seed 777 | 21.2 s | 43.9 chunks/s | **1.62x / 1.78x** | 2.8 GB |
+| Vanilla, seed 777 | 13.1 s | 78.0 chunks/s | 1.0 | |
+
+Target "no worse than 2x vanilla": met on seed 12345 for both measures (jump fill at exactly 2.0x, pregen 1.44x, which
+also meets the 1.5x stretch for pregen). Seed 777 is under 2x for both (1.62x jump, 1.78x pregen). No visual feature was removed.
+
+What changed, in the order it was measured (seed 12345, jump fill / pregen):
+
+| Step | Change | Jump | Pregen |
+| --- | --- | --- | --- |
+| 1 | Large tiled caches for the 2D height chain (base height, raw height, steepness), and a fast start for `getBaseHeight`: the top-down scan starts 48 blocks above the highest possible ground (2D height and 3D tower/fin tops) instead of at Y 1024 | 63.4 s | 27.0 |
+| 2 | Per-world lookups (cell layout, river network, wired masks, oasis mask) cached instead of searched in the router on every call; these tree walks were about 25% of the profile | 40.3 s | 31.5 |
+| 3 | Noise fill stops 48 blocks above the highest possible ground of the chunk (was: every cell up to Y 1024, 192 cells; now typically about 79) | 38.2 s | 37.0 |
+| 4 | Deep fill: solid cells far below the lowest ground and above the cave layers are filled as deepslate directly; the surface pass skips deep deepslate that no surface rule can change | 36.3 s | 39.0 |
+| 5 | Memo of `getBaseHeight` answers per column | 35.2 s | 41.3 |
+| 6 | Streams Reflowing's planning queries get the 2D height estimate instead of a 3D scan (your request "a fast cached 2D height estimate") | 26.2 s | 40.5 |
+| 7 | Inside karst tower footprints (Ha Long, Guilin, Wulingyuan) SR gets the exact scan: the 2D height there is 30-120 blocks under the tower tops | 28.2 s | 40.5 |
+
+Checks (self test, all 3 gate seeds): the fast scan gives the same answer as the full scan in 3600/3600 queries per
+seed (largest ground above the 2D estimate 4.4-10.9 blocks against a 48-block margin); no solid density at 27,900
+noise-cell corners above the fill cut; block counts of two test areas match B9 within the run-to-run variation of a
+same-code control run. SR estimate accuracy at the jump site (Ha Long Bay, 1800 queries): median 0, p90 2, p99 6, max
+14 blocks off the exact answer, 432 tower columns answered exactly. Without the tower fallback the error reached 160
+blocks on seed 20261206.
+
+| Item | Status | Evidence / notes |
+| --- | --- | --- |
+| Real-world benchmark with C2ME, SR, Chunky; vanilla comparison | DONE | `docs/round2/b10_perf/realbench/` (summaries and server logs per step); `tools/realbench.sh` |
+| Jump fill no worse than 2x vanilla | DONE on seed 12345 (2.0x), seed 777 1.62x | stretch 1.5x not reached for the jump; reached for pregen |
+| SR sampling on a cheap cached 2D height | DONE | SR's queries are recognised by the calling class (a short stack check) and answered from the tiled height caches; all other callers (structures, spawn) keep the exact scan |
+| C2ME DelegateNode warnings for ColumnCache, GiantCaverns, Landform | NOT REMOVED (trade-off) | C2ME can only compile its own vanilla node types. ColumnCache and Landform sit inside `cache_2d`/`flat_cache`, so C2ME's compiled code calls them once per column on a cache miss: the warning is about the call, not about per-sample cost. Rewriting them as vanilla graphs would lose the river network, cells and erosion filter (not expressible as vanilla nodes). GiantCaverns is a 3D term evaluated only in the cavern layer (2.4% of the jump profile). Profile after B10: vanilla ImprovedNoise sampling is the largest cost |
+| Your `OutOfMemoryError` | IMPROVED | peak heap after GC 4.0 GB (B9) -> 2.6 GB with C2ME; the cache stores are bounded (tiles dropped past a size limit) |
+| "Can't keep up" after a teleport | IMPROVED, not gone | the 625-chunk fill takes 28 s instead of 58 s on 4 cores; vanilla also falls behind for 14 s on this machine. Your 3700X has 8 cores / 16 threads, so expect it to be shorter |
+| Gate (3 seeds, `round2_run.sh b10_perf`) | DONE | p95 ms/chunk vs B9: 12345 -48.1%, 777 -39.5%, 20261206 -40.4%; 0 log errors; nothing off the whitelist; slabs 91/91; cave openings unchanged (777 still FAILED, B11) |
+| SR streams in RealTerra worlds | OPEN (found here, not caused by B10) | in the benchmark world SR plans 0 stream segments on 13 of 13 plates with RealTerra, with or without the B10 changes (vanilla: 700-6300 per plate). The B9 baseline had 140 segments on 1 plate. The self-test areas do get SR stream columns (B9: 3,196-4,840 per seed). Our own river network is unaffected. Cause not known (SR is closed source); next step: compare SR's plate diagnostics between Round 1 (16 channels per 1000x1000) and now |
+
+Trade-offs: (1) SR sees the 2D terrain, not caves or overhangs, when it plans; within 2 blocks for 90-96% of columns.
+(2) A 48-block margin above the highest possible ground is trusted for the noise fill: a 3D shape that rises more
+than 48 blocks over our ground bound would be cut. The self test checks this on every gate run (0 so far).
 
 ## B9 full regression — evidence `docs/round2/b9_regression/<seed>/`, profile notes below
 
@@ -464,7 +522,7 @@ costliest seed: biome lookup, river tiles and island queries are the candidates)
 | Cave openings voxels/km^2 RealTerra vs vanilla | 12k vs 79k | 34k vs 32k | 22k vs 162k | 777 still FAILED (carried over from B1) |
 | Lakes follow real basin outlines | | | | UNVERIFIED: lakes are near-round discs (radius varies with angle) |
 | Beach profile 1.6 (soil bank, sand slab terraces, rock spires) | | | | DEFERRED to B6 (needs the slab pass, A4.9) |
-| Streams Reflowing compatibility matrix | | | | UNVERIFIED: no SR jar in the dev environment; our rivers are tagged `minecraft:is_river` (SR outlet tag) |
+| Streams Reflowing compatibility matrix | | | | UNVERIFIED: (corrected in B10: SR 2.17.5 is in the dev runtime; the matrix was not run) our rivers are tagged `minecraft:is_river` (SR outlet tag) |
 
 Next steps: render a lake from above to judge its outline; if round lakes look wrong, shape the lake from the
 network's basin (nodes draining to the pit under the lake level). Run the SR matrix in the owner's instance
@@ -502,3 +560,4 @@ switch for A/B: `RT_NOSEAL=1 python3 tools/gen_worldgen.py`.
 - B7: arid lists, rock hills (inselberg/dome), Saharan oasis, Black Forest, Karelian Birch Forest, Sagano Bamboo Grove (bamboo feature, canopy leaves), Alabaster Coast, tree lists, snow slab check fix; gate on 3 seeds.
 - B8: pampas redrawn (3 variants), susuki grass, Aso Grasslands placement; gate on 3 seeds.
 - B9: shared height lattice, speed profile, bamboo after trees, `biome:` centre names; full regression on 3 seeds (12345 run twice).
+- 2026-12-10 B10 real-world performance: C2ME/SR/Chunky server benchmark; jump fill 58.4 s -> 28.2 s (vanilla 14.1 s), pregen 26.6 -> 40.5 chunks/s (vanilla 58.5); gate passed on 3 seeds.

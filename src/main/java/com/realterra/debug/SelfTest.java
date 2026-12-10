@@ -293,7 +293,7 @@ public final class SelfTest {
         var h = com.realterra.worldgen.placement.WiredMasks.heightOrNull(rs);
         if (h == null) { rep.println("Base height fast scan: not a RealTerra router"); return; }
         int n = 0, bad = 0; double over = -1e9; String worst = "";
-        java.util.List<Integer> estErr = new java.util.ArrayList<>();
+        java.util.List<Integer> estErr = new java.util.ArrayList<>(); int estBig = 0, estExact = 0;
         long tFast = 0, tFull = 0;
         java.util.Random r = new java.util.Random(77);
         for (int[] c : centers) for (int k = 0; k < 300; k++) {
@@ -312,13 +312,16 @@ public final class SelfTest {
                 double est = Math.max(com.realterra.worldgen.placement.WiredMasks.groundTop(rs, x, z, 4), level.getSeaLevel());
                 if (full - est > over) { over = full - est; worst = x + "," + z; }
                 Integer e2d = com.realterra.worldgen.BaseHeightScan.estimate(rs, type, x, z, level.getSeaLevel());
-                if (e2d != null) { int d = Math.abs(e2d - full); estErr.add(d); }
+                if (e2d == null) { estErr.add(0); estExact++; }
+                else { int d = Math.abs(e2d - full); estErr.add(d);
+                    if (d > 16 && estBig++ < 8) rep.printf("  2D estimate off by %d at %d,%d %s: estimate %d, exact %d, biome %s%n", e2d - full, x, z, type, e2d, full,
+                            level.getChunkSource().getGenerator().getBiomeSource().getNoiseBiome(x >> 2, full >> 2, z >> 2, rs.sampler()).unwrapKey().map(rk -> rk.location().getPath()).orElse("?")); }
                 if (fast != full) { bad++; if (bad <= 5) rep.printf("  base height mismatch at %d,%d %s: fast %d, full %d (2D estimate %.1f)%n", x, z, type, fast, full, est); }
             }
         }
         estErr.sort(null);
-        if (!estErr.isEmpty()) rep.printf("Streams Reflowing 2D height estimate (B10): %d queries, |estimate - exact| median %d, p90 %d, p99 %d, max %d blocks; %.1f%% within 2 blocks%n",
-                estErr.size(), estErr.get(estErr.size() / 2), estErr.get(estErr.size() * 9 / 10), estErr.get(estErr.size() * 99 / 100), estErr.get(estErr.size() - 1),
+        if (!estErr.isEmpty()) rep.printf("Streams Reflowing 2D height estimate (B10): %d queries (%d inside karst towers answered exactly), |answer - exact| median %d, p90 %d, p99 %d, max %d blocks; %.1f%% within 2 blocks%n",
+                estErr.size(), estExact, estErr.get(estErr.size() / 2), estErr.get(estErr.size() * 9 / 10), estErr.get(estErr.size() * 99 / 100), estErr.get(estErr.size() - 1),
                 100.0 * estErr.stream().filter(d -> d <= 2).count() / estErr.size());
         // B10 noise fill limit: no solid density at noise-cell corners above the cut (max(ground top, sea) + margin)
         var fd = rs.router().finalDensity();
