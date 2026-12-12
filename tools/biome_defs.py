@@ -171,7 +171,7 @@ LAKES, LOCAL, TOP = 1, 2, 10   # generation steps (see tools/biomes.py)
 GRASS = B + 'grass_block'
 
 # ---------------------------------------------------------------- polar
-land('antarctic_ice_sheet', 'polar', ['icy'], base='ice_spikes', temperature=-0.7, downfall=0.4, precipitation=True,
+land('antarctic_ice_sheet', 'polar', ['icy'], base='snowy_plains', temperature=-0.7, downfall=0.4, precipitation=True,
      sky=0xC4D6EA, fog=0xE4ECF4, water=0x3B5F8A, water_fog=0x0E1E33,
      ground=dict(top=B + 'snow_block', patches=[('minecraft:surface', 0.3, 0.6, B + 'packed_ice'), ('minecraft:surface', 0.62, 1e6, B + 'blue_ice')],
                  under=B + 'packed_ice', underwater=B + 'packed_ice'),
