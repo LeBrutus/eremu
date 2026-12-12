@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "realterra_snapshot",
+  "version": "1.0",
+  "name": "RealTerra gallery camera (dev tool)",
+  "environment": "client",
+  "entrypoints": { "client": ["com.realterra.snapshot.SnapshotCamera"] },
+  "depends": { "fabricloader": "*", "fabric-api": "*", "minecraft": "1.21.1" }
+}

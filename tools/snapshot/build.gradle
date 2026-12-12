@@ -1,0 +1,28 @@
+// Gallery camera: a client-only dev mod that loads a pregenerated world, flies to fixed viewpoints and saves screenshots.
+// Not part of RealTerra. Run with tools/snapshot_client.sh (which passes -Pmods=<dir with realterra, SR, C2ME jars>).
+plugins { id 'fabric-loom' version "${loom_version}" }
+version = '1.0'
+group = 'com.realterra'
+base { archivesName = 'realterra-snapshot' }
+loom {
+    runs {
+        client {
+            runDir project.relativePath(file(project.findProperty('runDir') ?: 'run'))
+            programArgs '--width', '1600', '--height', '900', '--quickPlaySingleplayer', (project.findProperty('world') ?: 'world')
+            vmArgs '-Xmx6G'
+            property 'snapshot.views', (project.findProperty('views') ?: '')
+            property 'snapshot.out', (project.findProperty('out') ?: '')
+            property 'snapshot.label', (project.findProperty('label') ?: '')
+        }
+    }
+}
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    if (project.hasProperty('mods')) {
+        fileTree(dir: project.property('mods'), include: '*.jar').each { modLocalRuntime files(it) }
+    }
+}
+tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
