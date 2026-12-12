@@ -53,12 +53,13 @@ public abstract class AquiferAirMixin {
      * floodedness noise, which is usually "dry". Vanilla oceans are deep enough for that never to matter; RealTerra's
      * coastal shelves and lowlands are 1-8 blocks deep, so wide strips of them came out as dry ground under sea level
      * beside the sea (gallery, seed 12345: 85% of the Alabaster Coast's dry ground, 39% of Moab's). Deep caves (more
-     * than 12 blocks under the surface) keep the vanilla behaviour, so sealed caves stay sealed.
+     * than 12 blocks under the surface) keep the vanilla behaviour, so sealed caves stay sealed. Aquifer centres above
+     * sea level are included: their sea-level water is air above y 63, and leaving them vanilla made a 16-block
+     * checkerboard of wet and dry cells.
      */
     @Inject(method = "computeFluid", at = @At("HEAD"), cancellable = true)
     private void realterra$shallowSea(int x, int y, int z, CallbackInfoReturnable<Aquifer.FluidStatus> cir) {
         if (!(globalFluidPicker instanceof com.realterra.worldgen.DeepFluidPicker p)) return;
-        if (y >= p.seaLevel()) return;
         int surface = noiseChunk.preliminarySurfaceLevel(x, z);
         if (surface < p.seaLevel() && y >= surface - 12) cir.setReturnValue(p.computeFluid(x, y, z));
     }
