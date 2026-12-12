@@ -117,6 +117,16 @@ public class RockFeature extends Feature<RockFeature.Config> {
         placed.removeIf((java.util.function.LongPredicate) p -> !isRock(level.getBlockState(BlockPos.of(p))));
     }
 
+    /**
+     * First free y above the ground at x z. Under water this is the bed: WORLD_SURFACE_WG stops on the water surface,
+     * which built underwater outcrops as rock rafts floating at sea level (gallery, seed 12345 abyssal plain).
+     */
+    static int ground(WorldGenLevel level, int x, int z) {
+        int w = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z);
+        if (level.getFluidState(new BlockPos(x, w - 1, z)).isEmpty()) return w;
+        return Math.min(w, level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z));
+    }
+
     static boolean isRock(BlockState s) { return !s.isAir() && s.getFluidState().isEmpty() && !s.canBeReplaced(); }
 
     static boolean pebbles(WorldGenLevel level, BlockPos o, RockTypes.Palette pal, RandomSource r, long seed, LongOpenHashSet placed) {
@@ -183,7 +193,7 @@ public class RockFeature extends Feature<RockFeature.Config> {
             for (int dx = -rr; dx <= rr; dx++) for (int dz = -rr; dz <= rr; dz++) {
                 double d = (dx * dx + dz * dz) / (double) (rr * rr);
                 if (d > 1) continue;
-                int x = cx + dx, z = cz + dz, g = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z);
+                int x = cx + dx, z = cz + dz, g = ground(level, x, z);
                 int top = g - 1 + (int) Math.round(tall * (1 - d) + RockTypes.hash(seed, x, 0, z) * 0.8);
                 for (int y = g - 1; y <= top; y++) {
                     p.set(x, y, z);
@@ -212,7 +222,7 @@ public class RockFeature extends Feature<RockFeature.Config> {
             double k = (1 - along * along) * (1 - across * across);
             if (k <= 0.05) continue;
             int x = o.getX() + (int) Math.round(a * ca - w * sa), z = o.getZ() + (int) Math.round(a * sa + w * ca);
-            int g = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z);
+            int g = ground(level, x, z);
             int top = g - 1 + (int) Math.round(tall * k + RockTypes.hash(seed, x, 2, z) * 0.7);
             for (int y = g - 1 - tall / 2; y <= top; y++) {
                 p.set(x, y, z);
