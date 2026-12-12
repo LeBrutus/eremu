@@ -147,7 +147,7 @@ img{width:100%;height:auto;border-radius:4px;display:block}
 figure{margin:0} figcaption{font-size:.78em;color:#aaa;padding:3px 0 8px}
 .req{background:#1b1b1b;border:1px solid #333;border-radius:6px;padding:8px 12px;margin:8px 0;font-size:.9em}
 table{border-collapse:collapse;width:100%;font-size:.88em} td,th{border:1px solid #333;padding:4px 6px;vertical-align:top}
-.matched{color:#7d7} .partial{color:#ec6} .missing{color:#f77} .na{color:#999}
+.matched,.fixed{color:#7d7} .partial,.testing{color:#ec6} .missing,.open{color:#f77} .na{color:#999}
 .toc{columns:3 220px;font-size:.9em} .pill{display:inline-block;padding:0 6px;border-radius:9px;font-size:.8em;border:1px solid #555}
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:6px} .note{color:#bbb;font-size:.9em}
 details summary{cursor:pointer;color:#8cf}
