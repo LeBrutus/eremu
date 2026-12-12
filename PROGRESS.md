@@ -24,7 +24,7 @@ Gallery: `docs/gallery/index.html` (open offline; images are in `docs/gallery/im
 | 7 | Staircased contours: a dark line at every 1-block step | Aso, lily fields, Siberian tundra, Saharan erg, ice tops | open |
 | 8 | Square cave holes through smooth cliffs | Antarctic peninsula | open |
 | 9 | Speckled pink granite on slopes | Black Forest, Saharan erg | open |
-| 10 | Straight lines of sargassum across lagoons | Maldives, Maranhao | open |
+| 10 | Straight lines of sargassum across lagoons | Maldives, Maranhao | windrows of a neighbouring Sargasso Sea cell, low priority |
 | 11 | Lagoon water with a grid of seams | Maranhao dunes | open |
 | 12 | Spec landforms missing: no rice paddies, few terraces, no lavaka | Northern Thai, Mu Cang Chai, Malagasy | open |
 | 13 | Camera: unrendered chunks in some shots; deep-sea features invisible from above | Hokkaido, Malagasy, Sagano; Mariana, seamounts, Blue Hole | open (shooting) |
