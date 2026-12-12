@@ -47,6 +47,22 @@ public abstract class AquiferAirMixin {
         }
     }
 
+    /**
+     * Shallow seas and coastal flats below sea level are always flooded. Vanilla gives an aquifer near the surface the
+     * sea only where the preliminary surface + 8 is below sea level, and otherwise rolls a local level from the
+     * floodedness noise, which is usually "dry". Vanilla oceans are deep enough for that never to matter; RealTerra's
+     * coastal shelves and lowlands are 1-8 blocks deep, so wide strips of them came out as dry ground under sea level
+     * beside the sea (gallery, seed 12345: 85% of the Alabaster Coast's dry ground, 39% of Moab's). Deep caves (more
+     * than 12 blocks under the surface) keep the vanilla behaviour, so sealed caves stay sealed.
+     */
+    @Inject(method = "computeFluid", at = @At("HEAD"), cancellable = true)
+    private void realterra$shallowSea(int x, int y, int z, CallbackInfoReturnable<Aquifer.FluidStatus> cir) {
+        if (!(globalFluidPicker instanceof com.realterra.worldgen.DeepFluidPicker p)) return;
+        if (y >= p.seaLevel()) return;
+        int surface = noiseChunk.preliminarySurfaceLevel(x, z);
+        if (surface < p.seaLevel() && y >= surface - 12) cir.setReturnValue(p.computeFluid(x, y, z));
+    }
+
     @Unique
     private int realterra$computeAirFrom() {
         if (!(globalFluidPicker instanceof com.realterra.worldgen.DeepFluidPicker p)) return Integer.MAX_VALUE;
