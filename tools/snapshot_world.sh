@@ -5,6 +5,9 @@
 #   2. a 4,000 x 4,000 square around world spawn.
 # The finished world is left in $OUT/world for the client screenshot tool (tools/snapshot_client.sh).
 # usage: tools/snapshot_world.sh <seed> [out-dir=/home/user/snap/<seed>] [spawn-radius=2000] [biome-radius=500]
+#   env JAR=path      the RealTerra jar to run (default build/libs)
+#   env AREAS=tsv     biome areas to generate (lines of biomes.tsv from an earlier run: no /locate), for before/after
+#   env SPAWN=0       skip the spawn square
 set -uo pipefail
 SEED=$1; OUT=${2:-/home/user/snap/$SEED}; SR=${3:-2000}; BR=${4:-500}
 ROOT=$(cd "$(dirname "$0")/.." && pwd); J=/home/user/realbench/jars
@@ -13,7 +16,7 @@ if [ $ATTACH = 0 ]; then # never overwrite jars a running server has open
 mkdir -p "$OUT/mods"
 cp $J/fabric-server-launch.jar "$OUT/"
 cp $J/c2me.jar $J/chunky.jar $J/sr.jar $J/fabric-api.jar "$OUT/mods/"
-cp "$ROOT"/build/libs/realterra-*[0-9].jar "$OUT/mods/"
+cp "${JAR:-$(ls "$ROOT"/build/libs/realterra-*[0-9].jar)}" "$OUT/mods/realterra.jar"   # env JAR=... renders an older or newer build
 cp ~/.gradle/caches/fabric-loom/1.21.1/minecraft-server.jar "$OUT/server.jar"
 echo "eula=true" > "$OUT/eula.txt"
 printf 'online-mode=false\nlevel-seed=%s\nview-distance=12\nsimulation-distance=8\nspawn-protection=0\nsync-chunk-writes=false\nspawn-monsters=false\n' "$SEED" > "$OUT/server.properties"
@@ -32,8 +35,9 @@ else
 fi
 wait_for 'Done (' || exit 1
 # 1. locate every biome (ids from the jar's biome folder); skipped when a previous run located them all
-BIOMES=$(unzip -Z1 mods/realterra-*.jar | sed -n 's#^data/realterra/worldgen/biome/\(.*\)\.json$#\1#p' | sort)
-if [ "$(wc -l < biomes.tsv 2>/dev/null || echo 0)" -ne "$(echo "$BIOMES" | wc -w)" ]; then
+[ -n "${AREAS:-}" ] && [ ! -s biomes.tsv ] && cp "$AREAS" biomes.tsv
+BIOMES=$(unzip -Z1 mods/realterra*.jar | sed -n 's#^data/realterra/worldgen/biome/\(.*\)\.json$#\1#p' | sort)
+if [ -z "${AREAS:-}" ] && [ "$(wc -l < biomes.tsv 2>/dev/null || echo 0)" -ne "$(echo "$BIOMES" | wc -w)" ]; then
 : > biomes.tsv
 for b in $BIOMES; do
   n=$(grep -c -E "nearest realterra:$b |type \"realterra:$b\" within" server.log)
@@ -67,6 +71,6 @@ run_task(){ # center-x center-z radius; skips areas a previous run finished
 }
 # 2. biome areas (the gallery needs these first), then 3. the spawn square
 while IFS=$'\t' read -r b x z d; do [ "$x" = NA ] || run_task "$x" "$z" "$BR"; done < biomes.tsv
-run_task spawn 0 "$SR"
+[ "${SPAWN:-1}" = 0 ] || run_task spawn 0 "$SR"
 cmd "save-all flush"; sleep 10; cmd "stop"; while kill -0 $PID 2>/dev/null; do sleep 2; done; rm -f server.pid
 echo "done $(date)" > DONE

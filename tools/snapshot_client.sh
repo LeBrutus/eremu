@@ -9,7 +9,7 @@ WORLD=$(realpath "$1"); VIEWS=$(realpath "$2"); OUT=$(realpath -m "$3"); LABEL=$
 ROOT=$(cd "$(dirname "$0")/.." && pwd); RUN=/home/user/snap/client_run
 mkdir -p "$RUN/saves" "$RUN/mods" "$OUT"
 rm -f "$RUN/mods/"*.jar
-cp "$ROOT"/build/libs/realterra-*[0-9].jar /home/user/realbench/jars/sr.jar "$RUN/mods/"
+rm -f "$RUN"/mods/realterra*.jar; cp "${JAR:-$(ls "$ROOT"/build/libs/realterra-*[0-9].jar)}" "$RUN/mods/realterra.jar"; cp /home/user/realbench/jars/sr.jar "$RUN/mods/"
 ln -sfn "$WORLD" "$RUN/saves/snap"
 # options: no onboarding, no pause on focus loss, render distance 16, no music/sound
 cat > "$RUN/options.txt" <<'E'

@@ -117,6 +117,41 @@ def chunk_columns(c):
     return terrain, depth, biome, mb
 
 
+def chunk_blocks(world, cx, cz):
+    """Decoded block states of a chunk: {section_y: (names, ids[16 y][16 z][16 x])}, cached on the World."""
+    cache = world.__dict__.setdefault('_blocks', {})
+    key = (cx, cz)
+    if key in cache: return cache[key]
+    if len(cache) > 512: cache.clear()
+    c = world.chunk(cx, cz); out = {}
+    for sec in (c or {}).get('sections', []):
+        bs = sec.get('block_states')
+        if not bs: continue
+        names = [p['Name'].replace('minecraft:', '') for p in bs['palette']]
+        if len(names) == 1 or 'data' not in bs:
+            ids = np.zeros((16, 16, 16), np.int64)
+        else:
+            ids = unpack(bs['data'], max(4, math.ceil(math.log2(len(names)))), 4096).reshape(16, 16, 16)
+        out[sec['Y']] = (names, ids)
+    cache[key] = out
+    return out
+
+
+def column_blocks(world, x, z, y0=None, y1=None):
+    """Block names of one column, bottom to top, as [(y_from, y_to, name)] (world: a World); runs merged."""
+    secs = chunk_blocks(world, x >> 4, z >> 4)
+    out = []
+    for sy in sorted(secs):
+        names, ids = secs[sy]
+        col = ids[:, z & 15, x & 15]
+        for yy in range(16):
+            y = sy * 16 + yy
+            if (y0 is not None and y < y0) or (y1 is not None and y > y1): continue
+            n = names[col[yy]]
+            if out and out[-1][2] == n: out[-1][1] = y
+            else: out.append([y, y, n])
+    return [(a, b, n) for a, b, n in out]
+
 def sample(world_dir, x0, z0, x1, z1, step=4):
     """Samples over [x0,x1) x [z0,z1). Returns dict of numpy arrays (rows = z) and the biome name list."""
     w = World(world_dir)
