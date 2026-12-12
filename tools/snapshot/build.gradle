@@ -9,7 +9,7 @@ loom {
         client {
             runDir project.relativePath(file(project.findProperty('runDir') ?: 'run'))
             programArgs '--width', '1600', '--height', '900', '--quickPlaySingleplayer', (project.findProperty('world') ?: 'world')
-            vmArgs '-Xmx6G'
+            vmArgs '-Xmx4500M'
             property 'snapshot.views', (project.findProperty('views') ?: '')
             property 'snapshot.out', (project.findProperty('out') ?: '')
             property 'snapshot.label', (project.findProperty('label') ?: '')
