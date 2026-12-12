@@ -67,6 +67,9 @@ public class WaterfallFeature extends Feature<WaterfallFeature.Config> {
                 boolean enclosed = rock(level.getBlockState(src.above())) && rock(level.getBlockState(src.below())) && rock(level.getBlockState(src.relative(d)));
                 for (Direction s : new Direction[]{d.getClockWise(), d.getCounterClockWise()}) enclosed &= rock(level.getBlockState(src.relative(s)));
                 if (!enclosed) continue;
+                // a real fall: open air in front for most of the drop, landing on a floor that is not itself a steep
+                // slope (on a stepped 1:1 mountainside the water would spread over every step as a sheet)
+                if (!freeFall(level, src, d, c.minDrop())) continue;
                 // own biome only: the source must be in the biome the feature was placed for
                 if (!level.getBiome(src).equals(level.getBiome(o))) continue;
                 level.setBlock(src, Blocks.WATER.defaultBlockState(), 2);
@@ -75,5 +78,15 @@ public class WaterfallFeature extends Feature<WaterfallFeature.Config> {
             }
         }
         return false;
+    }
+
+    /** True when the water leaving {@code src} towards {@code d.getOpposite()} drops at least two thirds of
+     *  {@code minDrop} straight down, and the floor it lands on falls by at most 3 blocks over the next 3 blocks out. */
+    static boolean freeFall(WorldGenLevel level, BlockPos src, Direction d, int minDrop) {
+        Direction out = d.getOpposite();
+        int land = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, src.getX() + out.getStepX(), src.getZ() + out.getStepZ());
+        if (src.getY() - land < Math.max(8, minDrop * 2 / 3)) return false;
+        int far = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, src.getX() + out.getStepX() * 4, src.getZ() + out.getStepZ() * 4);
+        return land - far <= 3;
     }
 }
