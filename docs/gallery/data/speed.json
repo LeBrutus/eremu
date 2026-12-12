@@ -1,0 +1,9 @@
+{
+ "setup": "Dedicated Fabric 1.21.1 server, 4 cores here (slower than your Ryzen 7 3700X), same mods as your setup: C2ME 0.4.0-alpha.0.30, Streams Reflowing 2.17.5, Fabric API 0.116.6, Chunky. 'Vanilla' = the same server and mods without RealTerra. Seed 12345. Provisional: numbers from the B16 run; a fresh run replaces them after the snapshot worlds are built.",
+ "columns": ["Vanilla + same mods", "RealTerra (B16, current jar)", "Ratio"],
+ "rows": [
+  ["Fill render distance 12 after a 20,000-block teleport", "14.1 s", "31.2 s", "2.21x"],
+  ["Chunky pregeneration (chunks/s)", "58.5", "40.5", "1.44x slower"]
+ ],
+ "notes": ["The C2ME warnings 'Generating DelegateNode' for ColumnCache, GiantCaverns and Landform are still printed: C2ME cannot compile mod-defined density functions, so these run as normal Java calls. B10 made them cheap instead (2D work cached per column, Streams Reflowing reads a cached 2D height estimate instead of the full 3D terrain); that took the teleport fill from 58.4 s to 28.2 s."]
+}
