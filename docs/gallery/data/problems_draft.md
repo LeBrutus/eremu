@@ -11,3 +11,11 @@ P? Antarctic ice sheet: hundreds of identical blue-ice spikes ("trees") everywhe
    black cylinder (flat vertical panels); white terraced snow with contour outlines.
 P? Antarctic ice shelf front: vertical brown/grey stripes in the ice wall.
 P? Overview framing: 300 blocks out at render distance 16 put the target at the fog edge (fixed: 170 at 35 deg).
+P? Phang Nga Bay towers: a karst tower is a flat-topped diagonal slab ~30 x 100 blocks, y 235, with flat vertical
+   faces straight out of 70-deep water (looks like a wall, not a rounded notched tower).
+P? Shallow-sea flood fix, first try left a 16-block checkerboard of dry cells (aquifer centres above sea level kept
+   vanilla). Second try running.
+P? Black Forest slopes: pink/grey speckled granite-like ground under the trees (checkerboard/speckled rock colours).
+P? Antarctic peninsula signature: a smooth dark cliff with square cave holes punched through it (too many cave holes).
+P? Aso grasslands: dark 1-block lines across the grass at every contour step (staircased contours).
+P? Kelp from neighbouring biomes shows as 70-block streaks in clear tropical water (Phang Nga, Alabaster). Minor.

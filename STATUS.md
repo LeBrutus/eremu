@@ -3,9 +3,16 @@
 Updated as the work goes. The full history and the ranked problem list are in PROGRESS.md.
 
 ## Now
-- Branch `claude/round2-g1-gallery` (from the dev branch at 6de3879, the B16 build).
-- Seed 12345 snapshot world pregenerating (biome areas first, then the 4,000 x 4,000 spawn square). Seeds 777 and
-  20261206 follow.
+- Branch `claude/round2-g1-gallery` (gallery tools); fixes on `claude/round2-g2-fixes` (not yet gated).
+- Seed 12345: world done (71 areas, 6.2 GB); real-client shots running (207 views, about 90 s each).
+- Seed 777: pregeneration paused at 13 of 71 areas (memory, see below); resumes after the 12345 shots.
+- Seed 20261206: not started.
+
+## Limits found here
+- Memory: this container's processes share a 14.3 GB cap (page cache included). The software-rendered client
+  reaches 7.7 GB resident with a 4.5 GB heap; a 6 GB C2ME server is about 7 GB. They cannot run together, and a
+  Gradle daemon next to the client is enough to get it killed. Jobs now run one heavy process at a time.
+- Chunky sometimes ends a task without printing "Task finished": the driver also polls `chunky progress`.
 
 ## Rendering methods tried
 | Method | Works here? | Notes |
