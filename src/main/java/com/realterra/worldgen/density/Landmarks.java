@@ -213,8 +213,15 @@ public record Landmarks(DensityFunction.NoiseHolder noise, DensityFunction input
                 if (rr >= 1) return Double.NEGATIVE_INFINITY;
                 return base + (top - base) * Math.pow(1 - rr * rr, 0.75); // rounded top, steepening towards the foot
             }
-            case "spire":
-                return spire(r / wob, R, base, top);
+            case "spire": {
+                // G3: ribs and gullies (7, 11 and 17 lobes) and a tilted summit, so a lone spire (the Antarctic
+                // nunatak) reads as rock rather than as a smooth turned cylinder
+                double ribs = wob + 0.07 * Math.sin(7 * ang + s.r1 * 18.85) + 0.045 * Math.sin(11 * ang + s.r2 * 31.4)
+                        + 0.03 * Math.sin(17 * ang + s.r1 * 9.4);
+                double tilt = (top - base) * 0.08 * Mth.clamp((dx * Math.cos(s.r2 * 6.283) + dz * Math.sin(s.r2 * 6.283)) / R, -1, 1);
+                double sp = spire(r / ribs, R, base, top + tilt);
+                return Math.min(sp, top + tilt);
+            }
             case "twin": {
                 double sep = R * 1.2, ca = Math.cos(s.r3 * 6.283), sa = Math.sin(s.r3 * 6.283);
                 double ax = dx - ca * sep / 2, az = dz - sa * sep / 2, bx = dx + ca * sep / 2, bz = dz + sa * sep / 2;
