@@ -232,6 +232,7 @@ def archetype_features():
 
 SEAL_DEPTH = 12   # blocks of rock kept over noise caves (Part B 1.3)
 ENTRANCE_STEEPNESS = 0.5   # cave entrances only on slopes steeper than this (hillsides)
+CAVE_CAP = 192   # G3: no noise caves above this Y (tall thin peaks and towers)
 MOUTH_THRESHOLD = float(os.environ.get('RT_MOUTHS', '0.25'))   # B11: ... and only where the cave_mouths noise is above this
 
 
@@ -270,7 +271,10 @@ def final_density():
     # sideways. min(sloped, env) never fills air above the terrain. Entrances stay open on hillsides only
     # (steepness above 0.4), never on flat ground; noodles and the giant caverns are sealed the same way (the
     # caverns 60 blocks deeper).
-    env = lambda depth: add(mul(0.25, RT + 'y'), mul(-0.25, add(RT + 'height', add(mul(-36.0, RT + 'steepness'), -float(depth)))))
+    # G3: and never above CAVE_CAP: the envelope measures depth straight down from the column top, so in a tall thin
+    # peak or tower a cave 100 blocks under the summit was only a few blocks from the side face and broke through it
+    # (square holes in the Antarctic peninsula peaks). Only landform peaks and towers rise that high.
+    env = lambda depth: add(mul(0.25, RT + 'y'), mul(-0.25, mn(float(CAVE_CAP), add(RT + 'height', add(mul(-36.0, RT + 'steepness'), -float(depth))))))
     near_surface = choice(sloped, -1000000.0, 1.5625, -1000000.0, env(SEAL_DEPTH))
     # B11 (seed 777 gate): in steep biomes (Bungle Bungle domes, tower bays, canyon walls) every hillside was open, so
     # those biomes had several times vanilla's cave openings. Entrances now open only in sparse 2D patches of hillside.

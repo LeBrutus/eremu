@@ -113,16 +113,20 @@
                                     "type": "minecraft:mul",
                                     "argument1": -0.25,
                                     "argument2": {
-                                      "type": "minecraft:add",
-                                      "argument1": "realterra:overworld/height",
+                                      "type": "minecraft:min",
+                                      "argument1": 192.0,
                                       "argument2": {
                                         "type": "minecraft:add",
-                                        "argument1": {
-                                          "type": "minecraft:mul",
-                                          "argument1": -36.0,
-                                          "argument2": "realterra:overworld/steepness"
-                                        },
-                                        "argument2": -72.0
+                                        "argument1": "realterra:overworld/height",
+                                        "argument2": {
+                                          "type": "minecraft:add",
+                                          "argument1": {
+                                            "type": "minecraft:mul",
+                                            "argument1": -36.0,
+                                            "argument2": "realterra:overworld/steepness"
+                                          },
+                                          "argument2": -72.0
+                                        }
                                       }
                                     }
                                   }
@@ -178,16 +182,20 @@
                                               "type": "minecraft:mul",
                                               "argument1": -0.25,
                                               "argument2": {
-                                                "type": "minecraft:add",
-                                                "argument1": "realterra:overworld/height",
+                                                "type": "minecraft:min",
+                                                "argument1": 192.0,
                                                 "argument2": {
                                                   "type": "minecraft:add",
-                                                  "argument1": {
-                                                    "type": "minecraft:mul",
-                                                    "argument1": -36.0,
-                                                    "argument2": "realterra:overworld/steepness"
-                                                  },
-                                                  "argument2": -12.0
+                                                  "argument1": "realterra:overworld/height",
+                                                  "argument2": {
+                                                    "type": "minecraft:add",
+                                                    "argument1": {
+                                                      "type": "minecraft:mul",
+                                                      "argument1": -36.0,
+                                                      "argument2": "realterra:overworld/steepness"
+                                                    },
+                                                    "argument2": -12.0
+                                                  }
                                                 }
                                               }
                                             }
@@ -204,16 +212,20 @@
                                             "type": "minecraft:mul",
                                             "argument1": -0.25,
                                             "argument2": {
-                                              "type": "minecraft:add",
-                                              "argument1": "realterra:overworld/height",
+                                              "type": "minecraft:min",
+                                              "argument1": 192.0,
                                               "argument2": {
                                                 "type": "minecraft:add",
-                                                "argument1": {
-                                                  "type": "minecraft:mul",
-                                                  "argument1": -36.0,
-                                                  "argument2": "realterra:overworld/steepness"
-                                                },
-                                                "argument2": -12.0
+                                                "argument1": "realterra:overworld/height",
+                                                "argument2": {
+                                                  "type": "minecraft:add",
+                                                  "argument1": {
+                                                    "type": "minecraft:mul",
+                                                    "argument1": -36.0,
+                                                    "argument2": "realterra:overworld/steepness"
+                                                  },
+                                                  "argument2": -12.0
+                                                }
                                               }
                                             }
                                           }
@@ -230,16 +242,20 @@
                                           "type": "minecraft:mul",
                                           "argument1": -0.25,
                                           "argument2": {
-                                            "type": "minecraft:add",
-                                            "argument1": "realterra:overworld/height",
+                                            "type": "minecraft:min",
+                                            "argument1": 192.0,
                                             "argument2": {
                                               "type": "minecraft:add",
-                                              "argument1": {
-                                                "type": "minecraft:mul",
-                                                "argument1": -36.0,
-                                                "argument2": "realterra:overworld/steepness"
-                                              },
-                                              "argument2": -12.0
+                                              "argument1": "realterra:overworld/height",
+                                              "argument2": {
+                                                "type": "minecraft:add",
+                                                "argument1": {
+                                                  "type": "minecraft:mul",
+                                                  "argument1": -36.0,
+                                                  "argument2": "realterra:overworld/steepness"
+                                                },
+                                                "argument2": -12.0
+                                              }
                                             }
                                           }
                                         }
@@ -291,16 +307,20 @@
                                                 "type": "minecraft:mul",
                                                 "argument1": -0.25,
                                                 "argument2": {
-                                                  "type": "minecraft:add",
-                                                  "argument1": "realterra:overworld/height",
+                                                  "type": "minecraft:min",
+                                                  "argument1": 192.0,
                                                   "argument2": {
                                                     "type": "minecraft:add",
-                                                    "argument1": {
-                                                      "type": "minecraft:mul",
-                                                      "argument1": -36.0,
-                                                      "argument2": "realterra:overworld/steepness"
-                                                    },
-                                                    "argument2": -12.0
+                                                    "argument1": "realterra:overworld/height",
+                                                    "argument2": {
+                                                      "type": "minecraft:add",
+                                                      "argument1": {
+                                                        "type": "minecraft:mul",
+                                                        "argument1": -36.0,
+                                                        "argument2": "realterra:overworld/steepness"
+                                                      },
+                                                      "argument2": -12.0
+                                                    }
                                                   }
                                                 }
                                               }
@@ -317,16 +337,20 @@
                                               "type": "minecraft:mul",
                                               "argument1": -0.25,
                                               "argument2": {
-                                                "type": "minecraft:add",
-                                                "argument1": "realterra:overworld/height",
+                                                "type": "minecraft:min",
+                                                "argument1": 192.0,
                                                 "argument2": {
                                                   "type": "minecraft:add",
-                                                  "argument1": {
-                                                    "type": "minecraft:mul",
-                                                    "argument1": -36.0,
-                                                    "argument2": "realterra:overworld/steepness"
-                                                  },
-                                                  "argument2": -12.0
+                                                  "argument1": "realterra:overworld/height",
+                                                  "argument2": {
+                                                    "type": "minecraft:add",
+                                                    "argument1": {
+                                                      "type": "minecraft:mul",
+                                                      "argument1": -36.0,
+                                                      "argument2": "realterra:overworld/steepness"
+                                                    },
+                                                    "argument2": -12.0
+                                                  }
                                                 }
                                               }
                                             }
@@ -343,16 +367,20 @@
                                             "type": "minecraft:mul",
                                             "argument1": -0.25,
                                             "argument2": {
-                                              "type": "minecraft:add",
-                                              "argument1": "realterra:overworld/height",
+                                              "type": "minecraft:min",
+                                              "argument1": 192.0,
                                               "argument2": {
                                                 "type": "minecraft:add",
-                                                "argument1": {
-                                                  "type": "minecraft:mul",
-                                                  "argument1": -36.0,
-                                                  "argument2": "realterra:overworld/steepness"
-                                                },
-                                                "argument2": -12.0
+                                                "argument1": "realterra:overworld/height",
+                                                "argument2": {
+                                                  "type": "minecraft:add",
+                                                  "argument1": {
+                                                    "type": "minecraft:mul",
+                                                    "argument1": -36.0,
+                                                    "argument2": "realterra:overworld/steepness"
+                                                  },
+                                                  "argument2": -12.0
+                                                }
                                               }
                                             }
                                           }
@@ -491,16 +519,20 @@
                                                   "type": "minecraft:mul",
                                                   "argument1": -0.25,
                                                   "argument2": {
-                                                    "type": "minecraft:add",
-                                                    "argument1": "realterra:overworld/height",
+                                                    "type": "minecraft:min",
+                                                    "argument1": 192.0,
                                                     "argument2": {
                                                       "type": "minecraft:add",
-                                                      "argument1": {
-                                                        "type": "minecraft:mul",
-                                                        "argument1": -36.0,
-                                                        "argument2": "realterra:overworld/steepness"
-                                                      },
-                                                      "argument2": -12.0
+                                                      "argument1": "realterra:overworld/height",
+                                                      "argument2": {
+                                                        "type": "minecraft:add",
+                                                        "argument1": {
+                                                          "type": "minecraft:mul",
+                                                          "argument1": -36.0,
+                                                          "argument2": "realterra:overworld/steepness"
+                                                        },
+                                                        "argument2": -12.0
+                                                      }
                                                     }
                                                   }
                                                 }
@@ -517,16 +549,20 @@
                                                 "type": "minecraft:mul",
                                                 "argument1": -0.25,
                                                 "argument2": {
-                                                  "type": "minecraft:add",
-                                                  "argument1": "realterra:overworld/height",
+                                                  "type": "minecraft:min",
+                                                  "argument1": 192.0,
                                                   "argument2": {
                                                     "type": "minecraft:add",
-                                                    "argument1": {
-                                                      "type": "minecraft:mul",
-                                                      "argument1": -36.0,
-                                                      "argument2": "realterra:overworld/steepness"
-                                                    },
-                                                    "argument2": -12.0
+                                                    "argument1": "realterra:overworld/height",
+                                                    "argument2": {
+                                                      "type": "minecraft:add",
+                                                      "argument1": {
+                                                        "type": "minecraft:mul",
+                                                        "argument1": -36.0,
+                                                        "argument2": "realterra:overworld/steepness"
+                                                      },
+                                                      "argument2": -12.0
+                                                    }
                                                   }
                                                 }
                                               }
@@ -543,16 +579,20 @@
                                               "type": "minecraft:mul",
                                               "argument1": -0.25,
                                               "argument2": {
-                                                "type": "minecraft:add",
-                                                "argument1": "realterra:overworld/height",
+                                                "type": "minecraft:min",
+                                                "argument1": 192.0,
                                                 "argument2": {
                                                   "type": "minecraft:add",
-                                                  "argument1": {
-                                                    "type": "minecraft:mul",
-                                                    "argument1": -36.0,
-                                                    "argument2": "realterra:overworld/steepness"
-                                                  },
-                                                  "argument2": -12.0
+                                                  "argument1": "realterra:overworld/height",
+                                                  "argument2": {
+                                                    "type": "minecraft:add",
+                                                    "argument1": {
+                                                      "type": "minecraft:mul",
+                                                      "argument1": -36.0,
+                                                      "argument2": "realterra:overworld/steepness"
+                                                    },
+                                                    "argument2": -12.0
+                                                  }
                                                 }
                                               }
                                             }
@@ -613,16 +653,20 @@
                                                 "type": "minecraft:mul",
                                                 "argument1": -0.25,
                                                 "argument2": {
-                                                  "type": "minecraft:add",
-                                                  "argument1": "realterra:overworld/height",
+                                                  "type": "minecraft:min",
+                                                  "argument1": 192.0,
                                                   "argument2": {
                                                     "type": "minecraft:add",
-                                                    "argument1": {
-                                                      "type": "minecraft:mul",
-                                                      "argument1": -36.0,
-                                                      "argument2": "realterra:overworld/steepness"
-                                                    },
-                                                    "argument2": -12.0
+                                                    "argument1": "realterra:overworld/height",
+                                                    "argument2": {
+                                                      "type": "minecraft:add",
+                                                      "argument1": {
+                                                        "type": "minecraft:mul",
+                                                        "argument1": -36.0,
+                                                        "argument2": "realterra:overworld/steepness"
+                                                      },
+                                                      "argument2": -12.0
+                                                    }
                                                   }
                                                 }
                                               }
@@ -639,16 +683,20 @@
                                               "type": "minecraft:mul",
                                               "argument1": -0.25,
                                               "argument2": {
-                                                "type": "minecraft:add",
-                                                "argument1": "realterra:overworld/height",
+                                                "type": "minecraft:min",
+                                                "argument1": 192.0,
                                                 "argument2": {
                                                   "type": "minecraft:add",
-                                                  "argument1": {
-                                                    "type": "minecraft:mul",
-                                                    "argument1": -36.0,
-                                                    "argument2": "realterra:overworld/steepness"
-                                                  },
-                                                  "argument2": -12.0
+                                                  "argument1": "realterra:overworld/height",
+                                                  "argument2": {
+                                                    "type": "minecraft:add",
+                                                    "argument1": {
+                                                      "type": "minecraft:mul",
+                                                      "argument1": -36.0,
+                                                      "argument2": "realterra:overworld/steepness"
+                                                    },
+                                                    "argument2": -12.0
+                                                  }
                                                 }
                                               }
                                             }
@@ -665,16 +713,20 @@
                                             "type": "minecraft:mul",
                                             "argument1": -0.25,
                                             "argument2": {
-                                              "type": "minecraft:add",
-                                              "argument1": "realterra:overworld/height",
+                                              "type": "minecraft:min",
+                                              "argument1": 192.0,
                                               "argument2": {
                                                 "type": "minecraft:add",
-                                                "argument1": {
-                                                  "type": "minecraft:mul",
-                                                  "argument1": -36.0,
-                                                  "argument2": "realterra:overworld/steepness"
-                                                },
-                                                "argument2": -12.0
+                                                "argument1": "realterra:overworld/height",
+                                                "argument2": {
+                                                  "type": "minecraft:add",
+                                                  "argument1": {
+                                                    "type": "minecraft:mul",
+                                                    "argument1": -36.0,
+                                                    "argument2": "realterra:overworld/steepness"
+                                                  },
+                                                  "argument2": -12.0
+                                                }
                                               }
                                             }
                                           }
@@ -726,16 +778,20 @@
                                                   "type": "minecraft:mul",
                                                   "argument1": -0.25,
                                                   "argument2": {
-                                                    "type": "minecraft:add",
-                                                    "argument1": "realterra:overworld/height",
+                                                    "type": "minecraft:min",
+                                                    "argument1": 192.0,
                                                     "argument2": {
                                                       "type": "minecraft:add",
-                                                      "argument1": {
-                                                        "type": "minecraft:mul",
-                                                        "argument1": -36.0,
-                                                        "argument2": "realterra:overworld/steepness"
-                                                      },
-                                                      "argument2": -12.0
+                                                      "argument1": "realterra:overworld/height",
+                                                      "argument2": {
+                                                        "type": "minecraft:add",
+                                                        "argument1": {
+                                                          "type": "minecraft:mul",
+                                                          "argument1": -36.0,
+                                                          "argument2": "realterra:overworld/steepness"
+                                                        },
+                                                        "argument2": -12.0
+                                                      }
                                                     }
                                                   }
                                                 }
@@ -752,16 +808,20 @@
                                                 "type": "minecraft:mul",
                                                 "argument1": -0.25,
                                                 "argument2": {
-                                                  "type": "minecraft:add",
-                                                  "argument1": "realterra:overworld/height",
+                                                  "type": "minecraft:min",
+                                                  "argument1": 192.0,
                                                   "argument2": {
                                                     "type": "minecraft:add",
-                                                    "argument1": {
-                                                      "type": "minecraft:mul",
-                                                      "argument1": -36.0,
-                                                      "argument2": "realterra:overworld/steepness"
-                                                    },
-                                                    "argument2": -12.0
+                                                    "argument1": "realterra:overworld/height",
+                                                    "argument2": {
+                                                      "type": "minecraft:add",
+                                                      "argument1": {
+                                                        "type": "minecraft:mul",
+                                                        "argument1": -36.0,
+                                                        "argument2": "realterra:overworld/steepness"
+                                                      },
+                                                      "argument2": -12.0
+                                                    }
                                                   }
                                                 }
                                               }
@@ -778,16 +838,20 @@
                                               "type": "minecraft:mul",
                                               "argument1": -0.25,
                                               "argument2": {
-                                                "type": "minecraft:add",
-                                                "argument1": "realterra:overworld/height",
+                                                "type": "minecraft:min",
+                                                "argument1": 192.0,
                                                 "argument2": {
                                                   "type": "minecraft:add",
-                                                  "argument1": {
-                                                    "type": "minecraft:mul",
-                                                    "argument1": -36.0,
-                                                    "argument2": "realterra:overworld/steepness"
-                                                  },
-                                                  "argument2": -12.0
+                                                  "argument1": "realterra:overworld/height",
+                                                  "argument2": {
+                                                    "type": "minecraft:add",
+                                                    "argument1": {
+                                                      "type": "minecraft:mul",
+                                                      "argument1": -36.0,
+                                                      "argument2": "realterra:overworld/steepness"
+                                                    },
+                                                    "argument2": -12.0
+                                                  }
                                                 }
                                               }
                                             }
@@ -926,16 +990,20 @@
                                                     "type": "minecraft:mul",
                                                     "argument1": -0.25,
                                                     "argument2": {
-                                                      "type": "minecraft:add",
-                                                      "argument1": "realterra:overworld/height",
+                                                      "type": "minecraft:min",
+                                                      "argument1": 192.0,
                                                       "argument2": {
                                                         "type": "minecraft:add",
-                                                        "argument1": {
-                                                          "type": "minecraft:mul",
-                                                          "argument1": -36.0,
-                                                          "argument2": "realterra:overworld/steepness"
-                                                        },
-                                                        "argument2": -12.0
+                                                        "argument1": "realterra:overworld/height",
+                                                        "argument2": {
+                                                          "type": "minecraft:add",
+                                                          "argument1": {
+                                                            "type": "minecraft:mul",
+                                                            "argument1": -36.0,
+                                                            "argument2": "realterra:overworld/steepness"
+                                                          },
+                                                          "argument2": -12.0
+                                                        }
                                                       }
                                                     }
                                                   }
@@ -952,16 +1020,20 @@
                                                   "type": "minecraft:mul",
                                                   "argument1": -0.25,
                                                   "argument2": {
-                                                    "type": "minecraft:add",
-                                                    "argument1": "realterra:overworld/height",
+                                                    "type": "minecraft:min",
+                                                    "argument1": 192.0,
                                                     "argument2": {
                                                       "type": "minecraft:add",
-                                                      "argument1": {
-                                                        "type": "minecraft:mul",
-                                                        "argument1": -36.0,
-                                                        "argument2": "realterra:overworld/steepness"
-                                                      },
-                                                      "argument2": -12.0
+                                                      "argument1": "realterra:overworld/height",
+                                                      "argument2": {
+                                                        "type": "minecraft:add",
+                                                        "argument1": {
+                                                          "type": "minecraft:mul",
+                                                          "argument1": -36.0,
+                                                          "argument2": "realterra:overworld/steepness"
+                                                        },
+                                                        "argument2": -12.0
+                                                      }
                                                     }
                                                   }
                                                 }
@@ -978,16 +1050,20 @@
                                                 "type": "minecraft:mul",
                                                 "argument1": -0.25,
                                                 "argument2": {
-                                                  "type": "minecraft:add",
-                                                  "argument1": "realterra:overworld/height",
+                                                  "type": "minecraft:min",
+                                                  "argument1": 192.0,
                                                   "argument2": {
                                                     "type": "minecraft:add",
-                                                    "argument1": {
-                                                      "type": "minecraft:mul",
-                                                      "argument1": -36.0,
-                                                      "argument2": "realterra:overworld/steepness"
-                                                    },
-                                                    "argument2": -12.0
+                                                    "argument1": "realterra:overworld/height",
+                                                    "argument2": {
+                                                      "type": "minecraft:add",
+                                                      "argument1": {
+                                                        "type": "minecraft:mul",
+                                                        "argument1": -36.0,
+                                                        "argument2": "realterra:overworld/steepness"
+                                                      },
+                                                      "argument2": -12.0
+                                                    }
                                                   }
                                                 }
                                               }
@@ -1014,16 +1090,20 @@
                                         "type": "minecraft:mul",
                                         "argument1": -0.25,
                                         "argument2": {
-                                          "type": "minecraft:add",
-                                          "argument1": "realterra:overworld/height",
+                                          "type": "minecraft:min",
+                                          "argument1": 192.0,
                                           "argument2": {
                                             "type": "minecraft:add",
-                                            "argument1": {
-                                              "type": "minecraft:mul",
-                                              "argument1": -36.0,
-                                              "argument2": "realterra:overworld/steepness"
-                                            },
-                                            "argument2": -72.0
+                                            "argument1": "realterra:overworld/height",
+                                            "argument2": {
+                                              "type": "minecraft:add",
+                                              "argument1": {
+                                                "type": "minecraft:mul",
+                                                "argument1": -36.0,
+                                                "argument2": "realterra:overworld/steepness"
+                                              },
+                                              "argument2": -72.0
+                                            }
                                           }
                                         }
                                       }
@@ -1057,16 +1137,20 @@
             "type": "minecraft:mul",
             "argument1": -0.25,
             "argument2": {
-              "type": "minecraft:add",
-              "argument1": "realterra:overworld/height",
+              "type": "minecraft:min",
+              "argument1": 192.0,
               "argument2": {
                 "type": "minecraft:add",
-                "argument1": {
-                  "type": "minecraft:mul",
-                  "argument1": -36.0,
-                  "argument2": "realterra:overworld/steepness"
-                },
-                "argument2": -12.0
+                "argument1": "realterra:overworld/height",
+                "argument2": {
+                  "type": "minecraft:add",
+                  "argument1": {
+                    "type": "minecraft:mul",
+                    "argument1": -36.0,
+                    "argument2": "realterra:overworld/steepness"
+                  },
+                  "argument2": -12.0
+                }
               }
             }
           }
@@ -1088,16 +1172,20 @@
               "type": "minecraft:mul",
               "argument1": -0.25,
               "argument2": {
-                "type": "minecraft:add",
-                "argument1": "realterra:overworld/height",
+                "type": "minecraft:min",
+                "argument1": 192.0,
                 "argument2": {
                   "type": "minecraft:add",
-                  "argument1": {
-                    "type": "minecraft:mul",
-                    "argument1": -36.0,
-                    "argument2": "realterra:overworld/steepness"
-                  },
-                  "argument2": -12.0
+                  "argument1": "realterra:overworld/height",
+                  "argument2": {
+                    "type": "minecraft:add",
+                    "argument1": {
+                      "type": "minecraft:mul",
+                      "argument1": -36.0,
+                      "argument2": "realterra:overworld/steepness"
+                    },
+                    "argument2": -12.0
+                  }
                 }
               }
             }
