@@ -299,6 +299,8 @@ def ocean_shared(write):
     write(cf + 'brine_pool.json', {'type': 'realterra:brine_pool', 'config': {}})
     write(pf + 'brine_pool.json', {'feature': 'realterra:brine_pool', 'placement': []})
     write(cf + 'pack_ice.json', {'type': 'realterra:pack_ice', 'config': {}})
+    write(cf + 'ice_shelf_body.json', {'type': 'realterra:ice_shelf_body', 'config': {}})
+    write(pf + 'ice_shelf_body.json', {'feature': 'realterra:ice_shelf_body', 'placement': []})
     write(pf + 'pack_ice.json', {'feature': 'realterra:pack_ice', 'placement': []})
     write(cf + 'shaft_stalactites.json', {'type': 'realterra:shaft_stalactites', 'config': {}})
     write(pf + 'shaft_stalactites.json', {'feature': 'realterra:shaft_stalactites', 'placement': [

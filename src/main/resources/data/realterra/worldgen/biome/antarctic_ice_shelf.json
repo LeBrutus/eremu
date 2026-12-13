@@ -149,7 +149,8 @@
       "minecraft:red_mushroom_normal"
     ],
     [
-      "minecraft:freeze_top_layer"
+      "minecraft:freeze_top_layer",
+      "realterra:ice_shelf_body"
     ]
   ]
 }

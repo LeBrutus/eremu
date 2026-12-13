@@ -31,6 +31,7 @@ public final class RealTerraFeatures {
     public static final Feature<RockArchFeature.Config> ROCK_ARCH = new RockArchFeature();
     public static final Feature<NoneFeatureConfiguration> BRINE_POOL = new BrinePoolFeature();
     public static final Feature<NoneFeatureConfiguration> PACK_ICE = new PackIceFeature();
+    public static final Feature<NoneFeatureConfiguration> ICE_SHELF_BODY = new IceShelfBodyFeature();
     public static final Feature<GlowLifeFeature.Config> GLOW_LIFE = new GlowLifeFeature();
     public static final Feature<NoneFeatureConfiguration> SHAFT_STALACTITES = new ShaftStalactitesFeature();
     public static final Feature<NoneFeatureConfiguration> CAVERN_SPIKES = new CavernSpikesFeature();
@@ -41,6 +42,7 @@ public final class RealTerraFeatures {
 
     public static void register() {
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("slab_smoothing"), SLAB_SMOOTHING);
+        Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("ice_shelf_body"), ICE_SHELF_BODY);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("river_water"), RIVER_WATER);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("basalt_columns"), BASALT_COLUMNS);
         Registry.register(BuiltInRegistries.FEATURE, RealTerra.id("terrace_paddies"), TERRACE_PADDIES);

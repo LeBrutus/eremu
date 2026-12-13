@@ -179,7 +179,8 @@ land('antarctic_ice_sheet', 'polar', ['icy'], base='snowy_plains', temperature=-
 land('antarctic_ice_shelf', 'polar', ['icy', 'coast'], base='snowy_beach', temperature=-0.7, downfall=0.4, precipitation=True,
      sky=0xC4D6EA, fog=0xDCE6F0, water=0x14284B, water_fog=0x050C1A,
      ground=dict(top=B + 'snow_block', patches=[('minecraft:surface', 0.35, 1e6, B + 'packed_ice')], under=B + 'packed_ice', underwater=B + 'packed_ice'),
-     cliff=dict(palette=rock(('packed_ice', 3), ('blue_ice', 1)), wet=False, scree=False, slope=40), veg=[], no_montane_rock=True)
+     cliff=dict(palette=rock(('packed_ice', 3), ('blue_ice', 1)), wet=False, scree=False, slope=40), veg=[], no_montane_rock=True,
+     extra_features=[(TOP, 'realterra:ice_shelf_body')])
 land('antarctic_peninsula', 'polar', ['icy', 'mountain'], structures='mountain', base='frozen_peaks', temperature=-0.5, downfall=0.5, precipitation=True,
      sky=0xB8CCE2, fog=0xC9D8E8, water=0x2D4F70, water_fog=0x0B1A2A,
      ground=dict(top=B + 'snow_block', patches=[('minecraft:surface', -0.6, -0.35, B + 'gravel'), ('minecraft:surface', 0.4, 1e6, B + 'packed_ice')],
