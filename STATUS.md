@@ -4,9 +4,11 @@ Updated as the work goes. The full history and the ranked problem list are in PR
 
 ## Now
 - Branch `claude/round2-g1-gallery` (gallery tools); fixes on `claude/round2-g2-fixes` (not yet gated).
-- Seed 12345: world done (71 areas, 6.2 GB); real-client shots running (207 views, about 90 s each).
-- Seed 777: pregeneration paused at 13 of 71 areas (memory, see below); resumes after the 12345 shots.
-- Seed 20261206: not started.
+- Seed 12345: world done; all 207 real-client shots done and reviewed. First gallery sent (zip, 29 MB).
+- 10k biome, height and river maps done for all 3 seeds (`docs/gallery/img/maps/`).
+- G2b test world (18 affected areas, G2 jar with the waterfall fix) pregenerating in `/home/user/snap/g2b`;
+  then the same views are re-shot for before/after, then the G2 gates.
+- Seed 777: pregeneration paused at 13 of 71 areas; seed 20261206 not started. Both resume after the G2 gates.
 
 ## Limits found here
 - Memory: this container's processes share a 14.3 GB cap (page cache included). The software-rendered client
