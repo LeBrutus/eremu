@@ -33,7 +33,7 @@ benchmark jump fill 29.2 s and pregen 42.2 chunks/s (G2: 29.2 s, 41.3). Phang Ng
 | 4 | Flat vertical faces with vertical stripes on sea towers; one flat-topped slab ~30x100 | Phang Nga Bay (appears beside many ocean biomes), Guilin, South Iceland | fixed (G3), on dev |
 | 5 | Ice shelf front is a wall of vertical stripes; nunatak is a smooth black cylinder | Antarctic shelf and sheet | fixed (G3), on dev |
 | 6 | Vanilla ice spikes over the Antarctic ice sheet | Antarctic ice sheet | fixed (G2), on dev |
-| 7 | Staircased contours: a dark line at every 1-block step | Aso, lily fields, Siberian tundra, Saharan erg, ice tops | open; likely cause found in G3: the terrain density is interpolated over 4-block cells (the terrace fix works around it per column) |
+| 7 | Staircased contours: a dark line at every 1-block step | Aso, lily fields, Siberian tundra, Saharan erg, ice tops | mostly inherent: these are the ordinary 1-block steps of gentle slopes (they follow the terrain, unlike the terrace grid of #12); slab smoothing already halves 98% of them. Remaining fixable detail: brown dirt risers under the snow on tundra steps |
 | 8 | Square cave holes through smooth cliffs | Antarctic peninsula | not terrain: a ray cast through the saved blocks hits solid rock where the shot shows sky; it was the client's occlusion culling, now off in the camera |
 | 9 | Speckled pink granite on slopes | Black Forest, Saharan erg | fixed (G3: isolated accents 2.5% -> 0.8% in one test area), on dev |
 | 10 | Straight lines of sargassum across lagoons | Maldives, Maranhao | windrows of a neighbouring Sargasso Sea cell, low priority |
