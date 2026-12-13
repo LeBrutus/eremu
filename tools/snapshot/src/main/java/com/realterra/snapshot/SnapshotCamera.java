@@ -73,6 +73,9 @@ public final class SnapshotCamera implements ClientModInitializer {
         IntegratedServer srv = mc.getSingleplayerServer();
         if (mc.level == null || mc.player == null || srv == null) return;
         long now = System.currentTimeMillis();
+        // no occlusion culling: right after a teleport it can hide whole 16-block sections it wrongly thinks are
+        // behind others, which showed as sky-coloured squares through cliffs in the shots
+        mc.smartCull = false;
         if (!setup) {
             setup = true;
             mc.options.hideGui = true;

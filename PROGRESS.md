@@ -26,7 +26,7 @@ Evidence `docs/round2/g2_fixes/`, `docs/round2/b10_perf/realbench/g2/`.
 | 5 | Ice shelf front is a wall of vertical stripes; nunatak is a smooth black cylinder | Antarctic shelf and sheet | open |
 | 6 | Vanilla ice spikes over the Antarctic ice sheet | Antarctic ice sheet | fixed (G2), on dev |
 | 7 | Staircased contours: a dark line at every 1-block step | Aso, lily fields, Siberian tundra, Saharan erg, ice tops | open |
-| 8 | Square cave holes through smooth cliffs | Antarctic peninsula | open |
+| 8 | Square cave holes through smooth cliffs | Antarctic peninsula | not terrain: a ray cast through the saved blocks hits solid rock where the shot shows sky (software renderer left sections undrawn) |
 | 9 | Speckled pink granite on slopes | Black Forest, Saharan erg | open |
 | 10 | Straight lines of sargassum across lagoons | Maldives, Maranhao | windrows of a neighbouring Sargasso Sea cell, low priority |
 | 11 | Lagoon water with a grid of seams | Maranhao dunes | open |
