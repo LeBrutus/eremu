@@ -1334,7 +1334,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -1384,7 +1384,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -1443,7 +1443,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -2146,7 +2146,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -2196,7 +2196,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -2255,7 +2255,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -2824,7 +2824,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -2874,7 +2874,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -2933,7 +2933,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -3512,7 +3512,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -3548,7 +3548,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -3592,7 +3592,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -3645,7 +3645,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -5059,7 +5059,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -5104,7 +5104,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -5157,7 +5157,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -5219,7 +5219,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -5839,7 +5839,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -5881,7 +5881,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -5931,7 +5931,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -5990,7 +5990,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -6428,7 +6428,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -6472,7 +6472,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -6525,7 +6525,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -6895,7 +6895,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -6943,7 +6943,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -6999,7 +6999,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -7064,7 +7064,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -7570,7 +7570,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -7623,7 +7623,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -7685,7 +7685,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -8335,7 +8335,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -8408,7 +8408,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -8458,7 +8458,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -8517,7 +8517,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -9163,7 +9163,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -9216,7 +9216,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -9278,7 +9278,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -9931,7 +9931,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -9976,7 +9976,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -10029,7 +10029,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -10091,7 +10091,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -10732,7 +10732,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -10780,7 +10780,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -10836,7 +10836,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -10901,7 +10901,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -11521,7 +11521,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -11594,7 +11594,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -11644,7 +11644,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -11703,7 +11703,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -12245,7 +12245,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -12298,7 +12298,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -12360,7 +12360,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -12978,7 +12978,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -13034,7 +13034,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -13099,7 +13099,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -13742,7 +13742,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -13792,7 +13792,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -13851,7 +13851,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -14501,7 +14501,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -14574,7 +14574,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -14624,7 +14624,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -14683,7 +14683,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -15363,7 +15363,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -15405,7 +15405,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -15455,7 +15455,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -15514,7 +15514,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -16187,7 +16187,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -16237,7 +16237,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -16296,7 +16296,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -16942,7 +16942,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -16995,7 +16995,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -17057,7 +17057,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -17669,7 +17669,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -17719,7 +17719,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -17778,7 +17778,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -18421,7 +18421,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -18471,7 +18471,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -18530,7 +18530,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -20175,7 +20175,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -20225,7 +20225,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -20284,7 +20284,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -20868,7 +20868,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -20924,7 +20924,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -20989,7 +20989,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -21652,7 +21652,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -21708,7 +21708,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -21773,7 +21773,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -22433,7 +22433,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -22486,7 +22486,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -22548,7 +22548,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -23191,7 +23191,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -23241,7 +23241,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -23300,7 +23300,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -23979,7 +23979,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -24035,7 +24035,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -24100,7 +24100,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -24729,7 +24729,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -24811,7 +24811,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -24870,7 +24870,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -24938,7 +24938,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -25575,7 +25575,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -25619,7 +25619,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -25672,7 +25672,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -26284,7 +26284,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -26334,7 +26334,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -26393,7 +26393,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -26834,7 +26834,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -26878,7 +26878,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -26931,7 +26931,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -28163,7 +28163,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -28213,7 +28213,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -28272,7 +28272,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -28910,7 +28910,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -28960,7 +28960,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -29002,7 +29002,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -29052,7 +29052,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -29111,7 +29111,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -32134,7 +32134,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -32196,7 +32196,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -32267,7 +32267,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -32873,7 +32873,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -32929,7 +32929,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -32994,7 +32994,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -33630,7 +33630,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -33686,7 +33686,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -33751,7 +33751,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -34475,7 +34475,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -34528,7 +34528,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -34590,7 +34590,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -35235,7 +35235,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -35288,7 +35288,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -35350,7 +35350,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -36016,7 +36016,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -36072,7 +36072,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -36137,7 +36137,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -36767,7 +36767,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -36817,7 +36817,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -36876,7 +36876,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -37476,7 +37476,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -37526,7 +37526,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -37585,7 +37585,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -38235,7 +38235,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -38285,7 +38285,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -38327,7 +38327,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -38377,7 +38377,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -38436,7 +38436,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -39044,7 +39044,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -39094,7 +39094,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -39153,7 +39153,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -39796,7 +39796,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -39846,7 +39846,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -39905,7 +39905,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -40531,7 +40531,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -40610,7 +40610,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -40666,7 +40666,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -40731,7 +40731,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -41361,7 +41361,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -41440,7 +41440,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -41496,7 +41496,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -41561,7 +41561,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -42091,7 +42091,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -42147,7 +42147,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -42212,7 +42212,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -42410,7 +42410,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -42466,7 +42466,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -42531,7 +42531,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -42775,7 +42775,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -42831,7 +42831,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -42896,7 +42896,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -43140,7 +43140,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -43196,7 +43196,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -43261,7 +43261,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -43452,7 +43452,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -43502,7 +43502,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -43561,7 +43561,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -43782,7 +43782,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -43832,7 +43832,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -43891,7 +43891,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -44088,7 +44088,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -44144,7 +44144,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -44209,7 +44209,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -44483,7 +44483,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -44539,7 +44539,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -44604,7 +44604,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -44765,7 +44765,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -44815,7 +44815,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -44874,7 +44874,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -45066,7 +45066,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -45116,7 +45116,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -45175,7 +45175,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -45366,7 +45366,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -45416,7 +45416,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -45475,7 +45475,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -45669,7 +45669,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -45722,7 +45722,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -45784,7 +45784,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -46005,7 +46005,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -46055,7 +46055,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -46114,7 +46114,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -46311,7 +46311,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -46367,7 +46367,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -46432,7 +46432,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -46654,7 +46654,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -46704,7 +46704,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -46763,7 +46763,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -47421,7 +47421,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -47471,7 +47471,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -47530,7 +47530,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -48160,7 +48160,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -48213,7 +48213,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -48275,7 +48275,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }
@@ -48936,7 +48936,7 @@
                         "y_scale": 1.2,
                         "ridge": 0.6,
                         "face": 1.0,
-                        "dither": 0.2
+                        "dither": 0.06
                       }
                     }
                   },
@@ -48986,7 +48986,7 @@
                           "y_scale": 1.2,
                           "ridge": 0.6,
                           "face": 1.0,
-                          "dither": 0.2
+                          "dither": 0.06
                         }
                       }
                     }
@@ -49045,7 +49045,7 @@
                             "y_scale": 1.2,
                             "ridge": 0.6,
                             "face": 1.0,
-                            "dither": 0.2
+                            "dither": 0.06
                           }
                         }
                       }

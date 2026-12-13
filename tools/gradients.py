@@ -58,4 +58,4 @@ def gradient(palette):
 def rule(palette, ridge=0.6, face=1.0):
     steps, base, spread, _ = gradient(palette)
     return {'type': 'realterra:gradient', 'steps': [{'Name': b} for b in steps], 'base': base, 'spread': spread,
-            'noise': 'realterra:rock_patches', 'xz_scale': 0.7, 'y_scale': 1.2, 'ridge': ridge, 'face': face, 'dither': 0.2}
+            'noise': 'realterra:rock_patches', 'xz_scale': 0.7, 'y_scale': 1.2, 'ridge': ridge, 'face': face, 'dither': 0.06}
