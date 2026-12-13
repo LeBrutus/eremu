@@ -1,0 +1,40 @@
+[05:07:17] [main/WARN]: Error loading class: ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks (java.lang.ClassNotFoundException: ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks)
+[05:07:17] [main/WARN]: Error loading class: ca/spottedleaf/starlight/common/thread/SchedulingUtil (java.lang.ClassNotFoundException: ca/spottedleaf/starlight/common/thread/SchedulingUtil)
+[05:07:26] [streamsreflowing-prefetch/INFO]: SR-D0055 PlateKey[cx=0, cz=0] 0 0 0 13432 3069447 228
+[05:07:26] [streamsreflowing-prefetch/INFO]: SR-D0056 PlateKey[cx=0, cz=0] 6460 802 6340 12827 33
+[05:07:26] [streamsreflowing-urgent/INFO]: SR-D0055 PlateKey[cx=0, cz=-1] 0 0 0 13432 3069447 228
+[05:07:26] [streamsreflowing-urgent/INFO]: SR-D0056 PlateKey[cx=0, cz=-1] 12705 297 6340 12827 33
+[05:07:26] [streamsreflowing-prefetch/INFO]: [SR-NETHASH] plate PlateKey[cx=0, cz=0] segs=5036 lakes=3 shape=5c722c4f532199bf
+[05:07:26] [streamsreflowing-urgent/INFO]: [SR-NETHASH] plate PlateKey[cx=0, cz=-1] segs=6296 lakes=7 shape=35e1bf9c6d62a582
+[05:07:27] [streamsreflowing-prefetch/INFO]: SR-D0055 PlateKey[cx=-1, cz=0] 0 0 0 4438 988156 222
+[05:07:27] [streamsreflowing-prefetch/INFO]: SR-D0056 PlateKey[cx=-1, cz=0] 6144 1203 2074 4351 32
+[05:07:27] [streamsreflowing-prefetch/INFO]: [SR-NETHASH] plate PlateKey[cx=-1, cz=0] segs=2499 lakes=5 shape=44cd817f714f782e
+[05:07:27] [streamsreflowing-prefetch/INFO]: SR-D0055 PlateKey[cx=-1, cz=-1] 0 0 0 3821 870918 227
+[05:07:27] [streamsreflowing-prefetch/INFO]: SR-D0056 PlateKey[cx=-1, cz=-1] 6142 398 2744 3401 44
+[05:07:27] [streamsreflowing-prefetch/INFO]: [SR-NETHASH] plate PlateKey[cx=-1, cz=-1] segs=2374 lakes=7 shape=6004b8980aaeeac2
+[05:07:34] [streamsreflowing-prefetch/INFO]: SR-D0055 PlateKey[cx=25, cz=0] 0 0 0 1693 420609 248
+[05:07:34] [streamsreflowing-prefetch/INFO]: SR-D0056 PlateKey[cx=25, cz=0] 1924 85 80 1844 4
+[05:07:34] [streamsreflowing-prefetch/INFO]: [SR-NETHASH] plate PlateKey[cx=25, cz=0] segs=702 lakes=0 shape=d7f523bc7a9df53a
+[05:07:34] [streamsreflowing-prefetch/INFO]: SR-D0055 PlateKey[cx=26, cz=0] 0 0 0 271 69759 257
+[05:07:34] [streamsreflowing-prefetch/INFO]: SR-D0056 PlateKey[cx=26, cz=0] 336 1520 49 287 14
+[05:07:34] [streamsreflowing-prefetch/INFO]: [SR-NETHASH] plate PlateKey[cx=26, cz=0] segs=0 lakes=0 shape=cbf29ce484222325
+[05:07:36] [streamsreflowing-prefetch/INFO]: SR-D0055 PlateKey[cx=25, cz=-1] 0 0 0 3301 808622 244
+[05:07:36] [streamsreflowing-prefetch/INFO]: SR-D0056 PlateKey[cx=25, cz=-1] 5238 19 1971 3267 37
+[05:07:36] [streamsreflowing-prefetch/INFO]: [SR-NETHASH] plate PlateKey[cx=25, cz=-1] segs=2256 lakes=1 shape=36723ea3134821fd
+[05:07:39] [streamsreflowing-prefetch/INFO]: SR-D0055 PlateKey[cx=26, cz=-1] 0 0 0 5970 1434580 240
+[05:07:39] [streamsreflowing-prefetch/INFO]: SR-D0056 PlateKey[cx=26, cz=-1] 7798 6 1512 6287 19
+[05:07:39] [streamsreflowing-prefetch/INFO]: [SR-NETHASH] plate PlateKey[cx=26, cz=-1] segs=6546 lakes=1 shape=a0d761602437edd3
+[05:07:47] [Server thread/INFO]: [Chunky] Task finished for minecraft:overworld. Processed: 625 chunks (100.00%), Total time: 0:00:13
+[05:07:56] [streamsreflowing-prefetch/INFO]: SR-D0055 PlateKey[cx=0, cz=1] 0 0 0 4412 1078618 244
+[05:07:56] [streamsreflowing-prefetch/INFO]: SR-D0056 PlateKey[cx=0, cz=1] 5939 307 1303 4637 21
+[05:07:56] [streamsreflowing-prefetch/INFO]: [SR-NETHASH] plate PlateKey[cx=0, cz=1] segs=4081 lakes=2 shape=a20e40fd4387520e
+[05:08:04] [streamsreflowing-prefetch/INFO]: SR-D0055 PlateKey[cx=1, cz=-1] 0 0 0 5834 1402646 240
+[05:08:04] [streamsreflowing-prefetch/INFO]: SR-D0056 PlateKey[cx=1, cz=-1] 8675 54 2533 6142 29
+[05:08:04] [streamsreflowing-prefetch/INFO]: [SR-NETHASH] plate PlateKey[cx=1, cz=-1] segs=4328 lakes=3 shape=0296cf282b4b3413
+[05:08:36] [streamsreflowing-prefetch/INFO]: SR-D0055 PlateKey[cx=-1, cz=-2] 0 0 0 5331 1283408 240
+[05:08:36] [streamsreflowing-prefetch/INFO]: SR-D0056 PlateKey[cx=-1, cz=-2] 7262 0 1772 5490 24
+[05:08:36] [streamsreflowing-prefetch/INFO]: [SR-NETHASH] plate PlateKey[cx=-1, cz=-2] segs=3734 lakes=2 shape=dfc656f89d673c0f
+[05:08:41] [streamsreflowing-prefetch/INFO]: SR-D0055 PlateKey[cx=-2, cz=-1] 0 0 0 6097 1405494 230
+[05:08:41] [streamsreflowing-prefetch/INFO]: SR-D0056 PlateKey[cx=-2, cz=-1] 8576 0 2589 5987 30
+[05:08:41] [streamsreflowing-prefetch/INFO]: [SR-NETHASH] plate PlateKey[cx=-2, cz=-1] segs=3409 lakes=8 shape=09e505d6bd5cf432
+[05:09:01] [Server thread/INFO]: [Chunky] Task finished for minecraft:overworld. Processed: 4225 chunks (100.00%), Total time: 0:01:12
