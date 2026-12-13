@@ -2,8 +2,11 @@
 
 ## Test this when you are back
 
-**Commit to test: `09c9807` on `claude/trusting-rubin-5gmilv`** (the jar is `dist/realterra-0.1.0.jar`). It holds the
-G2 fix batch: no water sheets on mountainsides, no rock rafts on the sea, low coasts flooded, no Antarctic ice spikes.
+**Commit to test: `47412de` on `claude/trusting-rubin-5gmilv`** (the jar is `dist/realterra-0.1.0.jar`). It holds the
+G2 and G3 fix batches. G2: no water sheets on mountainsides, no rock rafts on the sea, low coasts flooded, no Antarctic
+ice spikes. G3: rice terraces that follow the contours (with paddies), red lavaka gullies in the Malagasy highlands,
+no sand seams in the Maranhao lagoons, an ice shelf that is ice all the way down, sea towers without flat cut faces, less
+rock speckle, a ribbed Antarctic nunatak.
 This line is updated after every fix batch that passes its gates; later batches wait on their own branches until then.
 
 ## Snapshot round (G1-G5): real screenshots, review, fixes
@@ -15,6 +18,11 @@ Gallery: `docs/gallery/index.html` (open offline; images are in `docs/gallery/im
 6-11% faster than B16; real benchmark (C2ME, seed 12345) jump fill 29.2 s and pregen 41.3 chunks/s (B16: 31.2 s, 40.5).
 Evidence `docs/round2/g2_fixes/`, `docs/round2/b10_perf/realbench/g2/`.
 
+**G3 gates (all passed):** regression on 3 seeds with 0 log errors, nothing off the whitelist, 91/91 slab checks, cave
+openings on the benchmark grid identical to G2; p95 per chunk vs G2: 12345 -2.4%, 777 +10.4%, 20261206 -3.0%; real
+benchmark jump fill 29.2 s and pregen 42.2 chunks/s (G2: 29.2 s, 41.3). Phang Nga test area: 1225 cave entrances per km2
+(dev before G3, same area: 1150). Evidence `docs/round2/g3_fixes/`, `docs/round2/b10_perf/realbench/g3/`.
+
 ### Ranked problems from the screenshots (worst visual impact first)
 
 | # | Problem | Where | Status |
@@ -22,16 +30,18 @@ Evidence `docs/round2/g2_fixes/`, `docs/round2/b10_perf/realbench/g2/`.
 | 1 | Flowing-water sheets over whole mountainsides: the waterfall feature took any 1:1 slope for a cliff and the water spread over every terrace step | Southern Alps, Patagonian Andes, Icelandic highlands, Hamersley, Norwegian fjords, Wulingyuan, ginkgo forest | fixed (G2c), on dev |
 | 2 | Rock rafts floating on the open sea (underwater outcrops built on the water surface) | Abyssal plain, Great Barrier Reef, Gulf, Monterey, Maldives | fixed (G2), on dev |
 | 3 | Dry ground below sea level beside the sea | Alabaster 85% of land samples, Menabe 67%, Moab 39%, Patagonian steppe 22% | fixed (G2: alabaster 1%, Moab 0%), on dev |
-| 4 | Flat vertical faces with vertical stripes on sea towers; one flat-topped slab ~30x100 | Phang Nga Bay (appears beside many ocean biomes), Guilin, South Iceland | open |
-| 5 | Ice shelf front is a wall of vertical stripes; nunatak is a smooth black cylinder | Antarctic shelf and sheet | open |
+| 4 | Flat vertical faces with vertical stripes on sea towers; one flat-topped slab ~30x100 | Phang Nga Bay (appears beside many ocean biomes), Guilin, South Iceland | fixed (G3), on dev |
+| 5 | Ice shelf front is a wall of vertical stripes; nunatak is a smooth black cylinder | Antarctic shelf and sheet | fixed (G3), on dev |
 | 6 | Vanilla ice spikes over the Antarctic ice sheet | Antarctic ice sheet | fixed (G2), on dev |
-| 7 | Staircased contours: a dark line at every 1-block step | Aso, lily fields, Siberian tundra, Saharan erg, ice tops | open |
-| 8 | Square cave holes through smooth cliffs | Antarctic peninsula | not terrain: a ray cast through the saved blocks hits solid rock where the shot shows sky (software renderer left sections undrawn) |
-| 9 | Speckled pink granite on slopes | Black Forest, Saharan erg | open |
+| 7 | Staircased contours: a dark line at every 1-block step | Aso, lily fields, Siberian tundra, Saharan erg, ice tops | open; likely cause found in G3: the terrain density is interpolated over 4-block cells (the terrace fix works around it per column) |
+| 8 | Square cave holes through smooth cliffs | Antarctic peninsula | not terrain: a ray cast through the saved blocks hits solid rock where the shot shows sky; it was the client's occlusion culling, now off in the camera |
+| 9 | Speckled pink granite on slopes | Black Forest, Saharan erg | fixed (G3: isolated accents 2.5% -> 0.8% in one test area), on dev |
 | 10 | Straight lines of sargassum across lagoons | Maldives, Maranhao | windrows of a neighbouring Sargasso Sea cell, low priority |
-| 11 | Lagoon water with a grid of seams | Maranhao dunes | open |
-| 12 | Spec landforms missing: no rice paddies, few terraces, no lavaka | Northern Thai, Mu Cang Chai, Malagasy | open |
-| 13 | Camera: unrendered chunks in some shots; deep-sea features invisible from above | Hokkaido, Malagasy, Sagano; Mariana, seamounts, Blue Hole | open (shooting) |
+| 11 | Lagoon water with a grid of seams | Maranhao dunes | fixed (G3: 301 sand lines -> 0, no leaks), on dev |
+| 12 | Spec landforms missing: no rice paddies, few terraces, no lavaka | Northern Thai, Mu Cang Chai, Malagasy | fixed (G3: contour terraces with paddies, lavaka), on dev; Malagasy hills still too high, see 14 |
+| 13 | Camera: unrendered chunks in some shots; deep-sea features invisible from above | Hokkaido, Malagasy, Sagano; Mariana, seamounts, Blue Hole | sky-coloured squares fixed (occlusion culling off in the camera); deep-sea views open |
+| 14 | Malagasy "highlands" are steep mountains (median Y 288, top tenth above Y 417): bare granite instead of smooth hills | Malagasy highlands | open |
+| 15 | Tower bays have many cave mouths on their steep faces (about 1200 entrances per km2) | Phang Nga Bay | open, low priority |
 
 ## Final summary (Round 2 and the Round 2 extension, unattended run)
 
@@ -537,8 +547,8 @@ What changed, in the order it was measured (seed 12345, jump fill / pregen):
 | 1 | Large tiled caches for the 2D height chain (base height, raw height, steepness), and a fast start for `getBaseHeight`: the top-down scan starts 48 blocks above the highest possible ground (2D height and 3D tower/fin tops) instead of at Y 1024 | 63.4 s | 27.0 |
 | 2 | Per-world lookups (cell layout, river network, wired masks, oasis mask) cached instead of searched in the router on every call; these tree walks were about 25% of the profile | 40.3 s | 31.5 |
 | 3 | Noise fill stops 48 blocks above the highest possible ground of the chunk (was: every cell up to Y 1024, 192 cells; now typically about 79) | 38.2 s | 37.0 |
-| 4 | Deep fill: solid cells far below the lowest ground and above the cave layers are filled as deepslate directly; the surface pass skips deep deepslate that no surface rule can change | 36.3 s | 39.0 |
-| 5 | Memo of `getBaseHeight` answers per column | 35.2 s | 41.3 |
+| 4 | Flat vertical faces with vertical stripes on sea towers; one flat-topped slab ~30x100 | Phang Nga Bay (appears beside many ocean biomes), Guilin, South Iceland | fixed (G3), on dev |
+| 5 | Ice shelf front is a wall of vertical stripes; nunatak is a smooth black cylinder | Antarctic shelf and sheet | fixed (G3), on dev |
 | 6 | Streams Reflowing's planning queries get the 2D height estimate instead of a 3D scan (your request "a fast cached 2D height estimate") | 26.2 s | 40.5 |
 | 7 | Inside karst tower footprints (Ha Long, Guilin, Wulingyuan) SR gets the exact scan: the 2D height there is 30-120 blocks under the tower tops | 28.2 s | 40.5 |
 
