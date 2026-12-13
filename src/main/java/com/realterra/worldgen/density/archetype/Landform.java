@@ -43,7 +43,9 @@ public final class Landform implements DensityFunction, com.realterra.worldgen.d
         BLUE_HOLE("blue_hole", Shapes::blueHole),
         // round 2 B7; appended so earlier kinds keep their ordinal (it seeds their cells)
         ROCK_HILLS("rock_hills", Shapes::rockHills),
-        OASIS("oasis", Shapes::oasis);
+        OASIS("oasis", Shapes::oasis),
+        // G3: Malagasy lavaka gullies (appended: earlier kinds keep their ordinal)
+        LAVAKA("lavaka", Shapes::lavaka);
 
         public boolean is3d() { return this == PILLARS || this == FINS; }
 
@@ -136,6 +138,15 @@ public final class Landform implements DensityFunction, com.realterra.worldgen.d
     double maskAt(double x, double z) { return mask.compute(new SinglePointContext((int) x, 0, (int) z)); }
     /** For {@link Kind#ROCK_HILLS}: the height the hills add at a column (0 away from them; the input height is not
      *  evaluated, so a hill shape under the sea also counts). */
+    /** For {@link Kind#LAVAKA}: 0..1, how much this column is in a gully ({@code fan} false, walls and a 2-block rim
+     *  included) or on the sediment fan below one ({@code fan} true). */
+    public double lavakaPart(FunctionContext c, boolean fan) {
+        double m = mask.compute(c);
+        if (m <= 0) return 0;
+        double[] g = Shapes.lavakaAt(this, c.blockX(), c.blockZ());
+        return m * (fan ? g[2] : g[1]);
+    }
+
     public double rockHillBump(FunctionContext c) {
         return Shapes.rockHillBump(this, c, mask.compute(c));
     }

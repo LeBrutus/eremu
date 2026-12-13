@@ -425,6 +425,13 @@ def biome_surface_rule(b):
     import archetypes
     if any(k == 'rock_hills' and b['id'] in bs for k, bs, *_ in archetypes.INSTANCES):
         rules.insert(0, cond({'type': 'realterra:rock_hill', 'min': 4.0}, cond(near_surface(3), cond(floor(), rock))))
+    # G3: lavaka gullies are bare red earth, their sediment fans coarse red ground
+    if any(k == 'lavaka' and b['id'] in bs for k, bs, *_ in archetypes.INSTANCES):
+        red = seq(cond(nthresh('minecraft:surface', 0.25, 1e6), block(B + 'orange_terracotta')),
+                  cond(nthresh('minecraft:surface', -1e6, -0.45), block(B + 'terracotta')), block(B + 'red_terracotta'))
+        rules.insert(0, cond({'type': 'realterra:lavaka', 'fan': True}, cond(near_surface(1), cond(floor(),
+                     seq(cond(nthresh('minecraft:surface', 0.0, 1e6), block(B + 'red_sand')), block(B + 'coarse_dirt'))))))
+        rules.insert(0, cond({'type': 'realterra:lavaka'}, cond(near_surface(4), red)))
     # B13: rock landmarks (granite towers, domes, spires, stacks, tors) are bare rock where they rise 3+ blocks
     import landmarks
     if 'realterra:' + b['id'] in landmarks.rock_biomes():

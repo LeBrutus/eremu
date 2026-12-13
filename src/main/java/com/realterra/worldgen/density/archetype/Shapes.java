@@ -244,6 +244,65 @@ final class Shapes {
         return h + (floor - h) * w;
     }
 
+    // ---------------------------------------------------------------- lavaka (Malagasy highlands)
+    /**
+     * Lavaka: horseshoe gullies cut into hillsides, wide and round at the upslope head, narrowing to a neck where
+     * they open onto the slope below, with steep walls and a low sediment fan under the neck. One possible gully per
+     * cell ({@code cell}, {@code chance}), only where the ground at the site slopes ({@code min_slope}) and stands
+     * well above the sea. Red walls and the fan come from the surface rule (realterra:lavaka).
+     */
+    static double lavaka(Landform f, FunctionContext c, double h, double m) {
+        if (m <= 0) return h;
+        double[] g = lavakaAt(f, c.blockX(), c.blockZ());
+        double out = h;
+        if (g[1] > 0 && !Double.isNaN(g[0])) out = Math.min(h, h + g[3] * (Math.max(g[0], Landform.sea() + 2) - h));
+        out += g[4];
+        return h + m * (out - h);
+    }
+
+    /** {floor, gully part with rim (0..1), fan part (0..1), cut weight (0..1), fan rise} at a column. */
+    static double[] lavakaAt(Landform f, double x, double z) {
+        double hs = hs(), v = Landform.vs(), cell = f.p("cell", 120) * hs, sea = Landform.sea();
+        long gx = (long) Math.floor(x / cell), gz = (long) Math.floor(z / cell), seed = f.seed();
+        double floor = Double.NaN, part = 0, fan = 0, cut = 0, rise = 0;
+        for (long a = gx - 1; a <= gx + 1; a++) for (long b = gz - 1; b <= gz + 1; b++) {
+            if (Cells.rand(seed, a, b, 2) > f.p("chance", 0.5)) continue;
+            double px = (a + 0.5 + (Cells.rand(seed, a, b, 0) - 0.5) * 0.7) * cell, pz = (b + 0.5 + (Cells.rand(seed, a, b, 1) - 0.5) * 0.7) * cell;
+            double len = (f.p("length", 34) + 30 * Cells.rand(seed, a, b, 3)) * hs;
+            double rx = x - px, rz = z - pz;
+            if (rx * rx + rz * rz > len * len * 1.4) continue;
+            final long ca = a, cb = b;
+            double hc = f.cell(a, b, 0, () -> f.heightAt(px, pz));
+            if (hc < sea + f.p("min_above_sea", 14)) continue;
+            double sx = f.cell(ca, cb, 1, () -> (f.heightAt(px + 6, pz) - f.heightAt(px - 6, pz)) / 12);
+            double sz = f.cell(ca, cb, 2, () -> (f.heightAt(px, pz + 6) - f.heightAt(px, pz - 6)) / 12);
+            double slope = Math.sqrt(sx * sx + sz * sz);
+            if (slope < f.p("min_slope", 0.12) || slope > 1.5) continue;
+            double dx = -sx / slope, dz = -sz / slope;                              // downslope
+            double u = rx * dx + rz * dz, w = -rx * dz + rz * dx;
+            w += 2.5 * Math.sin(u * 0.21 + Cells.rand(seed, a, b, 4) * 6.28) + 1.5 * Math.sin(u * 0.47 + Cells.rand(seed, a, b, 5) * 6.28);
+            double half = len * (0.22 + 0.16 * Cells.rand(seed, a, b, 6)), t = (u + 0.45 * len) / len;
+            if (t >= 0 && t <= 1) {
+                double hw = t < 0.18 ? half * Math.sqrt(Math.max(0, 1 - Math.pow((0.18 - t) / 0.18, 2)))
+                        : t < 0.55 ? half : Mth.lerp(smooth(0.55, 1.0, t), half, 2.0);
+                double in = Mth.clamp((hw - Math.abs(w)) / 1.6 + 0.5, 0, 1);
+                double rim = Mth.clamp((hw + 2.5 - Math.abs(w)), 0, 1);
+                if (rim > part) part = rim;
+                if (in > 0) {
+                    double dmax = (f.p("depth", 9) + 8 * Cells.rand(seed, a, b, 7)) * v;
+                    double fl = hc - slope * u * (u > 0 ? 0.9 : 0.25) - dmax * (1 - smooth(0.6, 1.0, t));
+                    if (in > cut || Double.isNaN(floor)) { cut = in; floor = Double.isNaN(floor) ? fl : Math.min(floor, fl); }
+                }
+            }
+            double fu = u - 0.55 * len, flen = 0.5 * len;
+            if (fu > -2 && fu < flen) {
+                double fw = 3 + Math.max(0, fu) * 0.7, k = Mth.clamp((fw - Math.abs(w)) / 3, 0, 1) * (1 - Math.max(0, fu) / flen);
+                if (k > fan) { fan = k; rise = Math.max(rise, 2.5 * v * k); }
+            }
+        }
+        return new double[]{floor, part, fan, cut, rise};
+    }
+
     // ---------------------------------------------------------------- granite towers over glacier valleys
     static double towers(Landform f, FunctionContext c, double h, double m) {
         if (m <= 0) return h;

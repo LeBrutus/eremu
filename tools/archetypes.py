@@ -103,6 +103,8 @@ INSTANCES += _rock_hills()
 # Saharan Erg landmark: oases (a settled basin and pool >= 32 blocks from the ocean; the mask_out twin feeds the pool
 # feature and the palms). After the rock hills, so no hill stands in a pool.
 INSTANCES.append(('oasis', ['saharan_erg'], {'cell': 1500, 'chance': 0.6, 'radius': 48, 'depth': 4, 'coast': 40}, {}))
+# G3: Malagasy lavaka gullies (spec biome detail: red terracotta erosion gullies cut into hillsides)
+INSTANCES.append(('lavaka', ['malagasy_highlands'], {'cell': 120, 'chance': 0.5, 'length': 34, 'depth': 9, 'min_slope': 0.12}, {}))
 THREE_D = {'pillars', 'fins'}
 
 SEA = 63
