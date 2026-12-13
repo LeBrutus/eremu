@@ -140,6 +140,15 @@ public final class Landform implements DensityFunction, com.realterra.worldgen.d
      *  evaluated, so a hill shape under the sea also counts). */
     /** For {@link Kind#LAVAKA}: 0..1, how much this column is in a gully ({@code fan} false, walls and a 2-block rim
      *  included) or on the sediment fan below one ({@code fan} true). */
+    /** For {@link Kind#CONTOUR_TERRACES}: the exact (not interpolated) terrace height at a column, or NaN outside
+     *  the full-strength mask. The terrain density is interpolated over 4-block cells, which bends every 3-block step
+     *  onto the cell grid; the paddy feature uses this to put each column back on its tread. */
+    public double terraceTarget(FunctionContext c) {
+        double m = mask.compute(c);
+        if (m < 0.98) return Double.NaN;
+        return Shapes.contourTerraces(this, c, input.compute(c), 1.0);
+    }
+
     public double lavakaPart(FunctionContext c, boolean fan) {
         double m = mask.compute(c);
         if (m <= 0) return 0;

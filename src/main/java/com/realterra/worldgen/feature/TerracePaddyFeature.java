@@ -30,6 +30,37 @@ public class TerracePaddyFeature extends Feature<NoneFeatureConfiguration> {
         for (int i = 0; i < 18; i++) for (int j = 0; j < 18; j++) h[i][j] = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x0 + i - 1, z0 + j - 1) - 1;
         BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
         boolean any = false;
+        // G3: put every column back on its tread. The terrain density is interpolated over 4-block cells, so the
+        // 3-block steps followed the cell grid (a square grid of risers instead of contour lines). Columns within 3
+        // blocks of their exact terrace height are cut down or built up to it; rivers and other cuts stay. The border
+        // columns are only computed (their own chunk shapes them the same way), so the pond test below agrees.
+        var terr = com.realterra.worldgen.placement.WiredMasks.terraces(level.getLevel().getChunkSource().randomState());
+        if (terr.length > 0) for (int i = 0; i < 18; i++) for (int j = 0; j < 18; j++) {
+            int x = x0 + i - 1, z = z0 + j - 1, top = h[i][j];
+            if (top <= level.getSeaLevel() + 1) continue;
+            double t = Double.NaN;
+            var at = new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, 0, z);
+            for (var l : terr) { t = l.terraceTarget(at); if (!Double.isNaN(t)) break; }
+            if (Double.isNaN(t)) continue;
+            int target = (int) Math.floor(t);
+            if (target == top || Math.abs(target - top) > 3 || target <= level.getSeaLevel() + 1) continue;
+            BlockState topState = level.getBlockState(mp.set(x, top, z));
+            if (!soil(topState)) {
+                // a riser the surface rule left as bare rock: the tread gets grass like the rest
+                if (!(topState.is(Blocks.STONE) || topState.is(Blocks.ANDESITE) || topState.is(Blocks.GRANITE) || topState.is(Blocks.DIORITE)
+                        || topState.is(Blocks.TUFF) || topState.is(Blocks.GRAVEL) || topState.is(Blocks.COBBLESTONE))) continue;
+                topState = Blocks.GRASS_BLOCK.defaultBlockState();
+            }
+            h[i][j] = target;
+            if (i == 0 || j == 0 || i == 17 || j == 17) continue;
+            if (target < top) {
+                for (int y = top; y > target; y--) level.setBlock(mp.set(x, y, z), Blocks.AIR.defaultBlockState(), 2);
+            } else {
+                for (int y = top; y < target; y++) level.setBlock(mp.set(x, y, z), Blocks.DIRT.defaultBlockState(), 2);
+            }
+            level.setBlock(mp.set(x, target, z), topState, 2);
+            any = true;
+        }
         boolean[][] pond = new boolean[16][16];
         for (int i = 0; i < 16; i++) for (int j = 0; j < 16; j++) {
             int y = h[i + 1][j + 1];

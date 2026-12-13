@@ -89,6 +89,22 @@ public final class WiredMasks {
         }
     }
 
+    private static final Map<RandomState, com.realterra.worldgen.density.archetype.Landform[]> TERRACES = new WeakHashMap<>();
+
+    /** G3: the wired contour terrace landforms (realterra:contour_terraces) of this world's noise router. */
+    public static com.realterra.worldgen.density.archetype.Landform[] terraces(RandomState state) {
+        synchronized (TERRACES) {
+            return TERRACES.computeIfAbsent(state, s -> {
+                java.util.List<com.realterra.worldgen.density.archetype.Landform> l = new java.util.ArrayList<>();
+                java.util.Set<Object> seen = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+                s.router().finalDensity().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
+                    if (f instanceof com.realterra.worldgen.density.archetype.Landform x && x.kind() == com.realterra.worldgen.density.archetype.Landform.Kind.CONTOUR_TERRACES && seen.add(x)) l.add(x);
+                    return f; });
+                return l.toArray(new com.realterra.worldgen.density.archetype.Landform[0]);
+            });
+        }
+    }
+
     private static final Map<RandomState, com.realterra.worldgen.density.archetype.Landform[]> LAVAKA = new WeakHashMap<>();
 
     /** G3: the wired lavaka landforms (realterra:lavaka) of this world's noise router. */

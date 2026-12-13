@@ -528,7 +528,7 @@ land('menabe_baobab_plains', 'tropical', ['savanna', 'plains', 'sparse'], base='
 land('malagasy_highlands', 'tropical', ['plains', 'hills'], base='plains', temperature=1.2, downfall=0.7, precipitation=True,
      sky=0x86B4EC, fog=0xCFE0E6, water=0x3F86D0, water_fog=0x0E2A44, grass=0x6EAE44, foliage=0x55943A,
      ground=dict(top=GRASS, patches=[], under=B + 'dirt', underwater=B + 'gravel'),
-     cliff=dict(palette=rock(('granite', 1)), wet=False),
+     cliff=dict(palette=rock(('granite', 1)), wet=False, slope=55),   # G3: grassy hills; red lavaka and granite tors stand out
      veg=['minecraft:patch_grass_plain'], trees=[('jungle_small', 0.08, dict(clump=0.3))],
      boulders=dict(rock=rock(('granite', 1)), rarity=30), small_stones=14, montane_rock=B + 'granite')
 land('northern_thai_rice_terraces', 'tropical', ['jungle', 'hills', 'wet'], structures='jungle', base='sparse_jungle', temperature=1.2, downfall=0.9,
