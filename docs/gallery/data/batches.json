@@ -66,5 +66,45 @@
    "12345_fiordland_signature"
   ],
   "notes": "Branch claude/round2-g2-fixes. A waterfall source now needs a free fall of at least 2/3 of its minimum drop and must land in standing water or on a floor that stays level 8 blocks out. Waterfall-shaped sources within ~200 blocks: Southern Alps 31 -> 5, Hamersley 27 -> 3, Wulingyuan 48 -> 13, Patagonian Andes 10 -> 1 (first version). The Norwegian fjords ground camera sits under water, so the vertical 'wall' there is the sea surface seen from below."
+ },
+ {
+  "id": "g3",
+  "title": "Rice terraces on contour lines, lavaka, lagoon seams, ice shelf, tower faces, speckle, nunatak",
+  "views": [
+   "12345_antarctic_ice_sheet_overview",
+   "12345_antarctic_ice_sheet_ground",
+   "12345_antarctic_ice_sheet_signature",
+   "12345_antarctic_ice_shelf_overview",
+   "12345_antarctic_ice_shelf_ground",
+   "12345_antarctic_ice_shelf_signature",
+   "12345_antarctic_peninsula_overview",
+   "12345_antarctic_peninsula_ground",
+   "12345_antarctic_peninsula_signature",
+   "12345_black_forest_overview",
+   "12345_black_forest_ground",
+   "12345_black_forest_signature",
+   "12345_guilin_karst_overview",
+   "12345_guilin_karst_ground",
+   "12345_guilin_karst_signature",
+   "12345_ha_long_bay_overview",
+   "12345_ha_long_bay_ground",
+   "12345_ha_long_bay_signature",
+   "12345_malagasy_highlands_overview",
+   "12345_malagasy_highlands_ground",
+   "12345_malagasy_highlands_signature",
+   "12345_maranhao_dunes_overview",
+   "12345_maranhao_dunes_ground",
+   "12345_maranhao_dunes_signature",
+   "12345_mu_cang_chai_terraces_overview",
+   "12345_mu_cang_chai_terraces_ground",
+   "12345_mu_cang_chai_terraces_signature",
+   "12345_northern_thai_rice_terraces_overview",
+   "12345_northern_thai_rice_terraces_ground",
+   "12345_northern_thai_rice_terraces_signature",
+   "12345_phang_nga_bay_overview",
+   "12345_phang_nga_bay_ground",
+   "12345_phang_nga_bay_signature"
+  ],
+  "notes": "Branch claude/round2-g3-fixes. Rice terraces: the ground is first shaped into rolling hills, and every column is put on its exact terrace height (the terrain is interpolated over 4-block cells, which had bent the steps onto a square grid), so the paddies follow the contours. Malagasy highlands: new lavaka gullies with red terracotta walls and sediment fans, and grass up to 55 degree slopes; the hills are still too high and steep (median Y 288), an open item. Maranhao: the sand line on every chunk border is gone (301 one-block sand lines in the lagoons before, 0 after; no water leaks). Ice shelf front: ice all the way down (no dirt and rock stripes). Phang Nga / Ha Long towers: every nearby tower counts, so no flat faces cut at cell borders. Black Forest: much less single-block rock speckle. Antarctic nunatak: ribbed spire instead of a smooth cylinder. The sky-coloured squares through cliffs in some earlier shots were the client's occlusion culling, not terrain (a ray cast through the saved blocks hits rock there); the camera now turns it off, and the reshot views have none."
  }
 ]
