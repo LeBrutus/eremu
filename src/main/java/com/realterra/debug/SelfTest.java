@@ -1715,6 +1715,11 @@ public final class SelfTest {
                             var c = b.getCenter();
                             boxes.add(new net.minecraft.world.level.levelgen.structure.BoundingBox(c.getX() - 14, b.minY() - 12, c.getZ() - 14,
                                     c.getX() + 14, b.maxY() + 4, c.getZ() + 14));
+                        } else if (ref.getKey().type() == net.minecraft.world.level.levelgen.structure.StructureType.OCEAN_MONUMENT) {
+                            // an ocean monument fills prismarine-brick foundations from its base down to the sea floor,
+                            // below its box wherever the floor is deeper than the monument's base (G4 ocean floors)
+                            boxes.add(new net.minecraft.world.level.levelgen.structure.BoundingBox(b.minX() - 2, level.getMinBuildHeight(), b.minZ() - 2,
+                                    b.maxX() + 2, b.maxY() + 2, b.maxZ() + 2));
                         } else if (piece instanceof net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece pe
                                 && pe.getElement().getProjection() == net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool.Projection.TERRAIN_MATCHING) {
                             // terrain-matching jigsaw pieces (village paths) follow each column's ground, far outside the
