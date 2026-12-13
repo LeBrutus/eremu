@@ -3,19 +3,18 @@
 Updated as the work goes. The full history and the ranked problem list are in PROGRESS.md.
 
 ## Now
-- G2 fixes (waterfall sheets, rafts, dry coasts, ice spikes) are gated and on dev (`claude/trusting-rubin-5gmilv`).
-- G3 batch on `claude/round2-g3-fixes` (not gated yet): Phang Nga towers without flat cut faces, ice shelf body,
-  less rock speckle, no cave holes through high peaks, ribbed spires, lagoon chunk seams, rice terraces on rolling
-  hills, Malagasy lavaka gullies. Its test world (11 affected areas) is pregenerating in `/home/user/snap/g3`; then
-  the same views are re-shot for before/after, then the gates.
-- Seed 777: pregeneration was stopped at 6 of 74 areas so it can be redone with the G3 jar once G3 is merged (the old
-  jar's terrain would be out of date at once). Seed 20261206 follows.
-- Seed 12345: world, 207 shots, review and ranked list done. 10k maps done for all 3 seeds.
+- Dev (`claude/trusting-rubin-5gmilv`) has G2 and G3; commit to test `47412de`. Gallery after G3 sent (zip, 44 MB).
+- Fresh real benchmark vs vanilla with the same mods (seed 12345): teleport fill 29.2 s vs 14.1 s, pregen 42.2 vs 56.9 chunks/s.
+- Seed 777: pregenerating with the dev jar (`/home/user/snap/dev3.jar`, ~74 areas, ~2.5 h), detached, progress in
+  `/home/user/snap/777/pregen_times.txt`; then its 3 views per biome are shot. Seed 20261206 follows.
+- Next fixes, by visual impact: staircased contours (#7, cause: terrain density interpolated over 4-block cells),
+  Malagasy highlands too high and steep (#14), underwater views for deep-sea biomes (#13).
 
 ## Limits found here
 - Memory: this container's processes share a 14.3 GB cap (page cache included). The software-rendered client
   reaches 7.7 GB resident with a 4.5 GB heap; a 6 GB C2ME server is about 7 GB. They cannot run together, and a
   Gradle daemon next to the client is enough to get it killed. Jobs now run one heavy process at a time.
+- Background commands are capped at 2 hours: long pregenerations run detached (setsid nohup) and are watched by file.
 - Chunky sometimes ends a task without printing "Task finished": the driver also polls `chunky progress`.
 
 ## Rendering methods tried
