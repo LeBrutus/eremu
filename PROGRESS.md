@@ -40,8 +40,9 @@ benchmark jump fill 29.2 s and pregen 42.2 chunks/s (G2: 29.2 s, 41.3). Phang Ng
 | 11 | Lagoon water with a grid of seams | Maranhao dunes | fixed (G3: 301 sand lines -> 0, no leaks), on dev |
 | 12 | Spec landforms missing: no rice paddies, few terraces, no lavaka | Northern Thai, Mu Cang Chai, Malagasy | fixed (G3: contour terraces with paddies, lavaka), on dev; Malagasy hills still too high, see 14 |
 | 13 | Camera: unrendered chunks in some shots; deep-sea features invisible from above | Hokkaido, Malagasy, Sagano; Mariana, seamounts, Blue Hole | sky-coloured squares fixed (occlusion culling off in the camera); deep-sea views open |
-| 14 | Malagasy "highlands" are steep mountains (median Y 288, top tenth above Y 417): bare granite instead of smooth hills | Malagasy highlands | open |
+| 14 | Malagasy "highlands" are steep mountains (median Y 288, top tenth above Y 417): bare granite instead of smooth hills | Malagasy highlands | fix on `claude/round2-g4-fixes` (not gated): plateau ~70 above sea keeping 30% of the relief |
 | 15 | Tower bays have many cave mouths on their steep faces (about 1200 entrances per km2) | Phang Nga Bay | open, low priority |
+| 16 | Land biomes lying over the sea (cells chosen on the coarse base height): Menabe 96% of its columns under water or below sea level, Alabaster 88%, Patagonian steppe 63%, Karelian birch 60%, Sahel 54%; the gallery's Sahel spot is open sea | Menabe, Alabaster, Patagonian steppe, Sahel, Scandinavian taiga | fix on `claude/round2-g4-fixes` (not gated): below Y 60 they become the band's shallow sea |
 
 ## Final summary (Round 2 and the Round 2 extension, unattended run)
 
