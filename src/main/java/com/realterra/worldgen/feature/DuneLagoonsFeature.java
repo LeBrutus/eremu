@@ -199,6 +199,10 @@ public class DuneLagoonsFeature extends Feature<DuneLagoonsFeature.Config> {
             for (int y = top[i][j] + 1; y <= lv[i][j]; y++) {
                 if (!level.getBlockState(mp.set(x, y, z)).is(Blocks.WATER)) continue;
                 for (int[] o : new int[][]{{1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}, {0, -1, 0}}) {
+                    // a neighbouring column (often in the next chunk, whose water is not in yet) that this grid
+                    // knows holds the same lagoon at this height gets that water later: no sand wall there
+                    int a2 = i + o[0], b2 = j + o[2];
+                    if (o[1] == 0 && wet[a2][b2] && lv[a2][b2] == lv[i][j] && y > top[a2][b2]) continue;
                     BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos(x + o[0], y + o[1], z + o[2]);
                     if (!level.ensureCanWrite(q)) continue;
                     BlockState side = level.getBlockState(q);
