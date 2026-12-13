@@ -110,9 +110,9 @@ public final class SnapshotCamera implements ClientModInitializer {
         if (sections != lastSections || chunks != lastChunks || !idle) { stableSince = now; lastSections = sections; lastChunks = chunks; }
         if (now - lastLog > 15000) { lastLog = now; log("  waiting: " + sections + " sections, " + chunks + " chunks, idle " + idle); }
         // most of the render-distance square loaded (33 x 33 = 1089 chunks at 16), or nothing changing for 20 s
-        boolean enough = chunks >= 900 || now - stableSince > 20000;
+        boolean enough = chunks >= 1000 || now - stableSince > 20000;
         long minWait = mc.player.isUnderWater() ? 34000 : 8000;   // underwater: let water vision clear (600 ticks)
-        boolean ready = now - phaseStart > minWait && sections > 50 && enough && now - stableSince > 4000;
+        boolean ready = now - phaseStart > minWait && sections > 50 && enough && now - stableSince > 6000;
         if (!ready && now - phaseStart < 300_000) return;
         View v = views.get(idx);
         NativeImage img = Screenshot.takeScreenshot(mc.getMainRenderTarget());
