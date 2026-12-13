@@ -81,12 +81,16 @@ public class WaterfallFeature extends Feature<WaterfallFeature.Config> {
     }
 
     /** True when the water leaving {@code src} towards {@code d.getOpposite()} drops at least two thirds of
-     *  {@code minDrop} straight down, and the floor it lands on falls by at most 3 blocks over the next 3 blocks out. */
+     *  {@code minDrop} straight down and lands in standing water, or on a floor that stays within 2 blocks of the
+     *  landing height 4 blocks out and within 4 blocks 8 out (a fall onto a long slope spreads into a sheet). */
     static boolean freeFall(WorldGenLevel level, BlockPos src, Direction d, int minDrop) {
         Direction out = d.getOpposite();
-        int land = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, src.getX() + out.getStepX(), src.getZ() + out.getStepZ());
+        int lx = src.getX() + out.getStepX(), lz = src.getZ() + out.getStepZ();
+        int land = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, lx, lz);
         if (src.getY() - land < Math.max(8, minDrop * 2 / 3)) return false;
-        int far = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, src.getX() + out.getStepX() * 4, src.getZ() + out.getStepZ() * 4);
-        return land - far <= 3;
+        if (!level.getFluidState(new BlockPos(lx, land - 1, lz)).isEmpty()) return true;
+        int f4 = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, src.getX() + out.getStepX() * 5, src.getZ() + out.getStepZ() * 5);
+        int f8 = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, src.getX() + out.getStepX() * 9, src.getZ() + out.getStepZ() * 9);
+        return land - f4 <= 2 && land - f8 <= 4;
     }
 }
