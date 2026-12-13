@@ -38,7 +38,8 @@
  {
   "problem": "Staircased contours: a dark line at every 1-block height step on grass, sand and snow",
   "where": "Aso, Japanese lily fields, Siberian tundra, Saharan erg, Exmouth, ice shelf and polar ocean tops",
-  "status": "open"
+  "status": "na",
+  "note": "the ordinary 1-block steps of gentle slopes (vanilla look); slab smoothing already halves 98% of them"
  },
  {
   "problem": "Square cave holes punched through smooth cliffs",
