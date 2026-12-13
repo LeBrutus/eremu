@@ -1,0 +1,21 @@
+== 12345
+docs/round2/g3_fixes/12345/report.txt  (25 areas)
+  mean     142.4 ->   141.2 ms/chunk    -0.9%
+  median   118.1 ->   113.9 ms/chunk    -3.6%
+  p95      214.1 ->   208.9 ms/chunk    -2.4%
+  p99      250.5 ->   243.2 ms/chunk    -2.9%
+perf gate (p95 regression < 25%): PASS
+== 777
+docs/round2/g3_fixes/777/report.txt  (25 areas)
+  mean     183.7 ->   189.3 ms/chunk    +3.1%
+  median   166.9 ->   166.9 ms/chunk    +0.0%
+  p95      319.6 ->   352.8 ms/chunk   +10.4%
+  p99      353.4 ->   410.2 ms/chunk   +16.1%
+perf gate (p95 regression < 25%): PASS
+== 20261206
+docs/round2/g3_fixes/20261206/report.txt  (25 areas)
+  mean     172.6 ->   175.7 ms/chunk    +1.8%
+  median   160.3 ->   164.7 ms/chunk    +2.7%
+  p95      267.2 ->   259.3 ms/chunk    -3.0%
+  p99      349.2 ->   381.8 ms/chunk    +9.3%
+perf gate (p95 regression < 25%): PASS
