@@ -74,6 +74,37 @@ public class SlabSmoothingFeature extends Feature<NoneFeatureConfiguration> {
             bumps++;
             any = true;
         }
+        // G4 §4: smooth contours before the half-steps. Terrain density is interpolated over 4-block cells, so a
+        // contour line across gentle ground zig-zags one block in and out; a soil or sand column whose ground differs
+        // by one from three or four of its neighbours (which agree) joins them. Two sweeps, so a jag two columns
+        // wide straightens too. Only bare soil or sand with air (or a small plant) above, outside structures.
+        for (int sweep = 0; sweep < 2; sweep++) {
+            for (int i = 1; i <= 16; i++) for (int j = 1; j <= 16; j++) {
+                int g = ground[i][j];
+                if (g == UNKNOWN || g <= sea) continue;
+                int[] nb = {ground[i - 1][j], ground[i + 1][j], ground[i][j - 1], ground[i][j + 1]};
+                int up = 0, down = 0, unknown = 0;
+                for (int n : nb) { if (n == UNKNOWN) unknown++; else if (n == g + 1) up++; else if (n == g - 1) down++; }
+                if (unknown > 0 || (up < 3 && down < 3)) continue;
+                int x = x0 + i, z = z0 + j;
+                BlockState top = level.getBlockState(mp.set(x, g, z));
+                if (!top.is(BlockTags.DIRT) && !top.is(BlockTags.SAND) && !top.is(Blocks.GRAVEL) && !top.is(Blocks.SNOW_BLOCK)) continue;
+                if (!clearPlant(level, mp, x, g + 1, z)) continue;
+                if (guard && com.realterra.worldgen.placement.StructureGuard.near(level, mp.set(x, g + 1, z), 1)) continue;
+                if (up >= 3) {
+                    BlockState under = top.is(Blocks.GRASS_BLOCK) || top.is(Blocks.PODZOL) || top.is(Blocks.MYCELIUM) ? Blocks.DIRT.defaultBlockState() : top;
+                    level.setBlock(mp.set(x, g + 1, z), top, 2);
+                    level.setBlock(mp.set(x, g, z), under, 2);
+                    ground[i][j] = g + 1;
+                } else {
+                    level.setBlock(mp.set(x, g - 1, z), top, 2);
+                    level.setBlock(mp.set(x, g, z), Blocks.AIR.defaultBlockState(), 2);
+                    ground[i][j] = g - 1;
+                }
+                bumps++;
+                any = true;
+            }
+        }
         // spec A4.7: snow never sits on faces steeper than about 50 degrees (snow layers dropped on every top block)
         for (int i = 1; i <= 16; i++) for (int j = 1; j <= 16; j++) {
             int g = ground[i][j];
@@ -102,7 +133,12 @@ public class SlabSmoothingFeature extends Feature<NoneFeatureConfiguration> {
                     any = true;
                     continue;
                 }
-                if (!above.isAir()) continue; // plant, trunk, water...
+                // G4 §4: a small plant (grass tuft, fern, flower, dead bush) gives way to the half-step: it was the
+                // reason most grassland steps had none. Trunks, crops, water and anything else keep the column.
+                if (!above.isAir()) {
+                    if (!clearPlant(level, mp, x, g + 1, z)) continue;
+                    above = Blocks.AIR.defaultBlockState();
+                }
                 if (groundState.is(Blocks.SNOW_BLOCK) || groundState.is(Blocks.POWDER_SNOW)) {
                     level.setBlock(mp, Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, Math.min(7, 1 + 2 * higher)), 2);
                     any = true;
@@ -118,6 +154,21 @@ public class SlabSmoothingFeature extends Feature<NoneFeatureConfiguration> {
         }
         if (bumps > 0) BUMPS.addAndGet(bumps);
         return any;
+    }
+
+    /** Whether (x, y, z) is air or a small plant, which is then removed (both halves of a double plant). */
+    private static boolean clearPlant(WorldGenLevel level, BlockPos.MutableBlockPos mp, int x, int y, int z) {
+        BlockState s = level.getBlockState(mp.set(x, y, z));
+        if (s.isAir()) return true;
+        if (!s.getFluidState().isEmpty() || s.is(BlockTags.LOGS) || s.is(BlockTags.LEAVES) || s.is(BlockTags.SAPLINGS)
+                || s.is(Blocks.SNOW) || s.is(BlockTags.CROPS)) return false;
+        if (!(s.is(BlockTags.REPLACEABLE) || s.is(BlockTags.FLOWERS) || s.is(Blocks.DEAD_BUSH) || s.is(Blocks.SWEET_BERRY_BUSH))) return false;
+        if (s.hasProperty(net.minecraft.world.level.block.DoublePlantBlock.HALF)) {
+            BlockState up = level.getBlockState(mp.set(x, y + 1, z));
+            if (up.getBlock() == s.getBlock()) level.setBlock(mp, Blocks.AIR.defaultBlockState(), 2);
+        }
+        level.setBlock(mp.set(x, y, z), Blocks.AIR.defaultBlockState(), 2);
+        return true;
     }
 
     private static boolean nextToWater(WorldGenLevel level, BlockPos.MutableBlockPos mp, int x, int y, int z) {
