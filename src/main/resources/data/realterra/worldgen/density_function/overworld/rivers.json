@@ -5,7 +5,7 @@
     "argument": {
       "type": "realterra:river_carve",
       "noise": "realterra:landform_a",
-      "input": "realterra:overworld/landform/50_lavaka_malagasy_highlands",
+      "input": "realterra:overworld/landform/49_lavaka_malagasy_highlands",
       "base": "realterra:overworld/base_height"
     }
   }

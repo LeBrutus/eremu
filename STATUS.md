@@ -2,7 +2,12 @@
 
 Updated as the work goes. The full history and the ranked problem list are in PROGRESS.md.
 
-## Now
+## Now (G4: owner review of gallery G5)
+- Working on G4a (relief envelopes per biome, mountain ranges, land/ocean layout) on `claude/round2-g4a-relief`.
+  Maps for 3 seeds are re-rendered first; screenshots only after the maps pass the new relief gate.
+- The seed 777 snapshot world was stopped at 12 areas: its terrain will change with G4a, so it is redone afterwards.
+
+## Before G4
 - G2 fixes (waterfall sheets, rafts, dry coasts, ice spikes) are gated and on dev (`claude/trusting-rubin-5gmilv`).
 - G3 batch on `claude/round2-g3-fixes` (not gated yet): Phang Nga towers without flat cut faces, ice shelf body,
   less rock speckle, no cave holes through high peaks, ribbed spires, lagoon chunk seams, rice terraces on rolling

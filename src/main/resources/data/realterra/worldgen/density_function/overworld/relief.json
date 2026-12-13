@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:relief_envelope",
+      "noise": "realterra:landform_a",
+      "cells": "realterra:overworld/base_height",
+      "input": "realterra:overworld/base_height",
+      "raw": "realterra:overworld/raw_height",
+      "base": {
+        "type": "realterra:column_cache",
+        "argument": {
+          "type": "realterra:terrain_height",
+          "continents": "realterra:overworld/continents",
+          "erosion": "realterra:overworld/erosion",
+          "ridges": "realterra:overworld/ridges",
+          "spurs": "realterra:overworld/spurs",
+          "output": "base"
+        }
+      },
+      "inland": {
+        "type": "realterra:column_cache",
+        "argument": {
+          "type": "realterra:terrain_height",
+          "continents": "realterra:overworld/continents",
+          "erosion": "realterra:overworld/erosion",
+          "ridges": "realterra:overworld/ridges",
+          "spurs": "realterra:overworld/spurs",
+          "output": "inland"
+        }
+      },
+      "blend": 350.0
+    },
+    "tiled": true
+  }
+}

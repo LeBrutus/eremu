@@ -9,7 +9,8 @@
       "warp_z": "realterra:warp_z",
       "xz_scale": 0.25,
       "warp": 520,
-      "stretch": "terrain"
+      "stretch": "terrain",
+      "aniso": 3.0
     }
   }
 }

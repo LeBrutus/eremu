@@ -9,6 +9,40 @@ no sand seams in the Maranhao lagoons, an ice shelf that is ice all the way down
 rock speckle, a ribbed Antarctic nunatak.
 This line is updated after every fix batch that passes its gates; later batches wait on their own branches until then.
 
+## Fix Round G4 (owner review of gallery G5)
+
+The owner's review is in `docs/round2/RealTerra_Fix_Round_G4.md`. Its verdict: the world is not close to the spec, and my
+own list of 13 problems missed the structural ones (base relief, landform identity, surfaces). The work now follows the
+review's order, one branch per batch, with gates after each. Speed must not regress by more than 10%.
+
+| Batch | Scope | Status |
+| --- | --- | --- |
+| G4a | §1 relief envelope per biome, mountain ranges, foothill blending, relief gate; §2 land share 40-55%, spawn on land, no ocean cell seams, varied islands | in progress on `claude/round2-g4a-relief` |
+| G4b | §4 half-steps (snow layers, slab pass, contour smoothing), §6 soil-depth surfaces | waiting |
+| G4c | §3 dune model and water-table lagoons (Maranhao, Saharan Erg, Namib) | waiting |
+| G4d | §5 horizontal structure on faces, no vertical stripes; §8 towers only in their own biomes | waiting |
+| G4e | §7 biome identity, worst score first (Alabaster plateau and chalk cliffs, Colorado canyon, Takachiho gorge, ...) | waiting |
+| G4f | §9 tree species gate; §10 rivers, lakes and water-face gate | waiting |
+| G4g | full regression, new gallery with before/after and A9 scores for every biome | waiting |
+
+### G4a notes
+- Cause of "random mountains everywhere": the base landscape (`TerrainHeight`) puts hills and mountains wherever the
+  erosion noise is low, whatever biome the cell layout later gives that ground. Flat biomes such as the tundras took
+  cells with 300-block relief.
+- Fix: `realterra:relief_envelope` (ReliefEnvelope.java) after the base height. Every land biome has a relief family in
+  `tools/biome_cells.py` RELIEF (flat / rolling / hilly / mountain, the owner's lists). In a cell, the relief around the
+  cell's mean level is scaled and softly capped by the family, and the mean level is kept in part (a flat biome on high
+  ground becomes a plateau). The values blend over 350 blocks on each side of a cell border, so a plain rises through
+  foothills into a range. Transition strips (Sahel, Kimberley, ...) have their own family.
+- Mountain cells: a highland cell whose probes span more than 160 blocks and reach above Y 300 is a new `mountain`
+  class; only mountain biomes take it (a band without one gives it a highland biome, which the envelope turns into a
+  high plateau). Ranges: the erosion and ridge noises are stretched 3x and 2.5x along one of two structural
+  directions per seed, blended over tens of kilometres.
+- Cave biomes (deep dark, lush caves) were measured under the base height and reached the surface wherever the final
+  ground is lower (terraces: 1.6% of one 10k map was deep dark at the surface). They now use the final terrain depth.
+- Gate: `tools/relief_gate.py` on the self-test's raw map dumps (local relief per 500 blocks per biome, slope shares,
+  land share, sea-floor steepness, land at the origin).
+
 ## Snapshot round (G1-G5): real screenshots, review, fixes
 
 Gallery: `docs/gallery/index.html` (open offline; images are in `docs/gallery/img/`). Seed 12345 has all 207 views

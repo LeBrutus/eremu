@@ -173,10 +173,10 @@ public final class IslandField {
     /** Farthest distance from its site at which island s changes the height or biome (wobble at its largest). */
     static double reach(Island s) {
         return switch (s.type) {
-            case AEOLIAN -> s.r * 1.12 * 2.6 + 60;
-            case AZORES -> s.r * 1.18 * 2.2 + 80;
-            case SOCOTRA -> s.r * 1.2 * 1.6 + 300;
-            default -> s.r * 1.25 + 40;
+            case AEOLIAN -> (s.r * 1.12 * 2.6 + 60) * 1.45 + 0.25 * s.r;   // G4: stretch (up to sqrt 2) and bays
+            case AZORES -> (s.r * 1.18 * 2.2 + 80) * 1.45 + 0.25 * s.r;
+            case SOCOTRA -> (s.r * 1.2 * 1.6 + 300) * 1.45 + 0.25 * s.r;
+            default -> (s.r * 1.25 + 40) * 1.3 + 0.25 * s.r;
         };
     }
 
@@ -233,16 +233,46 @@ public final class IslandField {
         return t * t * (3 - 2 * t);
     }
 
+    /**
+     * G4 §2: no two islands alike. Each island is stretched along its own axis (aspect 1..2) and its distance field
+     * is bent by a 2D noise of about a third of its radius, which cuts bays and pushes out headlands; the coastline
+     * wobble below then works on that, so shores are irregular at two scales.
+     */
+    static double[] warp(Island s, double x, double z) {
+        double ang = rand(s.salt, 3, 3, 3) * Math.PI;
+        double aspect = 1 + (s.type == ISLET ? 0.6 : 1.0) * rand(s.salt, 4, 4, 4);
+        double ca = Math.cos(ang), sa = Math.sin(ang);
+        double dx = x - s.x, dz = z - s.z;
+        double u = (dx * ca + dz * sa) / Math.sqrt(aspect), v = (-dx * sa + dz * ca) * Math.sqrt(aspect);
+        double sc = Math.max(40, 0.35 * s.r);
+        double bend = 0.22 * s.r * (0.7 * vnoise(s.salt + 11, x / sc, z / sc) + 0.3 * vnoise(s.salt + 12, x / (0.4 * sc), z / (0.4 * sc)));
+        double d = Math.sqrt(u * u + v * v);
+        double k = d > 1e-6 ? Math.max(0, d + bend) / d : 1;
+        return new double[]{u * k, v * k};
+    }
+
     /** Height of island s at (x, z), relative to sea level (negative under water); -inf beyond its reach. */
     static double shape(Island s, double x, double z) {
-        double dx = x - s.x, dz = z - s.z, d = Math.sqrt(dx * dx + dz * dz);
+        double[] w = warp(s, x, z);
+        double dx = w[0], dz = w[1], d = Math.sqrt(dx * dx + dz * dz);
+
         switch (s.type) {
             case AEOLIAN -> {
                 double r = s.r * wobble(s, dx, dz, 0.12);
                 if (d > r * 2.6 + 60) return Double.NEGATIVE_INFINITY;
                 double t = d / r;
-                // steep straight-sided cone (concave foot), then a steep rock slope under water
-                double v = t < 1 ? s.height * Math.pow(1 - t, 1.25) : -(d - r) * 0.9;
+                // steep straight-sided cone (concave foot), then a steep rock slope under water. G4: the summit sits off
+                // centre (a long gentle flank and a short steep one) and one sector has collapsed into a scarp-walled
+                // scar down to the sea (Stromboli's Sciara del Fuoco), so no two cones look alike
+                double ex = 0.22 * (rand(s.salt, 5, 5, 5) - 0.5) * 2, ez = 0.22 * (rand(s.salt, 6, 6, 6) - 0.5) * 2;
+                double ux = dx / s.r - ex, uz = dz / s.r - ez;
+                double tc = Math.min(1, Math.sqrt(ux * ux + uz * uz) / (1 + Math.hypot(ex, ez)));
+                double q = Math.max(0, 1 - t);
+                double tt = t * (1 - q) + tc * q;
+                double v = t < 1 ? s.height * Math.pow(1 - tt, 1.25) : -(d - r) * 0.9;
+                double scar = rand(s.salt, 7, 7, 7) * 2 * Math.PI, sw = 0.35 + 0.25 * rand(s.salt, 8, 8, 8);
+                double sd = Math.abs(Math.IEEEremainder(Math.atan2(dz, dx) - scar, 2 * Math.PI));
+                if (t < 1 && t > 0.2) v -= 0.35 * s.height * (1 - smooth(sw * 0.7, sw, sd)) * smooth(0.2, 0.45, t) * (1 - t * 0.6);
                 // lava channel: a shallow trough down one flank
                 double ang = Math.atan2(dz, dx), flank = rand(s.salt, 1, 1, 1) * 2 * Math.PI;
                 double da = Math.abs(Math.IEEEremainder(ang - flank, 2 * Math.PI));

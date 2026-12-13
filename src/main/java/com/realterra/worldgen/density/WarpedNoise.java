@@ -15,7 +15,7 @@ import net.minecraft.world.level.levelgen.DensityFunction;
  * value = noise((x + wx * warp) * scale / stretch, (z + wz * warp) * scale / stretch)
  * where wx, wz are warp noises sampled at the same frequency and warp is in blocks (also stretched).
  */
-public record WarpedNoise(NoiseHolder noise, NoiseHolder warpX, NoiseHolder warpZ, double scale, double warp, Stretch stretch)
+public record WarpedNoise(NoiseHolder noise, NoiseHolder warpX, NoiseHolder warpZ, double scale, double warp, Stretch stretch, double aniso)
         implements DensityFunction {
 
     public enum Stretch implements StringRepresentable {
@@ -39,7 +39,8 @@ public record WarpedNoise(NoiseHolder noise, NoiseHolder warpX, NoiseHolder warp
             NoiseHolder.CODEC.fieldOf("warp_z").forGetter(WarpedNoise::warpZ),
             Codec.DOUBLE.fieldOf("xz_scale").forGetter(WarpedNoise::scale),
             Codec.DOUBLE.fieldOf("warp").forGetter(WarpedNoise::warp),
-            Stretch.CODEC.optionalFieldOf("stretch", Stretch.NONE).forGetter(WarpedNoise::stretch)
+            Stretch.CODEC.optionalFieldOf("stretch", Stretch.NONE).forGetter(WarpedNoise::stretch),
+            Codec.DOUBLE.optionalFieldOf("aniso", 1.0).forGetter(WarpedNoise::aniso)
     ).apply(i, WarpedNoise::new));
     public static final KeyDispatchDataCodec<WarpedNoise> CODEC = KeyDispatchDataCodec.of(DATA_CODEC);
 
@@ -62,13 +63,29 @@ public record WarpedNoise(NoiseHolder noise, NoiseHolder warpX, NoiseHolder warp
             ln[0] = warpX.noise(); ln[1] = warpZ.noise();
         }
         double w = warp * f;
-        return noise.getValue((x + wx * w) * s, 0, (z + wz * w) * s);
+        double px = (x + wx * w) * s, pz = (z + wz * w) * s;
+        if (aniso <= 1) return noise.getValue(px, 0, pz);
+        // G4 §1: structural grain. The noise is stretched `aniso` times along one of two directions (fixed per seed,
+        // 1.7 rad apart) and the two versions blend through a low-frequency field, so mountain belts and their ridge
+        // lines run as long ranges that bend from one trend to the other over tens of kilometres.
+        double t1 = Math.PI * (0.5 + 0.5 * warpX.getValue(12345.6, 0, -6543.2)), t2 = t1 + 1.7;
+        double bl = warpZ.getValue(px / 6 + 333.3, 0, pz / 6 - 777.7);
+        double u = Math.max(0, Math.min(1, 0.5 + 1.6 * bl));
+        u = u * u * (3 - 2 * u);
+        double a = Math.sqrt(aniso);
+        double v1 = u < 1 ? along(px, pz, t1, a) : 0, v2 = u > 0 ? along(px, pz, t2, a) : 0;
+        return v1 * (1 - u) + v2 * u;
+    }
+
+    private double along(double px, double pz, double t, double a) {
+        double c = Math.cos(t), sn = Math.sin(t);
+        return noise.getValue((px * c + pz * sn) / a, 0, (-px * sn + pz * c) * a);
     }
 
     @Override public double compute(FunctionContext ctx) { return sample(ctx.blockX(), ctx.blockZ()); }
     @Override public void fillArray(double[] ds, ContextProvider p) { p.fillAllDirectly(ds, this); }
     @Override public DensityFunction mapAll(Visitor v) {
-        return v.apply(new WarpedNoise(v.visitNoise(noise), v.visitNoise(warpX), v.visitNoise(warpZ), scale, warp, stretch));
+        return v.apply(new WarpedNoise(v.visitNoise(noise), v.visitNoise(warpX), v.visitNoise(warpZ), scale, warp, stretch, aniso));
     }
     @Override public double minValue() { return -noise.maxValue(); }
     @Override public double maxValue() { return noise.maxValue(); }

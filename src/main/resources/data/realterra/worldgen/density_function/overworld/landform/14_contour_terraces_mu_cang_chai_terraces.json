@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:contour_terraces",
+      "mask": "realterra:overworld/landform/14_contour_terraces_mu_cang_chai_terraces_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "step": 3.0,
+        "riser": 0.3,
+        "reshape": 0.85,
+        "hill_base": 8.0,
+        "hill_height": 110.0,
+        "hill_size": 380.0
+      },
+      "input": "realterra:overworld/landform/13_contour_terraces_northern_thai_rice_terraces"
+    }
+  }
+}

@@ -130,6 +130,15 @@ final class Shapes {
             if (mc < mm) continue;
             double hi = f.p("height", 600) * v * (0.75 + 0.25 * Cells.rand(seed, a, b, 3)) * smooth(mm, mm + 0.4, mc);
             double val = hi * Math.pow(1.0 - r / rad, 2.2);              // concave flanks
+            // G4: radial gullies (barrancos) down the flanks and a lopsided profile, so no cone is a perfect solid of
+            // revolution
+            double ang = Math.atan2(z - pz, x - px);
+            double lop = 1 + 0.18 * Math.cos(ang - 2 * Math.PI * Cells.rand(seed, a, b, 4));
+            val *= lop;
+            if (r > 0.12 * rad) {
+                double g = 0.5 + 0.5 * Math.sin(ang * (11 + (int) (6 * Cells.rand(seed, a, b, 5))) + 4 * Math.sin(r / (0.35 * rad) + ang * 2));
+                val -= 0.07 * hi * g * g * (1 - r / rad) * smooth(0.12, 0.3, r / rad);
+            }
             double cr = f.p("crater_radius", 70) * hs;
             if (r < cr) {
                 double rim = hi * Math.pow(1.0 - cr / rad, 2.2);

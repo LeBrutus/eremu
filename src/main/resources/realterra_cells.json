@@ -7,6 +7,8 @@
  "rare_chance": 0.0,
  "ocean_rare_chance": 0.0,
  "highland": 190,
+ "mountain_span": 160,
+ "mountain_top": 300,
  "shelf": -40,
  "climate_scale": 22.0,
  "climate_wavelength": 60000,
@@ -43,7 +45,11 @@
    "sea_reach": 0,
    "temperature": -1.0,
    "humidity": -0.2,
-   "australian": false
+   "australian": false,
+   "relief": "rolling",
+   "relief_level": 0.6,
+   "relief_gain": 0.3,
+   "relief_cap": 26
   },
   {
    "id": "realterra:antarctic_ice_shelf",
@@ -59,13 +65,17 @@
    "sea_reach": 30,
    "temperature": -1.0,
    "humidity": -0.2,
-   "australian": false
+   "australian": false,
+   "relief": "flat",
+   "relief_level": 0.25,
+   "relief_gain": 0.12,
+   "relief_cap": 10
   },
   {
    "id": "realterra:antarctic_peninsula",
    "weight": 1,
    "classes": [
-    "highland",
+    "mountain",
     "coast"
    ],
    "rare": false,
@@ -76,7 +86,11 @@
    "sea_reach": 0,
    "temperature": -0.852,
    "humidity": 0.0,
-   "australian": false
+   "australian": false,
+   "relief": "mountain",
+   "relief_level": 1.0,
+   "relief_gain": 1.0,
+   "relief_cap": 0
   },
   {
    "id": "realterra:siberian_tundra",
@@ -93,7 +107,11 @@
    "sea_reach": 0,
    "temperature": -0.481,
    "humidity": -0.2,
-   "australian": false
+   "australian": false,
+   "relief": "flat",
+   "relief_level": 0.25,
+   "relief_gain": 0.12,
+   "relief_cap": 10
   },
   {
    "id": "realterra:chukotka_tundra",
@@ -110,7 +128,11 @@
    "sea_reach": 0,
    "temperature": -0.333,
    "humidity": 0.2,
-   "australian": false
+   "australian": false,
+   "relief": "flat",
+   "relief_level": 0.25,
+   "relief_gain": 0.12,
+   "relief_cap": 10
   },
   {
    "id": "realterra:south_iceland_coast",
@@ -126,14 +148,18 @@
    "sea_reach": 12,
    "temperature": -0.259,
    "humidity": 0.6,
-   "australian": false
+   "australian": false,
+   "relief": "rolling",
+   "relief_level": 0.6,
+   "relief_gain": 0.3,
+   "relief_cap": 26
   },
   {
    "id": "realterra:icelandic_highlands",
    "weight": 1,
    "classes": [
-    "highland",
-    "lowland"
+    "mountain",
+    "highland"
    ],
    "rare": false,
    "ocean": false,
@@ -143,7 +169,11 @@
    "sea_reach": 0,
    "temperature": -0.333,
    "humidity": 0.4,
-   "australian": false
+   "australian": false,
+   "relief": "mountain",
+   "relief_level": 1.0,
+   "relief_gain": 1.0,
+   "relief_cap": 0
   },
   {
    "id": "realterra:norwegian_fjords",
@@ -159,13 +189,17 @@
    "sea_reach": 40,
    "temperature": -0.296,
    "humidity": 0.7,
-   "australian": false
+   "australian": false,
+   "relief": "mountain",
+   "relief_level": 1.0,
+   "relief_gain": 1.0,
+   "relief_cap": 0
   },
   {
    "id": "realterra:patagonian_andes",
    "weight": 1.2,
    "classes": [
-    "highland"
+    "mountain"
    ],
    "rare": false,
    "ocean": false,
@@ -175,7 +209,11 @@
    "sea_reach": 0,
    "temperature": -0.407,
    "humidity": 0.0,
-   "australian": false
+   "australian": false,
+   "relief": "mountain",
+   "relief_level": 1.0,
+   "relief_gain": 1.0,
+   "relief_cap": 0
   },
   {
    "id": "realterra:patagonian_steppe",
@@ -192,7 +230,11 @@
    "sea_reach": 0,
    "temperature": -0.185,
    "humidity": -0.6,
-   "australian": false
+   "australian": false,
+   "relief": "flat",
+   "relief_level": 0.25,
+   "relief_gain": 0.12,
+   "relief_cap": 10
   },
   {
    "id": "realterra:fiordland",
@@ -208,13 +250,17 @@
    "sea_reach": 40,
    "temperature": -0.185,
    "humidity": 1.0,
-   "australian": false
+   "australian": false,
+   "relief": "mountain",
+   "relief_level": 1.0,
+   "relief_gain": 1.0,
+   "relief_cap": 0
   },
   {
    "id": "realterra:southern_alps",
    "weight": 1.2,
    "classes": [
-    "highland"
+    "mountain"
    ],
    "rare": false,
    "ocean": false,
@@ -224,7 +270,11 @@
    "sea_reach": 0,
    "temperature": -0.259,
    "humidity": 0.2,
-   "australian": false
+   "australian": false,
+   "relief": "mountain",
+   "relief_level": 1.0,
+   "relief_gain": 1.0,
+   "relief_cap": 0
   },
   {
    "id": "realterra:hokkaido_volcanic_plain",
@@ -241,7 +291,11 @@
    "sea_reach": 0,
    "temperature": -0.185,
    "humidity": 0.2,
-   "australian": false
+   "australian": false,
+   "relief": "rolling",
+   "relief_level": 0.6,
+   "relief_gain": 0.3,
+   "relief_cap": 26
   },
   {
    "id": "realterra:black_forest",
@@ -258,7 +312,11 @@
    "sea_reach": 0,
    "temperature": -0.259,
    "humidity": 0.7,
-   "australian": false
+   "australian": false,
+   "relief": "rolling",
+   "relief_level": 0.6,
+   "relief_gain": 0.3,
+   "relief_cap": 26
   },
   {
    "id": "realterra:karelian_birch_forest",
@@ -275,7 +333,11 @@
    "sea_reach": 0,
    "temperature": -0.259,
    "humidity": 0.4,
-   "australian": false
+   "australian": false,
+   "relief": "rolling",
+   "relief_level": 0.6,
+   "relief_gain": 0.3,
+   "relief_cap": 26
   },
   {
    "id": "realterra:aso_grasslands",
@@ -292,7 +354,11 @@
    "sea_reach": 0,
    "temperature": 0.037,
    "humidity": 0.2,
-   "australian": false
+   "australian": false,
+   "relief": "rolling",
+   "relief_level": 0.6,
+   "relief_gain": 0.3,
+   "relief_cap": 26
   },
   {
    "id": "realterra:takachiho_gorge",
@@ -309,7 +375,11 @@
    "sea_reach": 0,
    "temperature": 0.037,
    "humidity": 0.7,
-   "australian": false
+   "australian": false,
+   "relief": "hilly",
+   "relief_level": 0.85,
+   "relief_gain": 0.6,
+   "relief_cap": 70
   },
   {
    "id": "realterra:japanese_ginkgo_forest",
@@ -325,7 +395,11 @@
    "sea_reach": 0,
    "temperature": 0.037,
    "humidity": 0.4,
-   "australian": false
+   "australian": false,
+   "relief": "rolling",
+   "relief_level": 0.6,
+   "relief_gain": 0.3,
+   "relief_cap": 26
   },
   {
    "id": "realterra:japanese_lily_fields",
@@ -342,13 +416,17 @@
    "sea_reach": 0,
    "temperature": 0.037,
    "humidity": 0.6,
-   "australian": false
+   "australian": false,
+   "relief": "flat",
+   "relief_level": 0.25,
+   "relief_gain": 0.12,
+   "relief_cap": 10
   },
   {
    "id": "realterra:rocky_mountain_lakes",
    "weight": 1.2,
    "classes": [
-    "highland"
+    "mountain"
    ],
    "rare": false,
    "ocean": false,
@@ -358,7 +436,11 @@
    "sea_reach": 0,
    "temperature": -0.185,
    "humidity": 0.2,
-   "australian": false
+   "australian": false,
+   "relief": "mountain",
+   "relief_level": 1.0,
+   "relief_gain": 1.0,
+   "relief_cap": 0
   },
   {
    "id": "realterra:northern_california_redwoods",
@@ -375,7 +457,11 @@
    "sea_reach": 0,
    "temperature": -0.037,
    "humidity": 0.8,
-   "australian": false
+   "australian": false,
+   "relief": "hilly",
+   "relief_level": 0.85,
+   "relief_gain": 0.6,
+   "relief_cap": 70
   },
   {
    "id": "realterra:sichuan_travertine_lakes",
@@ -392,7 +478,11 @@
    "sea_reach": 0,
    "temperature": -0.037,
    "humidity": 0.6,
-   "australian": false
+   "australian": false,
+   "relief": "hilly",
+   "relief_level": 0.85,
+   "relief_gain": 0.6,
+   "relief_cap": 70
   },
   {
    "id": "realterra:sagano_bamboo_grove",
@@ -408,7 +498,11 @@
    "sea_reach": 0,
    "temperature": 0.037,
    "humidity": 0.8,
-   "australian": false
+   "australian": false,
+   "relief": "rolling",
+   "relief_level": 0.6,
+   "relief_gain": 0.3,
+   "relief_cap": 26
   },
   {
    "id": "realterra:alabaster_coast",
@@ -424,7 +518,11 @@
    "sea_reach": 0,
    "temperature": -0.037,
    "humidity": 0.4,
-   "australian": false
+   "australian": false,
+   "relief": "rolling",
+   "relief_level": 0.6,
+   "relief_gain": 0.3,
+   "relief_cap": 26
   },
   {
    "id": "realterra:saharan_erg",
@@ -440,7 +538,11 @@
    "sea_reach": 0,
    "temperature": 1.0,
    "humidity": -1.0,
-   "australian": false
+   "australian": false,
+   "relief": "rolling",
+   "relief_level": 0.6,
+   "relief_gain": 0.3,
+   "relief_cap": 26
   },
   {
    "id": "realterra:namib_coast",
@@ -456,7 +558,11 @@
    "sea_reach": 0,
    "temperature": 0.704,
    "humidity": -1.0,
-   "australian": false
+   "australian": false,
+   "relief": "rolling",
+   "relief_level": 0.6,
+   "relief_gain": 0.3,
+   "relief_cap": 26
   },
   {
    "id": "realterra:tuwaiq_escarpment",
@@ -473,7 +579,11 @@
    "sea_reach": 0,
    "temperature": 1.0,
    "humidity": -1.0,
-   "australian": false
+   "australian": false,
+   "relief": "hilly",
+   "relief_level": 0.85,
+   "relief_gain": 0.6,
+   "relief_cap": 70
   },
   {
    "id": "realterra:najd_rocky_desert",
@@ -489,7 +599,11 @@
    "sea_reach": 0,
    "temperature": 1.0,
    "humidity": -1.0,
-   "australian": false
+   "australian": false,
+   "relief": "rolling",
+   "relief_level": 0.6,
+   "relief_gain": 0.3,
+   "relief_cap": 26
   },
   {
    "id": "realterra:hejaz_wadis",
@@ -506,7 +620,11 @@
    "sea_reach": 0,
    "temperature": 1.0,
    "humidity": -1.0,
-   "australian": false
+   "australian": false,
+   "relief": "hilly",
+   "relief_level": 0.85,
+   "relief_gain": 0.6,
+   "relief_cap": 70
   },
   {
    "id": "realterra:colorado_plateau",
@@ -523,7 +641,11 @@
    "sea_reach": 0,
    "temperature": 1.0,
    "humidity": -1.0,
-   "australian": false
+   "australian": false,
+   "relief": "hilly",
+   "relief_level": 0.85,
+   "relief_gain": 0.6,
+   "relief_cap": 70
   },
   {
    "id": "realterra:hamersley_gorges",
@@ -540,7 +662,11 @@
    "sea_reach": 0,
    "temperature": 1.0,
    "humidity": -0.8,
-   "australian": true
+   "australian": true,
+   "relief": "hilly",
+   "relief_level": 0.85,
+   "relief_gain": 0.6,
+   "relief_cap": 70
   },
   {
    "id": "realterra:exmouth_peninsula",
@@ -556,7 +682,11 @@
    "sea_reach": 0,
    "temperature": 1.0,
    "humidity": -0.8,
-   "australian": true
+   "australian": true,
+   "relief": "flat",
+   "relief_level": 0.25,
+   "relief_gain": 0.12,
+   "relief_cap": 10
   },
   {
    "id": "realterra:great_rift_valley_savanna",
@@ -572,7 +702,11 @@
    "sea_reach": 0,
    "temperature": 0.852,
    "humidity": -1.0,
-   "australian": false
+   "australian": false,
+   "relief": "flat",
+   "relief_level": 0.25,
+   "relief_gain": 0.12,
+   "relief_cap": 10
   },
   {
    "id": "realterra:menabe_baobab_plains",
@@ -589,7 +723,11 @@
    "sea_reach": 0,
    "temperature": 0.852,
    "humidity": -0.4,
-   "australian": false
+   "australian": false,
+   "relief": "flat",
+   "relief_level": 0.25,
+   "relief_gain": 0.12,
+   "relief_cap": 10
   },
   {
    "id": "realterra:malagasy_highlands",
@@ -606,7 +744,11 @@
    "sea_reach": 0,
    "temperature": 0.407,
    "humidity": 0.4,
-   "australian": false
+   "australian": false,
+   "relief": "rolling",
+   "relief_level": 0.6,
+   "relief_gain": 0.3,
+   "relief_cap": 26
   },
   {
    "id": "realterra:northern_thai_rice_terraces",
@@ -623,7 +765,11 @@
    "sea_reach": 0,
    "temperature": 0.407,
    "humidity": 0.8,
-   "australian": false
+   "australian": false,
+   "relief": "hilly",
+   "relief_level": 0.85,
+   "relief_gain": 0.6,
+   "relief_cap": 70
   },
   {
    "id": "realterra:mu_cang_chai_terraces",
@@ -639,7 +785,11 @@
    "sea_reach": 0,
    "temperature": 0.333,
    "humidity": 0.8,
-   "australian": false
+   "australian": false,
+   "relief": "hilly",
+   "relief_level": 0.85,
+   "relief_gain": 0.6,
+   "relief_cap": 70
   },
   {
    "id": "realterra:ha_long_bay",
@@ -655,7 +805,11 @@
    "sea_reach": 50,
    "temperature": 0.481,
    "humidity": 0.8,
-   "australian": false
+   "australian": false,
+   "relief": "hilly",
+   "relief_level": 0.85,
+   "relief_gain": 0.6,
+   "relief_cap": 70
   },
   {
    "id": "realterra:phang_nga_bay",
@@ -671,7 +825,11 @@
    "sea_reach": 50,
    "temperature": 0.481,
    "humidity": 0.8,
-   "australian": false
+   "australian": false,
+   "relief": "hilly",
+   "relief_level": 0.85,
+   "relief_gain": 0.6,
+   "relief_cap": 70
   },
   {
    "id": "realterra:rocky_mountain_geyser_basin",
@@ -688,7 +846,11 @@
    "sea_reach": 0,
    "temperature": -0.111,
    "humidity": -0.2,
-   "australian": false
+   "australian": false,
+   "relief": "rolling",
+   "relief_level": 0.6,
+   "relief_gain": 0.3,
+   "relief_cap": 26
   },
   {
    "id": "realterra:wulingyuan_pillars",
@@ -705,7 +867,11 @@
    "sea_reach": 0,
    "temperature": 0.037,
    "humidity": 0.8,
-   "australian": false
+   "australian": false,
+   "relief": "hilly",
+   "relief_level": 0.85,
+   "relief_gain": 0.6,
+   "relief_cap": 70
   },
   {
    "id": "realterra:guilin_karst",
@@ -722,7 +888,11 @@
    "sea_reach": 0,
    "temperature": 0.037,
    "humidity": 0.6,
-   "australian": false
+   "australian": false,
+   "relief": "hilly",
+   "relief_level": 0.85,
+   "relief_gain": 0.6,
+   "relief_cap": 70
   },
   {
    "id": "realterra:moab_red_rock_country",
@@ -739,7 +909,11 @@
    "sea_reach": 0,
    "temperature": 1.0,
    "humidity": -1.0,
-   "australian": false
+   "australian": false,
+   "relief": "hilly",
+   "relief_level": 0.85,
+   "relief_gain": 0.6,
+   "relief_cap": 70
   },
   {
    "id": "realterra:bungle_bungle_range",
@@ -756,7 +930,11 @@
    "sea_reach": 0,
    "temperature": 1.0,
    "humidity": -0.8,
-   "australian": true
+   "australian": true,
+   "relief": "hilly",
+   "relief_level": 0.85,
+   "relief_gain": 0.6,
+   "relief_cap": 70
   },
   {
    "id": "realterra:maranhao_dunes",
@@ -772,7 +950,11 @@
    "sea_reach": 0,
    "temperature": 0.556,
    "humidity": 0.2,
-   "australian": false
+   "australian": false,
+   "relief": "flat",
+   "relief_level": 0.25,
+   "relief_gain": 0.12,
+   "relief_cap": 10
   },
   {
    "id": "realterra:socotra_coast",
@@ -788,7 +970,11 @@
    "sea_reach": 0,
    "temperature": 0.704,
    "humidity": -0.6,
-   "australian": false
+   "australian": false,
+   "relief": "rolling",
+   "relief_level": 0.6,
+   "relief_gain": 0.3,
+   "relief_cap": 26
   },
   {
    "id": "realterra:socotra_highlands",
@@ -805,7 +991,11 @@
    "sea_reach": 0,
    "temperature": 0.704,
    "humidity": -0.6,
-   "australian": false
+   "australian": false,
+   "relief": "rolling",
+   "relief_level": 0.6,
+   "relief_gain": 0.3,
+   "relief_cap": 26
   },
   {
    "id": "realterra:azores_volcanic_islands",
@@ -822,7 +1012,11 @@
    "sea_reach": 0,
    "temperature": 0.037,
    "humidity": 0.7,
-   "australian": false
+   "australian": false,
+   "relief": "mountain",
+   "relief_level": 1.0,
+   "relief_gain": 1.0,
+   "relief_cap": 0
   },
   {
    "id": "realterra:aeolian_volcanic_islands",
@@ -839,7 +1033,11 @@
    "sea_reach": 0,
    "temperature": 0.407,
    "humidity": -0.4,
-   "australian": false
+   "australian": false,
+   "relief": "mountain",
+   "relief_level": 1.0,
+   "relief_gain": 1.0,
+   "relief_cap": 0
   },
   {
    "id": "realterra:polar_ocean",
@@ -853,6 +1051,7 @@
    "bands": [
     "polar"
    ],
+   "floor": -102.5,
    "sea_reach": 0,
    "temperature": -0.852,
    "humidity": 0.0,
@@ -870,6 +1069,7 @@
     "cold",
     "temperate"
    ],
+   "floor": -10.0,
    "sea_reach": 0,
    "temperature": -0.111,
    "humidity": 0.0,
@@ -890,6 +1090,7 @@
     "arid",
     "tropical"
    ],
+   "floor": -277.5,
    "sea_reach": 0,
    "temperature": -0.111,
    "humidity": 0.0,
@@ -907,6 +1108,7 @@
     "cold",
     "temperate"
    ],
+   "floor": -175.0,
    "sea_reach": 0,
    "temperature": -0.185,
    "humidity": 0.0,
@@ -926,6 +1128,7 @@
     "arid",
     "tropical"
    ],
+   "floor": -315.0,
    "sea_reach": 0,
    "temperature": -0.185,
    "humidity": 0.0,
@@ -945,6 +1148,7 @@
     "arid",
     "tropical"
    ],
+   "floor": -251.0,
    "sea_reach": 0,
    "temperature": -0.037,
    "humidity": 0.0,
@@ -963,6 +1167,7 @@
     "arid",
     "tropical"
    ],
+   "floor": -250.0,
    "sea_reach": 0,
    "temperature": -0.037,
    "humidity": 0.0,
@@ -981,6 +1186,7 @@
     "temperate",
     "arid"
    ],
+   "floor": -91.0,
    "sea_reach": 0,
    "temperature": -0.037,
    "humidity": 0.0,
@@ -998,6 +1204,7 @@
     "arid",
     "tropical"
    ],
+   "floor": 47.5,
    "sea_reach": 0,
    "temperature": 0.111,
    "humidity": 0.0,
@@ -1015,6 +1222,7 @@
     "arid",
     "tropical"
    ],
+   "floor": 36.0,
    "sea_reach": 0,
    "temperature": 0.111,
    "humidity": 0.0,
@@ -1033,6 +1241,7 @@
     "tropical",
     "arid"
    ],
+   "floor": -202.5,
    "sea_reach": 0,
    "temperature": 0.111,
    "humidity": 0.0,
@@ -1051,6 +1260,7 @@
     "tropical",
     "arid"
    ],
+   "floor": 48.0,
    "sea_reach": 0,
    "temperature": 0.111,
    "humidity": 0.0,
@@ -1073,7 +1283,11 @@
     [
      "cold"
     ]
-   ]
+   ],
+   "relief": "rolling",
+   "relief_level": 0.6,
+   "relief_gain": 0.3,
+   "relief_cap": 26
   },
   {
    "id": "realterra:sahel_scrub",
@@ -1092,7 +1306,11 @@
     [
      "tropical"
     ]
-   ]
+   ],
+   "relief": "flat",
+   "relief_level": 0.25,
+   "relief_gain": 0.12,
+   "relief_cap": 10
   },
   {
    "id": "realterra:patagonian_forest",
@@ -1116,7 +1334,11 @@
      "hokkaido_volcanic_plain",
      "karelian_birch_forest"
     ]
-   ]
+   ],
+   "relief": "hilly",
+   "relief_level": 0.85,
+   "relief_gain": 0.6,
+   "relief_cap": 70
   },
   {
    "id": "realterra:kimberley_scrubland",
@@ -1135,7 +1357,11 @@
     [
      "@arid_not_australian"
     ]
-   ]
+   ],
+   "relief": "flat",
+   "relief_level": 0.25,
+   "relief_gain": 0.12,
+   "relief_cap": 10
   }
  ]
 }

@@ -7,7 +7,10 @@
       "mask": "realterra:overworld/landform/05_dunes_saharan_erg_mask",
       "noise": "realterra:landform_a",
       "noise2": "realterra:landform_b",
-      "params": {},
+      "params": {
+        "min_height": 12.0,
+        "max_height": 38.0
+      },
       "input": "realterra:overworld/landform/04_plateau_canyon_exmouth_peninsula"
     }
   }

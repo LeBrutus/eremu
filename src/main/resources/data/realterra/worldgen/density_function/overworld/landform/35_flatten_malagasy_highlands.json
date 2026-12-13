@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:flatten",
+      "mask": "realterra:overworld/landform/35_flatten_malagasy_highlands_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "floor": 70.0,
+        "keep": 0.3,
+        "relief": 12.0
+      },
+      "input": "realterra:overworld/landform/34_flatten_guilin_karst"
+    }
+  }
+}

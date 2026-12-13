@@ -22,6 +22,10 @@ CONFIG = {
     'rare_chance': 0.0,       # rare showcase biomes are now full-size cells with a low weight in their band
     'ocean_rare_chance': 0.0,
     'highland': 190,
+    # G4 §1: a highland cell whose probes span more than mountain_span and reach above mountain_top is a mountain cell
+    # (only mountain biomes take it; a band without any gives it a highland biome, flattened by its relief envelope)
+    'mountain_span': 160,
+    'mountain_top': 300,
     'shelf': -40,
     # climate field: a smooth seeded noise folded into the band sequence polar|cold|temperate|hot|temperate|cold|polar...
     # 'band_blocks' is the typical distance between band changes, 'climate_wavelength' the noise wavelength
@@ -36,7 +40,7 @@ CONFIG = {
     'transition_width': 420,  # transition biome strips (Part B: 300-800 blocks), centred on the band border
 }
 
-C, L, H, SHELF, DEEP = 'coast', 'lowland', 'highland', 'shelf', 'deep'
+C, L, H, SHELF, DEEP, M = 'coast', 'lowland', 'highland', 'shelf', 'deep', 'mountain'
 POLAR, COLD, TEMPERATE, ARID, TROPICAL = 'polar', 'cold', 'temperate', 'arid', 'tropical'
 RARE_W = 0.45   # weight of a rare showcase biome in its band (main biomes 1)
 
@@ -45,17 +49,17 @@ LAND = {
     # polar
     'antarctic_ice_sheet': ([L, H], 1, {'band': POLAR}),
     'antarctic_ice_shelf': ([C], 1, {'band': POLAR, 'sea_reach': 30}),
-    'antarctic_peninsula': ([H, C], 1, {'band': POLAR}),
+    'antarctic_peninsula': ([M, C], 1, {'band': POLAR}),
     'siberian_tundra': ([L, C], 1, {'band': POLAR}),
     'chukotka_tundra': ([C, L], 1, {'band': POLAR}),
     # cold temperate
     'south_iceland_coast': ([C], 1, {'band': COLD, 'sea_reach': 12}),
-    'icelandic_highlands': ([H, L], 1, {'band': COLD}),
+    'icelandic_highlands': ([M, H], 1, {'band': COLD}),
     'norwegian_fjords': ([C], 1, {'band': COLD, 'sea_reach': 40}),
-    'patagonian_andes': ([H], 1.2, {'band': COLD}),
+    'patagonian_andes': ([M], 1.2, {'band': COLD}),
     'patagonian_steppe': ([L, C], 1, {'band': COLD}),
     'fiordland': ([C], 1, {'band': COLD, 'sea_reach': 40}),
-    'southern_alps': ([H], 1.2, {'band': COLD}),
+    'southern_alps': ([M], 1.2, {'band': COLD}),
     'hokkaido_volcanic_plain': ([L, C], 1, {'band': COLD}),
     'black_forest': ([L, H], 1, {'band': COLD, 'new': True}),
     'karelian_birch_forest': ([L, C], 1, {'band': COLD, 'new': True}),
@@ -64,7 +68,7 @@ LAND = {
     'takachiho_gorge': ([L, H], 1, {'band': TEMPERATE}),
     'japanese_ginkgo_forest': ([L], 1, {'band': TEMPERATE}),
     'japanese_lily_fields': ([L, C], 1, {'band': TEMPERATE}),
-    'rocky_mountain_lakes': ([H], 1.2, {'band': TEMPERATE}),
+    'rocky_mountain_lakes': ([M], 1.2, {'band': TEMPERATE}),
     'northern_california_redwoods': ([L, C], 1, {'band': TEMPERATE}),
     'sichuan_travertine_lakes': ([L, H], 1, {'band': TEMPERATE}),
     'sagano_bamboo_grove': ([L], 1, {'band': TEMPERATE, 'new': True}),
@@ -133,6 +137,47 @@ RARE_OCEAN = {
 
 BANDS = [POLAR, COLD, TEMPERATE, ARID, TROPICAL]
 
+# G4 §1 (owner review of gallery G5): relief envelope of every land biome. The family sets how much relief the base
+# landscape may keep in the biome's cells (ReliefEnvelope.java); landforms (dunes, terraces, towers, canyons) add their
+# own planned relief afterwards. Envelope targets: max local relief per 500 blocks.
+RELIEF_FAMILIES = {
+    #            level: share of the cell's mean relief kept as plateau height; gain and cap: relief around it
+    'flat':     dict(max_relief=25, level=0.25, gain=0.12, cap=10),
+    'rolling':  dict(max_relief=60, level=0.6, gain=0.3, cap=26),
+    'hilly':    dict(max_relief=150, level=0.85, gain=0.6, cap=70),
+    'mountain': dict(max_relief=None, level=1.0, gain=1.0, cap=0),
+}
+RELIEF = {
+    'flat': ['chukotka_tundra', 'siberian_tundra', 'patagonian_steppe', 'menabe_baobab_plains', 'sahel_scrub',
+             'great_rift_valley_savanna', 'kimberley_scrubland', 'japanese_lily_fields', 'exmouth_peninsula',
+             'antarctic_ice_shelf', 'maranhao_dunes'],
+    'rolling': ['aso_grasslands', 'malagasy_highlands', 'black_forest', 'karelian_birch_forest', 'japanese_ginkgo_forest',
+                'sagano_bamboo_grove', 'hokkaido_volcanic_plain', 'najd_rocky_desert', 'saharan_erg', 'namib_coast',
+                'scandinavian_taiga', 'socotra_highlands', 'socotra_coast', 'antarctic_ice_sheet', 'rocky_mountain_geyser_basin',
+                'alabaster_coast', 'south_iceland_coast'],
+    'hilly': ['northern_california_redwoods', 'northern_thai_rice_terraces', 'mu_cang_chai_terraces', 'takachiho_gorge',
+              'colorado_plateau', 'moab_red_rock_country', 'hamersley_gorges', 'tuwaiq_escarpment', 'bungle_bungle_range',
+              'wulingyuan_pillars', 'guilin_karst', 'hejaz_wadis', 'sichuan_travertine_lakes', 'patagonian_forest',
+              'ha_long_bay', 'phang_nga_bay'],
+    'mountain': ['norwegian_fjords', 'fiordland', 'southern_alps', 'patagonian_andes', 'icelandic_highlands',
+                 'antarctic_peninsula', 'rocky_mountain_lakes', 'azores_volcanic_islands', 'aeolian_volcanic_islands'],
+}
+
+
+def relief_family(b):
+    for fam, bs in RELIEF.items():
+        if b in bs:
+            return fam
+    return None
+
+
+def relief_fields(b):
+    fam = relief_family(b)
+    if fam is None:
+        return {}
+    f = RELIEF_FAMILIES[fam]
+    return dict(relief=fam, relief_level=f['level'], relief_gain=f['gain'], relief_cap=f['cap'])
+
 
 def climate(defn):
     """Climate parameters (-1..1) of a biome from its JSON temperature and downfall."""
@@ -149,12 +194,17 @@ def entries(defs):
                 continue          # a planned biome not built yet (Round 2 batch 7)
             t, h = climate(defs[b])
             bands = extra.get('bands', [extra['band']] if 'band' in extra else [])
+            if ocean:
+                import archetypes
+                extra = dict(extra, floor=archetypes._floor(b))
             out.append(dict(id='realterra:' + b, weight=w, classes=classes, rare=rare, ocean=ocean, bands=bands,
-                            sea_reach=extra.get('sea_reach', 0), temperature=t, humidity=h, australian=extra.get('australian', False)))
+                            **({'floor': extra['floor']} if ocean else {}),
+                            sea_reach=extra.get('sea_reach', 0), temperature=t, humidity=h, australian=extra.get('australian', False),
+                            **relief_fields(b)))
     for b, rule in TRANSITIONS.items():
         t, h = climate(defs[b])
         out.append(dict(id='realterra:' + b, weight=0, classes=[], rare=False, ocean=False, bands=[], sea_reach=0,
-                        temperature=t, humidity=h, transition=rule['between']))
+                        temperature=t, humidity=h, transition=rule['between'], **relief_fields(b)))
     return out
 
 

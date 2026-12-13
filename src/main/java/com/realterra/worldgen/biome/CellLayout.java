@@ -33,7 +33,7 @@ import java.util.concurrent.atomic.AtomicReferenceArray;
 public final class CellLayout {
 
     // ---------------------------------------------------------------- configuration (resource realterra_cells.json)
-    public static final int COAST = 1, LOWLAND = 2, HIGHLAND = 4, SHELF = 8, DEEP = 16;
+    public static final int COAST = 1, LOWLAND = 2, HIGHLAND = 4, SHELF = 8, DEEP = 16, MOUNTAIN = 32;
 
     public static final class Entry {
         public String id;
@@ -44,6 +44,13 @@ public final class CellLayout {
         public double sea_reach;
         /** Climate parameters (-1..1) reported for the biome to the climate sampler (Streams Reflowing reads wetness). */
         public double temperature, humidity;
+        /**
+         * G4 relief envelope (tools/biome_cells.py RELIEF): share of the cell's mean relief kept as its plateau
+         * level, gain and soft cap (blocks, 0 = none) of the relief around that level. Mountain biomes: 1, 1, 0.
+         */
+        public double relief_level = 1, relief_gain = 1, relief_cap = 0;
+        /** G4 §2: ocean biomes' mean floor height (Y) that the base sea floor blends to across cell borders; NaN for none. */
+        public double floor = Double.NaN;
         /** Round 2: climate bands the biome may take a cell in (polar, cold, temperate, arid, tropical). */
         public List<String> bands = List.of();
         public boolean australian;
@@ -58,6 +65,8 @@ public final class CellLayout {
         public double rare_chance = 0.35, ocean_rare_chance = 0.12;
         /** Mean base height of a land cell's probes above which it is highland. */
         public double highland = 190;
+        /** G4: a highland cell whose probes span more than this (blocks) and reach above mountain_top is a mountain cell. */
+        public double mountain_span = 1e9, mountain_top = 1e9;
         /** An ocean cell is shelf if any probe's base height is above this. */
         public double shelf = 0;
         /** Climate field: blocks between band changes, wavelengths of the temperature and humidity noises. */
@@ -79,7 +88,7 @@ public final class CellLayout {
                 int m = 0;
                 for (String s : e.classes) m |= switch (s) {
                     case "coast" -> COAST; case "lowland" -> LOWLAND; case "highland" -> HIGHLAND;
-                    case "shelf" -> SHELF; case "deep" -> DEEP;
+                    case "shelf" -> SHELF; case "deep" -> DEEP; case "mountain" -> MOUNTAIN;
                     default -> throw new IllegalArgumentException("unknown cell class " + s);
                 };
                 e.mask = m;
@@ -147,8 +156,8 @@ public final class CellLayout {
     private final double[] spacing;
     private final AtomicReferenceArray<Cell>[] cells;
     /** Pools of biome indices per climate band and class bit, with cumulative weights (rare biomes included, light). */
-    private final int[][][] pool = new int[5][32][];
-    private final double[][][] poolWeight = new double[5][32][];
+    private final int[][][] pool = new int[5][64][];
+    private final double[][][] poolWeight = new double[5][64][];
     private final int[][] bandAll = new int[5][], bandOceanAll = new int[5][];
     private final int[] landAll, oceanAll;
     /** Transition biome per pair of main biomes (-1 none), [a * n + b]. */
@@ -165,7 +174,7 @@ public final class CellLayout {
         spacing = new double[]{c.land_spacing, c.ocean_spacing, c.rare_spacing};
         cells = new AtomicReferenceArray[]{new AtomicReferenceArray<Cell>(CACHE), new AtomicReferenceArray<Cell>(CACHE), new AtomicReferenceArray<Cell>(CACHE)};
         for (int band = 0; band < 5; band++) {
-            for (int bit : new int[]{COAST, LOWLAND, HIGHLAND, SHELF, DEEP}) buildPool(band, bit);
+            for (int bit : new int[]{COAST, LOWLAND, HIGHLAND, SHELF, DEEP, MOUNTAIN}) buildPool(band, bit);
             List<Integer> la = new ArrayList<>(), oa = new ArrayList<>();
             for (int i = 0; i < c.biomes.size(); i++) {
                 Entry e = c.biomes.get(i);
@@ -362,6 +371,7 @@ public final class CellLayout {
         }
         if (g == OCEAN) return max > CONFIG.shelf ? SHELF : DEEP;
         if (min < sea) return COAST;
+        if (max - min > CONFIG.mountain_span && max > CONFIG.mountain_top) return MOUNTAIN;
         return sum / 7 > CONFIG.highland ? HIGHLAND : LOWLAND;
     }
 
@@ -383,6 +393,9 @@ public final class CellLayout {
         }
         int[] p = pool[band][cls];
         double[] w = poolWeight[band][cls];
+        // G4: a band without mountain biomes gives its mountain cells a highland biome (its relief envelope then
+        // turns the range into a high plateau or hill country)
+        if (cls == MOUNTAIN && p.length == 0) { p = pool[band][HIGHLAND]; w = poolWeight[band][HIGHLAND]; }
         for (int roll = 0; roll < 32 && p.length > 0; roll++) {
             int bb = pick(p, w, rand(i, j, 50 + roll));
             if (!contains(taken, n, bb) && (roll >= 16 || !contains(near, m, bb))) return new Cell(i, j, x, z, cls, bb, band);
@@ -440,6 +453,41 @@ public final class CellLayout {
         for (int k = 0; k < ids.length; k++) if (t < cum[k]) return ids[k];
         return ids[ids.length - 1];
     }
+
+    /** Visitor of the land cells near a point: cell indices, unwarped site, biome and distance to its border (0 inside). */
+    public interface LandCellVisitor { void visit(long i, long j, double x, double z, int biome, double edge); }
+
+    /**
+     * G4 relief envelope: the land cell containing (x, z) (edge 0) and every other land cell whose border lies within
+     * `limit` warped blocks (edge = bisector distance), with the site unwarped once as classify() probes it.
+     */
+    public void landCellsNear(double x, double z, double limit, LandCellVisitor v) { cellsNear(LAND, x, z, limit, v); }
+
+    /** As landCellsNear, for the ocean grid. */
+    public void oceanCellsNear(double x, double z, double limit, LandCellVisitor v) { cellsNear(OCEAN, x, z, limit, v); }
+
+    private void cellsNear(int g, double x, double z, double limit, LandCellVisitor v) {
+        double wx = warpX(x, z), wz = warpZ(x, z);
+        Cell c = nearest(g, wx, wz);
+        visitCell(c, 0, v);
+        double dc = (c.x - wx) * (c.x - wx) + (c.z - wz) * (c.z - wz);
+        for (long a = c.i - 2; a <= c.i + 2; a++) for (long b = c.j - 2; b <= c.j + 2; b++) {
+            if (a == c.i && b == c.j) continue;
+            double sx = siteX(g, a, b), sz = siteZ(g, a, b);
+            double ds = (sx - wx) * (sx - wx) + (sz - wz) * (sz - wz);
+            double sep = Math.sqrt((sx - c.x) * (sx - c.x) + (sz - c.z) * (sz - c.z));
+            double d = (ds - dc) / (2 * sep);
+            if (d < limit) visitCell(cell(g, a, b), Math.max(0, d), v);
+        }
+    }
+
+    private void visitCell(Cell c, double edge, LandCellVisitor v) {
+        double x = c.x - (warpX(c.x, c.z) - c.x), z = c.z - (warpZ(c.x, c.z) - c.z);
+        v.visit(c.i, c.j, x, z, c.biome, edge);
+    }
+
+    /** Probe radius of classify() for land cells. */
+    public double probeRadius() { return 0.4 * spacing[LAND]; }
 
     /** For checks: {i, j, biome} of the cell of grid g (0 land, 1 ocean, 2 fine) at block (x, z). */
     public long[] cellAt(int g, double x, double z) {

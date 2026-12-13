@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:contour_terraces",
+      "mask": "realterra:overworld/landform/13_contour_terraces_northern_thai_rice_terraces_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "step": 3.0,
+        "reshape": 0.65,
+        "hill_base": 10.0,
+        "hill_height": 100.0
+      },
+      "input": "realterra:overworld/landform/12_towers_patagonian_andes"
+    }
+  }
+}

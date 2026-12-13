@@ -43,9 +43,12 @@ def square(a): return {'type': 'minecraft:square', 'argument': a}
 RT = 'realterra:overworld/'
 
 
-def warped(noise_id, stretch, warp):
-    return {'type': 'realterra:warped_noise', 'noise': noise_id, 'warp_x': 'realterra:warp_x', 'warp_z': 'realterra:warp_z',
-            'xz_scale': 0.25, 'warp': warp, 'stretch': stretch}
+def warped(noise_id, stretch, warp, aniso=1.0):
+    d = {'type': 'realterra:warped_noise', 'noise': noise_id, 'warp_x': 'realterra:warp_x', 'warp_z': 'realterra:warp_z',
+         'xz_scale': 0.25, 'warp': warp, 'stretch': stretch}
+    if aniso != 1.0:
+        d['aniso'] = aniso
+    return d
 
 
 # ---------------------------------------------------------------- dimension type
@@ -106,9 +109,13 @@ EROSION_FILTER = {'strength': 0.12, 'octaves': 3, 'cell': 64.0, 'lacunarity': 0.
 
 def density_functions():
     df = {}
-    df['continents'] = flat(cc(add(CONTINENT_SHIFT, warped('realterra:continentalness', 'terrain', TERRAIN_WARP))))
-    df['erosion'] = flat(cc(warped('realterra:erosion', 'terrain', TERRAIN_WARP)))
-    df['ridges'] = flat(cc(warped('realterra:ridge', 'terrain', TERRAIN_WARP)))
+    # G4 §2: spawn on land: continentalness raised around the origin (full within 2,500 blocks, gone by 9,000), so the
+    # spawn search near 0,0 finds land on every seed
+    df['continents'] = flat(cc(add(add(CONTINENT_SHIFT, {'type': 'realterra:origin_land', 'amount': 0.28, 'inner': 2500.0, 'outer': 9000.0}),
+                                   warped('realterra:continentalness', 'terrain', TERRAIN_WARP))))
+    # G4 §1: mountain belts (low erosion) and their ridge lines stretched along a structural grain: ranges, not cones
+    df['erosion'] = flat(cc(warped('realterra:erosion', 'terrain', TERRAIN_WARP, aniso=3.0)))
+    df['ridges'] = flat(cc(warped('realterra:ridge', 'terrain', TERRAIN_WARP, aniso=2.5)))
     df['spurs'] = cc(warped('realterra:spur', 'terrain', TERRAIN_WARP / 2))   # 2D-only inputs: no eager flat_cache
     # climate: spread evenly over -1..1 (normal CDF), so equal-width climate bands cover equal areas
     df['temperature'] = c2d(cc(uniform(warped('realterra:temperature', 'climate', CLIMATE_WARP), CLIMATE_SIGMA['temperature'])))
@@ -117,13 +124,17 @@ def density_functions():
                       'ridges': RT + 'ridges', 'spurs': RT + 'spurs', 'output': out}
     # round 2 islands (Part B 1.10): Socotra, Azores and Aeolian islands and rocky islets raised out of the open ocean
     # (tools: IslandField); RT_NOISLANDS=1 at run time turns them off for A/B checks
-    df['base_height'] = c2d(cc({'type': 'realterra:islands', 'noise': 'realterra:landform_a', 'input': cc(th('height'))}, tiled=True))
+    df['raw_height'] = c2d(cc(th('height'), tiled=True))
+    df['base_height'] = c2d(cc({'type': 'realterra:islands', 'noise': 'realterra:landform_a', 'input': RT + 'raw_height'}, tiled=True))
     # cell-based biome placement (tools/biome_cells.py): the climate the cells report, for the router's climate slots
     for out in ('temperature', 'humidity'):
         df['cell_' + out] = c2d(cc({'type': 'realterra:biome_cells', 'noise': 'realterra:landform_a', 'height': RT + 'base_height', 'output': out}))
     # round 2 B6 (spec A4.6): analytic slope-aligned gully filter on the base form, before the landforms (rock
     # structure goes on top of erosion); the surface reads ridge and wear from the wired filter (WiredMasks.erosion)
-    df['eroded'] = c2d(cc({'type': 'realterra:erosion_filter', 'input': RT + 'base_height', 'params': EROSION_FILTER}))
+    # G4 §1: relief limited to each biome's envelope (flat / rolling / hilly / mountain), blended over cell borders
+    df['relief'] = c2d(cc({'type': 'realterra:relief_envelope', 'noise': 'realterra:landform_a', 'cells': RT + 'base_height',
+                           'input': RT + 'base_height', 'raw': RT + 'raw_height', 'base': cc(th('base')), 'inland': cc(th('inland')), 'blend': 350.0}, tiled=True))
+    df['eroded'] = c2d(cc({'type': 'realterra:erosion_filter', 'input': RT + 'relief', 'params': EROSION_FILTER}))
     # landform archetypes chained onto the base height; each fades with its own climate mask
     h, pillars = RT + 'eroded', []
     for i, (kind, bs, params, opts) in enumerate(archetypes.INSTANCES):

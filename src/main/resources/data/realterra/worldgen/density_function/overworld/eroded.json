@@ -4,7 +4,7 @@
     "type": "realterra:column_cache",
     "argument": {
       "type": "realterra:erosion_filter",
-      "input": "realterra:overworld/base_height",
+      "input": "realterra:overworld/relief",
       "params": {
         "strength": 0.12,
         "octaves": 3,

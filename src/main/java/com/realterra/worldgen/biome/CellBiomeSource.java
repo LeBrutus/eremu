@@ -120,14 +120,17 @@ public class CellBiomeSource extends BiomeSource {
     }
 
     /**
-     * Vanilla's cave biomes, 25 blocks or more under the base terrain (the cheap 2D height: /locate samples 24
-     * heights per column, and the full landform chain per column would make it slow). Null above them.
+     * Vanilla's cave biomes, 25 blocks or more under the final terrain (G4: was the base height, which put them on
+     * the surface where landforms or the relief envelope lower the ground). Null above them.
      */
     private Holder<Biome> cave(int x, int y, int z, Climate.Sampler sampler) {
         CellLayout l = layout(sampler);
         if (l == null) return null;
         DensityFunction.SinglePointContext at = new DensityFunction.SinglePointContext(x, y, z);
-        double depth = (l.height.compute(at) - y) / 128.0;
+        // G4: depth under the final terrain (the router's depth function, column-cached), not the base height: the
+        // relief envelope, terraces and flattened biomes sit well below the base height, and cave biomes measured
+        // from it reached the surface there (deep dark on the Thai and Mu Cang Chai terraces)
+        double depth = sampler.depth().compute(at);
         if (depth <= 0.2) return null;
         double e = sampler.erosion().compute(at);
         if (depth > 1.05 && e < -0.375 && deepDark.isPresent()) return deepDark.get();

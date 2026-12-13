@@ -18,12 +18,14 @@ import static com.realterra.worldgen.TerrainConstants.*;
  *
  * output = height     surface Y of the base landscape
  * output = steepness  0..1 slope of that surface (1 = about 56 degrees or steeper)
+ * output = base       G4: the continental profile alone (no hills, mountains or valleys), vertically scaled
+ * output = inland     G4: 0..1 share of inland relief (0 at the coast and at sea)
  */
 public record TerrainHeight(DensityFunction continents, DensityFunction erosion, DensityFunction ridges, DensityFunction spurs, Output output)
         implements DensityFunction {
 
     public enum Output implements StringRepresentable {
-        HEIGHT("height"), STEEPNESS("steepness");
+        HEIGHT("height"), STEEPNESS("steepness"), BASE("base"), INLAND("inland");
         public static final Codec<Output> CODEC = StringRepresentable.fromEnum(Output::values);
         private final String name;
         Output(String n) { this.name = n; }
@@ -42,6 +44,8 @@ public record TerrainHeight(DensityFunction continents, DensityFunction erosion,
     @Override
     public double compute(FunctionContext ctx) {
         if (output == Output.HEIGHT) return heightAt(ctx);
+        if (output == Output.BASE) return scaled(piecewise(continents.compute(ctx), CONT_KNOTS, CONT_HEIGHTS));
+        if (output == Output.INLAND) return smoothstep(INLAND_START, INLAND_FULL, continents.compute(ctx));
         int x = ctx.blockX(), z = ctx.blockZ(), d = STEEPNESS_STEP;
         double e = heightAt(new SinglePointContext(x + d, 0, z)), w = heightAt(new SinglePointContext(x - d, 0, z));
         double n = heightAt(new SinglePointContext(x, 0, z - d)), s = heightAt(new SinglePointContext(x, 0, z + d));
@@ -83,6 +87,10 @@ public record TerrainHeight(DensityFunction continents, DensityFunction erosion,
         // gentle relief on the sea floor
         land += (1.0 - inland) * Mth.clamp((SEA_LEVEL - base) / 60.0, 0.0, 1.0) * SEAFLOOR_RELIEF * (spur - 0.5);
 
+        return scaled(land);
+    }
+
+    static double scaled(double land) {
         double v = RealTerraConfig.get().verticalScale / 2.5;
         if (land > SEA_LEVEL) land = SEA_LEVEL + (land - SEA_LEVEL) * v;
         return Mth.clamp(land, MIN_Y + 16, MAX_Y - 32);
@@ -109,7 +117,7 @@ public record TerrainHeight(DensityFunction continents, DensityFunction erosion,
     @Override public DensityFunction mapAll(Visitor v) {
         return v.apply(new TerrainHeight(continents.mapAll(v), erosion.mapAll(v), ridges.mapAll(v), spurs.mapAll(v), output));
     }
-    @Override public double minValue() { return output == Output.HEIGHT ? MIN_Y : 0; }
-    @Override public double maxValue() { return output == Output.HEIGHT ? MAX_Y : 1; }
+    @Override public double minValue() { return output == Output.HEIGHT || output == Output.BASE ? MIN_Y : 0; }
+    @Override public double maxValue() { return output == Output.HEIGHT || output == Output.BASE ? MAX_Y : 1; }
     @Override public KeyDispatchDataCodec<? extends DensityFunction> codec() { return CODEC; }
 }

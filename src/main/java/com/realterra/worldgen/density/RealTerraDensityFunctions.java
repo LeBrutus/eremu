@@ -18,6 +18,8 @@ public final class RealTerraDensityFunctions {
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("column_cache"), ColumnCache.DATA_CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("soft_cap"), SoftCap.DATA_CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("islands"), Islands.DATA_CODEC);
+        Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("relief_envelope"), ReliefEnvelope.DATA_CODEC);
+        Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("origin_land"), OriginLand.DATA_CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("uniform"), Uniform.DATA_CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("giant_caverns"), GiantCaverns.DATA_CODEC);
         Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, RealTerra.id("erosion_filter"), ErosionFilter.DATA_CODEC);

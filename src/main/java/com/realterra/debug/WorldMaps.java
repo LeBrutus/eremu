@@ -85,6 +85,19 @@ public final class WorldMaps {
         Path hp = dir.resolve(name + "_height.png"), bp = dir.resolve(name + "_biome.png"), lp = dir.resolve(name + "_biome_legend.txt");
         ImageIO.write(hImg, "png", hp.toFile());
         ImageIO.write(bImg, "png", bp.toFile());
+        // G4: raw grids for tools/relief_gate.py (heights as little-endian float32, biome index per pixel as uint16,
+        // row = z, column = x), plus the index -> biome id list
+        {
+            List<String> names = new ArrayList<>(counts.keySet());
+            Map<String, Integer> idx = new HashMap<>();
+            for (int k = 0; k < names.size(); k++) idx.put(names.get(k), k);
+            var hb = java.nio.ByteBuffer.allocate(px * px * 4).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+            var bb = java.nio.ByteBuffer.allocate(px * px * 2).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+            for (int j = 0; j < px; j++) for (int i = 0; i < px; i++) { hb.putFloat((float) h[i][j]); bb.putShort((short) (int) idx.get(ids[i][j])); }
+            Files.write(dir.resolve(name + "_height.f32"), hb.array());
+            Files.write(dir.resolve(name + "_biome.u16"), bb.array());
+            Files.write(dir.resolve(name + "_biome_ids.txt"), (centerX + " " + centerZ + " " + size + " " + step + "\n" + String.join("\n", names) + "\n").getBytes());
+        }
         String[] cn = {"temperature", "humidity", "continentalness", "erosion", "weirdness"};
         for (int k = 0; k < 5; k++) ImageIO.write(cImg[k], "png", dir.resolve(name + "_climate_" + cn[k] + ".png").toFile());
         Map<String, List<double[]>> regions = regionSizes(ids, step);

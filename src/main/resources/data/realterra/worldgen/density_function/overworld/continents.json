@@ -4,7 +4,16 @@
     "type": "realterra:column_cache",
     "argument": {
       "type": "minecraft:add",
-      "argument1": -0.19,
+      "argument1": {
+        "type": "minecraft:add",
+        "argument1": -0.19,
+        "argument2": {
+          "type": "realterra:origin_land",
+          "amount": 0.28,
+          "inner": 2500.0,
+          "outer": 9000.0
+        }
+      },
       "argument2": {
         "type": "realterra:warped_noise",
         "noise": "realterra:continentalness",

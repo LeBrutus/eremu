@@ -16,7 +16,7 @@ INSTANCES = [
     ('plateau_canyon', ['hamersley_gorges'], {'lift': 50, 'step': 12, 'canyon_depth': 0}, {}),
     ('plateau_canyon', ['exmouth_peninsula'], {'lift': 40, 'step': 10, 'canyon_depth': 0}, {}),   # round 2: gorges from the river network
     # dune fields (Maranhao's interdune lagoons are a feature after terrain: realterra:dune_lagoons)
-    ('dunes', ['saharan_erg'], {}, {}),
+    ('dunes', ['saharan_erg'], {'min_height': 12, 'max_height': 38}, {}),   # G4: rolling envelope (dune relief only); G4c redoes the dune model
     ('dunes', ['namib_coast'], {'max_height': 50, 'angle': 1.9, 'wavelength': 260}, {}),
     # Maranhao: tall white dunes (10-40 blocks) right behind the beach (the mask is full from the coast, not 8 blocks
     # above sea level as for other land), rain-water lagoons in the hollows
@@ -25,9 +25,8 @@ INSTANCES = [
     # flooded U-valleys; the mask reaches out over the shallow sea (sea_reach) so the troughs open to it between skerries
     ('u_valley', ['norwegian_fjords', 'fiordland'], {}, {}),
     # volcanic cones
-    ('cones', ['hokkaido_volcanic_plain'], {}, {}),
+    ('cones', ['hokkaido_volcanic_plain'], {'cell': 3400, 'chance': 0.9, 'height': 480, 'radius': 900}, {}),   # G4: one dominant volcano per plain
     ('cones', ['icelandic_highlands'], {'chance': 0.35, 'height': 450}, {}),
-    ('cones', ['southern_alps'], {'chance': 0.25, 'height': 500, 'crater_depth': 25}, {}),
     ('domes', ['bungle_bungle_range'], {}, {}),
     ('towers', ['patagonian_andes'], {}, {}),
     ('contour_terraces', ['northern_thai_rice_terraces'], {'step': 3, 'reshape': 0.65, 'hill_base': 10, 'hill_height': 100}, {}),
@@ -128,6 +127,8 @@ def mask_json(biomes, opts, RT):
     m = {'type': 'realterra:cell_mask', 'noise': 'realterra:landform_a', 'height': RT + 'base_height',
          'biomes': ['realterra:' + b for b in biomes], 'fade': float(opts.get('fade', 80))}
     if all(biome_cells.is_ocean(b) for b in biomes):
+        # G4 §2: ocean landforms fade over 400 blocks into the blended floor (ReliefEnvelope), no walls at cell borders
+        m['fade'] = float(opts.get('fade', 400))
         m['ocean_ramp'] = float(round(max(20.0, 0.6 * (SEA - min(_floor(b) for b in biomes))), 1))
     else:
         reach = max(biome_cells.sea_reach(b) for b in biomes)

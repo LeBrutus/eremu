@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:rock_hills",
+      "mask": "realterra:overworld/landform/44_rock_hills_karelian_birch_forest_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "min_height": 15.0,
+        "max_height": 40.0,
+        "sink": 0.3,
+        "dome": 1.0,
+        "cell": 220.0,
+        "aspect_lo": 1.4,
+        "aspect_hi": 2.0,
+        "chance": 0.35
+      },
+      "input": "realterra:overworld/landform/43_rock_hills_hejaz_wadis"
+    }
+  }
+}

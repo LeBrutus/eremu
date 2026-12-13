@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:cache_2d",
+  "argument": {
+    "type": "realterra:column_cache",
+    "argument": {
+      "type": "realterra:oasis",
+      "mask": "realterra:overworld/landform/48_oasis_saharan_erg_mask",
+      "noise": "realterra:landform_a",
+      "noise2": "realterra:landform_b",
+      "params": {
+        "cell": 1500.0,
+        "chance": 0.6,
+        "radius": 48.0,
+        "depth": 4.0,
+        "coast": 40.0,
+        "mask_out": 1.0
+      },
+      "input": "realterra:overworld/landform/47_rock_hills_saharan_erg"
+    }
+  }
+}
