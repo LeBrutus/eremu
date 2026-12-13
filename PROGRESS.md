@@ -15,7 +15,7 @@ Gallery: `docs/gallery/index.html` (open offline; images are in `docs/gallery/im
 
 | # | Problem | Where | Status |
 | --- | --- | --- | --- |
-| 1 | Flowing-water sheets over whole mountainsides: the waterfall feature took any 1:1 slope for a cliff and the water spread over every terrace step | Southern Alps, Patagonian Andes, Icelandic highlands, Hamersley, Norwegian fjords, Wulingyuan, ginkgo forest | G2b fix written, testing |
+| 1 | Flowing-water sheets over whole mountainsides: the waterfall feature took any 1:1 slope for a cliff and the water spread over every terrace step | Southern Alps, Patagonian Andes, Icelandic highlands, Hamersley, Norwegian fjords, Wulingyuan, ginkgo forest | G2c fixed in the after shots (gallery before/after), gates pending |
 | 2 | Rock rafts floating on the open sea (underwater outcrops built on the water surface) | Abyssal plain, Great Barrier Reef, Gulf, Monterey, Maldives | G2 fixed, gates pending |
 | 3 | Dry ground below sea level beside the sea | Alabaster 85% of land samples, Menabe 67%, Moab 39%, Patagonian steppe 22% | G2 fixed (alabaster 1%, Moab 0%), gates pending |
 | 4 | Flat vertical faces with vertical stripes on sea towers; one flat-topped slab ~30x100 | Phang Nga Bay (appears beside many ocean biomes), Guilin, South Iceland | open |
