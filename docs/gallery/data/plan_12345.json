@@ -1,0 +1,2020 @@
+[
+ {
+  "biome": "abyssal_plain",
+  "kind": "seabed",
+  "why": "seabed relief",
+  "samples": 62500,
+  "area_fraction": 1.0,
+  "ocean_fraction": 1.0,
+  "interior": [
+   -7703,
+   524
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   -7491,
+   140
+  ],
+  "signature_height": -301.0,
+  "relief50_max": 375.0,
+  "height_range": [
+   -315.0,
+   66.0
+  ],
+  "facing": 90,
+  "located": [
+   -7699,
+   528
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "aeolian_volcanic_islands",
+  "kind": "relief",
+  "why": "highest relief (68 blocks in 50)",
+  "samples": 52086,
+  "area_fraction": 0.833,
+  "ocean_fraction": 0.01,
+  "interior": [
+   3090,
+   -2706
+  ],
+  "interior_edge_dist": 212,
+  "signature": [
+   3370,
+   -3202
+  ],
+  "signature_height": 60.0,
+  "relief50_max": 68.0,
+  "height_range": [
+   40.0,
+   289.0
+  ],
+  "facing": 235,
+  "located": [
+   2958,
+   -2846
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "alabaster_coast",
+  "kind": "coast",
+  "why": "land next to the sea, highest relief",
+  "samples": 30089,
+  "area_fraction": 0.481,
+  "ocean_fraction": 0.22,
+  "interior": [
+   -11826,
+   10729
+  ],
+  "interior_edge_dist": 288,
+  "signature": [
+   -12130,
+   10161
+  ],
+  "signature_height": 123.0,
+  "relief50_max": 78.0,
+  "height_range": [
+   32.0,
+   123.0
+  ],
+  "facing": 84,
+  "located": [
+   -11906,
+   10621
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "antarctic_ice_sheet",
+  "kind": "relief",
+  "why": "highest relief (203 blocks in 50)",
+  "samples": 56429,
+  "area_fraction": 0.903,
+  "ocean_fraction": 0.0,
+  "interior": [
+   -24380,
+   14351
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   -24608,
+   14555
+  ],
+  "signature_height": 186.0,
+  "relief50_max": 203.0,
+  "height_range": [
+   65.0,
+   318.0
+  ],
+  "facing": 208,
+  "located": [
+   -24372,
+   14315
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "antarctic_ice_shelf",
+  "kind": "coast",
+  "why": "land next to the sea, highest relief",
+  "samples": 59550,
+  "area_fraction": 0.953,
+  "ocean_fraction": 0.01,
+  "interior": [
+   -16869,
+   10238
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   -16801,
+   9806
+  ],
+  "signature_height": 105.0,
+  "relief50_max": 145.0,
+  "height_range": [
+   -26.0,
+   115.0
+  ],
+  "facing": 189,
+  "located": [
+   -16857,
+   10222
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "antarctic_peninsula",
+  "kind": "relief",
+  "why": "highest relief (347 blocks in 50)",
+  "samples": 58661,
+  "area_fraction": 0.939,
+  "ocean_fraction": 0.0,
+  "interior": [
+   -17237,
+   12884
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   -16921,
+   12560
+  ],
+  "signature_height": 670.0,
+  "relief50_max": 347.0,
+  "height_range": [
+   90.0,
+   912.0
+  ],
+  "facing": 263,
+  "located": [
+   -17345,
+   12872
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "aso_grasslands",
+  "kind": "relief",
+  "why": "highest relief (99 blocks in 50)",
+  "samples": 51885,
+  "area_fraction": 0.83,
+  "ocean_fraction": 0.05,
+  "interior": [
+   -11786,
+   12336
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   -11562,
+   12112
+  ],
+  "signature_height": 69.0,
+  "relief50_max": 99.0,
+  "height_range": [
+   -27.0,
+   152.0
+  ],
+  "facing": 287,
+  "located": [
+   -11686,
+   12332
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "azores_volcanic_islands",
+  "kind": "relief",
+  "why": "highest relief (219 blocks in 50)",
+  "samples": 30771,
+  "area_fraction": 0.492,
+  "ocean_fraction": 0.03,
+  "interior": [
+   -2409,
+   1473
+  ],
+  "interior_edge_dist": 152,
+  "signature": [
+   -2349,
+   1941
+  ],
+  "signature_height": 66.0,
+  "relief50_max": 227.0,
+  "height_range": [
+   28.0,
+   208.0
+  ],
+  "facing": 124,
+  "located": [
+   -2361,
+   1513
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "black_forest",
+  "kind": "relief",
+  "why": "highest relief (82 blocks in 50)",
+  "samples": 58277,
+  "area_fraction": 0.932,
+  "ocean_fraction": 0.0,
+  "interior": [
+   -24249,
+   6614
+  ],
+  "interior_edge_dist": 256,
+  "signature": [
+   -24353,
+   7142
+  ],
+  "signature_height": 103.0,
+  "relief50_max": 82.0,
+  "height_range": [
+   38.0,
+   218.0
+  ],
+  "facing": 285,
+  "located": [
+   -24493,
+   6862
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "bungle_bungle_range",
+  "kind": "relief",
+  "why": "highest relief (116 blocks in 50)",
+  "samples": 61952,
+  "area_fraction": 0.991,
+  "ocean_fraction": 0.0,
+  "interior": [
+   -525,
+   6960
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   -261,
+   7344
+  ],
+  "signature_height": 80.0,
+  "relief50_max": 116.0,
+  "height_range": [
+   44.0,
+   168.0
+  ],
+  "facing": 4,
+  "located": [
+   -481,
+   7144
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "chukotka_tundra",
+  "kind": "lake",
+  "why": "inland water",
+  "samples": 58364,
+  "area_fraction": 0.934,
+  "ocean_fraction": 0.0,
+  "interior": [
+   -20306,
+   12013
+  ],
+  "interior_edge_dist": 256,
+  "signature": [
+   -19654,
+   12013
+  ],
+  "signature_height": 95.0,
+  "relief50_max": 87.0,
+  "height_range": [
+   35.0,
+   251.0
+  ],
+  "facing": 57,
+  "located": [
+   -20058,
+   12261
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "colorado_plateau",
+  "kind": "canyon",
+  "why": "water 55 blocks below the rim",
+  "samples": 58988,
+  "area_fraction": 0.944,
+  "ocean_fraction": 0.0,
+  "interior": [
+   1691,
+   9369
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   1935,
+   8993
+  ],
+  "signature_height": 47.0,
+  "relief50_max": 97.0,
+  "height_range": [
+   37.0,
+   192.0
+  ],
+  "facing": 274,
+  "located": [
+   1719,
+   9381
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "coral_triangle_shallows",
+  "kind": "seabed",
+  "why": "seabed relief",
+  "samples": 35106,
+  "area_fraction": 0.562,
+  "ocean_fraction": 1.0,
+  "interior": [
+   1132,
+   1522
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   1648,
+   1218
+  ],
+  "signature_height": 41.0,
+  "relief50_max": 154.0,
+  "height_range": [
+   18.0,
+   171.0
+  ],
+  "facing": 127,
+  "located": [
+   1228,
+   1658
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "emperor_seamounts",
+  "kind": "seabed",
+  "why": "seabed relief",
+  "samples": 62500,
+  "area_fraction": 1.0,
+  "ocean_fraction": 1.0,
+  "interior": [
+   -4459,
+   -639
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   -3991,
+   -1107
+  ],
+  "signature_height": -187.0,
+  "relief50_max": 33.0,
+  "height_range": [
+   -274.0,
+   -168.0
+  ],
+  "facing": 89,
+  "located": [
+   -4455,
+   -635
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "exmouth_peninsula",
+  "kind": "coast",
+  "why": "land next to the sea, highest relief",
+  "samples": 27116,
+  "area_fraction": 0.434,
+  "ocean_fraction": 0.21,
+  "interior": [
+   -3224,
+   5207
+  ],
+  "interior_edge_dist": 300,
+  "signature": [
+   -3160,
+   4819
+  ],
+  "signature_height": 100.0,
+  "relief50_max": 66.0,
+  "height_range": [
+   33.0,
+   124.0
+  ],
+  "facing": 139,
+  "located": [
+   -3188,
+   5015
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "fiordland",
+  "kind": "relief",
+  "why": "highest relief (536 blocks in 50)",
+  "samples": 44048,
+  "area_fraction": 0.705,
+  "ocean_fraction": 0.1,
+  "interior": [
+   -1441,
+   -19965
+  ],
+  "interior_edge_dist": 252,
+  "signature": [
+   -1685,
+   -19501
+  ],
+  "signature_height": 80.0,
+  "relief50_max": 536.0,
+  "height_range": [
+   -251.0,
+   308.0
+  ],
+  "facing": 342,
+  "located": [
+   -1193,
+   -19921
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "great_barrier_reef",
+  "kind": "seabed",
+  "why": "seabed relief",
+  "samples": 46336,
+  "area_fraction": 0.741,
+  "ocean_fraction": 1.0,
+  "interior": [
+   2954,
+   -3758
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   2666,
+   -3438
+  ],
+  "signature_height": 15.0,
+  "relief50_max": 63.0,
+  "height_range": [
+   -5.0,
+   61.0
+  ],
+  "facing": 152,
+  "located": [
+   2954,
+   -3590
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "great_blue_hole",
+  "kind": "seabed",
+  "why": "seabed relief",
+  "samples": 44496,
+  "area_fraction": 0.712,
+  "ocean_fraction": 1.0,
+  "interior": [
+   807,
+   2696
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   355,
+   2616
+  ],
+  "signature_height": 45.0,
+  "relief50_max": 357.0,
+  "height_range": [
+   -310.0,
+   115.0
+  ],
+  "facing": 97,
+  "located": [
+   847,
+   2816
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "great_rift_valley_savanna",
+  "kind": "relief",
+  "why": "highest relief (64 blocks in 50)",
+  "samples": 53591,
+  "area_fraction": 0.857,
+  "ocean_fraction": 0.0,
+  "interior": [
+   1632,
+   14734
+  ],
+  "interior_edge_dist": 272,
+  "signature": [
+   1516,
+   14242
+  ],
+  "signature_height": 104.0,
+  "relief50_max": 64.0,
+  "height_range": [
+   25.0,
+   128.0
+  ],
+  "facing": 319,
+  "located": [
+   1408,
+   14582
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "guilin_karst",
+  "kind": "relief",
+  "why": "highest relief (203 blocks in 50)",
+  "samples": 29540,
+  "area_fraction": 0.473,
+  "ocean_fraction": 0.12,
+  "interior": [
+   5644,
+   13563
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   5876,
+   13643
+  ],
+  "signature_height": 76.0,
+  "relief50_max": 203.0,
+  "height_range": [
+   24.0,
+   267.0
+  ],
+  "facing": 267,
+  "located": [
+   5464,
+   13571
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "gulf_of_mexico_brine_pool",
+  "kind": "seabed",
+  "why": "seabed relief",
+  "samples": 818,
+  "area_fraction": 0.013,
+  "ocean_fraction": 1.0,
+  "interior": [
+   2368,
+   2816
+  ],
+  "interior_edge_dist": 24,
+  "signature": [
+   2156,
+   3288
+  ],
+  "signature_height": 14.0,
+  "relief50_max": 65.0,
+  "height_range": [
+   -35.0,
+   54.0
+  ],
+  "facing": 293,
+  "located": [
+   2376,
+   2808
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "gulf_of_mexico_brine_pools",
+  "kind": "seabed",
+  "why": "seabed relief",
+  "samples": 49991,
+  "area_fraction": 0.8,
+  "ocean_fraction": 1.0,
+  "interior": [
+   3642,
+   3809
+  ],
+  "interior_edge_dist": 284,
+  "signature": [
+   3870,
+   4201
+  ],
+  "signature_height": -51.0,
+  "relief50_max": 215.0,
+  "height_range": [
+   -100.0,
+   34.0
+  ],
+  "facing": 225,
+  "located": [
+   3566,
+   4017
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "ha_long_bay",
+  "kind": "coast",
+  "why": "land next to the sea, highest relief",
+  "samples": 51348,
+  "area_fraction": 0.822,
+  "ocean_fraction": 0.0,
+  "interior": [
+   1681,
+   5328
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   2081,
+   4828
+  ],
+  "signature_height": 146.0,
+  "relief50_max": 153.0,
+  "height_range": [
+   13.0,
+   244.0
+  ],
+  "facing": 136,
+  "located": [
+   1605,
+   5284
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "hamersley_gorges",
+  "kind": "canyon",
+  "why": "water 173 blocks below the rim",
+  "samples": 52180,
+  "area_fraction": 0.835,
+  "ocean_fraction": 0.0,
+  "interior": [
+   -2411,
+   12124
+  ],
+  "interior_edge_dist": 244,
+  "signature": [
+   -2295,
+   12348
+  ],
+  "signature_height": 270.0,
+  "relief50_max": 389.0,
+  "height_range": [
+   28.0,
+   919.0
+  ],
+  "facing": 48,
+  "located": [
+   -2623,
+   12384
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "hejaz_wadis",
+  "kind": "canyon",
+  "why": "water 58 blocks below the rim",
+  "samples": 60193,
+  "area_fraction": 0.963,
+  "ocean_fraction": 0.0,
+  "interior": [
+   478,
+   12133
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   662,
+   12097
+  ],
+  "signature_height": 92.0,
+  "relief50_max": 139.0,
+  "height_range": [
+   38.0,
+   291.0
+  ],
+  "facing": 350,
+  "located": [
+   474,
+   12129
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "hokkaido_volcanic_plain",
+  "kind": "relief",
+  "why": "highest relief (59 blocks in 50)",
+  "samples": 29449,
+  "area_fraction": 0.471,
+  "ocean_fraction": 0.08,
+  "interior": [
+   -13521,
+   10172
+  ],
+  "interior_edge_dist": 280,
+  "signature": [
+   -13733,
+   10276
+  ],
+  "signature_height": 191.0,
+  "relief50_max": 59.0,
+  "height_range": [
+   33.0,
+   309.0
+  ],
+  "facing": 180,
+  "located": [
+   -13581,
+   9952
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "icelandic_highlands",
+  "kind": "relief",
+  "why": "highest relief (177 blocks in 50)",
+  "samples": 55626,
+  "area_fraction": 0.89,
+  "ocean_fraction": 0.0,
+  "interior": [
+   8983,
+   24799
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   8575,
+   24403
+  ],
+  "signature_height": 445.0,
+  "relief50_max": 177.0,
+  "height_range": [
+   35.0,
+   576.0
+  ],
+  "facing": 221,
+  "located": [
+   8951,
+   24807
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "japanese_ginkgo_forest",
+  "kind": "relief",
+  "why": "highest relief (84 blocks in 50)",
+  "samples": 45747,
+  "area_fraction": 0.732,
+  "ocean_fraction": 0.0,
+  "interior": [
+   10081,
+   -23760
+  ],
+  "interior_edge_dist": 272,
+  "signature": [
+   10497,
+   -23216
+  ],
+  "signature_height": 232.0,
+  "relief50_max": 84.0,
+  "height_range": [
+   49.0,
+   276.0
+  ],
+  "facing": 155,
+  "located": [
+   10097,
+   -23688
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "japanese_lily_fields",
+  "kind": "relief",
+  "why": "highest relief (53 blocks in 50)",
+  "samples": 35961,
+  "area_fraction": 0.575,
+  "ocean_fraction": 0.06,
+  "interior": [
+   -16918,
+   -989
+  ],
+  "interior_edge_dist": 252,
+  "signature": [
+   -16742,
+   -1045
+  ],
+  "signature_height": 89.0,
+  "relief50_max": 53.0,
+  "height_range": [
+   44.0,
+   133.0
+  ],
+  "facing": 248,
+  "located": [
+   -16666,
+   -1209
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "karelian_birch_forest",
+  "kind": "lake",
+  "why": "inland water",
+  "samples": 15325,
+  "area_fraction": 0.245,
+  "ocean_fraction": 0.57,
+  "interior": [
+   -3762,
+   -23175
+  ],
+  "interior_edge_dist": 160,
+  "signature": [
+   -3866,
+   -23195
+  ],
+  "signature_height": 65.0,
+  "relief50_max": 47.0,
+  "height_range": [
+   34.0,
+   106.0
+  ],
+  "facing": 59,
+  "located": [
+   -3430,
+   -22919
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "kimberley_scrubland",
+  "kind": "relief",
+  "why": "highest relief (79 blocks in 50)",
+  "samples": 22258,
+  "area_fraction": 0.356,
+  "ocean_fraction": 0.1,
+  "interior": [
+   -2896,
+   4834
+  ],
+  "interior_edge_dist": 212,
+  "signature": [
+   -2780,
+   4942
+  ],
+  "signature_height": 70.0,
+  "relief50_max": 79.0,
+  "height_range": [
+   22.0,
+   138.0
+  ],
+  "facing": 193,
+  "located": [
+   -2836,
+   4922
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "malagasy_highlands",
+  "kind": "relief",
+  "why": "highest relief (282 blocks in 50)",
+  "samples": 59934,
+  "area_fraction": 0.959,
+  "ocean_fraction": 0.0,
+  "interior": [
+   -7044,
+   -12132
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   -7212,
+   -11932
+  ],
+  "signature_height": 309.0,
+  "relief50_max": 282.0,
+  "height_range": [
+   55.0,
+   528.0
+  ],
+  "facing": 288,
+  "located": [
+   -7052,
+   -12108
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "maldivian_atoll_lagoon",
+  "kind": "seabed",
+  "why": "seabed relief",
+  "samples": 1694,
+  "area_fraction": 0.027,
+  "ocean_fraction": 1.0,
+  "interior": [
+   4060,
+   -40
+  ],
+  "interior_edge_dist": 56,
+  "signature": [
+   4096,
+   -100
+  ],
+  "signature_height": 52.0,
+  "relief50_max": 25.0,
+  "height_range": [
+   43.0,
+   61.0
+  ],
+  "facing": 345,
+  "located": [
+   3624,
+   248
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "maldivian_atolls",
+  "kind": "seabed",
+  "why": "seabed relief",
+  "samples": 9350,
+  "area_fraction": 0.15,
+  "ocean_fraction": 1.0,
+  "interior": [
+   4928,
+   -105
+  ],
+  "interior_edge_dist": 124,
+  "signature": [
+   4444,
+   -173
+  ],
+  "signature_height": 29.0,
+  "relief50_max": 45.0,
+  "height_range": [
+   2.0,
+   47.0
+  ],
+  "facing": 340,
+  "located": [
+   4564,
+   -61
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "maranhao_dunes",
+  "kind": "relief",
+  "why": "highest relief (62 blocks in 50)",
+  "samples": 15492,
+  "area_fraction": 0.248,
+  "ocean_fraction": 0.42,
+  "interior": [
+   5196,
+   -1115
+  ],
+  "interior_edge_dist": 136,
+  "signature": [
+   5116,
+   -1395
+  ],
+  "signature_height": 98.0,
+  "relief50_max": 99.0,
+  "height_range": [
+   33.0,
+   109.0
+  ],
+  "facing": 296,
+  "located": [
+   5124,
+   -1239
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "mariana_trench",
+  "kind": "seabed",
+  "why": "seabed relief",
+  "samples": 62500,
+  "area_fraction": 1.0,
+  "ocean_fraction": 1.0,
+  "interior": [
+   -1268,
+   -908
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   -988,
+   -1280
+  ],
+  "signature_height": -256.0,
+  "relief50_max": 93.0,
+  "height_range": [
+   -309.0,
+   -68.0
+  ],
+  "facing": 125,
+  "located": [
+   -1264,
+   -904
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "menabe_baobab_plains",
+  "kind": "relief",
+  "why": "highest relief (34 blocks in 50)",
+  "samples": 8305,
+  "area_fraction": 0.133,
+  "ocean_fraction": 0.87,
+  "interior": [
+   2695,
+   2328
+  ],
+  "interior_edge_dist": 120,
+  "signature": [
+   2975,
+   2412
+  ],
+  "signature_height": 58.0,
+  "relief50_max": 89.0,
+  "height_range": [
+   32.0,
+   123.0
+  ],
+  "facing": 102,
+  "located": [
+   2523,
+   2300
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "mid_atlantic_ridge",
+  "kind": "seabed",
+  "why": "seabed relief",
+  "samples": 62500,
+  "area_fraction": 1.0,
+  "ocean_fraction": 1.0,
+  "interior": [
+   -4380,
+   -4874
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   -4012,
+   -5250
+  ],
+  "signature_height": -188.0,
+  "relief50_max": 106.0,
+  "height_range": [
+   -265.0,
+   -126.0
+  ],
+  "facing": 236,
+  "located": [
+   -4376,
+   -4870
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "moab_red_rock_country",
+  "kind": "relief",
+  "why": "highest relief (107 blocks in 50)",
+  "samples": 58929,
+  "area_fraction": 0.943,
+  "ocean_fraction": 0.28,
+  "interior": [
+   6390,
+   -1373
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   6194,
+   -1553
+  ],
+  "signature_height": 66.0,
+  "relief50_max": 107.0,
+  "height_range": [
+   18.0,
+   155.0
+  ],
+  "facing": 39,
+  "located": [
+   6418,
+   -1365
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "monterey_kelp_forest",
+  "kind": "seabed",
+  "why": "seabed relief",
+  "samples": 62500,
+  "area_fraction": 1.0,
+  "ocean_fraction": 1.0,
+  "interior": [
+   522,
+   -390
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   930,
+   42
+  ],
+  "signature_height": -29.0,
+  "relief50_max": 113.0,
+  "height_range": [
+   -48.0,
+   66.0
+  ],
+  "facing": 115,
+  "located": [
+   526,
+   -386
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "mu_cang_chai_terraces",
+  "kind": "relief",
+  "why": "highest relief (45 blocks in 50)",
+  "samples": 24262,
+  "area_fraction": 0.388,
+  "ocean_fraction": 0.29,
+  "interior": [
+   7847,
+   -4700
+  ],
+  "interior_edge_dist": 268,
+  "signature": [
+   8027,
+   -4792
+  ],
+  "signature_height": 62.0,
+  "relief50_max": 45.0,
+  "height_range": [
+   17.0,
+   84.0
+  ],
+  "facing": 136,
+  "located": [
+   7699,
+   -4932
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "najd_rocky_desert",
+  "kind": "relief",
+  "why": "highest relief (107 blocks in 50)",
+  "samples": 58737,
+  "area_fraction": 0.94,
+  "ocean_fraction": 0.0,
+  "interior": [
+   -1470,
+   9125
+  ],
+  "interior_edge_dist": 308,
+  "signature": [
+   -1462,
+   9537
+  ],
+  "signature_height": 191.0,
+  "relief50_max": 107.0,
+  "height_range": [
+   30.0,
+   268.0
+  ],
+  "facing": 221,
+  "located": [
+   -1406,
+   9065
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "namib_coast",
+  "kind": "coast",
+  "why": "land next to the sea, highest relief",
+  "samples": 42529,
+  "area_fraction": 0.68,
+  "ocean_fraction": 0.17,
+  "interior": [
+   -1877,
+   4695
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   -1861,
+   4495
+  ],
+  "signature_height": 62.0,
+  "relief50_max": 48.0,
+  "height_range": [
+   32.0,
+   117.0
+  ],
+  "facing": 346,
+  "located": [
+   -1957,
+   4579
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "northern_california_redwoods",
+  "kind": "relief",
+  "why": "highest relief (148 blocks in 50)",
+  "samples": 56814,
+  "area_fraction": 0.909,
+  "ocean_fraction": 0.0,
+  "interior": [
+   -13024,
+   12723
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   -13320,
+   12879
+  ],
+  "signature_height": 167.0,
+  "relief50_max": 148.0,
+  "height_range": [
+   69.0,
+   375.0
+  ],
+  "facing": 127,
+  "located": [
+   -13088,
+   12787
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "northern_thai_rice_terraces",
+  "kind": "relief",
+  "why": "highest relief (107 blocks in 50)",
+  "samples": 60247,
+  "area_fraction": 0.964,
+  "ocean_fraction": 0.0,
+  "interior": [
+   21615,
+   -906
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   21383,
+   -1154
+  ],
+  "signature_height": 204.0,
+  "relief50_max": 107.0,
+  "height_range": [
+   62.0,
+   389.0
+  ],
+  "facing": 148,
+  "located": [
+   21735,
+   -1010
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "norwegian_fjords",
+  "kind": "canyon",
+  "why": "deepest incision 381 blocks (no water found)",
+  "samples": 32200,
+  "area_fraction": 0.515,
+  "ocean_fraction": 0.55,
+  "interior": [
+   -20800,
+   1899
+  ],
+  "interior_edge_dist": 264,
+  "signature": [
+   -20692,
+   1707
+  ],
+  "signature_height": -196.0,
+  "relief50_max": 381.0,
+  "height_range": [
+   -236.0,
+   222.0
+  ],
+  "facing": 77,
+  "located": [
+   -20596,
+   2139
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "patagonian_andes",
+  "kind": "relief",
+  "why": "highest relief (381 blocks in 50)",
+  "samples": 56191,
+  "area_fraction": 0.899,
+  "ocean_fraction": 0.0,
+  "interior": [
+   4242,
+   21275
+  ],
+  "interior_edge_dist": 304,
+  "signature": [
+   4402,
+   21183
+  ],
+  "signature_height": 381.0,
+  "relief50_max": 381.0,
+  "height_range": [
+   26.0,
+   578.0
+  ],
+  "facing": 50,
+  "located": [
+   4058,
+   21247
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "patagonian_forest",
+  "kind": "relief",
+  "why": "highest relief (71 blocks in 50)",
+  "samples": 34417,
+  "area_fraction": 0.551,
+  "ocean_fraction": 0.0,
+  "interior": [
+   3730,
+   22171
+  ],
+  "interior_edge_dist": 192,
+  "signature": [
+   3810,
+   22163
+  ],
+  "signature_height": 105.0,
+  "relief50_max": 101.0,
+  "height_range": [
+   24.0,
+   152.0
+  ],
+  "facing": 217,
+  "located": [
+   3426,
+   22111
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "patagonian_steppe",
+  "kind": "relief",
+  "why": "highest relief (42 blocks in 50)",
+  "samples": 53054,
+  "area_fraction": 0.849,
+  "ocean_fraction": 0.51,
+  "interior": [
+   16695,
+   -16455
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   16683,
+   -16747
+  ],
+  "signature_height": 36.0,
+  "relief50_max": 42.0,
+  "height_range": [
+   23.0,
+   75.0
+  ],
+  "facing": 271,
+  "located": [
+   16731,
+   -16423
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "phang_nga_bay",
+  "kind": "coast",
+  "why": "land next to the sea, highest relief",
+  "samples": 19010,
+  "area_fraction": 0.304,
+  "ocean_fraction": 0.95,
+  "interior": [
+   -110,
+   1244
+  ],
+  "interior_edge_dist": 144,
+  "signature": [
+   -122,
+   1248
+  ],
+  "signature_height": 240.0,
+  "relief50_max": 353.0,
+  "height_range": [
+   -46.0,
+   240.0
+  ],
+  "facing": 135,
+  "located": [
+   38,
+   1600
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "polar_ocean",
+  "kind": "relief",
+  "why": "highest relief (196 blocks in 50)",
+  "samples": 43737,
+  "area_fraction": 0.7,
+  "ocean_fraction": 0.34,
+  "interior": [
+   -15762,
+   9482
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   -16250,
+   9266
+  ],
+  "signature_height": 62.0,
+  "relief50_max": 196.0,
+  "height_range": [
+   -126.0,
+   92.0
+  ],
+  "facing": 64,
+  "located": [
+   -15778,
+   9638
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "river_arid",
+  "kind": "lake",
+  "why": "no inland water found: highest relief",
+  "samples": 152,
+  "area_fraction": 0.002,
+  "ocean_fraction": 0.41,
+  "interior": [
+   1392,
+   4484
+  ],
+  "interior_edge_dist": 12,
+  "signature": [
+   1392,
+   4484
+  ],
+  "signature_height": 62.0,
+  "relief50_max": 17.0,
+  "height_range": [
+   58.0,
+   72.0
+  ],
+  "facing": 231,
+  "located": [
+   1448,
+   4440
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "river_cold",
+  "error": "not found by /locate"
+ },
+ {
+  "biome": "river_temperate",
+  "error": "not found by /locate"
+ },
+ {
+  "biome": "river_tropical",
+  "kind": "lake",
+  "why": "inland water",
+  "samples": 758,
+  "area_fraction": 0.012,
+  "ocean_fraction": 0.36,
+  "interior": [
+   2772,
+   5552
+  ],
+  "interior_edge_dist": 12,
+  "signature": [
+   2524,
+   5688
+  ],
+  "signature_height": 63.0,
+  "relief50_max": 116.0,
+  "height_range": [
+   44.0,
+   163.0
+  ],
+  "facing": 298,
+  "located": [
+   2984,
+   5336
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "rocky_mountain_geyser_basin",
+  "kind": "lake",
+  "why": "inland water",
+  "samples": 50777,
+  "area_fraction": 0.812,
+  "ocean_fraction": 0.0,
+  "interior": [
+   11009,
+   -23191
+  ],
+  "interior_edge_dist": 248,
+  "signature": [
+   11333,
+   -23483
+  ],
+  "signature_height": 91.0,
+  "relief50_max": 208.0,
+  "height_range": [
+   47.0,
+   495.0
+  ],
+  "facing": 227,
+  "located": [
+   11265,
+   -23167
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "rocky_mountain_hot_spring",
+  "error": "not found by /locate"
+ },
+ {
+  "biome": "rocky_mountain_lakes",
+  "kind": "lake",
+  "why": "inland water",
+  "samples": 54946,
+  "area_fraction": 0.879,
+  "ocean_fraction": 0.0,
+  "interior": [
+   -22496,
+   -13671
+  ],
+  "interior_edge_dist": 224,
+  "signature": [
+   -22196,
+   -13435
+  ],
+  "signature_height": 63.0,
+  "relief50_max": 85.0,
+  "height_range": [
+   33.0,
+   238.0
+  ],
+  "facing": 20,
+  "located": [
+   -22236,
+   -13391
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "sagano_bamboo_grove",
+  "kind": "relief",
+  "why": "highest relief (148 blocks in 50)",
+  "samples": 48926,
+  "area_fraction": 0.783,
+  "ocean_fraction": 0.0,
+  "interior": [
+   4341,
+   18267
+  ],
+  "interior_edge_dist": 204,
+  "signature": [
+   3793,
+   17847
+  ],
+  "signature_height": 229.0,
+  "relief50_max": 148.0,
+  "height_range": [
+   37.0,
+   245.0
+  ],
+  "facing": 313,
+  "located": [
+   4285,
+   18339
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "saharan_erg",
+  "kind": "relief",
+  "why": "highest relief (58 blocks in 50)",
+  "samples": 62292,
+  "area_fraction": 0.997,
+  "ocean_fraction": 0.0,
+  "interior": [
+   443,
+   4813
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   339,
+   4381
+  ],
+  "signature_height": 156.0,
+  "relief50_max": 58.0,
+  "height_range": [
+   64.0,
+   192.0
+  ],
+  "facing": 260,
+  "located": [
+   447,
+   4817
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "sahel_scrub",
+  "kind": "relief",
+  "why": "highest relief (199 blocks in 50)",
+  "samples": 8979,
+  "area_fraction": 0.144,
+  "ocean_fraction": 0.99,
+  "interior": [
+   575,
+   2113
+  ],
+  "interior_edge_dist": 76,
+  "signature": [
+   627,
+   2013
+  ],
+  "signature_height": 44.0,
+  "relief50_max": 206.0,
+  "height_range": [
+   12.0,
+   238.0
+  ],
+  "facing": 33,
+  "located": [
+   175,
+   2317
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "sargasso_sea",
+  "kind": "seabed",
+  "why": "seabed relief",
+  "samples": 62500,
+  "area_fraction": 1.0,
+  "ocean_fraction": 1.0,
+  "interior": [
+   -1480,
+   -3274
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   -1952,
+   -2998
+  ],
+  "signature_height": -80.0,
+  "relief50_max": 39.0,
+  "height_range": [
+   -126.0,
+   -56.0
+  ],
+  "facing": 234,
+  "located": [
+   -1476,
+   -3270
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "scandinavian_taiga",
+  "kind": "relief",
+  "why": "highest relief (89 blocks in 50)",
+  "samples": 27880,
+  "area_fraction": 0.446,
+  "ocean_fraction": 0.45,
+  "interior": [
+   -14602,
+   10606
+  ],
+  "interior_edge_dist": 280,
+  "signature": [
+   -14890,
+   10238
+  ],
+  "signature_height": 49.0,
+  "relief50_max": 94.0,
+  "height_range": [
+   26.0,
+   194.0
+  ],
+  "facing": 212,
+  "located": [
+   -14654,
+   10458
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "siberian_tundra",
+  "kind": "lake",
+  "why": "inland water",
+  "samples": 54741,
+  "area_fraction": 0.876,
+  "ocean_fraction": 0.0,
+  "interior": [
+   -16074,
+   11435
+  ],
+  "interior_edge_dist": 292,
+  "signature": [
+   -15986,
+   11503
+  ],
+  "signature_height": 109.0,
+  "relief50_max": 93.0,
+  "height_range": [
+   34.0,
+   258.0
+  ],
+  "facing": 181,
+  "located": [
+   -16070,
+   11231
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "sichuan_travertine_lakes",
+  "kind": "lake",
+  "why": "inland water",
+  "samples": 58499,
+  "area_fraction": 0.936,
+  "ocean_fraction": 0.0,
+  "interior": [
+   -19736,
+   -15128
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   -19692,
+   -14744
+  ],
+  "signature_height": 109.0,
+  "relief50_max": 99.0,
+  "height_range": [
+   39.0,
+   189.0
+  ],
+  "facing": 88,
+  "located": [
+   -19640,
+   -15028
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "socotra_coast",
+  "kind": "coast",
+  "why": "land next to the sea, highest relief",
+  "samples": 38017,
+  "area_fraction": 0.608,
+  "ocean_fraction": 0.03,
+  "interior": [
+   3470,
+   -12800
+  ],
+  "interior_edge_dist": 220,
+  "signature": [
+   3906,
+   -13516
+  ],
+  "signature_height": 114.0,
+  "relief50_max": 121.0,
+  "height_range": [
+   25.0,
+   219.0
+  ],
+  "facing": 262,
+  "located": [
+   3622,
+   -13064
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "socotra_highlands",
+  "kind": "relief",
+  "why": "highest relief (38 blocks in 50)",
+  "samples": 62500,
+  "area_fraction": 1.0,
+  "ocean_fraction": 0.0,
+  "interior": [
+   2299,
+   -13068
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   1835,
+   -13104
+  ],
+  "signature_height": 199.0,
+  "relief50_max": 38.0,
+  "height_range": [
+   168.0,
+   222.0
+  ],
+  "facing": 308,
+  "located": [
+   2303,
+   -13064
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "son_doong_caverns",
+  "error": "only 0 samples of the biome in the area",
+  "seed": "12345"
+ },
+ {
+  "biome": "south_iceland_coast",
+  "kind": "coast",
+  "why": "land next to the sea, highest relief",
+  "samples": 56963,
+  "area_fraction": 0.911,
+  "ocean_fraction": 0.25,
+  "interior": [
+   -19902,
+   9323
+  ],
+  "interior_edge_dist": 284,
+  "signature": [
+   -20158,
+   9223
+  ],
+  "signature_height": 117.0,
+  "relief50_max": 88.0,
+  "height_range": [
+   11.0,
+   131.0
+  ],
+  "facing": 60,
+  "located": [
+   -20118,
+   9159
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "southern_alps",
+  "kind": "relief",
+  "why": "highest relief (256 blocks in 50)",
+  "samples": 57377,
+  "area_fraction": 0.918,
+  "ocean_fraction": 0.0,
+  "interior": [
+   -19513,
+   15193
+  ],
+  "interior_edge_dist": 260,
+  "signature": [
+   -20125,
+   15385
+  ],
+  "signature_height": 465.0,
+  "relief50_max": 256.0,
+  "height_range": [
+   160.0,
+   818.0
+  ],
+  "facing": 221,
+  "located": [
+   -19729,
+   14953
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "takachiho_gorge",
+  "kind": "canyon",
+  "why": "water 42 blocks below the rim",
+  "samples": 57652,
+  "area_fraction": 0.922,
+  "ocean_fraction": 0.0,
+  "interior": [
+   -20363,
+   -12814
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   -20411,
+   -12602
+  ],
+  "signature_height": 87.0,
+  "relief50_max": 86.0,
+  "height_range": [
+   45.0,
+   135.0
+  ],
+  "facing": 5,
+  "located": [
+   -20355,
+   -12822
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "tuwaiq_escarpment",
+  "kind": "relief",
+  "why": "highest relief (360 blocks in 50)",
+  "samples": 41209,
+  "area_fraction": 0.659,
+  "ocean_fraction": 0.0,
+  "interior": [
+   -1466,
+   12736
+  ],
+  "interior_edge_dist": 308,
+  "signature": [
+   -1790,
+   12388
+  ],
+  "signature_height": 589.0,
+  "relief50_max": 360.0,
+  "height_range": [
+   90.0,
+   891.0
+  ],
+  "facing": 242,
+  "located": [
+   -1658,
+   12812
+  ],
+  "seed": "12345"
+ },
+ {
+  "biome": "wulingyuan_pillars",
+  "kind": "relief",
+  "why": "highest relief (336 blocks in 50)",
+  "samples": 47799,
+  "area_fraction": 0.765,
+  "ocean_fraction": 0.0,
+  "interior": [
+   -18442,
+   -602
+  ],
+  "interior_edge_dist": 320,
+  "signature": [
+   -18690,
+   -314
+  ],
+  "signature_height": 130.0,
+  "relief50_max": 342.0,
+  "height_range": [
+   39.0,
+   555.0
+  ],
+  "facing": 343,
+  "located": [
+   -18342,
+   -586
+  ],
+  "seed": "12345"
+ }
+]

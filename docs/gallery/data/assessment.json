@@ -1,0 +1,1295 @@
+{
+ "abyssal_plain": {
+  "overall": "partial",
+  "items": [
+   [
+    "broad quiet floor",
+    "matched",
+    ""
+   ],
+   [
+    "subtle sediment dunes and sparse crag patches",
+    "partial",
+    "floor is quiet; rock rafts floated on the water surface (fixed in G2)"
+   ]
+  ]
+ },
+ "aeolian_volcanic_islands": {
+  "overall": "partial",
+  "items": [
+   [
+    "steep asymmetrical cone",
+    "matched",
+    "steep cone, but terraced into 1-block contour steps"
+   ],
+   [
+    "connected lava channels",
+    "missing",
+    "no lava channels visible"
+   ],
+   [
+    "ash fans",
+    "partial",
+    ""
+   ],
+   [
+    "sparse lower-slope vegetation",
+    "partial",
+    "vegetation spread over the whole cone"
+   ]
+  ]
+ },
+ "alabaster_coast": {
+  "overall": "missing",
+  "items": [
+   [
+    "rounded chalk ribs",
+    "missing",
+    "one tall striped stack in the sea; the coast itself is a dry grey plain below sea level (flooded in G2)"
+   ],
+   [
+    "continuous thin flint bands",
+    "missing",
+    ""
+   ],
+   [
+    "topsoil lip",
+    "missing",
+    ""
+   ],
+   [
+    "large connected arch geometry and shingle pocket coves",
+    "partial",
+    "a stack, no arch"
+   ]
+  ]
+ },
+ "antarctic_ice_sheet": {
+  "overall": "partial",
+  "items": [
+   [
+    "broad smooth domes",
+    "partial",
+    "domes present but covered in vanilla ice spikes (removed in G2)"
+   ],
+   [
+    "aligned asymmetric snow ridges",
+    "missing",
+    ""
+   ],
+   [
+    "coherent fracture fields",
+    "missing",
+    ""
+   ],
+   [
+    "dark nunatak with snow-buried toe",
+    "partial",
+    "nunatak is a smooth black cylinder with flat panels"
+   ],
+   [
+    "no generic rocky noise",
+    "missing",
+    "ice spikes everywhere"
+   ]
+  ]
+ },
+ "antarctic_ice_shelf": {
+  "overall": "partial",
+  "items": [
+   [
+    "tabular mass with irregular calving front",
+    "partial",
+    "tabular top with contour outlines; front is a wall of vertical brown/grey stripes"
+   ],
+   [
+    "horizontal blue compression beds",
+    "partial",
+    "stripes are vertical, not horizontal beds"
+   ],
+   [
+    "short waterline undercuts and detached floes",
+    "missing",
+    ""
+   ]
+  ]
+ },
+ "antarctic_peninsula": {
+  "overall": "missing",
+  "items": [
+   [
+    "connected glacial trough",
+    "missing",
+    ""
+   ],
+   [
+    "stepped ice tongue and rock buttresses",
+    "partial",
+    "a smooth dark cliff with square cave holes punched through"
+   ],
+   [
+    "moraine bands",
+    "missing",
+    ""
+   ],
+   [
+    "sheltered gravel coves",
+    "missing",
+    ""
+   ]
+  ]
+ },
+ "aso_grasslands": {
+  "overall": "partial",
+  "items": [
+   [
+    "long smooth convex crests and concave basins",
+    "partial",
+    "convex hills, but a dark line at every 1-block contour step"
+   ],
+   [
+    "extensive grass clumps",
+    "matched",
+    ""
+   ],
+   [
+    "rocky ridge interruptions",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "azores_volcanic_islands": {
+  "overall": "partial",
+  "items": [
+   [
+    "asymmetric eroded cones",
+    "partial",
+    "cone with a huge vertical pillar next to it"
+   ],
+   [
+    "crater basin with spill logic",
+    "missing",
+    ""
+   ],
+   [
+    "lush radial gullies",
+    "matched",
+    "green gullies with waterfalls"
+   ],
+   [
+    "basalt cliffs",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "black_forest": {
+  "overall": "partial",
+  "items": [
+   [
+    "closed conifer stands and scalloped meadow clearings",
+    "matched",
+    "closed conifer stands with clearings"
+   ],
+   [
+    "occasional tors embedded in slopes",
+    "partial",
+    "clearings show speckled pink granite and stone, not tors"
+   ],
+   [
+    "coherent windthrow patches",
+    "missing",
+    ""
+   ]
+  ]
+ },
+ "bungle_bungle_range": {
+  "overall": "matched",
+  "items": [
+   [
+    "variable clustered beehives with wrapping beds and winding slots",
+    "matched",
+    "striped beehive domes with slots"
+   ],
+   [
+    "common underlying massif",
+    "matched",
+    ""
+   ]
+  ]
+ },
+ "chukotka_tundra": {
+  "overall": "partial",
+  "items": [
+   [
+    "low polygonal ground",
+    "partial",
+    "grey stepped stone mountains dominate; little polygon ground"
+   ],
+   [
+    "irregular pond clusters",
+    "missing",
+    ""
+   ],
+   [
+    "pingo rises above wet plain",
+    "missing",
+    ""
+   ],
+   [
+    "shrubs favor dry polygon centers",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "colorado_plateau": {
+  "overall": "partial",
+  "items": [
+   [
+    "dendritic side canyons",
+    "partial",
+    ""
+   ],
+   [
+    "alternating resistant ledges and soft slopes",
+    "matched",
+    "red/orange layered rim seen in the distance"
+   ],
+   [
+    "continuous beds through buttes",
+    "partial",
+    ""
+   ],
+   [
+    "river floor",
+    "missing",
+    "no river visible in the captured spots"
+   ]
+  ]
+ },
+ "coral_triangle_shallows": {
+  "overall": "partial",
+  "items": [
+   [
+    "patch reefs",
+    "matched",
+    "patch reefs visible from above; Phang Nga towers stand in it"
+   ],
+   [
+    "shallow sand channels",
+    "partial",
+    ""
+   ],
+   [
+    "reef ridges and variable coral cover",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "emperor_seamounts": {
+  "overall": "partial",
+  "items": [
+   [
+    "asymmetric volcanic chain with summit benches and deep foot aprons",
+    "partial",
+    "seen only as dark shapes under 60+ blocks of water"
+   ]
+  ]
+ },
+ "exmouth_peninsula": {
+  "overall": "partial",
+  "items": [
+   [
+    "pale limestone ravines grade into white beach and reef shelf",
+    "partial",
+    "pale sand and red ground, beach to turquoise shelf; contour lines on sand"
+   ],
+   [
+    "arid scrub on stable tops",
+    "matched",
+    ""
+   ]
+  ]
+ },
+ "fiordland": {
+  "overall": "partial",
+  "items": [
+   [
+    "rounded glacial shoulders over near-vertical wet walls",
+    "matched",
+    "near-vertical dark walls over dark water"
+   ],
+   [
+    "many connected falls",
+    "partial",
+    "a few falls"
+   ],
+   [
+    "mossy ledges and dark valley forest",
+    "partial",
+    "forest on the shoulders, snow-dusted"
+   ]
+  ]
+ },
+ "great_barrier_reef": {
+  "overall": "partial",
+  "items": [
+   [
+    "broad reef terraces",
+    "matched",
+    "rich reef seen underwater; floating rock rafts on the surface (fixed in G2)"
+   ],
+   [
+    "winding channels and sand pockets",
+    "partial",
+    ""
+   ],
+   [
+    "coral by depth/light",
+    "matched",
+    ""
+   ]
+  ]
+ },
+ "great_blue_hole": {
+  "overall": "missing",
+  "items": [
+   [
+    "isolated shaft with irregular rim and depth-controlled stalactites",
+    "missing",
+    "the shaft is not visible in any shot (camera too far / water too dark)"
+   ],
+   [
+    "no arbitrary adjacent holes",
+    "matched",
+    ""
+   ]
+  ]
+ },
+ "great_rift_valley_savanna": {
+  "overall": "partial",
+  "items": [
+   [
+    "broad open plains",
+    "matched",
+    ""
+   ],
+   [
+    "coherent escarpment",
+    "partial",
+    "escarpment present but terraced"
+   ],
+   [
+    "isolated kopje clusters and sparse grove pattern",
+    "partial",
+    "acacias scattered evenly"
+   ]
+  ]
+ },
+ "guilin_karst": {
+  "overall": "partial",
+  "items": [
+   [
+    "broad domes and slender towers mixed",
+    "partial",
+    "towers present with autumn forest; tower faces are flat grey panels"
+   ],
+   [
+    "solution channels",
+    "missing",
+    ""
+   ],
+   [
+    "connected valley river",
+    "missing",
+    ""
+   ],
+   [
+    "grass/forest sheltered pockets",
+    "matched",
+    ""
+   ]
+  ]
+ },
+ "gulf_of_mexico_brine_pool": {
+  "overall": "partial",
+  "items": [
+   [
+    "(no A7 row)",
+    "partial",
+    "yellow brine pool and rings on a dark green floor"
+   ]
+  ]
+ },
+ "gulf_of_mexico_brine_pools": {
+  "overall": "partial",
+  "items": [
+   [
+    "seabed depressions",
+    "partial",
+    "pools hard to see; a Phang Nga tower and grey floating patches on the surface (rafts, fixed in G2)"
+   ],
+   [
+    "contoured rims and surrounding mussel communities",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "ha_long_bay": {
+  "overall": "partial",
+  "items": [
+   [
+    "asymmetrical clustered karst islands with shared geological direction",
+    "matched",
+    "clustered karst islands with green tops"
+   ],
+   [
+    "green tops",
+    "matched",
+    ""
+   ],
+   [
+    "undercut bases and coves",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "hamersley_gorges": {
+  "overall": "missing",
+  "items": [
+   [
+    "narrow incision through coherent layered plateau",
+    "missing",
+    "the gorge is buried under flowing water sheets from the waterfall feature (fix in G2b)"
+   ],
+   [
+    "stepped ledges and plunge pools at junctions",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "hejaz_wadis": {
+  "overall": "partial",
+  "items": [
+   [
+    "elongated rock fins linked to regional joint strike",
+    "partial",
+    "red rock and sandy floors, but heavily terraced"
+   ],
+   [
+    "broad sandy wadi with rock ramps",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "hokkaido_volcanic_plain": {
+  "overall": "partial",
+  "items": [
+   [
+    "dominant cone with curved flanks",
+    "matched",
+    "cone with golden grass; some chunks still unrendered in the signature shot"
+   ],
+   [
+    "irregular crater and radial channels",
+    "missing",
+    ""
+   ],
+   [
+    "lava tongues and meadow foreground",
+    "matched",
+    ""
+   ]
+  ]
+ },
+ "icelandic_highlands": {
+  "overall": "missing",
+  "items": [
+   [
+    "lava lobes and fissures",
+    "missing",
+    "slopes covered in flowing water sheets from the waterfall feature (fix in G2b)"
+   ],
+   [
+    "branching braided channels in gravel outwash",
+    "missing",
+    ""
+   ],
+   [
+    "moss concentrated in stabilized patches",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "japanese_ginkgo_forest": {
+  "overall": "partial",
+  "items": [
+   [
+    "soft rolling terrain",
+    "partial",
+    "yellow canopy; a grey stone mountain with water lines on it"
+   ],
+   [
+    "gold litter under single-colour trees",
+    "matched",
+    ""
+   ],
+   [
+    "irregular light gaps and mossed stones",
+    "missing",
+    ""
+   ]
+  ]
+ },
+ "japanese_lily_fields": {
+  "overall": "partial",
+  "items": [
+   [
+    "broad contour-following flower patches alternating grass",
+    "matched",
+    "red spider lilies on grass"
+   ],
+   [
+    "terraces and rocky edges",
+    "partial",
+    "contour lines drawn as dark steps"
+   ]
+  ]
+ },
+ "karelian_birch_forest": {
+  "overall": "matched",
+  "items": [
+   [
+    "low glacially rounded granite",
+    "partial",
+    ""
+   ],
+   [
+    "irregular lake shore",
+    "matched",
+    "birch and autumn colour cohorts on an irregular lake shore"
+   ],
+   [
+    "islands and coherent colour cohorts",
+    "matched",
+    ""
+   ]
+  ]
+ },
+ "kimberley_scrubland": {
+  "overall": "matched",
+  "items": [
+   [
+    "red rock exposures soften to sparse scrub and gravel",
+    "matched",
+    "red earth, sparse eucalypts and spinifex"
+   ],
+   [
+    "transitional gullies",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "malagasy_highlands": {
+  "overall": "partial",
+  "items": [
+   [
+    "smooth hills contrasted with sharply incised red lavaka and sediment fans",
+    "partial",
+    "red hills, no lavaka gullies seen"
+   ],
+   [
+    "valley wet terraces",
+    "missing",
+    ""
+   ]
+  ]
+ },
+ "maldivian_atoll_lagoon": {
+  "overall": "partial",
+  "items": [
+   [
+    "(no A7 row)",
+    "partial",
+    "turquoise lagoon over sand; straight orange lines of sargassum on the water"
+   ]
+  ]
+ },
+ "maldivian_atolls": {
+  "overall": "partial",
+  "items": [
+   [
+    "irregular reef rings with passes",
+    "partial",
+    "reef visible; straight sargassum lines across the surface"
+   ],
+   [
+    "cays on crests",
+    "partial",
+    ""
+   ],
+   [
+    "graded lagoon depths",
+    "matched",
+    ""
+   ],
+   [
+    "steep exterior slope",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "maranhao_dunes": {
+  "overall": "partial",
+  "items": [
+   [
+    "interconnected-looking but individually enclosed hollows",
+    "partial",
+    ""
+   ],
+   [
+    "white dune shoulders",
+    "matched",
+    ""
+   ],
+   [
+    "clean lagoon margins above sea",
+    "missing",
+    "lagoon water shows a grid of seams at different levels"
+   ]
+  ]
+ },
+ "mariana_trench": {
+  "overall": "missing",
+  "items": [
+   [
+    "elongated asymmetric trough",
+    "missing",
+    "nothing visible: water too deep for the camera"
+   ],
+   [
+    "stepped fault walls and sediment floor",
+    "missing",
+    ""
+   ],
+   [
+    "not isolated pits",
+    "missing",
+    ""
+   ]
+  ]
+ },
+ "menabe_baobab_plains": {
+  "overall": "partial",
+  "items": [
+   [
+    "open red earth and wetland pockets",
+    "missing",
+    "the area is mostly shallow water now; a Phang Nga tower in view"
+   ],
+   [
+    "localized baobab groups and irregular low bank tracks",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "mid_atlantic_ridge": {
+  "overall": "partial",
+  "items": [
+   [
+    "long linked rift and segmented ridges",
+    "partial",
+    "red-lit vent field underwater; nothing visible from above"
+   ],
+   [
+    "vent fields clustered on bedrock",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "moab_red_rock_country": {
+  "overall": "matched",
+  "items": [
+   [
+    "aligned fins with pinched openings",
+    "matched",
+    "striped fins; dry grey ground below sea level beside the sea (flooded in G2)"
+   ],
+   [
+    "arch forms with thick feet and erosion aprons",
+    "partial",
+    ""
+   ],
+   [
+    "seasonal creek",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "monterey_kelp_forest": {
+  "overall": "partial",
+  "items": [
+   [
+    "irregular rocky shelves",
+    "partial",
+    ""
+   ],
+   [
+    "sand channels and tall kelp stands anchored to bed",
+    "matched",
+    "tall glowing kelp stands; floating rafts on the surface (fixed in G2)"
+   ]
+  ]
+ },
+ "mu_cang_chai_terraces": {
+  "overall": "missing",
+  "items": [
+   [
+    "steeper concave bowls",
+    "missing",
+    "flat sand and grass; terraces only in a small patch"
+   ],
+   [
+    "curved terrace geometry",
+    "missing",
+    ""
+   ],
+   [
+    "continuous bunds and controlled spillways",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "najd_rocky_desert": {
+  "overall": "partial",
+  "items": [
+   [
+    "varied rocky pediments",
+    "matched",
+    "varied red/grey pediments, mushroom rock; heavy contour stepping"
+   ],
+   [
+    "rock fields tied to outcrop sources",
+    "partial",
+    ""
+   ],
+   [
+    "low relief and sparse scrub",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "namib_coast": {
+  "overall": "partial",
+  "items": [
+   [
+    "red dune ridges taper before final shore",
+    "partial",
+    "red and pale sand patches, no ridges near the shore"
+   ],
+   [
+    "gravel plains and coastal fog colour",
+    "matched",
+    ""
+   ],
+   [
+    "dry pans",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "northern_california_redwoods": {
+  "overall": "partial",
+  "items": [
+   [
+    "deep ravines with humid understory",
+    "partial",
+    "grey stone slopes dominate, redwoods sparse"
+   ],
+   [
+    "cathedral groves amid gaps",
+    "matched",
+    ""
+   ],
+   [
+    "logs matching available sizes",
+    "partial",
+    ""
+   ],
+   [
+    "no uniform plantation",
+    "matched",
+    ""
+   ]
+  ]
+ },
+ "northern_thai_rice_terraces": {
+  "overall": "missing",
+  "items": [
+   [
+    "contour-following variable terrace widths and closed paddy rims",
+    "missing",
+    "stone mountain with patchy grass; no paddies"
+   ],
+   [
+    "forested upper slopes",
+    "matched",
+    ""
+   ]
+  ]
+ },
+ "norwegian_fjords": {
+  "overall": "partial",
+  "items": [
+   [
+    "asymmetric range-scale tilted strata and shelves",
+    "partial",
+    ""
+   ],
+   [
+    "massive U-shaped sea trough",
+    "matched",
+    "deep U-shaped trough with water"
+   ],
+   [
+    "hanging valleys and foot fans",
+    "missing",
+    "water sheets standing on the walls (waterfall feature, fix in G2b)"
+   ]
+  ]
+ },
+ "patagonian_andes": {
+  "overall": "missing",
+  "items": [
+   [
+    "sharp granitic horns with contrasting darker caps",
+    "partial",
+    "horns present but covered in flowing water sheets (fix in G2b)"
+   ],
+   [
+    "cirques and moraines",
+    "missing",
+    ""
+   ],
+   [
+    "sparse vegetation below persistent snow",
+    "missing",
+    ""
+   ]
+  ]
+ },
+ "patagonian_forest": {
+  "overall": "partial",
+  "items": [
+   [
+    "sheltered beech slopes and openings toward steppe",
+    "matched",
+    "beech forest on grey stone slopes"
+   ],
+   [
+    "moss and local scree",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "patagonian_steppe": {
+  "overall": "partial",
+  "items": [
+   [
+    "broad low convex plains",
+    "matched",
+    "golden steppe; grey dry ground below sea level beside it (flooded in G2)"
+   ],
+   [
+    "eroded mesa margins",
+    "partial",
+    ""
+   ],
+   [
+    "pale salt shore and wind-oriented scrub",
+    "matched",
+    ""
+   ]
+  ]
+ },
+ "phang_nga_bay": {
+  "overall": "partial",
+  "items": [
+   [
+    "narrower towers mixed with low mangrove margins",
+    "partial",
+    "towers have flat vertical faces; one is a flat-topped slab ~30x100 blocks"
+   ],
+   [
+    "mudflat gradients and coastal channels",
+    "missing",
+    ""
+   ]
+  ]
+ },
+ "polar_ocean": {
+  "overall": "matched",
+  "items": [
+   [
+    "shallow gravel shelf to deep ocean",
+    "matched",
+    ""
+   ],
+   [
+    "ice cover gradients and sparse kelp at suitable margins",
+    "matched",
+    "pack ice gradients and icebergs; contour outlines on the ice"
+   ]
+  ]
+ },
+ "river_arid": {
+  "overall": "matched",
+  "items": []
+ },
+ "river_tropical": {
+  "overall": "matched",
+  "items": []
+ },
+ "rocky_mountain_geyser_basin": {
+  "overall": "partial",
+  "items": [
+   [
+    "pool-centric irregular mineral distance bands",
+    "partial",
+    "pink/white sinter patches on a stepped mountain; pools small"
+   ],
+   [
+    "runoff staining",
+    "partial",
+    ""
+   ],
+   [
+    "sinter apron blending into meadow/forest",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "rocky_mountain_lakes": {
+  "overall": "matched",
+  "items": [
+   [
+    "basin enclosed by contrasting granitic walls",
+    "matched",
+    "lakes among conifers below red-grey walls"
+   ],
+   [
+    "toe scree",
+    "matched",
+    ""
+   ],
+   [
+    "gravel shore",
+    "matched",
+    ""
+   ],
+   [
+    "layered meadow/forest",
+    "matched",
+    ""
+   ]
+  ]
+ },
+ "sagano_bamboo_grove": {
+  "overall": "matched",
+  "items": [
+   [
+    "uneven dense canopy stands",
+    "matched",
+    "dense bamboo canopy"
+   ],
+   [
+    "curving contour corridors and stream fords",
+    "partial",
+    ""
+   ],
+   [
+    "understory gaps",
+    "matched",
+    ""
+   ]
+  ]
+ },
+ "saharan_erg": {
+  "overall": "partial",
+  "items": [
+   [
+    "regional wind orientation",
+    "partial",
+    ""
+   ],
+   [
+    "asymmetric crescent/star ridges",
+    "partial",
+    "dunes present but stepped in 1-block contours; pink speckle on a rock dome"
+   ],
+   [
+    "broad interdune pans",
+    "matched",
+    ""
+   ],
+   [
+    "sheltered oasis",
+    "missing",
+    ""
+   ]
+  ]
+ },
+ "sahel_scrub": {
+  "overall": "missing",
+  "items": [
+   [
+    "climate transition expressed as decreasing grass cover and increasing dry substrate",
+    "missing",
+    "the captured spot is sea with Phang Nga towers; biome placement suspicious"
+   ],
+   [
+    "not alien patchwork",
+    "missing",
+    ""
+   ]
+  ]
+ },
+ "sargasso_sea": {
+  "overall": "matched",
+  "items": [
+   [
+    "shallow seabed relief and surface mats along coherent drift field",
+    "matched",
+    "mats along drift lines with open gaps"
+   ],
+   [
+    "open water gaps",
+    "matched",
+    ""
+   ]
+  ]
+ },
+ "scandinavian_taiga": {
+  "overall": "partial",
+  "items": [
+   [
+    "coherent spruce groves",
+    "matched",
+    ""
+   ],
+   [
+    "low wet hollows and exposed glacial bedrock",
+    "partial",
+    ""
+   ],
+   [
+    "tundra edge",
+    "missing",
+    "an ice-shelf wall with vertical stripes stands next to the taiga"
+   ]
+  ]
+ },
+ "siberian_tundra": {
+  "overall": "partial",
+  "items": [
+   [
+    "broad floodplain",
+    "partial",
+    "snowy plain, staircase contour lines everywhere"
+   ],
+   [
+    "cutoff oxbows",
+    "partial",
+    ""
+   ],
+   [
+    "lateral river terraces and gravel bars",
+    "missing",
+    ""
+   ],
+   [
+    "subtle relief",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "sichuan_travertine_lakes": {
+  "overall": "partial",
+  "items": [
+   [
+    "organic contour rims",
+    "partial",
+    ""
+   ],
+   [
+    "hydraulically connected tier pools with leak-proof spillways",
+    "matched",
+    "turquoise tier pools on white calcite under autumn trees"
+   ],
+   [
+    "calcite apron",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "socotra_coast": {
+  "overall": "partial",
+  "items": [
+   [
+    "patchwork rocky headlands",
+    "matched",
+    "rocky headland and dragon trees; one tall stack"
+   ],
+   [
+    "white coves and irregular shallow lagoons",
+    "partial",
+    ""
+   ],
+   [
+    "never all sand",
+    "matched",
+    ""
+   ]
+  ]
+ },
+ "socotra_highlands": {
+  "overall": "matched",
+  "items": [
+   [
+    "rocky escarpment on island",
+    "matched",
+    ""
+   ],
+   [
+    "uneven limestone pavements and dragon-tree groves on sheltered benches",
+    "matched",
+    "dragon-tree groves on red benches"
+   ]
+  ]
+ },
+ "south_iceland_coast": {
+  "overall": "partial",
+  "items": [
+   [
+    "staggered column bundles along headlands",
+    "partial",
+    "black column bundles; one tall flat-faced block"
+   ],
+   [
+    "black beach cove and wave-cut platform",
+    "matched",
+    ""
+   ],
+   [
+    "basalt columns not uniformly tall",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "southern_alps": {
+  "overall": "missing",
+  "items": [
+   [
+    "branching jagged divides",
+    "partial",
+    "whole mountainsides under flowing water sheets (waterfall feature, fix in G2b)"
+   ],
+   [
+    "broad braided gravel valley",
+    "missing",
+    ""
+   ],
+   [
+    "slope-controlled scree and snow pockets",
+    "missing",
+    ""
+   ]
+  ]
+ },
+ "takachiho_gorge": {
+  "overall": "partial",
+  "items": [
+   [
+    "curving narrow river corridor",
+    "missing",
+    "only forest visible from the captured spots; the gorge is hidden under trees"
+   ],
+   [
+    "stepped column bundles",
+    "missing",
+    ""
+   ],
+   [
+    "green rim and wet ledges",
+    "partial",
+    ""
+   ],
+   [
+    "no giant generic canyon",
+    "matched",
+    ""
+   ]
+  ]
+ },
+ "tuwaiq_escarpment": {
+  "overall": "matched",
+  "items": [
+   [
+    "continuous resistant cap",
+    "matched",
+    "long layered escarpment wall"
+   ],
+   [
+    "reentrant gullies",
+    "partial",
+    ""
+   ],
+   [
+    "branching dry wadis and broad talus apron",
+    "partial",
+    ""
+   ]
+  ]
+ },
+ "wulingyuan_pillars": {
+  "overall": "partial",
+  "items": [
+   [
+    "grouped columns emerging from shared eroded massif",
+    "matched",
+    "tall grouped pillars over forest; water lines down the slopes (waterfall feature)"
+   ],
+   [
+    "varying necks and bed-controlled ledges",
+    "partial",
+    ""
+   ],
+   [
+    "forested valley",
+    "matched",
+    ""
+   ]
+  ]
+ }
+}

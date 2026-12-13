@@ -1,0 +1,73 @@
+[
+ {
+  "problem": "Flowing-water sheets cover whole mountainsides: the waterfall feature takes any 1:1 slope for a cliff, and the water spreads over every terrace step",
+  "where": "Southern Alps, Patagonian Andes, Icelandic highlands, Hamersley gorges, Norwegian fjords, Wulingyuan, Japanese ginkgo forest",
+  "status": "testing",
+  "note": "G2c: fixed in the after shots (all 8 biomes clean); gates pending"
+ },
+ {
+  "problem": "Rock rafts floating on the open sea: underwater outcrops were built on the water surface",
+  "where": "Abyssal plain, Great Barrier Reef, Gulf of Mexico, Monterey, Maldives",
+  "status": "testing",
+  "note": "G2: rafts gone in the after shots; gates pending"
+ },
+ {
+  "problem": "Dry ground below sea level right beside the sea (grey flats)",
+  "where": "Alabaster coast (85% of land samples), Menabe (67%), Moab (39%), Patagonian steppe (22%), Mu Cang Chai (14%)",
+  "status": "testing",
+  "note": "G2: alabaster 1%, Moab 0%; after shots show the flats flooded; gates pending"
+ },
+ {
+  "problem": "Flat vertical faces with vertical stripes on sea towers; one Phang Nga tower is a flat-topped slab ~30x100 blocks",
+  "where": "Phang Nga Bay (seen next to many ocean biomes), Guilin, South Iceland, Azores",
+  "status": "open"
+ },
+ {
+  "problem": "Ice shelf front is a wall of vertical brown/grey stripes; nunatak is a smooth black cylinder",
+  "where": "Antarctic ice shelf, Antarctic ice sheet, Scandinavian taiga (shelf in view)",
+  "status": "open"
+ },
+ {
+  "problem": "Vanilla ice spikes all over the Antarctic ice sheet",
+  "where": "Antarctic ice sheet",
+  "status": "testing",
+  "note": "G2: gone in the after shots; gates pending"
+ },
+ {
+  "problem": "Staircased contours: a dark line at every 1-block height step on grass, sand and snow",
+  "where": "Aso, Japanese lily fields, Siberian tundra, Saharan erg, Exmouth, ice shelf and polar ocean tops",
+  "status": "open"
+ },
+ {
+  "problem": "Square cave holes punched through smooth cliffs",
+  "where": "Antarctic peninsula",
+  "status": "open"
+ },
+ {
+  "problem": "Speckled pink granite and stone on slopes (about 8% of top blocks)",
+  "where": "Black Forest, Saharan erg rock domes",
+  "status": "open"
+ },
+ {
+  "problem": "Straight lines of sargassum across lagoons and reefs",
+  "where": "Maldivian atolls, Maldivian lagoon, Maranhao shore",
+  "status": "na",
+  "note": "not a leak: these are windrows of a neighbouring Sargasso Sea cell; low priority"
+ },
+ {
+  "problem": "Lagoon water shows a grid of seams (water at different levels per cell)",
+  "where": "Maranhao dunes",
+  "status": "open"
+ },
+ {
+  "problem": "Spec landforms missing: no rice paddies, terraces only in a small patch, no lavaka gullies",
+  "where": "Northern Thai rice terraces, Mu Cang Chai, Malagasy highlands",
+  "status": "open"
+ },
+ {
+  "problem": "Camera: some chunks not yet drawn in signature shots; deep-sea features invisible from above",
+  "where": "Hokkaido, Malagasy, Sagano, Sichuan; Mariana trench, Emperor seamounts, Great Blue Hole",
+  "status": "open",
+  "note": "shooting issue, not terrain: longer wait per view, underwater views for deep biomes"
+ }
+]

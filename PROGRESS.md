@@ -1,5 +1,34 @@
 # RealTerra Round 2 — progress
 
+## Test this when you are back
+
+**Commit to test: `6de3879` on `claude/trusting-rubin-5gmilv`** (dev head; the jar is `dist/realterra-0.1.0.jar`).
+This line is updated after every fix batch that passes its gates. Fix batches still waiting for their gates live on
+`claude/round2-g2-fixes` and are not on the dev branch yet.
+
+## Snapshot round (G1-G5): real screenshots, review, fixes
+
+Gallery: `docs/gallery/index.html` (open offline; images are in `docs/gallery/img/`). Seed 12345 has all 207 views
+(69 biomes x overview, ground, signature) taken with the real client; seeds 777 and 20261206 are being pregenerated.
+
+### Ranked problems from the screenshots (worst visual impact first)
+
+| # | Problem | Where | Status |
+| --- | --- | --- | --- |
+| 1 | Flowing-water sheets over whole mountainsides: the waterfall feature took any 1:1 slope for a cliff and the water spread over every terrace step | Southern Alps, Patagonian Andes, Icelandic highlands, Hamersley, Norwegian fjords, Wulingyuan, ginkgo forest | G2c fixed in the after shots (gallery before/after), gates pending |
+| 2 | Rock rafts floating on the open sea (underwater outcrops built on the water surface) | Abyssal plain, Great Barrier Reef, Gulf, Monterey, Maldives | G2 fixed, gates pending |
+| 3 | Dry ground below sea level beside the sea | Alabaster 85% of land samples, Menabe 67%, Moab 39%, Patagonian steppe 22% | G2 fixed (alabaster 1%, Moab 0%), gates pending |
+| 4 | Flat vertical faces with vertical stripes on sea towers; one flat-topped slab ~30x100 | Phang Nga Bay (appears beside many ocean biomes), Guilin, South Iceland | open |
+| 5 | Ice shelf front is a wall of vertical stripes; nunatak is a smooth black cylinder | Antarctic shelf and sheet | open |
+| 6 | Vanilla ice spikes over the Antarctic ice sheet | Antarctic ice sheet | G2 fixed, gates pending |
+| 7 | Staircased contours: a dark line at every 1-block step | Aso, lily fields, Siberian tundra, Saharan erg, ice tops | open |
+| 8 | Square cave holes through smooth cliffs | Antarctic peninsula | open |
+| 9 | Speckled pink granite on slopes | Black Forest, Saharan erg | open |
+| 10 | Straight lines of sargassum across lagoons | Maldives, Maranhao | windrows of a neighbouring Sargasso Sea cell, low priority |
+| 11 | Lagoon water with a grid of seams | Maranhao dunes | open |
+| 12 | Spec landforms missing: no rice paddies, few terraces, no lavaka | Northern Thai, Mu Cang Chai, Malagasy | open |
+| 13 | Camera: unrendered chunks in some shots; deep-sea features invisible from above | Hokkaido, Malagasy, Sagano; Mariana, seamounts, Blue Hole | open (shooting) |
+
 ## Final summary (Round 2 and the Round 2 extension, unattended run)
 
 Round 2 ran the 10 A9 batches (B0-B9); the extension ran B10-B15, then B16 from the open items, each on its own branch (`claude/round2-b10-perf` …

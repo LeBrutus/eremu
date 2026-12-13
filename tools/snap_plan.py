@@ -150,7 +150,7 @@ def plan_biome(world, b, cx, cz, R, step=4):
     ov_face = (math.degrees(math.atan2(sig[0] - inner[0], -(sig[1] - inner[1]))) + 360) % 360 \
         if math.hypot(sig[0] - inner[0], sig[1] - inner[1]) > 40 else facing
     views = [
-        ('overview', 'orbit', inner[0], inner[1], 300, 30, ov_face),
+        ('overview', 'orbit', inner[0], inner[1], 170, 35, ov_face),
         # the camera's ground is the top of water or land (MOTION_BLOCKING_NO_LEAVES): oceans get an underwater view
         # 8 blocks above the seabed, everything else stands at eye height on the ground or water surface
         ('ground', 'eye', best[0], best[1], (8 - best[3]) if kind == 'seabed' else 1.7,
