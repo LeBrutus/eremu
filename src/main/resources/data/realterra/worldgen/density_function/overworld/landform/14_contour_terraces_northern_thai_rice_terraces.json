@@ -8,7 +8,10 @@
       "noise": "realterra:landform_a",
       "noise2": "realterra:landform_b",
       "params": {
-        "step": 3.0
+        "step": 3.0,
+        "reshape": 0.65,
+        "hill_base": 10.0,
+        "hill_height": 100.0
       },
       "input": "realterra:overworld/landform/13_towers_patagonian_andes"
     }

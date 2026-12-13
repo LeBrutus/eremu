@@ -30,8 +30,8 @@ INSTANCES = [
     ('cones', ['southern_alps'], {'chance': 0.25, 'height': 500, 'crater_depth': 25}, {}),
     ('domes', ['bungle_bungle_range'], {}, {}),
     ('towers', ['patagonian_andes'], {}, {}),
-    ('contour_terraces', ['northern_thai_rice_terraces'], {'step': 3}, {}),
-    ('contour_terraces', ['mu_cang_chai_terraces'], {'step': 4, 'riser': 0.3}, {}),
+    ('contour_terraces', ['northern_thai_rice_terraces'], {'step': 3, 'reshape': 0.65, 'hill_base': 10, 'hill_height': 100}, {}),
+    ('contour_terraces', ['mu_cang_chai_terraces'], {'step': 3, 'riser': 0.3, 'reshape': 0.85, 'hill_base': 8, 'hill_height': 110, 'hill_size': 380}, {}),
     # gorges
     # sea floors (spec "Ocean biomes": floor depth per biome); the atoll rings stand on the Maldives floor
     ('seabed', ['abyssal_plain'], {'floor_lo': -300, 'floor_hi': -255, 'wavelength': 900, 'crags': 14}, {}),

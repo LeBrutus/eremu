@@ -269,9 +269,22 @@ final class Shapes {
     }
 
     // ---------------------------------------------------------------- contour terraces
+    /**
+     * Rice terraces. With {@code reshape} > 0 the ground is first pulled toward rolling hills ({@code hill_base} to
+     * {@code hill_base + hill_height} above sea, wavelength {@code hill_size}), so lowland gets hills to terrace and
+     * steep mountains get slopes gentle enough for treads several blocks wide instead of a rock staircase.
+     */
     static double contourTerraces(Landform f, FunctionContext c, double h, double m) {
-        if (m <= 0 || h < Landform.sea() + 2) return h;
-        double t = terrace(h, f.p("step", 3), f.p("riser", 0.34));
+        if (m <= 0) return h;
+        double sea = Landform.sea(), h0 = h, k = f.p("reshape", 0);
+        if (k > 0) {
+            double x = c.blockX(), z = c.blockZ(), v = Landform.vs(), len = f.p("hill_size", 420) * hs();
+            double a = n(f, x / len, z / len), b = n2(f, x / (len * 0.45), z / (len * 0.45));
+            double hills = sea + f.p("hill_base", 6) * v + f.p("hill_height", 80) * v * Mth.clamp(0.5 + 0.45 * a + 0.15 * b, 0, 1.1);
+            h0 = h + k * (hills - h);
+        }
+        if (h0 < sea + 2) return h + m * (h0 - h);
+        double t = terrace(h0, f.p("step", 3), f.p("riser", 0.34));
         return h + m * (t - h);
     }
 
