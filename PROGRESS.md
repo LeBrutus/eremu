@@ -2,25 +2,29 @@
 
 ## Test this when you are back
 
-**Commit to test: `6de3879` on `claude/trusting-rubin-5gmilv`** (dev head; the jar is `dist/realterra-0.1.0.jar`).
-This line is updated after every fix batch that passes its gates. Fix batches still waiting for their gates live on
-`claude/round2-g2-fixes` and are not on the dev branch yet.
+**Commit to test: `09c9807` on `claude/trusting-rubin-5gmilv`** (the jar is `dist/realterra-0.1.0.jar`). It holds the
+G2 fix batch: no water sheets on mountainsides, no rock rafts on the sea, low coasts flooded, no Antarctic ice spikes.
+This line is updated after every fix batch that passes its gates; later batches wait on their own branches until then.
 
 ## Snapshot round (G1-G5): real screenshots, review, fixes
 
 Gallery: `docs/gallery/index.html` (open offline; images are in `docs/gallery/img/`). Seed 12345 has all 207 views
 (69 biomes x overview, ground, signature) taken with the real client; seeds 777 and 20261206 are being pregenerated.
 
+**G2 gates (all passed):** regression on 3 seeds with 0 log errors, nothing off the whitelist, 91/91 slab checks; p95 per chunk
+6-11% faster than B16; real benchmark (C2ME, seed 12345) jump fill 29.2 s and pregen 41.3 chunks/s (B16: 31.2 s, 40.5).
+Evidence `docs/round2/g2_fixes/`, `docs/round2/b10_perf/realbench/g2/`.
+
 ### Ranked problems from the screenshots (worst visual impact first)
 
 | # | Problem | Where | Status |
 | --- | --- | --- | --- |
-| 1 | Flowing-water sheets over whole mountainsides: the waterfall feature took any 1:1 slope for a cliff and the water spread over every terrace step | Southern Alps, Patagonian Andes, Icelandic highlands, Hamersley, Norwegian fjords, Wulingyuan, ginkgo forest | G2c fixed in the after shots (gallery before/after), gates pending |
-| 2 | Rock rafts floating on the open sea (underwater outcrops built on the water surface) | Abyssal plain, Great Barrier Reef, Gulf, Monterey, Maldives | G2 fixed, gates pending |
-| 3 | Dry ground below sea level beside the sea | Alabaster 85% of land samples, Menabe 67%, Moab 39%, Patagonian steppe 22% | G2 fixed (alabaster 1%, Moab 0%), gates pending |
+| 1 | Flowing-water sheets over whole mountainsides: the waterfall feature took any 1:1 slope for a cliff and the water spread over every terrace step | Southern Alps, Patagonian Andes, Icelandic highlands, Hamersley, Norwegian fjords, Wulingyuan, ginkgo forest | fixed (G2c), on dev |
+| 2 | Rock rafts floating on the open sea (underwater outcrops built on the water surface) | Abyssal plain, Great Barrier Reef, Gulf, Monterey, Maldives | fixed (G2), on dev |
+| 3 | Dry ground below sea level beside the sea | Alabaster 85% of land samples, Menabe 67%, Moab 39%, Patagonian steppe 22% | fixed (G2: alabaster 1%, Moab 0%), on dev |
 | 4 | Flat vertical faces with vertical stripes on sea towers; one flat-topped slab ~30x100 | Phang Nga Bay (appears beside many ocean biomes), Guilin, South Iceland | open |
 | 5 | Ice shelf front is a wall of vertical stripes; nunatak is a smooth black cylinder | Antarctic shelf and sheet | open |
-| 6 | Vanilla ice spikes over the Antarctic ice sheet | Antarctic ice sheet | G2 fixed, gates pending |
+| 6 | Vanilla ice spikes over the Antarctic ice sheet | Antarctic ice sheet | fixed (G2), on dev |
 | 7 | Staircased contours: a dark line at every 1-block step | Aso, lily fields, Siberian tundra, Saharan erg, ice tops | open |
 | 8 | Square cave holes through smooth cliffs | Antarctic peninsula | open |
 | 9 | Speckled pink granite on slopes | Black Forest, Saharan erg | open |
