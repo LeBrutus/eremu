@@ -38,6 +38,10 @@ public record ShoreShelf(DensityFunction input, DensityFunction sea, DensityFunc
         // open sea within reach is impossible if the base terrain here is high (base coasts rise slower than this)
         if (this.sea.compute(ctx) > sea + 90) return h;
         int x = ctx.blockX(), z = ctx.blockZ();
+        // no low base anywhere within reach (coarse: the lowest base on a 32-block lattice over the 64-block cells
+        // around, with a margin for dips between lattice points; the base is the smooth continental height): no sea
+        // to find (G4a speed)
+        if (nearMin(x >> 6, z >> 6) >= sea + 10) return h;
         // distance to the nearest open sea, in 3-block rings
         int d = -1;
         for (int r = 3; r <= reach && d < 0; r += 3) {
@@ -46,7 +50,9 @@ public record ShoreShelf(DensityFunction input, DensityFunction sea, DensityFunc
                 int px = x + v[0] * s, pz = z + v[1] * s;
                 // open sea by the cheap base height, confirmed on the shaped terrain (a dune field or a raised
                 // landform on a low base is land, not sea)
-                if (this.sea.compute(new SinglePointContext(px, 0, pz)) < sea - 1 && shaped(px, pz) < sea - 1) { d = r; break; }
+                // (G4a: both on the 4-block lattice, where the noise fill evaluates the height chain anyway: exact ring
+                // points made the base height dense around every coast, and G4a has three times the coastline)
+                if (base(px, pz) < sea - 1 && shaped(px, pz) < sea - 1) { d = r; break; }
             }
         }
         if (d < 0) return h;
@@ -60,6 +66,42 @@ public record ShoreShelf(DensityFunction input, DensityFunction sea, DensityFunc
         double fade = 1 - smooth((d - 0.55 * reach) / (0.45 * reach));
         double w = fade * (1 - m);
         return h - (h - allowed) * w;
+    }
+
+    /** Lowest base height on the 32-block lattice over the 3 x 3 cells of 64 blocks around cell (cx, cz) (cached). */
+    private double nearMin(int cx, int cz) {
+        Coarse c = COARSE.get();
+        if (c.owner != this.sea) { java.util.Arrays.fill(c.nKey, Long.MIN_VALUE); java.util.Arrays.fill(c.cKey, Long.MIN_VALUE); c.owner = this.sea; }
+        long k = ((long) cx << 32) ^ (cz & 0xFFFFFFFFL);
+        int i = (int) (com.realterra.worldgen.density.archetype.Cells.mix(k) >>> 55);
+        if (c.nKey[i] == k) return c.nVal[i];
+        double m = Double.POSITIVE_INFINITY;
+        for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) m = Math.min(m, cellMin(c, cx + a, cz + b));
+        c.nKey[i] = k; c.nVal[i] = m;
+        return m;
+    }
+
+    private double cellMin(Coarse c, int cx, int cz) {
+        long k = ((long) cx << 32) ^ (cz & 0xFFFFFFFFL);
+        int i = (int) (com.realterra.worldgen.density.archetype.Cells.mix(k) >>> 54);
+        if (c.cKey[i] == k) return c.cVal[i];
+        double m = Double.POSITIVE_INFINITY;
+        for (int a = 0; a <= 64; a += 32) for (int b = 0; b <= 64; b += 32)
+            m = Math.min(m, this.sea.compute(new SinglePointContext((cx << 6) + a, 0, (cz << 6) + b)));
+        c.cKey[i] = k; c.cVal[i] = m;
+        return m;
+    }
+
+    private static final class Coarse {
+        final long[] nKey = new long[512]; final double[] nVal = new double[512];
+        final long[] cKey = new long[1024]; final double[] cVal = new double[1024];
+        Object owner;
+    }
+    private static final ThreadLocal<Coarse> COARSE = ThreadLocal.withInitial(Coarse::new);
+
+    /** Base height at the 4-block lattice point nearest to (x, z). */
+    private double base(int x, int z) {
+        return this.sea.compute(new SinglePointContext((x + 2) & ~3, 0, (z + 2) & ~3));
     }
 
     /** Shaped terrain height on a 4-block lattice, cached per thread (ring samples of nearby columns repeat). */

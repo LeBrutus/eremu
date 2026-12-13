@@ -88,7 +88,7 @@ public final class IslandField {
 
     /** Islands whose site is in large-grid cell (a, b) (a main island and its satellites). */
     Island[] bigCell(long a, long b) {
-        long key = a * 0x1F1F1F1FL ^ b;
+        long key = com.realterra.worldgen.density.archetype.Cells.mix((a << 32) ^ (b & 0xFFFFFFFFL));   // exact, well spread
         Island[] c = big.get(key);
         if (c != null) return c;
         if (big.size() > 8192) big.clear();
@@ -152,7 +152,7 @@ public final class IslandField {
 
     /** Rocky islet of small-grid cell (a, b), if any: in shallow water off a coast. */
     Island[] smallCell(long a, long b) {
-        long key = a * 0x1F1F1F1FL ^ b;
+        long key = com.realterra.worldgen.density.archetype.Cells.mix((a << 32) ^ (b & 0xFFFFFFFFL));   // exact, well spread
         Island[] c = small.get(key);
         if (c != null) return c;
         if (small.size() > 65536) small.clear();

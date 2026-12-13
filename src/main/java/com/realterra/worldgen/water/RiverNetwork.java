@@ -429,7 +429,7 @@ public final class RiverNetwork {
     }
 
     private Tile tile(long ti, long tj) {
-        long key = ti * 0x1F1F1F1FL ^ tj;
+        long key = com.realterra.worldgen.density.archetype.Cells.mix((ti << 32) ^ (tj & 0xFFFFFFFFL));
         Tile t = tiles.get(key);
         if (t != null && t.ti == ti && t.tj == tj) return t;
         if (tiles.size() > 192) tiles.clear();   // bounded: about 0.3 MB per tile

@@ -208,8 +208,17 @@ public final class WiredMasks {
             });
         }
         last = new Last(state, h);
+        if (h != NONE) lastReal = h;
         return h == NONE ? null : h;
     }
+
+    private static volatile DensityFunction lastReal;
+
+    /**
+     * G4a: the wired height of the last RealTerra world asked for (its column caches are the ones the noise fill
+     * warms), for callers that hold only a climate sampler. Null before any. Only meaningful with one world loaded.
+     */
+    public static DensityFunction lastHeight() { return lastReal; }
 
     public static CellMask wired(RandomState state, DensityFunction unwired) {
         Object key = find(unwired).key();

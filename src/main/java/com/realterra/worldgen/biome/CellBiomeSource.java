@@ -127,17 +127,23 @@ public class CellBiomeSource extends BiomeSource {
         CellLayout l = layout(sampler);
         if (l == null) return null;
         DensityFunction.SinglePointContext at = new DensityFunction.SinglePointContext(x, y, z);
-        // G4: depth under the final terrain (the router's depth function, column-cached), not the base height: the
+        // G4: depth under the final terrain (the router's depth, from SurfaceLattice), not the base height: the
         // relief envelope, terraces and flattened biomes sit well below the base height, and cave biomes measured
         // from it reached the surface there (deep dark on the Thai and Mu Cang Chai terraces)
-        double depth = sampler.depth().compute(at);
-        if (depth <= 0.2) return null;
+        // the climate tests first (cheap): most places allow no cave biome at all, and the height is the whole
+        // chain, cold where structure checks and Streams Reflowing ask far from generated chunks (G4a speed)
         double e = sampler.erosion().compute(at);
-        if (depth > 1.05 && e < -0.375 && deepDark.isPresent()) return deepDark.get();
+        boolean dark = e < -0.375 && deepDark.isPresent(), wet = e > 0.62 && lush.isPresent();
+        double c = dark || wet || !dripstone.isPresent() ? Double.NaN : sampler.continentalness().compute(at);
+        boolean drip = c > 0.8;
+        if (!dark && !wet && !drip) return null;
+        double depth = (SurfaceLattice.surface(l, x, z, sampler) - y) / 128.0;   // the router's depth = (height - y) / 128
+        if (depth <= 0.2) return null;
+        if (depth > 1.05 && dark) return deepDark.get();
         if (depth < 0.9) {
-            double c = sampler.continentalness().compute(at);
+            if (Double.isNaN(c)) c = sampler.continentalness().compute(at);
             if (c > 0.8 && dripstone.isPresent()) return dripstone.get();
-            if (e > 0.62 && lush.isPresent()) return lush.get();
+            if (wet) return lush.get();
         }
         return null;
     }

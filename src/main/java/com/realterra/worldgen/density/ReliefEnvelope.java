@@ -315,7 +315,7 @@ public record ReliefEnvelope(NoiseHolder noise, DensityFunction cells, DensityFu
      * Cache key of land cell (i, j): exact (i * G ^ j collided for nearby cells, e.g. (-1, 0) and (1, -2), so cells
      * took another cell's mean relief and level).
      */
-    static long key(long i, long j) { return (i << 32) ^ (j & 0xFFFFFFFFL); }
+    static long key(long i, long j) { return com.realterra.worldgen.density.archetype.Cells.mix((i << 32) ^ (j & 0xFFFFFFFFL)); }
 
     /** Effective level per land cell, per seed (see effLevel). */
     private static final Map<Long, Map<Long, Double>> EFF = new ConcurrentHashMap<>();

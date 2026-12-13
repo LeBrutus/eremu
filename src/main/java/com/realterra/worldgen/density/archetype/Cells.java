@@ -37,6 +37,23 @@ public final class Cells {
 
     /** Seed derived from a world-seeded noise (density functions do not see the world seed directly). */
     public static long seedFrom(net.minecraft.world.level.levelgen.DensityFunction.NoiseHolder n, int salt) {
-        return Double.doubleToLongBits(n.getValue(1234.567 + salt * 17.1, 7.89, 345.678 - salt)) * 0x9E3779B97F4A7C15L + salt;
+        // cached per noise instance and salt: a Perlin sample on every call cost about 9% of chunk generation
+        Object noise = n.noise();
+        Seed[] slots = SEEDS;
+        int i = salt & (slots.length - 1);
+        Seed c = slots[i];
+        if (c != null && c.noise == noise && c.salt == salt) return c.seed;
+        long v = Double.doubleToLongBits(n.getValue(1234.567 + salt * 17.1, 7.89, 345.678 - salt)) * 0x9E3779B97F4A7C15L + salt;
+        if (noise != null) slots[i] = new Seed(noise, salt, v);
+        return v;
+    }
+
+    private record Seed(Object noise, int salt, long seed) {}
+    private static final Seed[] SEEDS = new Seed[64];
+
+    /** A bijective 64-bit mixer (murmur3 fmix64): exact keys whose Long hash codes spread well. */
+    public static long mix(long k) {
+        k ^= k >>> 33; k *= 0xff51afd7ed558ccdL; k ^= k >>> 33; k *= 0xc4ceb9fe1a85ec53L; k ^= k >>> 33;
+        return k;
     }
 }

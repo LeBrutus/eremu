@@ -83,11 +83,20 @@ public class SubBiomeSource extends BiomeSource {
         return Stream.concat(parent.possibleBiomes().stream(), rules.stream().map(Rule::biome)).distinct();
     }
 
-    /** Surface height of column (qx, qz) from the sampler's depth parameter at quart y. */
-    private static double surface(int qx, int qy, int qz, Climate.Sampler sampler) {
-        // the depth function alone: sampler.sample would also evaluate every climate function
-        int x = (qx << 2) + 2, y = qy << 2, z = (qz << 2) + 2;
-        return sampler.depth().compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, y, z)) * 128.0 + y;
+    /** The world key for {@link SurfaceLattice}: the parent's cell layout, else the sampler (no sharing). */
+    private Object world(Climate.Sampler sampler) {
+        Object w = parent instanceof CellBiomeSource c ? c.layout(sampler) : null;
+        return w != null ? w : sampler;
+    }
+
+    /** Final surface height near column (qx, qz) for deep layers (G4a: the shared lattice, see SurfaceLattice). */
+    private double surface(int qx, int qz, Climate.Sampler sampler) {
+        return SurfaceLattice.surface(world(sampler), (qx << 2) + 2, (qz << 2) + 2, sampler);
+    }
+
+    /** Whether the final surface of column (qx, qz) is at least {@code level} (exact where the lattice is unsure). */
+    private boolean surfaceAtLeast(int qx, int qz, double level, Climate.Sampler sampler) {
+        return SurfaceLattice.atLeast(world(sampler), (qx << 2) + 2, (qz << 2) + 2, level, sampler);
     }
 
     @Override
@@ -115,7 +124,7 @@ public class SubBiomeSource extends BiomeSource {
     private Holder<Biome> resolve(int qx, int qy, int qz, int x, int z, boolean exact, int hx, int hz, Climate.Sampler sampler) {
         int y = qy << 2;
         for (Rule r : rules) {
-            if (r.kind.equals("layer") && y >= r.minY && y <= r.maxY && surface(qx, qy, qz, sampler) - y >= r.minDepth) return r.biome;
+            if (r.kind.equals("layer") && y >= r.minY && y <= r.maxY && surface(qx, qz, sampler) - y >= r.minDepth) return r.biome;
         }
         Holder<Biome> b = exact && parent instanceof CellBiomeSource c ? c.blockBiome(x, y, z, hx, hz, sampler) : parent.getNoiseBiome(qx, qy, qz, sampler);
         for (Rule r : rules) {
@@ -130,12 +139,12 @@ public class SubBiomeSource extends BiomeSource {
                     if (r.hosts(b) && riverAt(x, y, z, sampler)) return r.biome;
                 }
                 case "shallow" -> {
-                    if (r.hosts(b) && surface(qx, 63 >> 2, qz, sampler) >= r.minSurface) return r.biome;
+                    if (r.hosts(b) && surfaceAtLeast(qx, qz, r.minSurface, sampler)) return r.biome;
                 }
                 // G4: a land biome whose ground lies below min_surface (under the sea) becomes its band's sea biome;
                 // the cells are chosen on the coarse base height and the final terrain can drift below sea level
                 case "drowned" -> {
-                    if (r.hosts(b) && surface(qx, 63 >> 2, qz, sampler) < r.minSurface) return r.biome;
+                    if (r.hosts(b) && !surfaceAtLeast(qx, qz, r.minSurface, sampler)) return r.biome;
                 }
                 default -> {}
             }

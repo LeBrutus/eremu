@@ -1,5 +1,7 @@
 package com.realterra.worldgen.density;
 
+import com.realterra.worldgen.density.archetype.Cells;
+
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.KeyDispatchDataCodec;
@@ -67,7 +69,9 @@ public final class ColumnCache implements DensityFunction {
         final java.util.concurrent.ConcurrentHashMap<Long, double[]> map = new java.util.concurrent.ConcurrentHashMap<>();
 
         double[] tile(int tx, int tz) {
-            long k = ((long) tx << 32) | (tz & 0xFFFFFFFFL);
+            // mixed (bijectively): the packed key's Long hash is tx ^ tz, which collided along every diagonal and
+            // turned the map's bins into slow trees (G4a real benchmark)
+            long k = Cells.mix(((long) tx << 32) | (tz & 0xFFFFFFFFL));
             double[] t = map.get(k);
             if (t != null) return t;
             if (map.size() > MAX) map.clear();
