@@ -60,6 +60,8 @@ INSTANCES = [
                                     'round': 0.6, 'undercut': 3}, {}),
     # karst towers: valley floors squashed flat first, then rounded towers standing apart on them
     ('flatten', ['guilin_karst'], {'floor': 5, 'keep': 0.15}, {}),
+    # G4: Malagasy highlands are a high plateau of smooth hills, not mountains (spec: smooth hills cut by lavaka)
+    ('flatten', ['malagasy_highlands'], {'floor': 70, 'keep': 0.3, 'relief': 12}, {}),
     ('pillars', ['guilin_karst'], {'cell': 120, 'min_radius': 16, 'max_radius': 36, 'min_height': 60, 'max_height': 200,
                                    'chance': 0.55, 'round': 1, 'dome': 0.9, 'flare': 0.25}, {}),
     # slickrock plateau with sandstone fins and arches (3D)

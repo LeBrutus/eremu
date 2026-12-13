@@ -4,7 +4,7 @@
     "type": "realterra:column_cache",
     "argument": {
       "type": "realterra:rock_hills",
-      "mask": "realterra:overworld/landform/46_rock_hills_patagonian_steppe_mask",
+      "mask": "realterra:overworld/landform/48_rock_hills_saharan_erg_mask",
       "noise": "realterra:landform_a",
       "noise2": "realterra:landform_b",
       "params": {
@@ -15,9 +15,9 @@
         "cell": 360.0,
         "aspect_lo": 0.9,
         "aspect_hi": 1.4,
-        "chance": 0.25
+        "chance": 0.45
       },
-      "input": "realterra:overworld/landform/45_rock_hills_malagasy_highlands"
+      "input": "realterra:overworld/landform/47_rock_hills_patagonian_steppe"
     }
   }
 }

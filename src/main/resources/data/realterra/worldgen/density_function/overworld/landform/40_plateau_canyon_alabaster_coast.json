@@ -4,7 +4,7 @@
     "type": "realterra:column_cache",
     "argument": {
       "type": "realterra:plateau_canyon",
-      "mask": "realterra:overworld/landform/39_plateau_canyon_alabaster_coast_mask",
+      "mask": "realterra:overworld/landform/40_plateau_canyon_alabaster_coast_mask",
       "noise": "realterra:landform_a",
       "noise2": "realterra:landform_b",
       "params": {
@@ -14,7 +14,7 @@
         "riser": 0.1,
         "canyon_depth": 0.0
       },
-      "input": "realterra:overworld/landform/37_plateau_canyon_moab_red_rock_country"
+      "input": "realterra:overworld/landform/38_plateau_canyon_moab_red_rock_country"
     }
   }
 }
