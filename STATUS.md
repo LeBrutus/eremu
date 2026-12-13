@@ -3,13 +3,10 @@
 Updated as the work goes. The full history and the ranked problem list are in PROGRESS.md.
 
 ## Now (G4: owner review of gallery G5)
-- Working on G4a (relief envelopes per biome, mountain ranges, land/ocean layout) on `claude/round2-g4a-relief`.
-  Maps for 3 seeds are re-rendered first; screenshots only after the maps pass the new relief gate.
-- The relief gate passes on all 3 seeds: every flat and rolling biome stays inside its envelope, land share on
-  the 60k maps is 41.8-45.6%, spawn is on land. The last fixes: a cache-key bug that gave some cells another
-  biome's height, transition strips (Sahel, Kimberley) that stood above their clamped side or met in steps at
-  junctions, and canyon or gorge river levels that cut 30-40 block trenches through the plains downstream.
-- Next: regression run on 3 seeds, speed checks (self-test p95 and the real C2ME benchmark), then merge to dev.
+- Stopped at the owner's request after finishing G4a. G4a is gated and merged to dev (`claude/trusting-rubin-5gmilv`):
+  the relief gate passes on 3 seeds, the regression is clean, and the real benchmark is within the 10% rule (teleport
+  fill 26.2 s vs 30.2 s for G3; pregeneration 37.6-39.0 vs 41.3 chunks/s).
+- Open: continents too connected (§2), the Maranhao waffle grid (G4c), then G4b onwards. No work is running.
 - The seed 777 snapshot world was stopped at 12 areas: its terrain will change with G4a, so it is redone afterwards.
 
 ## Before G4

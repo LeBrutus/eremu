@@ -2,11 +2,10 @@
 
 ## Test this when you are back
 
-**Commit to test: `47412de` on `claude/trusting-rubin-5gmilv`** (the jar is `dist/realterra-0.1.0.jar`). It holds the
-G2 and G3 fix batches. G2: no water sheets on mountainsides, no rock rafts on the sea, low coasts flooded, no Antarctic
-ice spikes. G3: rice terraces that follow the contours (with paddies), red lavaka gullies in the Malagasy highlands,
-no sand seams in the Maranhao lagoons, an ice shelf that is ice all the way down, sea towers without flat cut faces, less
-rock speckle, a ribbed Antarctic nunatak.
+**Commit to test: the tip of `claude/trusting-rubin-5gmilv`** (build the jar with `./gradlew build`; it is
+`build/libs/realterra-0.1.0.jar`). It holds G2, G3 and now G4a. G4a gives each biome a relief envelope:
+flat and rolling biomes stay flat or gently rolling, and mountains form ranges with foothills. It also changes the
+land and ocean layout to about 45% land with spawn on land, and fixes the speed it cost (details below).
 This line is updated after every fix batch that passes its gates; later batches wait on their own branches until then.
 
 ## Fix Round G4 (owner review of gallery G5)
@@ -17,13 +16,41 @@ review's order, one branch per batch, with gates after each. Speed must not regr
 
 | Batch | Scope | Status |
 | --- | --- | --- |
-| G4a | §1 relief envelope per biome, mountain ranges, foothill blending, relief gate; §2 land share 40-55%, spawn on land, no ocean cell seams, varied islands | in progress on `claude/round2-g4a-relief` |
+| G4a | §1 relief envelope per biome, mountain ranges, foothill blending, relief gate; §2 land share 40-55%, spawn on land, no ocean cell seams, varied islands | gated and merged to dev; open: continent size (below) |
 | G4b | §4 half-steps (snow layers, slab pass, contour smoothing), §6 soil-depth surfaces | waiting |
 | G4c | §3 dune model and water-table lagoons (Maranhao, Saharan Erg, Namib) | waiting |
 | G4d | §5 horizontal structure on faces, no vertical stripes; §8 towers only in their own biomes | waiting |
 | G4e | §7 biome identity, worst score first (Alabaster plateau and chalk cliffs, Colorado canyon, Takachiho gorge, ...) | waiting |
 | G4f | §9 tree species gate; §10 rivers, lakes and water-face gate | waiting |
 | G4g | full regression, new gallery with before/after and A9 scores for every biome | waiting |
+
+### G4a speed (real benchmark, seed 12345, same machine and mods)
+
+G3 measured again today: teleport fill 30.2 s, Chunky pregeneration 41.34 chunks/s.
+The first G4a build was about 25% slower at pregeneration (30.55 chunks/s). Profiles (JFR) showed four causes, all fixed:
+
+1. Hash keys that collide: several caches packed (x, z) so that Java's Long hash was x ^ z, which collides along every
+   diagonal and turned ConcurrentHashMap bins into slow trees (column-cache tiles, envelope cells, island cells,
+   river tiles). All now use a bijective mix (Cells.mix). The island cell keys also could collide outright before.
+2. Cave biomes read the final terrain height (the G4 fix for deep dark on the terraces). That is the whole height
+   chain per column, and structure checks and Streams Reflowing ask for biomes far from generated chunks, where every
+   cache is cold. Now: erosion and continentalness are tested first (most places allow no cave biome at all), and
+   the height comes from a shared 8-block lattice (lowest of the four corners; exact where they differ by more than
+   12 blocks). The sub-biome depth, drowned and shallow rules use the same lattice (exact where it cannot decide).
+3. The shore shelf searched 104 ring points around every low land column. With the new 40-55% land share there is
+   three times the coastline. The ring points are now on the 4-block lattice the noise fill evaluates anyway, and a
+   coarse check (lowest base height around, on a 32-block lattice) skips the search where no sea can be within reach.
+4. Seed lookups per call (Cells.seedFrom) are cached.
+
+Result (seed 12345): teleport fill 26.2 s (G3 30.2 s), pregeneration 37.6-39.0 chunks/s (G3 41.3): within the 10% rule.
+
+### G4a gates (final)
+- Relief gate, 3 seeds: PASS. Land share on the 60k maps 45.1% (12345), 42.2% (777), 46.2% (20261206); spawn on land.
+- Regression `docs/round2/g4a_fixes`: 0 far-chunk writes, 0 exceptions, 0 ERROR lines, no blocks outside the whitelist.
+- Real benchmark: see the speed section above (evidence `docs/round2/b10_perf/realbench/g4a`).
+- Open (§2): continents are too connected. The largest landmasses are 560-1,500 km2 (24-39k square-equivalent, which
+  is in range), but thin land bridges join them into masses 30-60k across. Next G4a follow-up: break the bridges.
+- Open (G4c): the Maranhao waffle grid is still visible on the height maps.
 
 ### G4a notes
 - Cause of "random mountains everywhere": the base landscape (`TerrainHeight`) puts hills and mountains wherever the
