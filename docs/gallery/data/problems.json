@@ -41,7 +41,8 @@
  {
   "problem": "Square cave holes punched through smooth cliffs",
   "where": "Antarctic peninsula",
-  "status": "open"
+  "status": "na",
+  "note": "Not terrain: a ray cast through the saved blocks from the same camera hits solid rock wherever the screenshot shows sky. The software renderer left those sections undrawn. Counted with the camera issues."
  },
  {
   "problem": "Speckled pink granite and stone on slopes (about 8% of top blocks)",
