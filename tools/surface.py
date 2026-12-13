@@ -31,6 +31,9 @@ def near_cliff(radius, rise): return {'type': 'realterra:near_cliff', 'radius': 
 
 CLIFF_SLOPE = 45.0
 REPOSE = 33.0   # angle of repose of soil and scree (spec A4.3: 32-36 degrees)
+# G4 §6 (owner, A4.7): soil (grass, podzol, dirt) holds on every slope below about 40 degrees; rock shows only on
+# steeper faces, ridges and wear zones
+SOIL_LIMIT = 40.0
 
 
 def palette(entries, xz=0.6, vertical_stretch=8.0):
@@ -65,7 +68,7 @@ def cliff_rules(rock, wet=False, scree=True, slope_min=CLIFF_SLOPE, face_depth=1
     rules.append(cond(steep, cond(near_surface(top_depth), cond(floor(), rock))))
     # spec A4.7: below the cliff slope, worn and convex ground above the angle of repose loses its soil (soil depth
     # under 1): the rock shows through, so grass does not end in a straight line at the cliff edge
-    rules.append(cond(slope(REPOSE, slope_min), cond(soil_depth(0.0, 1.0), cond(near_surface(2), cond(floor(), rock)))))
+    rules.append(cond(slope(max(REPOSE, SOIL_LIMIT), max(slope_min, SOIL_LIMIT + 1)), cond(soil_depth(0.0, 1.0), cond(near_surface(2), cond(floor(), rock)))))
     if wet or scree:
         # spec A4.3: talus fan at the cliff foot, sorted fine (apex) to coarse (toe), length from the cliff's rise
         rules.append(cond(NOT(steep), cond(near_surface(1), cond(floor(0, False), talus(wet)))))
