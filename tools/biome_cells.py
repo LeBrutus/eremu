@@ -141,11 +141,12 @@ BANDS = [POLAR, COLD, TEMPERATE, ARID, TROPICAL]
 # landscape may keep in the biome's cells (ReliefEnvelope.java); landforms (dunes, terraces, towers, canyons) add their
 # own planned relief afterwards. Envelope targets: max local relief per 500 blocks.
 RELIEF_FAMILIES = {
-    #            level: share of the cell's mean relief kept as plateau height; gain and cap: relief around it
-    'flat':     dict(max_relief=25, level=0.25, gain=0.12, cap=8),
-    'rolling':  dict(max_relief=60, level=0.6, gain=0.3, cap=20),
-    'hilly':    dict(max_relief=150, level=0.85, gain=0.6, cap=70),
-    'mountain': dict(max_relief=None, level=1.0, gain=1.0, cap=0),
+    #            level: share of the cell's mean relief kept as plateau height; gain and cap: relief around it;
+    #            flatten: share of the continental base's tilt replaced by the cell's mean base (a flat biome is level)
+    'flat':     dict(max_relief=25, level=0.25, gain=0.08, cap=8, flatten=1.0),
+    'rolling':  dict(max_relief=60, level=0.6, gain=0.2, cap=20, flatten=0.6),
+    'hilly':    dict(max_relief=150, level=0.85, gain=0.6, cap=70, flatten=0.3),
+    'mountain': dict(max_relief=None, level=1.0, gain=1.0, cap=0, flatten=0.0),
 }
 RELIEF = {
     'flat': ['chukotka_tundra', 'siberian_tundra', 'patagonian_steppe', 'menabe_baobab_plains', 'sahel_scrub',
@@ -176,7 +177,7 @@ def relief_fields(b):
     if fam is None:
         return {}
     f = RELIEF_FAMILIES[fam]
-    return dict(relief=fam, relief_level=f['level'], relief_gain=f['gain'], relief_cap=f['cap'])
+    return dict(relief=fam, relief_level=f['level'], relief_gain=f['gain'], relief_cap=f['cap'], relief_flatten=f['flatten'])
 
 
 def climate(defn):

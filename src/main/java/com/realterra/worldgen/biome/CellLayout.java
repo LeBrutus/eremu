@@ -48,7 +48,7 @@ public final class CellLayout {
          * G4 relief envelope (tools/biome_cells.py RELIEF): share of the cell's mean relief kept as its plateau
          * level, gain and soft cap (blocks, 0 = none) of the relief around that level. Mountain biomes: 1, 1, 0.
          */
-        public double relief_level = 1, relief_gain = 1, relief_cap = 0;
+        public double relief_level = 1, relief_gain = 1, relief_cap = 0, relief_flatten = 0;
         /** G4 §2: ocean biomes' mean floor height (Y) that the base sea floor blends to across cell borders; NaN for none. */
         public double floor = Double.NaN;
         /** Round 2: climate bands the biome may take a cell in (polar, cold, temperate, arid, tropical). */
@@ -454,8 +454,13 @@ public final class CellLayout {
         return ids[ids.length - 1];
     }
 
-    /** Visitor of the land cells near a point: cell indices, unwarped site, biome and distance to its border (0 inside). */
-    public interface LandCellVisitor { void visit(long i, long j, double x, double z, int biome, double edge); }
+    /**
+     * Visitor of the land cells near a point: cell indices, unwarped site, biome, distance to its border (0 inside)
+     * and q, a border distance that is the same seen from both sides of every other border: (d_k^2 - d_own^2) / (2
+     * spacing), d = distance to a site (the bisector distance divides by the two sites' separation instead, which
+     * differs between the two cells of a border, so a third cell's weight would jump there).
+     */
+    public interface LandCellVisitor { void visit(long i, long j, double x, double z, int biome, double edge, double q); }
 
     /**
      * G4 relief envelope: the land cell containing (x, z) (edge 0) and every other land cell whose border lies within
@@ -487,16 +492,40 @@ public final class CellLayout {
                 ar.uz[k] = o.z - (warpZ(o.x, o.z) - o.z);
             }
         }
-        v.visit(c.i, c.j, ar.ux[12], ar.uz[12], c.biome, 0);
+        v.visit(c.i, c.j, ar.ux[12], ar.uz[12], c.biome, 0, 0);
         double dc = (c.x - wx) * (c.x - wx) + (c.z - wz) * (c.z - wz);
+        double sp2 = 2 * spacing[g];
         for (int k = 0; k < 25; k++) {
             if (k == 12) continue;
             Cell o = ar.cell[k];
             double ds = (o.x - wx) * (o.x - wx) + (o.z - wz) * (o.z - wz);
             double sep = Math.sqrt((o.x - c.x) * (o.x - c.x) + (o.z - c.z) * (o.z - c.z));
             double d = (ds - dc) / (2 * sep);
-            if (d < limit) v.visit(o.i, o.j, ar.ux[k], ar.uz[k], o.biome, Math.max(0, d));
+            double q = (ds - dc) / sp2;
+            if (Math.min(d, q) < limit) v.visit(o.i, o.j, ar.ux[k], ar.uz[k], o.biome, Math.max(0, d), Math.max(0, q));
         }
+    }
+
+    /**
+     * The land cells around land cell (i, j) whose sites lie within 1.75 spacings (its Voronoi neighbours, about):
+     * indices, unwarped site (as classify() probes it), biome; the edge argument is 0 and q the site separation.
+     */
+    public void landNeighbours(long i, long j, LandCellVisitor v) {
+        Cell c = cell(LAND, i, j);
+        double lim = 1.75 * spacing[LAND];
+        for (long a = i - 2; a <= i + 2; a++) for (long b = j - 2; b <= j + 2; b++) {
+            if (a == i && b == j) continue;
+            Cell o = cell(LAND, a, b);
+            double sep = Math.sqrt((o.x - c.x) * (o.x - c.x) + (o.z - c.z) * (o.z - c.z));
+            if (sep > lim) continue;
+            v.visit(a, b, o.x - (warpX(o.x, o.z) - o.x), o.z - (warpZ(o.x, o.z) - o.z), o.biome, 0, sep);
+        }
+    }
+
+    /** Biome and unwarped site {x, z} of land cell (i, j). */
+    public double[] landSite(long i, long j) {
+        Cell o = cell(LAND, i, j);
+        return new double[]{o.biome, o.x - (warpX(o.x, o.z) - o.x), o.z - (warpZ(o.x, o.z) - o.z)};
     }
 
     /** Probe radius of classify() for land cells. */

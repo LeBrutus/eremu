@@ -54,7 +54,28 @@ review's order, one branch per batch, with gates after each. Speed must not regr
   - rivers: saddle breaches cut up to 24 blocks through flat land, and every lake clamped the land within 2.5 radii
     into a round pit. Flat and rolling biomes now breach at most 4 / 8 blocks (deeper basins stay lakes), and lake
     shores rise within a third of the radius.
-- Land share on the 60k maps (env3): 44.2% (12345), 41.6% (777), 45.5% (20261206); spawn on land on all three.
+- Envelope rework after the layer maps (seeds 12345 and 20261206):
+  - The heights of neighbouring cells are now tied together: a cell stands at most one "level step" above a lower
+    neighbour of its own or a flatter family (what its longest foothill ramp can climb at the family's gradient:
+    flat 0.02, rolling 0.05, hilly 0.15). Border weights use a distance measure that is the same from both sides of a
+    border (q), so no ridges or steps line the cell borders.
+  - Flat biomes also replace the continental base's tilt with the cell's mean base (rolling 60%, hilly 30%).
+  - A bug in the per-cell cache key let nearby cells share their means (cells (-1,0) and (1,-2) had the same key), so
+    some cells took another biome's height. Fixed with an exact key.
+  - Transition strips (Sahel, Kimberley) now sit no higher than their flatter side's clamped level (a Namib cell was
+    clamped to Y 84 while its strip stood at 127), and where strip segments of different cell pairs meet, all
+    segments around blend smoothly (each side used to see only its own two, which left 30-block steps).
+  - Gorge rivers: a gorge or canyon never runs below the level of the land it flows out into. Its level used to carry
+    on into the plain beyond and cut 40-block trenches through the Kimberley strips.
+- Debug: `RT_MAPFN=ReliefEnvelope:base` / `:inland` map the envelope's continental base and inland share;
+  `RT_ENVDBG="x,z;..."` prints the cells that weigh in at those columns.
+  - Rivers outside canyons and gorges now run at most their biome's breach depth below their own land (flat 4,
+    rolling 8 blocks). A Colorado canyon floor at Y 75 used to carry its level for kilometres through a Sahel plain
+    at Y 108 as a 30-block trench; now the plain's river drops into the canyon where they meet.
+- **Relief gate passes on all 3 seeds** (env9): every flat and rolling biome within its envelope on more than 95% of its
+  area; land share on the 60k maps 44.2% (12345), 41.8% (777), 45.6% (20261206); spawn on land on all three. Noise
+  map time per 10k map 333-359 s (G3 code: 316-425 s).
+- Seen on the new maps, for G4c: the Maranhao dune crests form a square grid (a waffle), not wind-aligned ridges.
 
 ## Snapshot round (G1-G5): real screenshots, review, fixes
 

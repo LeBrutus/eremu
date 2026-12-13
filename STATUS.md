@@ -5,12 +5,11 @@ Updated as the work goes. The full history and the ranked problem list are in PR
 ## Now (G4: owner review of gallery G5)
 - Working on G4a (relief envelopes per biome, mountain ranges, land/ocean layout) on `claude/round2-g4a-relief`.
   Maps for 3 seeds are re-rendered first; screenshots only after the maps pass the new relief gate.
-- Relief gate, round 4 of fixes: on seed 777, Aso, Black Forest, Karelian, Hokkaido and Malagasy now pass. Still
-  failing there: lily fields (a canyon river from Colorado left at sea level and cut a 45-block trench: fixed, canyon
-  rivers now cut down to the land after the envelope), the Sahel and Kimberley strips near coasts (raw relief leaked
-  where the coast weight is partial: fixed, coastal rises are capped by the same family), Socotra coast (the
-  highland/coast split ignored the plateau's real edge: fixed). Next run checks these on all 3 seeds.
-- Land share on the 60k maps stays inside 40-55% on all 3 seeds (41.8-45.5%), and spawn is on land.
+- The relief gate passes on all 3 seeds: every flat and rolling biome stays inside its envelope, land share on
+  the 60k maps is 41.8-45.6%, spawn is on land. The last fixes: a cache-key bug that gave some cells another
+  biome's height, transition strips (Sahel, Kimberley) that stood above their clamped side or met in steps at
+  junctions, and canyon or gorge river levels that cut 30-40 block trenches through the plains downstream.
+- Next: regression run on 3 seeds, speed checks (self-test p95 and the real C2ME benchmark), then merge to dev.
 - The seed 777 snapshot world was stopped at 12 areas: its terrain will change with G4a, so it is redone afterwards.
 
 ## Before G4

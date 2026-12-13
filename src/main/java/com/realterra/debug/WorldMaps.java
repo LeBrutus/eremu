@@ -168,13 +168,30 @@ public final class WorldMaps {
         // debug: RT_MAPFN maps an intermediate layer of the height chain instead of the height: ReliefEnvelope (after
         // the relief envelope), ErosionFilter (after erosion) or RiverCarve (the landform-shaped terrain the rivers
         // route over, i.e. before the river carving)
-        String want = System.getenv("RT_MAPFN");
-        if (want != null && !want.isEmpty()) {
+        // (ReliefEnvelope:base and ReliefEnvelope:inland map the envelope's continental base and inland share)
+        String want0 = System.getenv("RT_MAPFN");
+        if (want0 != null && !want0.isEmpty()) {
+            String want = want0.split(":")[0], part = want0.contains(":") ? want0.split(":")[1] : "";
             router.depth().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
                 if (found[0] == null && f.getClass().getSimpleName().equals(want))
-                    found[0] = f instanceof com.realterra.worldgen.water.RiverCarve rc ? rc.input() : f;
+                    found[0] = f instanceof com.realterra.worldgen.water.RiverCarve rc ? rc.input()
+                            : f instanceof com.realterra.worldgen.density.ReliefEnvelope re && part.equals("base") ? re.base()
+                            : f instanceof com.realterra.worldgen.density.ReliefEnvelope re && part.equals("inland")
+                                ? net.minecraft.world.level.levelgen.DensityFunctions.add(net.minecraft.world.level.levelgen.DensityFunctions.constant(63),
+                                    net.minecraft.world.level.levelgen.DensityFunctions.mul(net.minecraft.world.level.levelgen.DensityFunctions.constant(100), re.inland()))
+                            : f;
                 return f;
             });
+            String dbg = System.getenv("RT_ENVDBG");   // "x,z;x,z": print the envelope's cells at these columns
+            if (dbg != null && found[0] instanceof com.realterra.worldgen.density.ReliefEnvelope re) {
+                for (String pt : dbg.split(";")) {
+                    String[] xz = pt.split(",");
+                    com.realterra.worldgen.density.ReliefEnvelope.DBG = true;
+                    double v = re.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(Integer.parseInt(xz[0].trim()), 0, Integer.parseInt(xz[1].trim())));
+                    com.realterra.worldgen.density.ReliefEnvelope.DBG = false;
+                    System.out.println("ENVDBG " + pt + " -> " + v);
+                }
+            }
             if (found[0] != null) return found[0];
         }
         var flat =net.minecraft.resources.ResourceLocation.withDefaultNamespace("flat_cache");

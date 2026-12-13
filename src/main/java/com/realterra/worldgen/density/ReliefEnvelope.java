@@ -41,18 +41,20 @@ public record ReliefEnvelope(NoiseHolder noise, DensityFunction cells, DensityFu
     static final boolean OFF = "1".equals(System.getenv("RT_NOENVELOPE")) || Boolean.getBoolean("realterra.noenvelope");
 
     /** Mean relief per land cell, per seed: {seed, i, j} -> R. Shared by every chunk and thread. */
-    private static final Map<Long, Map<Long, Double>> MEANS = new ConcurrentHashMap<>();
+    private static final Map<Long, Map<Long, double[]>> MEANS = new ConcurrentHashMap<>();
     /** Cache-free copies of input and base for the probes (NoiseChunk's caches are per chunk and single-threaded). */
     private static final Map<Long, DensityFunction[]> CLEAN = new ConcurrentHashMap<>();
 
     private static final ThreadLocal<double[]> ACC = ThreadLocal.withInitial(() -> new double[2]);
+    /** Debug (WorldMaps RT_ENVDBG): print the cells that weigh in at a column. */
+    public static volatile boolean DBG;
 
     /** The cells around one column (own cell first). */
     private static final class Near {
         int n;
         final int[] biome = new int[32];
-        final double[] edge = new double[32], mean = new double[32];
-        final double[] w = new double[32], s = new double[32], pm = new double[32], pl = new double[32], pg = new double[32], pi = new double[32];
+        final double[] edge = new double[32], q = new double[32], mean = new double[32], level = new double[32], base = new double[32];
+        final double[] w = new double[32], s = new double[32], pm = new double[32], pl = new double[32], pg = new double[32], pi = new double[32], pb = new double[32], pf = new double[32];
         final boolean[] ramp = new boolean[32];
     }
     private static final ThreadLocal<Near> NEAR = ThreadLocal.withInitial(Near::new);
@@ -83,11 +85,11 @@ public record ReliefEnvelope(NoiseHolder noise, DensityFunction cells, DensityFu
             double hr = raw.compute(ctx);
             double[] a = ACC.get();
             java.util.Arrays.fill(a, 0);
-            layout.oceanCellsNear(ctx.blockX(), ctx.blockZ(), OCEAN_BLEND, (i, j, sx, sz, biome, edge) -> {
+            layout.oceanCellsNear(ctx.blockX(), ctx.blockZ(), OCEAN_BLEND, (i, j, sx, sz, biome, edge, q) -> {
                 if (biome < 0) return;
                 double fl = CellLayout.entry(biome).floor;
                 if (Double.isNaN(fl)) return;
-                double t = Math.max(0, Math.min(1, 1 - edge / OCEAN_BLEND));
+                double t = Math.max(0, Math.min(1, 1 - q / OCEAN_BLEND));   // q: no seams at other borders
                 double w = t * t * (3 - 2 * t);
                 a[0] += w; a[1] += w * fl;
             });
@@ -97,17 +99,19 @@ public record ReliefEnvelope(NoiseHolder noise, DensityFunction cells, DensityFu
         } else h = input.compute(ctx);
         double inl = inland.compute(ctx);
         if (inl <= 0) return h;
-        Map<Long, Double> means = MEANS.computeIfAbsent(seed, s -> new ConcurrentHashMap<>());
-        if (means.size() > 200_000) means.clear();
+        Map<Long, double[]> means = MEANS.computeIfAbsent(seed, s -> new ConcurrentHashMap<>());
+        if (means.size() > 200_000) { means.clear(); EFF.computeIfAbsent(seed, s -> new ConcurrentHashMap<>()).clear(); }
         double rp = layout.probeRadius();
         double half = CellLayout.CONFIG.transition_width / 2;
         // Gather the own cell and its neighbours within reach: {biome, edge, mean relief}
         Near nb = NEAR.get();
         nb.n = 0;
-        layout.landCellsNear(ctx.blockX(), ctx.blockZ(), Math.max(blend, MAX_RAMP) + half, (i, j, sx, sz, biome, edge) -> {
+        layout.landCellsNear(ctx.blockX(), ctx.blockZ(), Math.max(blend, MAX_RAMP) + half, (i, j, sx, sz, biome, edge, q) -> {
             if (biome < 0 || nb.n >= nb.biome.length) return;
-            nb.biome[nb.n] = biome; nb.edge[nb.n] = edge;
-            nb.mean[nb.n] = means.computeIfAbsent(i * 0x9E3779B97F4A7C15L ^ j, k -> meanRelief(clean, sx, sz, rp));
+            nb.biome[nb.n] = biome; nb.edge[nb.n] = edge; nb.q[nb.n] = q;
+            double[] mb = mean(means, clean, rp, i, j, sx, sz);
+            nb.mean[nb.n] = mb[0]; nb.base[nb.n] = mb[1];
+            nb.level[nb.n] = effLevel(seed, layout, means, clean, rp, i, j);
             nb.n++;
         });
         if (nb.n == 0) return h;
@@ -115,15 +119,16 @@ public record ReliefEnvelope(NoiseHolder noise, DensityFunction cells, DensityFu
         // right up to the border and the steeper one ramps up from it inside its own cell (so the flat biome stays
         // flat, as its relief gate requires), over a ramp long enough for the level difference (ramp()). Equal
         // families meet half way. A transition strip (Sahel, Kimberley...) keeps its own envelope across its whole
-        // width, at the level of its flatter (or lower) side; the other side ramps from it beyond the strip.
+        // width, low (its own level share of its flatter side's mean); both sides ramp from it beyond the strip.
         CellLayout.Entry oe = CellLayout.entry(nb.biome[0]);
         int orank = rank(oe);
-        double lOwn = oe.relief_level * nb.mean[0];
+        // levels are relative to the base; ramps are sized on absolute heights (cell level + mean base)
+        double lOwn = nb.level[0], hOwn = lOwn + nb.base[0], rawOwn = oe.relief_level * nb.mean[0] + nb.base[0];
         // Weights: a ramp neighbour (flatter family, or a strip) has 1 - s, where s rises from 0 at its border over
         // the ramp; every other weight, own included, is multiplied by the other ramps' s, so at a border with a
         // flatter cell only the flatter side's values are left whichever side computes them (a third cell counted on
         // one side and not the other left steps along the border).
-        double[] ws = nb.w, ss = nb.s, pm = nb.pm, pl = nb.pl, pg = nb.pg, pi = nb.pi;
+        double[] ws = nb.w, ss = nb.s, pm = nb.pm, pl = nb.pl, pg = nb.pg, pi = nb.pi, pb = nb.pb, pf = nb.pf;
         boolean[] isRamp = nb.ramp;
         int m = 0;
         // inside a transition strip only the strips count: other cells would weigh in on one half of the strip and
@@ -132,32 +137,73 @@ public record ReliefEnvelope(NoiseHolder noise, DensityFunction cells, DensityFu
         boolean inStrip = false;
         for (int k = 1; k < nb.n && !inStrip; k++)
             inStrip = nb.edge[k] < half && layout.transitionBetween(nb.biome[0], nb.biome[k]) >= 0;
-        for (int k = 1; k < nb.n; k++) {
+        double[] acc = ACC5.get();
+        java.util.Arrays.fill(acc, 0);
+        // The strip segments around, blended: every segment counts, also those between two other cells (at a
+        // junction of three cells each side saw only its own two segments, at different heights, and left 30-block
+        // steps). The weight of the segment between cells x and y falls with both cells' q (0 for the own cell): the
+        // same from every side of every border, so the segments meet smoothly. Inside a strip this blend is the
+        // envelope; outside, the cells ramp from it (so the strip's edge has no step either).
+        double[] sacc = SACC.get();
+        java.util.Arrays.fill(sacc, 0);
+        boolean anyStrip = inStrip;
+        for (int k = 1; k < nb.n && !anyStrip; k++) anyStrip = layout.transitionBetween(nb.biome[0], nb.biome[k]) >= 0;
+        if (anyStrip) {
+            for (int x = 0; x < nb.n; x++) for (int y = x + 1; y < nb.n; y++) {
+                double w = stripWeight(nb.q[x], half) * stripWeight(nb.q[y], half);
+                if (w <= 0) continue;
+                int tr = layout.transitionBetween(nb.biome[x], nb.biome[y]);
+                if (tr < 0) continue;
+                CellLayout.Entry ex = CellLayout.entry(nb.biome[x]), ey = CellLayout.entry(nb.biome[y]), te = CellLayout.entry(tr);
+                int rx = rank(ex), ry = rank(ey);
+                double hx = ex.relief_level * nb.mean[x] + nb.base[x], hy = ey.relief_level * nb.mean[y] + nb.base[y];
+                int sd = rx < ry || (rx == ry && hx <= hy) ? x : y;   // the flatter (or lower) side, as below
+                add(sacc, w, nb.mean[sd], Math.min(te.relief_level * nb.mean[sd], nb.level[sd]), te.relief_gain,
+                        te.relief_cap > 0 ? 1 / te.relief_cap : 0, te.relief_flatten, nb.base[sd]);
+                sacc[7] += w * nb.base[sd];
+            }
+            if (inStrip) System.arraycopy(sacc, 0, acc, 0, 7);
+        }
+        if (acc[0] <= 0) for (int k = 1; k < nb.n; k++) {
             CellLayout.Entry ne = CellLayout.entry(nb.biome[k]);
             double e = nb.edge[k];
-            double ln = ne.relief_level * nb.mean[k];
+            double ln = nb.level[k], hN = ln + nb.base[k], rawN = ne.relief_level * nb.mean[k] + nb.base[k];
             int rn = rank(ne);
             int tr = layout.transitionBetween(nb.biome[0], nb.biome[k]);
             if (tr >= 0) {
                 CellLayout.Entry te = CellLayout.entry(tr);
-                // the strip sits at the flatter side's level (equal families: the lower one), so the other side
-                // carries the whole rise, over a ramp long enough for its own family's slopes
-                boolean useOwn = orank < rn || (orank == rn && lOwn <= ln);
-                ss[m] = smoothstep(0, useOwn ? blend : ramp(orank, lOwn - ln), e - half);
-                isRamp[m] = true;
+                // the strip is a flat belt low on its flatter (or lower) side: the strip family's share of that side's
+                // mean relief over that side's mean base, so strip segments between different cell pairs meet at
+                // nearly the same height; the cells on both sides ramp from it over ramps sized for their families
+                boolean useOwn = orank < rn || (orank == rn && rawOwn <= rawN);   // raw heights: the same from both sides
                 pm[m] = useOwn ? nb.mean[0] : nb.mean[k];
-                pl[m] = useOwn ? lOwn : ln;
+                pb[m] = useOwn ? nb.base[0] : nb.base[k];
+                // never above that side's effective level: the strip is part of that side's plain (a strip at the raw
+                // level stood 40 blocks above a clamped Namib cell and left the slope between them in Namib)
+                pl[m] = Math.min(te.relief_level * pm[m], useOwn ? lOwn : ln);
+                pf[m] = te.relief_flatten;
                 pg[m] = te.relief_gain; pi[m] = te.relief_cap > 0 ? 1 / te.relief_cap : 0;
+                if (sacc[0] > 0) {
+                    // the blended segments, with this pair's own values at a tiny weight (where every q is large)
+                    double w0 = 1e-4, tw = sacc[0] + w0;
+                    pm[m] = (sacc[1] + w0 * pm[m]) / tw; pl[m] = (sacc[2] + w0 * pl[m]) / tw;
+                    pg[m] = (sacc[3] + w0 * pg[m]) / tw; pi[m] = (sacc[4] + w0 * pi[m]) / tw;
+                    pf[m] = (sacc[5] + w0 * pf[m]) / tw; pb[m] = (sacc[7] + w0 * pb[m]) / tw;
+                }
+                ss[m] = smoothstep(0, ramp(orank, hOwn - pl[m] - pb[m]), e - half);
+                isRamp[m] = true;
             } else {
                 if (rn > orank || inStrip) continue;
-                if (rn < orank) { ss[m] = smoothstep(0, ramp(orank, lOwn - ln), e); isRamp[m] = true; }
+                // q, not the bisector distance: the same from both sides of a border between two other cells
+                double q = nb.q[k];
+                if (rn < orank) { ss[m] = smoothstep(0, ramp(orank, hOwn - hN), q); isRamp[m] = true; }
                 else {
-                    // equal families meet half way, over a ramp scaled to their level difference
-                    double L = Math.max(blend, 0.5 * ramp(orank, lOwn - ln));
-                    double t = Math.max(0, Math.min(1, 1 - e / L));
+                    // equal families meet half way, over a ramp scaled to their height difference
+                    double L = Math.max(blend, 0.5 * ramp(orank, hOwn - hN));
+                    double t = Math.max(0, Math.min(1, 1 - q / L));
                     ws[m] = t * t * (3 - 2 * t); ss[m] = 1; isRamp[m] = false;
                 }
-                pm[m] = nb.mean[k]; pl[m] = ln;
+                pm[m] = nb.mean[k]; pl[m] = ln; pb[m] = nb.base[k]; pf[m] = ne.relief_flatten;
                 pg[m] = ne.relief_gain; pi[m] = ne.relief_cap > 0 ? 1 / ne.relief_cap : 0;
             }
             if (isRamp[m] && ss[m] >= 1) continue;   // beyond its ramp: no weight, no damping
@@ -165,39 +211,129 @@ public record ReliefEnvelope(NoiseHolder noise, DensityFunction cells, DensityFu
         }
         double ownW = 1;
         for (int k = 0; k < m; k++) if (isRamp[k]) ownW *= ss[k];
-        double sw = 0, sMean = 0, sLevel = 0, sGain = 0, sInv = 0;
+        if (acc[0] <= 0) {
         for (int k = 0; k < m; k++) {
             double w;
             if (isRamp[k]) {
                 w = 1 - ss[k];
                 for (int j = 0; j < m; j++) if (j != k && isRamp[j]) w *= ss[j];
             } else w = ws[k] * ownW;
-            if (w <= 0) continue;
-            sw += w; sMean += w * pm[k]; sLevel += w * pl[k]; sGain += w * pg[k]; sInv += w * pi[k];
+            add(acc, w, pm[k], pl[k], pg[k], pi[k], pf[k], pb[k]);
         }
-        if (sw + ownW <= 1e-9) {
+        if (acc[0] + ownW <= 1e-9) {
             // at a point where two ramps both start (a corner): plain ramp weights
-            for (int k = 0; k < m; k++) {
-                double w = isRamp[k] ? 1 - ss[k] : 0;
-                sw += w; sMean += w * pm[k]; sLevel += w * pl[k]; sGain += w * pg[k]; sInv += w * pi[k];
-            }
+            for (int k = 0; k < m; k++) add(acc, isRamp[k] ? 1 - ss[k] : 0, pm[k], pl[k], pg[k], pi[k], pf[k], pb[k]);
         }
-        sw += ownW; sMean += ownW * nb.mean[0]; sLevel += ownW * oe.relief_level * nb.mean[0];
-        sGain += ownW * oe.relief_gain; sInv += ownW * (oe.relief_cap > 0 ? 1 / oe.relief_cap : 0);
+        add(acc, ownW, nb.mean[0], lOwn, oe.relief_gain, oe.relief_cap > 0 ? 1 / oe.relief_cap : 0, oe.relief_flatten, nb.base[0]);
+        }
+        double sw = acc[0];
+        if (DBG) {
+            long[] cij = layout.cellAt(0, ctx.blockX(), ctx.blockZ());
+            EFF.get(seed).remove(key(cij[0], cij[1]));
+            System.out.printf("ENVDBG cell %d,%d biome %d site %s recomputed %.1f%n", cij[0], cij[1], cij[2],
+                    java.util.Arrays.toString(layout.landSite(cij[0], cij[1])), effLevel(seed, layout, means, clean, rp, cij[0], cij[1]));
+            System.out.printf("ENVDBG own %s rank %d mean %.1f base %.1f level %.1f ownW %.3f inStrip %b h %.1f b %.1f%n",
+                    oe.id, orank, nb.mean[0], nb.base[0], lOwn, ownW, inStrip, h, b);
+            for (int k = 1; k < nb.n; k++) System.out.printf("ENVDBG   nb %s edge %.0f q %.0f mean %.1f base %.1f level %.1f%n",
+                    CellLayout.entry(nb.biome[k]).id, nb.edge[k], nb.q[k], nb.mean[k], nb.base[k], nb.level[k]);
+            for (int k = 0; k < m; k++) System.out.printf("ENVDBG   used ramp %b s %.3f w %.3f mean %.1f level %.1f base %.1f%n",
+                    isRamp[k], ss[k], ws[k], pm[k], pl[k], pb[k]);
+        }
         if (sw <= 0) return h;
-        double mean = sMean / sw, level = sLevel / sw, gain = sGain / sw, inv = sInv / sw;
+        double mean = acc[1] / sw, level = acc[2] / sw, gain = acc[3] / sw, inv = acc[4] / sw;
+        // the flattened base: each cell's share of the continental tilt is replaced by its mean base
+        double flat = (acc[6] - acc[5] * b) / sw;
         double r = h - b, dev = r - mean;
         double env = inv < 1e-6 ? gain * dev : Math.tanh(gain * dev * inv) / inv;
         // near the coast (inland < 1) the raw relief keeps its share, but its rises are capped by the same family
         // (a flat coast had raw mountains up to ~75 blocks where inland is about 0.5); dips (bays, sea floor) stay
         double rc = r <= 0 || inv < 1e-6 ? r : Math.min(r, Math.tanh(r * inv) / inv);
-        return b + (1 - inl) * rc + inl * (level + env);
+        return b + (1 - inl) * rc + inl * (flat + level + env);
+    }
+
+    /** Weight of a cell in the strip segments it borders: 1 at its own cell (q 0), 0 from q = 6 half widths. */
+    static double stripWeight(double q, double half) { return 1 - smoothstep(0, 6 * half, q); }
+
+    private static final ThreadLocal<double[]> SACC = ThreadLocal.withInitial(() -> new double[8]);
+
+    private static final ThreadLocal<double[]> ACC5 = ThreadLocal.withInitial(() -> new double[7]);
+
+    /** Accumulates weight w of {mean relief, level, gain, 1/cap, flatten share, flatten share x mean base}. */
+    private static void add(double[] a, double w, double m, double l, double g, double i, double f, double b) {
+        if (w <= 0) return;
+        a[0] += w; a[1] += w * m; a[2] += w * l; a[3] += w * g; a[4] += w * i; a[5] += w * f; a[6] += w * f * b;
+    }
+
+    /**
+     * Cache key of land cell (i, j): exact (i * G ^ j collided for nearby cells, e.g. (-1, 0) and (1, -2), so cells
+     * took another cell's mean relief and level).
+     */
+    static long key(long i, long j) { return (i << 32) ^ (j & 0xFFFFFFFFL); }
+
+    /** Effective level per land cell, per seed (see effLevel). */
+    private static final Map<Long, Map<Long, Double>> EFF = new ConcurrentHashMap<>();
+
+    /** {mean relief, mean base} of a land cell at its seven classify probes (cached per seed). */
+    private static double[] mean(Map<Long, double[]> means, DensityFunction[] clean, double rp, long i, long j, double sx, double sz) {
+        return means.computeIfAbsent(key(i, j), k -> meanRelief(clean, sx, sz, rp));
+    }
+
+    /** Most a family's height may stand above a flatter or lower neighbour: what its longest ramp can climb. */
+    static double levelStep(int rank) {
+        double g = RAMP_GRADIENT[Math.min(rank, 3)];
+        return g <= 0 ? Double.POSITIVE_INFINITY : g * MAX_RAMP / 1.5;
+    }
+
+    /**
+     * The level (relative to the base) of a land cell: its family's share of its mean relief, but its height (level +
+     * mean base) at most levelStep(rank) above the effective height of every neighbour of a lower family, of the same
+     * family standing lower, or of a transition strip between them (at the strip's height). So no ramp has to climb
+     * more than its family allows, whichever cells meet. Per cell, cached; the recursion only goes to lower (rank,
+     * height), so it ends.
+     */
+    double effLevel(long seed, CellLayout layout, Map<Long, double[]> means, DensityFunction[] clean, double rp, long i, long j) {
+        Map<Long, Double> eff = EFF.computeIfAbsent(seed, s -> new ConcurrentHashMap<>());
+        long key = key(i, j);
+        Double c = eff.get(key);
+        if (c != null) return c;
+        double[] site = layout.landSite(i, j);
+        int bi = (int) site[0];
+        if (bi < 0) return 0;
+        CellLayout.Entry e = CellLayout.entry(bi);
+        int r = rank(e);
+        double[] own = mean(means, clean, rp, i, j, site[1], site[2]);
+        double rawH = e.relief_level * own[0] + own[1];
+        double[] lim = {rawH};
+        if (r < 3) {
+            double step = levelStep(r);
+            layout.landNeighbours(i, j, (a, b, ux, uz, bn, ed, sep) -> {
+                if (bn < 0) return;
+                CellLayout.Entry ne = CellLayout.entry(bn);
+                int rn = rank(ne);
+                double[] nm = mean(means, clean, rp, a, b, ux, uz);
+                double nRawH = ne.relief_level * nm[0] + nm[1];
+                int tr = layout.transitionBetween(bi, bn);
+                if (tr >= 0) {
+                    boolean useOwn = r < rn || (r == rn && rawH <= nRawH);
+                    double[] side = useOwn ? own : nm;
+                    double sh = CellLayout.entry(tr).relief_level * side[0] + side[1];
+                    if (!useOwn) sh = Math.min(sh, effLevel(seed, layout, means, clean, rp, a, b) + nm[1]);
+                    lim[0] = Math.min(lim[0], sh + step);
+                } else if (rn < r || (rn == r && nRawH < rawH)) {
+                    lim[0] = Math.min(lim[0], effLevel(seed, layout, means, clean, rp, a, b) + nm[1] + step);
+                }
+            });
+        }
+        double v = Math.min(rawH, lim[0]) - own[1];
+        if (DBG) System.out.printf("ENVDBG   eff %d,%d %s rank %d mean %.1f base %.1f rawH %.1f lim %.1f -> %.1f%n", i, j, e.id, r, own[0], own[1], rawH, lim[0], v);
+        eff.put(key, v);   // a pure function of the seed and the cell: any thread computes the same value
+        return v;
     }
 
     /** Longest foothill ramp (blocks): about half a cell. */
     static final double MAX_RAMP = 1100;
     /** Steepest mean gradient a ramp may have inside a family (flat, rolling, hilly; mountain: none). */
-    private static final double[] RAMP_GRADIENT = {0.03, 0.08, 0.2, 0};
+    private static final double[] RAMP_GRADIENT = {0.02, 0.05, 0.15, 0};
 
     /**
      * Length of the ramp that carries a level difference `dl` inside a biome of family `rank`: at least `blend`, and
@@ -216,15 +352,19 @@ public record ReliefEnvelope(NoiseHolder noise, DensityFunction cells, DensityFu
     }
 
     /** Mean of input - base at the seven classify probes of a cell (unwarped site sx, sz). */
-    private static double meanRelief(DensityFunction[] f, double sx, double sz, double rp) {
-        double sum = 0;
+    private static double[] meanRelief(DensityFunction[] f, double sx, double sz, double rp) {
+        double sum = 0, sb = 0;
         for (int k = 0; k < 7; k++) {
             double ang = k * Math.PI / 3;
             int x = (int) Math.floor(k == 6 ? sx : sx + rp * Math.cos(ang)), z = (int) Math.floor(k == 6 ? sz : sz + rp * Math.sin(ang));
             var p = new SinglePointContext(x, 0, z);
-            sum += f[0].compute(p) - f[1].compute(p);
+            double bb = f[1].compute(p);
+            sum += f[0].compute(p) - bb;
+            // a probe at sea counts as a plain just above the sea: a coastal cell's flattened base must not sink
+            // its land (the coastline itself stays where the base crosses the sea level, where inland is about 0)
+            sb += Math.max(bb, com.realterra.worldgen.TerrainConstants.SEA_LEVEL + 2);
         }
-        return sum / 7;
+        return new double[]{sum / 7, sb / 7};
     }
 
     @Override public void fillArray(double[] ds, ContextProvider p) { p.fillAllDirectly(ds, this); }

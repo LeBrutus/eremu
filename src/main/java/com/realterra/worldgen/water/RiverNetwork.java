@@ -271,6 +271,10 @@ public final class RiverNetwork {
                 int cur = k;
                 for (int step = 0; step <= K; step++) {
                     lo = Math.min(lo, raw[cur]);
+                    // G4 §1: outside canyons and gorges a river runs at most its biome's breach depth below its own
+                    // land: a canyon floor's level (Colorado, Y 75) carried on for kilometres through a plain at Y 108
+                    // as a 30-block trench; now the plain's river drops into the canyon where they meet
+                    if (h[cur] >= sea && !incising(cur)) lo = Math.max(lo, (float) (raw[cur] - maxBreach((biome[cur] & 0xFF) - 1)));
                     int ca = cur / W, cb = cur % W;
                     if (ca >= K - 2 && cb >= K - 2 && ca < K + TILE + 2 && cb < K + TILE + 2) {
                         acc[cur] += r;
@@ -361,12 +365,21 @@ public final class RiverNetwork {
             return Math.min(CONFIG.max_breach, cap < 15 ? 4 : cap < 40 ? 8 : CONFIG.max_breach);
         }
 
+        /** Whether node k lies in a biome whose rivers incise (canyon or gorge). */
+        private boolean incising(int k) {
+            int kind = style((biome[k] & 0xFF) - 1).kindId;
+            return kind == CANYON || kind == GORGE;
+        }
+
         /** Largest cut (blocks) a gorge or canyon may keep per node before its river leaves the incising biome. */
         static final double MOUTH_STEP = 10;
+        /** How far downstream (nodes) a gorge or canyon node looks for the land it flows out into. */
+        static final int EXIT_REACH = 16;
 
         /**
          * G4 §1: a gorge or canyon opens out towards its mouth. A node of an incising biome whose downstream path
-         * reaches a non-incising biome within 4 nodes keeps at most MOUTH_STEP blocks of cut per node left, so the
+         * reaches a non-incising biome within j nodes keeps at most (j - 0.5) MOUTH_STEP blocks of cut, and its level
+         * stays at most 2 blocks below that land's (EXIT_REACH nodes at most), so the
          * river leaves the gorge near the level of the plain beyond (a 35-block gorge level carried into a plain cut
          * a trench through it: the level never rises downstream).
          */
@@ -380,13 +393,17 @@ public final class RiverNetwork {
                 double cut = h[k] - 1 - raw[k];
                 if (cut <= 0) continue;
                 int cur = k;
-                for (int j = 1; j <= 4; j++) {
+                for (int j = 1; j <= EXIT_REACH; j++) {
                     cur = down[cur];
                     if (cur < 0) break;
                     int kd = style((biome[cur] & 0xFF) - 1).kindId;
                     if (h[cur] < sea || (kd != CANYON && kd != GORGE)) {
                         double cap = (j - 0.5) * MOUTH_STEP;
                         if (cut > cap) raw[k] = (float) Math.max(sea, h[k] - 1 - cap);
+                        // and never below the level of the land it flows out into: the level only falls downstream,
+                        // so a gorge cut below its exit carried its level on and cut a 40-block trench through the
+                        // plain beyond (Kimberley strips below the Hamersley and Bungle Bungle gorges)
+                        if (h[cur] >= sea) raw[k] = (float) Math.max(raw[k], Math.min(h[k] - 1, raw[cur] - 2));
                         break;
                     }
                 }
