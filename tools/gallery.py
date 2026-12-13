@@ -101,7 +101,7 @@ def caption(set_name, seed, vid, v):
     face = (v['yaw'] + 180) % 360        # Minecraft yaw 0 = south -> compass bearing
     comp = COMPASS[int((face + 11.25) // 22.5) % 16]
     cam = v['cam']
-    what = {'overview': 'Oblique overview', 'ground': 'Ground level', 'signature': 'Signature close-up'}.get(kind, kind)
+    what = {'overview': 'Oblique overview', 'ground': 'Ground level', 'signature': 'Signature close-up', 'underwater': 'Underwater (night vision)'}.get(kind, kind)
     return (f"{what} · real client · seed {seed} · camera {cam[0]:.0f} {cam[1]:.0f} {cam[2]:.0f} · "
             f"facing {comp} ({face:.0f}°), pitch {v['pitch']:.0f}° · at target: {v['biome'].replace('realterra:', '')}"
             + (f" · {set_name}" if set_name != 'base' else '') + (" · RENDER TIMEOUT" if v['status'] != 'ready' else ''))
@@ -177,7 +177,7 @@ def build():
     # which shots belong to which biome
     by_biome = {}
     for vid, s in shots.items():
-        m = re.match(r'(\d+)_(.+)_(overview|ground|signature)$', vid)
+        m = re.match(r'(\d+)_(.+)_(overview|ground|signature|underwater)$', vid)
         if m: by_biome.setdefault(m.group(2), {}).setdefault(m.group(1), {})[m.group(3)] = s
     P = []
     P.append(f'<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -241,7 +241,7 @@ def build():
                 P.append(f'<p class="missing">No screenshots. {html.escape(why or "biome not found in the snapshot worlds")}</p>')
             for seed, vs in sorted(seeds.items()):
                 P.append('<div class="grid">')
-                for k in ('overview', 'ground', 'signature'):
+                for k in ('overview', 'ground', 'signature', 'underwater'):
                     if k in vs:
                         P.append(f'<figure><a href="{vs[k]["img"]}"><img loading="lazy" src="{vs[k]["img"]}"></a><figcaption>{html.escape(vs[k]["cap"])}</figcaption></figure>')
                 P.append('</div>')

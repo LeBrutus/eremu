@@ -8,6 +8,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.GameRules;
@@ -31,6 +33,7 @@ import java.util.concurrent.CompletableFuture;
  *                                                          away, `elevationDeg` above the horizon, facing `facingDeg`
  *                                                          (0 = north, 90 = east, 180 = south, 270 = west)
  *   id  eye    tx  tz  height    pitchDeg      facingDeg   camera stands `height` blocks above the ground at (tx,tz)
+ *   seaorbit / seaeye: the same, measured from the sea floor, with night vision (underwater views)
  * </pre>
  * For each view it teleports the (spectator) player on the integrated server, waits until every chunk section in
  * render distance is built, saves out/&lt;id&gt;.png and appends the camera and the biome at the target to out/views.tsv.
@@ -142,10 +145,15 @@ public final class SnapshotCamera implements ClientModInitializer {
             try {
                 ServerLevel lvl = srv.overworld();
                 ServerPlayer p = srv.getPlayerList().getPlayers().get(0);
-                int ground = ground(lvl, v.tx, v.tz);
+                // seaeye / seaorbit: measured from the sea floor instead of the water surface, with night vision so the
+                // depths are lit (deep-sea biomes showed nothing but water from above)
+                boolean sea = v.mode.startsWith("sea");
+                int ground = sea ? seabed(lvl, v.tx, v.tz) : ground(lvl, v.tx, v.tz);
+                if (sea) p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, -1, 0, false, false));
+                else p.removeEffect(MobEffects.NIGHT_VISION);
                 double cx, cy, cz, yaw, pitch;
                 double fx = Math.sin(Math.toRadians(v.facing)), fz = -Math.cos(Math.toRadians(v.facing));
-                if (v.mode.equals("eye")) {
+                if (v.mode.endsWith("eye")) {
                     cx = v.tx + 0.5; cz = v.tz + 0.5; cy = ground + v.a;
                     pitch = v.b;
                     yaw = Math.toDegrees(Math.atan2(-fx, fz));
@@ -154,7 +162,7 @@ public final class SnapshotCamera implements ClientModInitializer {
                     cx = v.tx + 0.5 - fx * v.a * Math.cos(el);
                     cz = v.tz + 0.5 - fz * v.a * Math.cos(el);
                     cy = ground + v.a * Math.sin(el);
-                    cy = Math.max(cy, ground(lvl, cx, cz) + 4);
+                    cy = Math.max(cy, (sea ? seabed(lvl, cx, cz) : ground(lvl, cx, cz)) + 4);
                     double dx = v.tx + 0.5 - cx, dz = v.tz + 0.5 - cz, dy = ground - cy;
                     yaw = Math.toDegrees(Math.atan2(-dx, dz));
                     pitch = -Math.toDegrees(Math.atan2(dy, Math.hypot(dx, dz)));
@@ -167,6 +175,12 @@ public final class SnapshotCamera implements ClientModInitializer {
             } catch (Throwable t) { placed.completeExceptionally(t); }
         });
         log("view " + (idx + 1) + "/" + views.size() + ": " + v.id);
+    }
+
+    private static int seabed(ServerLevel lvl, double x, double z) {
+        int bx = (int) Math.floor(x), bz = (int) Math.floor(z);
+        lvl.getChunk(bx >> 4, bz >> 4);
+        return lvl.getHeight(Heightmap.Types.OCEAN_FLOOR, bx, bz);
     }
 
     private static int ground(ServerLevel lvl, double x, double z) {
