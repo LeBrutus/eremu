@@ -332,17 +332,30 @@ final class Shapes {
     /** B10: highest Y a pillar can reach at column (x, z) (exact, from the same cell values), or -inf if none there. */
     static double pillarsTop(Landform f, double x, double z, double m) {
         if (m <= 0) return Double.NEGATIVE_INFINITY;
-        double hs = hs(), sea = Landform.sea();
-        double cell = f.p("cell", 64) * hs;
-        Cells.Hit hit = Cells.nearest(f.seed(), x, z, cell, 0.85, new Cells.Hit());
-        long seed = f.seed(), a = hit.ix, b = hit.iz;
-        if (Cells.rand(seed, a, b, 2) > f.p("chance", 0.6) * smooth(0.2, 0.8, m)) return Double.NEGATIVE_INFINITY;
-        double rad = Mth.lerp(Cells.rand(seed, a, b, 3), f.p("min_radius", 7), f.p("max_radius", 22)) * hs;
-        if (hit.f1 > rad * (1.3 + f.p("flare", 0)) + (f.p("flare", 0) > 0 ? 10 : 2)) return Double.NEGATIVE_INFINITY;
-        final double cx = hit.cx, cz = hit.cz;
+        double cell = f.p("cell", 64) * hs();
+        long gx = (long) Math.floor(x / cell), gz = (long) Math.floor(z / cell);
+        double best = Double.NEGATIVE_INFINITY;
+        for (long a = gx - 1; a <= gx + 1; a++) for (long b = gz - 1; b <= gz + 1; b++) {
+            double[] s = pillarSite(f, a, b, x, z, cell, m);
+            if (s != null) best = Math.max(best, s[3]);
+        }
+        return best;
+    }
+
+    /** One pillar site of cell (a, b): {centre x, centre z, distance to (x, z), top, base, radius}, or null when the
+     *  cell has no pillar or (x, z) is beyond its reach. */
+    private static double[] pillarSite(Landform f, long a, long b, double x, double z, double cell, double m) {
+        long seed = f.seed();
+        if (Cells.rand(seed, a, b, 2) > f.p("chance", 0.6) * smooth(0.2, 0.8, m)) return null;
+        double cx = (a + 0.5 + (Cells.rand(seed, a, b, 0) - 0.5) * 0.85) * cell;
+        double cz = (b + 0.5 + (Cells.rand(seed, a, b, 1) - 0.5) * 0.85) * cell;
+        double d = Math.sqrt((cx - x) * (cx - x) + (cz - z) * (cz - z));
+        double rad = Mth.lerp(Cells.rand(seed, a, b, 3), f.p("min_radius", 7), f.p("max_radius", 22)) * hs();
+        if (d > rad * (1.3 + f.p("flare", 0)) + (f.p("flare", 0) > 0 ? 10 : 2)) return null;
         double base = f.cell(a, b, 1, () -> f.heightAt(cx, cz));
-        if (f.p("sea", 0) > 0) base = Math.max(base, sea);
-        return base + Mth.lerp(Math.pow(Cells.rand(seed, a, b, 4), 1.5), f.p("min_height", 40), f.p("max_height", 300)) * Landform.vs();
+        if (f.p("sea", 0) > 0) base = Math.max(base, Landform.sea());
+        double top = base + Mth.lerp(Math.pow(Cells.rand(seed, a, b, 4), 1.5), f.p("min_height", 40), f.p("max_height", 300)) * Landform.vs();
+        return new double[]{cx, cz, d, top, base, rad};
     }
 
     /** B10: upper bound of fin tops at column (x, z) given the input height h, or -inf where there are none. */
@@ -351,19 +364,25 @@ final class Shapes {
         return h + f.p("max_height", 80) * Landform.vs() + 1;
     }
 
+    /** Pillar field. G3: every pillar whose reach covers (x, z) counts, not only the nearest cell's: a wide pillar cut
+     *  at the Voronoi edge of its cell had flat vertical faces (and between two edges, a flat slab). */
     static double pillars(Landform f, FunctionContext c, double h, double m) {
         if (m <= 0) return -1;
-        double x = c.blockX(), y = c.blockY(), z = c.blockZ(), hs = hs(), sea = Landform.sea();
-        double cell = f.p("cell", 64) * hs;
-        Cells.Hit hit = Cells.nearest(f.seed(), x, z, cell, 0.85, new Cells.Hit());
-        long seed = f.seed(), a = hit.ix, b = hit.iz;
-        if (Cells.rand(seed, a, b, 2) > f.p("chance", 0.6) * smooth(0.2, 0.8, m)) return -1;
-        double rad = Mth.lerp(Cells.rand(seed, a, b, 3), f.p("min_radius", 7), f.p("max_radius", 22)) * hs;
-        if (hit.f1 > rad * (1.3 + f.p("flare", 0)) + (f.p("flare", 0) > 0 ? 10 : 2)) return -1;
-        final double cx = hit.cx, cz = hit.cz;
-        double base = f.cell(a, b, 1, () -> f.heightAt(cx, cz));
-        if (f.p("sea", 0) > 0) base = Math.max(base, sea);
-        double top = base + Mth.lerp(Math.pow(Cells.rand(seed, a, b, 4), 1.5), f.p("min_height", 40), f.p("max_height", 300)) * Landform.vs();
+        double x = c.blockX(), y = c.blockY(), z = c.blockZ();
+        double cell = f.p("cell", 64) * hs();
+        long gx = (long) Math.floor(x / cell), gz = (long) Math.floor(z / cell);
+        double best = -1;
+        for (long a = gx - 1; a <= gx + 1; a++) for (long b = gz - 1; b <= gz + 1; b++) {
+            double[] s = pillarSite(f, a, b, x, z, cell, m);
+            if (s != null) best = Math.max(best, pillarDensity(f, a, b, s, x, y, z));
+            if (best >= 1) return 1;
+        }
+        return best;
+    }
+
+    private static double pillarDensity(Landform f, long a, long b, double[] s, double x, double y, double z) {
+        long seed = f.seed();
+        double top = s[3], base = s[4], rad = s[5], sea = Landform.sea();
         if (y > top || y < base - 4) return -1;
         double r = rad * (1.0 + 0.12 * f.noise.getValue(x / 9, y / 14, z / 9));
         double flare = f.p("flare", 0);                                // karst towers: wider foot, a fillet into the floor
@@ -382,7 +401,7 @@ final class Shapes {
             double dy = Math.abs(y - (sea + 1));
             if (dy < 4) r -= und * (1 - dy / 4);
         }
-        return Mth.clamp((r - hit.f1) / 1.5, -1, 1);
+        return Mth.clamp((r - s[2]) / 1.5, -1, 1);
     }
 
     // ---------------------------------------------------------------- flattened valley floors (karst plains)
