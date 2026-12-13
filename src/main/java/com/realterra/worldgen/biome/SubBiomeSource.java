@@ -23,6 +23,7 @@ import java.util.stream.Stream;
  * <ul>
  * <li>{@code pools}: inside a host biome, the patch around each pool of a {@link HotSprings} set (hot springs, brine pools)</li>
  * <li>{@code shallow}: inside a host biome, where the terrain surface is at least {@code min_surface} (atoll lagoons)</li>
+ * <li>{@code drowned}: inside a host biome, where the terrain surface is below {@code min_surface} (land biomes under the sea)</li>
  * <li>{@code cells}: inside a host biome, every warped hexagonal cell of colour {@code colour} (1 or 2; colour 0 keeps
  * the host). With three colours no two cells of one colour touch, so each patch is one cell, about {@code cell} blocks
  * across. Splits regions where every climate parameter sits near its extreme (the deep-polar land).</li>
@@ -130,6 +131,11 @@ public class SubBiomeSource extends BiomeSource {
                 }
                 case "shallow" -> {
                     if (r.hosts(b) && surface(qx, 63 >> 2, qz, sampler) >= r.minSurface) return r.biome;
+                }
+                // G4: a land biome whose ground lies below min_surface (under the sea) becomes its band's sea biome;
+                // the cells are chosen on the coarse base height and the final terrain can drift below sea level
+                case "drowned" -> {
+                    if (r.hosts(b) && surface(qx, 63 >> 2, qz, sampler) < r.minSurface) return r.biome;
                 }
                 default -> {}
             }

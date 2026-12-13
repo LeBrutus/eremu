@@ -414,7 +414,25 @@ def biome_source():
         {'kind': 'pools', 'pools': 'hot_springs', 'host': 'realterra:rocky_mountain_geyser_basin', 'biome': 'realterra:rocky_mountain_hot_spring'},
         {'kind': 'pools', 'pools': 'brine_pools', 'host': 'realterra:gulf_of_mexico_brine_pools', 'biome': 'realterra:gulf_of_mexico_brine_pool'},
         {'kind': 'shallow', 'host': 'realterra:maldivian_atolls', 'biome': 'realterra:maldivian_atoll_lagoon', 'min_surface': 40}]
-        + river_rules(cfg)}
+        + river_rules(cfg) + drowned_rules()}
+
+
+# G4: land biomes whose ground ends up under the sea (cells are picked on the coarse base height) take their band's
+# shallow sea biome there: Menabe was 96% under water, Sahel 54%, Patagonian steppe 63%. Biomes whose water is part of
+# the design keep it.
+DROWNED_SEA = {'polar': 'polar_ocean', 'cold': 'monterey_kelp_forest', 'temperate': 'monterey_kelp_forest',
+               'arid': 'coral_triangle_shallows', 'tropical': 'coral_triangle_shallows'}
+DROWNED_KEEP = {'norwegian_fjords', 'fiordland', 'ha_long_bay', 'phang_nga_bay', 'maranhao_dunes', 'antarctic_ice_shelf'}
+
+
+def drowned_rules():
+    from biome_defs import BIOMES
+    out = []
+    for band, sea in DROWNED_SEA.items():
+        hosts = sorted('realterra:' + k for k, v in BIOMES.items() if v.get('band') == band and not v.get('ocean')
+                       and not v.get('cave') and k not in DROWNED_KEEP and not k.startswith('river'))
+        if hosts: out.append({'kind': 'drowned', 'host': hosts, 'biome': 'realterra:' + sea, 'min_surface': 60})
+    return out
 
 
 def river_rules(cfg):

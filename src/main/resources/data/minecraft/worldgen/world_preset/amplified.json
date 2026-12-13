@@ -182,6 +182,89 @@
                 "realterra:guilin_karst"
               ],
               "biome": "realterra:river_tropical"
+            },
+            {
+              "kind": "drowned",
+              "host": [
+                "realterra:antarctic_ice_sheet",
+                "realterra:antarctic_peninsula",
+                "realterra:chukotka_tundra",
+                "realterra:siberian_tundra"
+              ],
+              "biome": "realterra:polar_ocean",
+              "min_surface": 60
+            },
+            {
+              "kind": "drowned",
+              "host": [
+                "realterra:black_forest",
+                "realterra:hokkaido_volcanic_plain",
+                "realterra:icelandic_highlands",
+                "realterra:karelian_birch_forest",
+                "realterra:patagonian_andes",
+                "realterra:patagonian_forest",
+                "realterra:patagonian_steppe",
+                "realterra:scandinavian_taiga",
+                "realterra:south_iceland_coast",
+                "realterra:southern_alps"
+              ],
+              "biome": "realterra:monterey_kelp_forest",
+              "min_surface": 60
+            },
+            {
+              "kind": "drowned",
+              "host": [
+                "realterra:alabaster_coast",
+                "realterra:aso_grasslands",
+                "realterra:azores_volcanic_islands",
+                "realterra:guilin_karst",
+                "realterra:japanese_ginkgo_forest",
+                "realterra:japanese_lily_fields",
+                "realterra:northern_california_redwoods",
+                "realterra:rocky_mountain_geyser_basin",
+                "realterra:rocky_mountain_hot_spring",
+                "realterra:rocky_mountain_lakes",
+                "realterra:sagano_bamboo_grove",
+                "realterra:sichuan_travertine_lakes",
+                "realterra:takachiho_gorge",
+                "realterra:wulingyuan_pillars"
+              ],
+              "biome": "realterra:monterey_kelp_forest",
+              "min_surface": 60
+            },
+            {
+              "kind": "drowned",
+              "host": [
+                "realterra:aeolian_volcanic_islands",
+                "realterra:bungle_bungle_range",
+                "realterra:colorado_plateau",
+                "realterra:exmouth_peninsula",
+                "realterra:hamersley_gorges",
+                "realterra:hejaz_wadis",
+                "realterra:kimberley_scrubland",
+                "realterra:moab_red_rock_country",
+                "realterra:najd_rocky_desert",
+                "realterra:namib_coast",
+                "realterra:saharan_erg",
+                "realterra:sahel_scrub",
+                "realterra:socotra_coast",
+                "realterra:socotra_highlands",
+                "realterra:tuwaiq_escarpment"
+              ],
+              "biome": "realterra:coral_triangle_shallows",
+              "min_surface": 60
+            },
+            {
+              "kind": "drowned",
+              "host": [
+                "realterra:great_rift_valley_savanna",
+                "realterra:malagasy_highlands",
+                "realterra:menabe_baobab_plains",
+                "realterra:mu_cang_chai_terraces",
+                "realterra:northern_thai_rice_terraces"
+              ],
+              "biome": "realterra:coral_triangle_shallows",
+              "min_surface": 60
             }
           ]
         },
