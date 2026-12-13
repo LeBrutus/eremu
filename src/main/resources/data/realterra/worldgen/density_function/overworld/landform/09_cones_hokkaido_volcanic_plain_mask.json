@@ -9,7 +9,7 @@
       "biomes": [
         "realterra:hokkaido_volcanic_plain"
       ],
-      "fade": 80.0,
+      "fade": 1200.0,
       "land_lo": 63.0,
       "land_hi": 71.0
     }

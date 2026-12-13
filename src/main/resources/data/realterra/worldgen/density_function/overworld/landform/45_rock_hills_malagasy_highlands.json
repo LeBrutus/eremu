@@ -15,7 +15,7 @@
         "cell": 220.0,
         "aspect_lo": 1.4,
         "aspect_hi": 2.0,
-        "chance": 0.65
+        "chance": 0.3
       },
       "input": "realterra:overworld/landform/44_rock_hills_karelian_birch_forest"
     }

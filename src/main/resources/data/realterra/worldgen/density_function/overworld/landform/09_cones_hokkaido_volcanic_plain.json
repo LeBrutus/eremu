@@ -11,7 +11,8 @@
         "cell": 3400.0,
         "chance": 0.9,
         "height": 480.0,
-        "radius": 900.0
+        "radius": 900.0,
+        "taper": 0.45
       },
       "input": "realterra:overworld/landform/08_u_valley_norwegian_fjords"
     }

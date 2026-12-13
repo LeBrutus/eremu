@@ -165,7 +165,19 @@ public final class WorldMaps {
         // depth = height / 128 - y / 128, with height = flat_cache(archetype chain over terrain_height). mapAll visits
         // children first, so the last flat_cache seen is the height itself (the archetype masks inside come earlier).
         DensityFunction[] found = new DensityFunction[1];
-        var flat = net.minecraft.resources.ResourceLocation.withDefaultNamespace("flat_cache");
+        // debug: RT_MAPFN maps an intermediate layer of the height chain instead of the height: ReliefEnvelope (after
+        // the relief envelope), ErosionFilter (after erosion) or RiverCarve (the landform-shaped terrain the rivers
+        // route over, i.e. before the river carving)
+        String want = System.getenv("RT_MAPFN");
+        if (want != null && !want.isEmpty()) {
+            router.depth().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
+                if (found[0] == null && f.getClass().getSimpleName().equals(want))
+                    found[0] = f instanceof com.realterra.worldgen.water.RiverCarve rc ? rc.input() : f;
+                return f;
+            });
+            if (found[0] != null) return found[0];
+        }
+        var flat =net.minecraft.resources.ResourceLocation.withDefaultNamespace("flat_cache");
         router.depth().mapAll((com.realterra.worldgen.density.ColumnCache.Walk) f -> {
             if (!(f instanceof net.minecraft.world.level.levelgen.DensityFunctions.HolderHolder)
                     && flat.equals(net.minecraft.core.registries.BuiltInRegistries.DENSITY_FUNCTION_TYPE.getKey(f.codec().codec()))) found[0] = f;

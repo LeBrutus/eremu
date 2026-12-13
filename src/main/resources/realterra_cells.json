@@ -49,7 +49,7 @@
    "relief": "rolling",
    "relief_level": 0.6,
    "relief_gain": 0.3,
-   "relief_cap": 26
+   "relief_cap": 20
   },
   {
    "id": "realterra:antarctic_ice_shelf",
@@ -69,7 +69,7 @@
    "relief": "flat",
    "relief_level": 0.25,
    "relief_gain": 0.12,
-   "relief_cap": 10
+   "relief_cap": 8
   },
   {
    "id": "realterra:antarctic_peninsula",
@@ -111,7 +111,7 @@
    "relief": "flat",
    "relief_level": 0.25,
    "relief_gain": 0.12,
-   "relief_cap": 10
+   "relief_cap": 8
   },
   {
    "id": "realterra:chukotka_tundra",
@@ -132,7 +132,7 @@
    "relief": "flat",
    "relief_level": 0.25,
    "relief_gain": 0.12,
-   "relief_cap": 10
+   "relief_cap": 8
   },
   {
    "id": "realterra:south_iceland_coast",
@@ -152,7 +152,7 @@
    "relief": "rolling",
    "relief_level": 0.6,
    "relief_gain": 0.3,
-   "relief_cap": 26
+   "relief_cap": 20
   },
   {
    "id": "realterra:icelandic_highlands",
@@ -234,7 +234,7 @@
    "relief": "flat",
    "relief_level": 0.25,
    "relief_gain": 0.12,
-   "relief_cap": 10
+   "relief_cap": 8
   },
   {
    "id": "realterra:fiordland",
@@ -295,7 +295,7 @@
    "relief": "rolling",
    "relief_level": 0.6,
    "relief_gain": 0.3,
-   "relief_cap": 26
+   "relief_cap": 20
   },
   {
    "id": "realterra:black_forest",
@@ -316,7 +316,7 @@
    "relief": "rolling",
    "relief_level": 0.6,
    "relief_gain": 0.3,
-   "relief_cap": 26
+   "relief_cap": 20
   },
   {
    "id": "realterra:karelian_birch_forest",
@@ -337,7 +337,7 @@
    "relief": "rolling",
    "relief_level": 0.6,
    "relief_gain": 0.3,
-   "relief_cap": 26
+   "relief_cap": 20
   },
   {
    "id": "realterra:aso_grasslands",
@@ -358,7 +358,7 @@
    "relief": "rolling",
    "relief_level": 0.6,
    "relief_gain": 0.3,
-   "relief_cap": 26
+   "relief_cap": 20
   },
   {
    "id": "realterra:takachiho_gorge",
@@ -399,7 +399,7 @@
    "relief": "rolling",
    "relief_level": 0.6,
    "relief_gain": 0.3,
-   "relief_cap": 26
+   "relief_cap": 20
   },
   {
    "id": "realterra:japanese_lily_fields",
@@ -420,7 +420,7 @@
    "relief": "flat",
    "relief_level": 0.25,
    "relief_gain": 0.12,
-   "relief_cap": 10
+   "relief_cap": 8
   },
   {
    "id": "realterra:rocky_mountain_lakes",
@@ -502,7 +502,7 @@
    "relief": "rolling",
    "relief_level": 0.6,
    "relief_gain": 0.3,
-   "relief_cap": 26
+   "relief_cap": 20
   },
   {
    "id": "realterra:alabaster_coast",
@@ -522,7 +522,7 @@
    "relief": "rolling",
    "relief_level": 0.6,
    "relief_gain": 0.3,
-   "relief_cap": 26
+   "relief_cap": 20
   },
   {
    "id": "realterra:saharan_erg",
@@ -539,10 +539,10 @@
    "temperature": 1.0,
    "humidity": -1.0,
    "australian": false,
-   "relief": "rolling",
-   "relief_level": 0.6,
-   "relief_gain": 0.3,
-   "relief_cap": 26
+   "relief": "flat",
+   "relief_level": 0.25,
+   "relief_gain": 0.12,
+   "relief_cap": 8
   },
   {
    "id": "realterra:namib_coast",
@@ -559,10 +559,10 @@
    "temperature": 0.704,
    "humidity": -1.0,
    "australian": false,
-   "relief": "rolling",
-   "relief_level": 0.6,
-   "relief_gain": 0.3,
-   "relief_cap": 26
+   "relief": "flat",
+   "relief_level": 0.25,
+   "relief_gain": 0.12,
+   "relief_cap": 8
   },
   {
    "id": "realterra:tuwaiq_escarpment",
@@ -603,7 +603,7 @@
    "relief": "rolling",
    "relief_level": 0.6,
    "relief_gain": 0.3,
-   "relief_cap": 26
+   "relief_cap": 20
   },
   {
    "id": "realterra:hejaz_wadis",
@@ -686,7 +686,7 @@
    "relief": "flat",
    "relief_level": 0.25,
    "relief_gain": 0.12,
-   "relief_cap": 10
+   "relief_cap": 8
   },
   {
    "id": "realterra:great_rift_valley_savanna",
@@ -706,7 +706,7 @@
    "relief": "flat",
    "relief_level": 0.25,
    "relief_gain": 0.12,
-   "relief_cap": 10
+   "relief_cap": 8
   },
   {
    "id": "realterra:menabe_baobab_plains",
@@ -727,7 +727,7 @@
    "relief": "flat",
    "relief_level": 0.25,
    "relief_gain": 0.12,
-   "relief_cap": 10
+   "relief_cap": 8
   },
   {
    "id": "realterra:malagasy_highlands",
@@ -748,7 +748,7 @@
    "relief": "rolling",
    "relief_level": 0.6,
    "relief_gain": 0.3,
-   "relief_cap": 26
+   "relief_cap": 20
   },
   {
    "id": "realterra:northern_thai_rice_terraces",
@@ -850,7 +850,7 @@
    "relief": "rolling",
    "relief_level": 0.6,
    "relief_gain": 0.3,
-   "relief_cap": 26
+   "relief_cap": 20
   },
   {
    "id": "realterra:wulingyuan_pillars",
@@ -954,7 +954,7 @@
    "relief": "flat",
    "relief_level": 0.25,
    "relief_gain": 0.12,
-   "relief_cap": 10
+   "relief_cap": 8
   },
   {
    "id": "realterra:socotra_coast",
@@ -974,7 +974,7 @@
    "relief": "rolling",
    "relief_level": 0.6,
    "relief_gain": 0.3,
-   "relief_cap": 26
+   "relief_cap": 20
   },
   {
    "id": "realterra:socotra_highlands",
@@ -995,7 +995,7 @@
    "relief": "rolling",
    "relief_level": 0.6,
    "relief_gain": 0.3,
-   "relief_cap": 26
+   "relief_cap": 20
   },
   {
    "id": "realterra:azores_volcanic_islands",
@@ -1287,7 +1287,7 @@
    "relief": "rolling",
    "relief_level": 0.6,
    "relief_gain": 0.3,
-   "relief_cap": 26
+   "relief_cap": 20
   },
   {
    "id": "realterra:sahel_scrub",
@@ -1310,7 +1310,7 @@
    "relief": "flat",
    "relief_level": 0.25,
    "relief_gain": 0.12,
-   "relief_cap": 10
+   "relief_cap": 8
   },
   {
    "id": "realterra:patagonian_forest",
@@ -1361,7 +1361,7 @@
    "relief": "flat",
    "relief_level": 0.25,
    "relief_gain": 0.12,
-   "relief_cap": 10
+   "relief_cap": 8
   }
  ]
 }

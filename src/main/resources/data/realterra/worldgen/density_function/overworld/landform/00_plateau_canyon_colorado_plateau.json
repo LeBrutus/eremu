@@ -10,7 +10,8 @@
       "params": {
         "lift": 150.0,
         "step": 14.0,
-        "canyon_depth": 0.0
+        "canyon_depth": 0.0,
+        "scarp": 1.0
       },
       "input": "realterra:overworld/eroded"
     }

@@ -10,11 +10,11 @@ LAND = -0.13
 INSTANCES = [
     # layered plateau and canyon
     # Colorado: deep stepped canyons with a river held at one level on their floor (realterra:canyon_river)
-    ('plateau_canyon', ['colorado_plateau'], {'lift': 150, 'step': 14, 'canyon_depth': 0}, {}),   # round 2: canyons cut by the river network (realterra_rivers.json)
-    ('plateau_canyon', ['tuwaiq_escarpment'], {'lift': 160, 'mesa_size': 3200, 'canyon_depth': 60, 'step': 24}, {}),
-    ('plateau_canyon', ['hejaz_wadis'], {'lift': 60, 'canyon_depth': 70, 'canyon_width': 0.1, 'step': 10}, {}),
-    ('plateau_canyon', ['hamersley_gorges'], {'lift': 50, 'step': 12, 'canyon_depth': 0}, {}),
-    ('plateau_canyon', ['exmouth_peninsula'], {'lift': 40, 'step': 10, 'canyon_depth': 0}, {}),   # round 2: gorges from the river network
+    ('plateau_canyon', ['colorado_plateau'], {'lift': 150, 'step': 14, 'canyon_depth': 0, 'scarp': 1}, {'fade': 700}),   # round 2: canyons cut by the river network (realterra_rivers.json)
+    ('plateau_canyon', ['tuwaiq_escarpment'], {'lift': 160, 'mesa_size': 3200, 'canyon_depth': 60, 'step': 24, 'scarp': 1}, {'fade': 700}),
+    ('plateau_canyon', ['hejaz_wadis'], {'lift': 60, 'canyon_depth': 70, 'canyon_width': 0.1, 'step': 10, 'scarp': 1}, {'fade': 700}),
+    ('plateau_canyon', ['hamersley_gorges'], {'lift': 50, 'step': 12, 'canyon_depth': 0, 'scarp': 1}, {'fade': 700}),
+    ('plateau_canyon', ['exmouth_peninsula'], {'lift': 40, 'step': 10, 'canyon_depth': 0, 'scarp': 1}, {'fade': 700}),   # round 2: gorges from the river network
     # dune fields (Maranhao's interdune lagoons are a feature after terrain: realterra:dune_lagoons)
     ('dunes', ['saharan_erg'], {'min_height': 12, 'max_height': 38}, {}),   # G4: rolling envelope (dune relief only); G4c redoes the dune model
     ('dunes', ['namib_coast'], {'max_height': 50, 'angle': 1.9, 'wavelength': 260}, {}),
@@ -25,7 +25,7 @@ INSTANCES = [
     # flooded U-valleys; the mask reaches out over the shallow sea (sea_reach) so the troughs open to it between skerries
     ('u_valley', ['norwegian_fjords', 'fiordland'], {}, {}),
     # volcanic cones
-    ('cones', ['hokkaido_volcanic_plain'], {'cell': 3400, 'chance': 0.9, 'height': 480, 'radius': 900}, {}),   # G4: one dominant volcano per plain
+    ('cones', ['hokkaido_volcanic_plain'], {'cell': 3400, 'chance': 0.9, 'height': 480, 'radius': 900, 'taper': 0.45}, {'fade': 1200}),   # G4: one dominant volcano per plain, its flanks inside the plain
     ('cones', ['icelandic_highlands'], {'chance': 0.35, 'height': 450}, {}),
     ('domes', ['bungle_bungle_range'], {}, {}),
     ('towers', ['patagonian_andes'], {}, {}),
@@ -59,18 +59,18 @@ INSTANCES = [
                                     'round': 0.6, 'undercut': 3}, {}),
     # karst towers: valley floors squashed flat first, then rounded towers standing apart on them
     ('flatten', ['guilin_karst'], {'floor': 5, 'keep': 0.15}, {}),
-    # G4: Malagasy highlands are a high plateau of smooth hills, not mountains (spec: smooth hills cut by lavaka)
-    ('flatten', ['malagasy_highlands'], {'floor': 70, 'keep': 0.3, 'relief': 12}, {}),
+    # (G4: the Malagasy flatten is gone: the rolling relief envelope makes its smooth hills; the flatten pulled them
+    # into a flat plateau with stepped lobes)
     ('pillars', ['guilin_karst'], {'cell': 120, 'min_radius': 16, 'max_radius': 36, 'min_height': 60, 'max_height': 200,
                                    'chance': 0.55, 'round': 1, 'dome': 0.9, 'flare': 0.25}, {}),
     # slickrock plateau with sandstone fins and arches (3D)
-    ('plateau_canyon', ['moab_red_rock_country'], {'lift': 50, 'step': 12, 'canyon_depth': 0}, {}),   # round 2: slot canyons from the river network
+    ('plateau_canyon', ['moab_red_rock_country'], {'lift': 50, 'step': 12, 'canyon_depth': 0, 'scarp': 1}, {'fade': 700}),   # round 2: slot canyons from the river network
     ('fins', ['moab_red_rock_country'], {}, {}),
     # Alabaster Coast (B7): the plateau stands 30-80 blocks above the sea right from the shoreline (hard land mask: the
     # lift switches on between base heights 63 and 64.5), so the coast is a sheer chalk wall
     ('plateau_canyon', ['alabaster_coast'], {'lift': 55, 'mesa_size': 2600, 'step': 60, 'riser': 0.1, 'canyon_depth': 0}, {'land_lo': 63, 'land_hi': 64.5, 'fade': 40}),
     # Socotra coast: low stepped limestone benches with rounded calcite and diorite outcrops
-    ('plateau_canyon', ['socotra_coast'], {'lift': 40, 'mesa_size': 500, 'step': 7, 'riser': 0.4, 'canyon_depth': 0}, {}),
+    ('plateau_canyon', ['socotra_coast'], {'lift': 24, 'mesa_size': 500, 'step': 7, 'riser': 0.4, 'canyon_depth': 0}, {}),
     ('pillars', ['socotra_coast'], {'cell': 38, 'min_radius': 3, 'max_radius': 7, 'min_height': 5, 'max_height': 16,
                                     'chance': 0.3, 'round': 1, 'dome': 0.8}, {}),
     ('pillars', ['south_iceland_coast'], {'sea': 1, 'cell': 170, 'min_radius': 6, 'max_radius': 14, 'min_height': 30,
@@ -96,7 +96,7 @@ def _rock_hills():
             out.append(('rock_hills', [bid], {'min_height': lo, 'max_height': hi, 'sink': t.get('sink', 0.1),
                                              'dome': 1 if kind == 'dome' else 0, 'cell': 360 if kind == 'inselberg' else 220,
                                              'aspect_lo': 0.9 if kind == 'inselberg' else 1.4, 'aspect_hi': 1.4 if kind == 'inselberg' else 2.0,
-                                             'chance': round(min(0.9, 0.15 + dens), 2)}, {}))
+                                             'chance': round(min(0.6, 0.05 + 0.5 * dens), 2)}, {}))   # G4 §1: fewer lone bumps
     return out
 
 

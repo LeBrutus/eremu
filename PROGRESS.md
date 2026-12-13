@@ -41,7 +41,20 @@ review's order, one branch per batch, with gates after each. Speed must not regr
 - Cave biomes (deep dark, lush caves) were measured under the base height and reached the surface wherever the final
   ground is lower (terraces: 1.6% of one 10k map was deep dark at the surface). They now use the final terrain depth.
 - Gate: `tools/relief_gate.py` on the self-test's raw map dumps (local relief per 500 blocks per biome, slope shares,
-  land share, sea-floor steepness, land at the origin).
+  land share, sea-floor steepness, land at the origin). Hokkaido's single volcano is left out of its plain's gate (a
+  disc around each summit), as the review allows.
+- Layer maps: `RT_MAPFN=ReliefEnvelope` (or `ErosionFilter`, or `RiverCarve` = before the rivers) makes the self test's
+  noise maps show that stage of the height chain. On seed 777 they split the remaining failures by cause:
+  - the envelope alone: foothill ramps of 350 blocks were too short for big level differences (Aso, Sahel). Ramps now
+    grow with the level difference so their slope stays inside the steeper side's family (up to 1,100 blocks);
+  - landforms: the Malagasy `flatten` (added in G4 before the envelope existed) pressed the envelope's smooth hills into
+    a flat plateau with stepped lobes, so it is gone; the Hokkaido cone's 900-block flanks spilled into the Black Forest
+    and Karelian forest (the cone reads its mask only at its summit; the mask now fades over 1,200 blocks and the flanks
+    taper with it); the Socotra coast benches were 40 blocks high (now 24);
+  - rivers: saddle breaches cut up to 24 blocks through flat land, and every lake clamped the land within 2.5 radii
+    into a round pit. Flat and rolling biomes now breach at most 4 / 8 blocks (deeper basins stay lakes), and lake
+    shores rise within a third of the radius.
+- Land share on the 60k maps (env3): 44.2% (12345), 41.6% (777), 45.5% (20261206); spawn on land on all three.
 
 ## Snapshot round (G1-G5): real screenshots, review, fixes
 

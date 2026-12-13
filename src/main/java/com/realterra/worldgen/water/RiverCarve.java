@@ -18,14 +18,16 @@ import net.minecraft.world.level.levelgen.DensityFunction;
  * <li>lakes: a bowl under a flat surface with a closed rim one block over it.</li>
  * </ul>
  * 2D; cache in JSON. {@code input} is the landform-shaped terrain (also the network's routing height), {@code base} the
- * plain base height (cell layout and canyon floors).
+ * base height the cell layout reads, {@code floor} the land before the landforms rose (canyon floors).
  */
-public record RiverCarve(DensityFunction.NoiseHolder noise, DensityFunction input, DensityFunction base) implements DensityFunction {
+public record RiverCarve(DensityFunction.NoiseHolder noise, DensityFunction input, DensityFunction base, DensityFunction floor) implements DensityFunction {
 
     public static final MapCodec<RiverCarve> DATA_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             DensityFunction.NoiseHolder.CODEC.fieldOf("noise").forGetter(RiverCarve::noise),
             DensityFunction.HOLDER_HELPER_CODEC.fieldOf("input").forGetter(RiverCarve::input),
-            DensityFunction.HOLDER_HELPER_CODEC.fieldOf("base").forGetter(RiverCarve::base)
+            DensityFunction.HOLDER_HELPER_CODEC.fieldOf("base").forGetter(RiverCarve::base),
+            // G4: the land before the landforms rose (after the relief envelope): canyon rivers cut down to it
+            DensityFunction.HOLDER_HELPER_CODEC.fieldOf("floor").forGetter(RiverCarve::floor)
     ).apply(i, RiverCarve::new));
     public static final KeyDispatchDataCodec<RiverCarve> CODEC = KeyDispatchDataCodec.of(DATA_CODEC);
 
@@ -40,7 +42,7 @@ public record RiverCarve(DensityFunction.NoiseHolder noise, DensityFunction inpu
         RiverNetwork n = BY_NOISE.get(key);
         if (n != null) return n;
         long seed = BiomeCells.seed(noise);
-        n = RiverNetwork.of(seed, input, base, CellLayout.of(seed, base));
+        n = RiverNetwork.of(seed, input, base, floor, CellLayout.of(seed, base));
         BY_NOISE.put(key, n);
         return n;
     }
@@ -211,8 +213,9 @@ public record RiverCarve(DensityFunction.NoiseHolder noise, DensityFunction inpu
             double depth = 2 + 6 * (1 - rr * rr);
             return Math.min(h, ll - 1 - depth * (1 - rr) * (1 + rr) * 0.5);
         }
-        // closed rim just outside the outline, then the shore rises gently into the land
-        double rim = ll + 0.5 + (rr - 1) * 30 * 0.25;
+        // closed rim just outside the outline, then the shore rises into the land within about a third of the lake's
+        // radius (G4: a gentle cone out to 2.5 radii cut round pits into the landscape around every lake)
+        double rim = ll + 0.5 + (rr - 1) * 40;
         if (rr < 1.12 && !inflow) return Math.max(Math.min(h, rim), ll + 0.5);
         return Math.min(h, rim);
     }
@@ -228,7 +231,7 @@ public record RiverCarve(DensityFunction.NoiseHolder noise, DensityFunction inpu
     }
 
     @Override public void fillArray(double[] ds, ContextProvider p) { p.fillAllDirectly(ds, this); }
-    @Override public DensityFunction mapAll(Visitor v) { return v.apply(new RiverCarve(v.visitNoise(noise), input.mapAll(v), base.mapAll(v))); }
+    @Override public DensityFunction mapAll(Visitor v) { return v.apply(new RiverCarve(v.visitNoise(noise), input.mapAll(v), base.mapAll(v), floor.mapAll(v))); }
     @Override public double minValue() { return input.minValue() - 16; }
     @Override public double maxValue() { return input.maxValue() + 2; }
     @Override public KeyDispatchDataCodec<? extends DensityFunction> codec() { return CODEC; }

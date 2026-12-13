@@ -27,7 +27,15 @@ final class Shapes {
         double x = c.blockX(), z = c.blockZ(), v = Landform.vs(), hs = hs();
         double mesa = n(f, x / (f.p("mesa_size", 1400) * hs), z / (f.p("mesa_size", 1400) * hs));
         double tiers = smooth(-0.04, 0.04, mesa) * 0.55 + smooth(0.30, 0.36, mesa) * 0.45;
-        double h1 = h + m * f.p("lift", 130) * v * tiers;
+        // G4: with `scarp`, the plateau does not rise along the cell border (a straight wall, as the mask fades over
+        // its fade width) but at an eroded escarpment: a noisy contour of the mask set back inside the cell, with
+        // spurs and re-entrants a few hundred blocks deep; the ground below it is the plain of the neighbour.
+        double lm = m;
+        if (f.p("scarp", 0) > 0) {
+            double sn = 0.34 * n2(f, x / 760 + 11, z / 760 - 7) + 0.14 * n2(f, x / 190 - 3, z / 190 + 5);
+            lm = smooth(0.0, 1.0, (m - 0.42 + sn) / 0.1);
+        }
+        double h1 = h + lm * f.p("lift", 130) * v * tiers;
         double len = f.p("canyon_size", 1100) * hs;
         double wx = n2(f, x / 2000 + 40, z / 2000) * 250, wz = n2(f, x / 2000, z / 2000 + 40) * 250;
         double cn = Math.abs(n2(f, (x + wx) / len, (z + wz) / len));
@@ -135,6 +143,10 @@ final class Shapes {
             double ang = Math.atan2(z - pz, x - px);
             double lop = 1 + 0.18 * Math.cos(ang - 2 * Math.PI * Cells.rand(seed, a, b, 4));
             val *= lop;
+            // G4 §1: with a wide mask fade, `taper` brings the flanks down to the plain inside the cone's own biome
+            // (the cone's mask is read at its summit, so without it the flanks spill over the border)
+            double tp = f.p("taper", 0);
+            if (tp > 0) val *= smooth(0, tp, m);
             if (r > 0.12 * rad) {
                 double g = 0.5 + 0.5 * Math.sin(ang * (11 + (int) (6 * Cells.rand(seed, a, b, 5))) + 4 * Math.sin(r / (0.35 * rad) + ang * 2));
                 val -= 0.07 * hi * g * g * (1 - r / rad) * smooth(0.12, 0.3, r / rad);

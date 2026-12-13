@@ -11,7 +11,8 @@
         "lift": 160.0,
         "mesa_size": 3200.0,
         "canyon_depth": 60.0,
-        "step": 24.0
+        "step": 24.0,
+        "scarp": 1.0
       },
       "input": "realterra:overworld/landform/00_plateau_canyon_colorado_plateau"
     }

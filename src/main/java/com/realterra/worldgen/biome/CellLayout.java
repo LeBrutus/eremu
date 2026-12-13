@@ -466,24 +466,37 @@ public final class CellLayout {
     /** As landCellsNear, for the ocean grid. */
     public void oceanCellsNear(double x, double z, double limit, LandCellVisitor v) { cellsNear(OCEAN, x, z, limit, v); }
 
+    /** Per-thread cache of the 5x5 cells (and their unwarped sites) around the last cell cellsNear() started from. */
+    private static final class Around {
+        CellLayout owner; int g = -1; long ci, cj;
+        final Cell[] cell = new Cell[25];
+        final double[] ux = new double[25], uz = new double[25];
+    }
+    private static final ThreadLocal<Around> AROUND = ThreadLocal.withInitial(Around::new);
+
     private void cellsNear(int g, double x, double z, double limit, LandCellVisitor v) {
         double wx = warpX(x, z), wz = warpZ(x, z);
         Cell c = nearest(g, wx, wz);
-        visitCell(c, 0, v);
-        double dc = (c.x - wx) * (c.x - wx) + (c.z - wz) * (c.z - wz);
-        for (long a = c.i - 2; a <= c.i + 2; a++) for (long b = c.j - 2; b <= c.j + 2; b++) {
-            if (a == c.i && b == c.j) continue;
-            double sx = siteX(g, a, b), sz = siteZ(g, a, b);
-            double ds = (sx - wx) * (sx - wx) + (sz - wz) * (sz - wz);
-            double sep = Math.sqrt((sx - c.x) * (sx - c.x) + (sz - c.z) * (sz - c.z));
-            double d = (ds - dc) / (2 * sep);
-            if (d < limit) visitCell(cell(g, a, b), Math.max(0, d), v);
+        Around ar = AROUND.get();
+        if (ar.owner != this || ar.g != g || ar.ci != c.i || ar.cj != c.j) {
+            ar.owner = this; ar.g = g; ar.ci = c.i; ar.cj = c.j;
+            for (int k = 0; k < 25; k++) {
+                Cell o = cell(g, c.i - 2 + k / 5, c.j - 2 + k % 5);
+                ar.cell[k] = o;
+                ar.ux[k] = o.x - (warpX(o.x, o.z) - o.x);
+                ar.uz[k] = o.z - (warpZ(o.x, o.z) - o.z);
+            }
         }
-    }
-
-    private void visitCell(Cell c, double edge, LandCellVisitor v) {
-        double x = c.x - (warpX(c.x, c.z) - c.x), z = c.z - (warpZ(c.x, c.z) - c.z);
-        v.visit(c.i, c.j, x, z, c.biome, edge);
+        v.visit(c.i, c.j, ar.ux[12], ar.uz[12], c.biome, 0);
+        double dc = (c.x - wx) * (c.x - wx) + (c.z - wz) * (c.z - wz);
+        for (int k = 0; k < 25; k++) {
+            if (k == 12) continue;
+            Cell o = ar.cell[k];
+            double ds = (o.x - wx) * (o.x - wx) + (o.z - wz) * (o.z - wz);
+            double sep = Math.sqrt((o.x - c.x) * (o.x - c.x) + (o.z - c.z) * (o.z - c.z));
+            double d = (ds - dc) / (2 * sep);
+            if (d < limit) v.visit(o.i, o.j, ar.ux[k], ar.uz[k], o.biome, Math.max(0, d));
+        }
     }
 
     /** Probe radius of classify() for land cells. */

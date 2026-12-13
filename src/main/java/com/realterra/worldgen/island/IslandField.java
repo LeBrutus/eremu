@@ -252,6 +252,12 @@ public final class IslandField {
     }
 
     /** Height of island s at (x, z), relative to sea level (negative under water); -inf beyond its reach. */
+    /** Socotra's upland field: the plateau stands where q > about 0.5 (escarpment 0.48-0.58); t = d / wobbled r. */
+    static double socotraQ(Island s, double x, double z, double t) {
+        double lobe = 0.55 * vnoise(s.salt + 3, x / (0.55 * s.r), z / (0.55 * s.r)) + 0.2 * vnoise(s.salt + 8, x / (0.2 * s.r), z / (0.2 * s.r));
+        return 1.15 * (1 - t) + lobe;
+    }
+
     static double shape(Island s, double x, double z) {
         double[] w = warp(s, x, z);
         double dx = w[0], dz = w[1], d = Math.sqrt(dx * dx + dz * dz);
@@ -314,13 +320,16 @@ public final class IslandField {
                 double r = s.r * wobble(s, dx, dz, 0.2);
                 if (d > r * 1.6 + 300) return Double.NEGATIVE_INFINITY;
                 double t = d / r;
-                // limestone plateau, an escarpment down to a low coastal plain, then a gently shelving sea floor
-                double esc = 0.62 + 0.06 * vnoise(s.salt + 3, x / 260, z / 260);
-                double rolling = 10 * vnoise(s.salt + 4, x / 180, z / 180) + 5 * vnoise(s.salt + 5, x / 60, z / 60);
-                double plateau = s.height + rolling;
-                double plain = 4 + 10 * (1 - smooth(esc, 1.0, t)) + 3 * vnoise(s.salt + 6, x / 70, z / 70);
+                // limestone plateau, an escarpment down to a low coastal plain, then a gently shelving sea floor.
+                // G4 §2: the plateau is not a ring concentric with the coast: its edge follows a noise field biased
+                // towards the island's centre, so it is a lobed upland off to one side, with spurs and embayments,
+                // and on some islands it reaches the sea as a cliff. Lower (rolling envelope, owner's list).
+                double q = socotraQ(s, x, z, t);
+                double rolling = 8 * vnoise(s.salt + 4, x / 180, z / 180) + 4 * vnoise(s.salt + 5, x / 60, z / 60);
+                double plateau = 0.55 * s.height + rolling;
+                double plain = 4 + 10 * smooth(0.0, 0.5, 1 - t) + 3 * vnoise(s.salt + 6, x / 70, z / 70);
                 double v;
-                if (t < 1) v = plain + (plateau - plain) * (1 - smooth(esc - 0.05, esc + 0.02, t));
+                if (t < 1) v = plain + (plateau - plain) * smooth(0.48, 0.58, q);
                 else v = 2 - (d - r) * 0.35;
                 return v;
             }
@@ -360,11 +369,14 @@ public final class IslandField {
         near(x, z, l);
         for (Island s : l) {
             if (s.type == ISLET) continue;
-            double dx = x - s.x, dz = z - s.z, d = Math.sqrt(dx * dx + dz * dz);
+            // the same warped offsets as shape(), so the biomes follow the island's real outline (G4)
+            double[] w = warp(s, x, z);
+            double dx = w[0], dz = w[1], d = Math.sqrt(dx * dx + dz * dz);
             double reach = s.type == SOCOTRA ? 1.12 : 1.08;
             if (d > s.r * reach * wobble(s, dx, dz, s.type == SOCOTRA ? 0.2 : s.type == AZORES ? 0.18 : 0.12) + 24) continue;
             int b = switch (s.type) {
-                case SOCOTRA -> d < s.r * 0.6 * wobble(s, dx, dz, 0.2) ? socotraHigh : socotraCoast;
+                // highlands on the plateau and its escarpment (shape(): the plateau's lobed edge), coast below
+                case SOCOTRA -> socotraQ(s, x, z, d / (s.r * wobble(s, dx, dz, 0.2))) >= 0.49 ? socotraHigh : socotraCoast;
                 case AZORES -> azores;
                 default -> aeolian;
             };

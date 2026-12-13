@@ -11,7 +11,8 @@
         "lift": 60.0,
         "canyon_depth": 70.0,
         "canyon_width": 0.1,
-        "step": 10.0
+        "step": 10.0,
+        "scarp": 1.0
       },
       "input": "realterra:overworld/landform/01_plateau_canyon_tuwaiq_escarpment"
     }

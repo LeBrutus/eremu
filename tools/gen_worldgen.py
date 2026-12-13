@@ -93,7 +93,7 @@ def noises():
 # ---------------------------------------------------------------- density functions
 TERRAIN_WARP, CLIMATE_WARP = 520, 260
 # round 2: lowers continentalness so land is ~40% and splits into separate 10-25 km continents (was ~68%, one supercontinent)
-CONTINENT_SHIFT = -0.19
+CONTINENT_SHIFT = -0.165   # G4 §2: 38.8% land on a 60k map at -0.19; the owner asks for 40-55%
 # standard deviation of the raw climate noises (measured by the self test's climate spread over 262 km)
 CLIMATE_SIGMA = {'temperature': 0.35, 'humidity': 0.22}
 
@@ -109,9 +109,9 @@ EROSION_FILTER = {'strength': 0.12, 'octaves': 3, 'cell': 64.0, 'lacunarity': 0.
 
 def density_functions():
     df = {}
-    # G4 §2: spawn on land: continentalness raised around the origin (full within 2,500 blocks, gone by 9,000), so the
+    # G4 §2: spawn on land: continentalness raised around the origin (full within 3,000 blocks, gone by 11,000), so the
     # spawn search near 0,0 finds land on every seed
-    df['continents'] = flat(cc(add(add(CONTINENT_SHIFT, {'type': 'realterra:origin_land', 'amount': 0.28, 'inner': 2500.0, 'outer': 9000.0}),
+    df['continents'] = flat(cc(add(add(CONTINENT_SHIFT, {'type': 'realterra:origin_land', 'amount': 0.5, 'inner': 3000.0, 'outer': 11000.0}),
                                    warped('realterra:continentalness', 'terrain', TERRAIN_WARP))))
     # G4 §1: mountain belts (low erosion) and their ridge lines stretched along a structural grain: ranges, not cones
     df['erosion'] = flat(cc(warped('realterra:erosion', 'terrain', TERRAIN_WARP, aniso=3.0)))
@@ -152,7 +152,8 @@ def density_functions():
     # round 2 rivers and lakes (spec A5, Part B 1.4-1.5): the drainage network routes over the landform-shaped
     # terrain and carves channels, valleys, canyons and lake basins into it; beaches are shaped after, so river
     # mouths meet the shore
-    df['rivers'] = c2d(cc({'type': 'realterra:river_carve', 'noise': 'realterra:landform_a', 'input': h, 'base': RT + 'base_height'}))
+    df['rivers'] = c2d(cc({'type': 'realterra:river_carve', 'noise': 'realterra:landform_a', 'input': h, 'base': RT + 'base_height',
+                          'floor': RT + 'eroded'}))
     h = RT + 'rivers'
     # beaches: every coast gets a low flat strip 4-12 blocks wide before the land rises, except the cliff coasts
     df['cliff_coast_mask'] = c2d(cc({'type': 'realterra:cell_mask', 'noise': 'realterra:landform_a', 'height': RT + 'base_height',

@@ -142,17 +142,17 @@ BANDS = [POLAR, COLD, TEMPERATE, ARID, TROPICAL]
 # own planned relief afterwards. Envelope targets: max local relief per 500 blocks.
 RELIEF_FAMILIES = {
     #            level: share of the cell's mean relief kept as plateau height; gain and cap: relief around it
-    'flat':     dict(max_relief=25, level=0.25, gain=0.12, cap=10),
-    'rolling':  dict(max_relief=60, level=0.6, gain=0.3, cap=26),
+    'flat':     dict(max_relief=25, level=0.25, gain=0.12, cap=8),
+    'rolling':  dict(max_relief=60, level=0.6, gain=0.3, cap=20),
     'hilly':    dict(max_relief=150, level=0.85, gain=0.6, cap=70),
     'mountain': dict(max_relief=None, level=1.0, gain=1.0, cap=0),
 }
 RELIEF = {
     'flat': ['chukotka_tundra', 'siberian_tundra', 'patagonian_steppe', 'menabe_baobab_plains', 'sahel_scrub',
              'great_rift_valley_savanna', 'kimberley_scrubland', 'japanese_lily_fields', 'exmouth_peninsula',
-             'antarctic_ice_shelf', 'maranhao_dunes'],
+             'antarctic_ice_shelf', 'maranhao_dunes', 'saharan_erg', 'namib_coast'],   # dune fields: flat base, dune relief only
     'rolling': ['aso_grasslands', 'malagasy_highlands', 'black_forest', 'karelian_birch_forest', 'japanese_ginkgo_forest',
-                'sagano_bamboo_grove', 'hokkaido_volcanic_plain', 'najd_rocky_desert', 'saharan_erg', 'namib_coast',
+                'sagano_bamboo_grove', 'hokkaido_volcanic_plain', 'najd_rocky_desert',
                 'scandinavian_taiga', 'socotra_highlands', 'socotra_coast', 'antarctic_ice_sheet', 'rocky_mountain_geyser_basin',
                 'alabaster_coast', 'south_iceland_coast'],
     'hilly': ['northern_california_redwoods', 'northern_thai_rice_terraces', 'mu_cang_chai_terraces', 'takachiho_gorge',

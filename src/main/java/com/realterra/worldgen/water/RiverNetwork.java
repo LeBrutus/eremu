@@ -92,13 +92,14 @@ public final class RiverNetwork {
 
     /**
      * @param route the routing height: the landform-shaped terrain before rivers and beaches (seed-wired)
-     * @param base  the plain base height (seed-wired), for canyon floors
+     * @param base  the base height the cell layout reads (seed-wired), for the biome of each node
+     * @param floor the land before the landforms rose (after the relief envelope; seed-wired), for canyon floors
      */
-    public static RiverNetwork of(long seed, DensityFunction route, DensityFunction base, CellLayout layout) {
+    public static RiverNetwork of(long seed, DensityFunction route, DensityFunction base, DensityFunction floor, CellLayout layout) {
         RiverNetwork n = BY_SEED.get(seed);
         if (n == null) {
             if (BY_SEED.size() > 8) BY_SEED.clear();
-            n = BY_SEED.computeIfAbsent(seed, s -> new RiverNetwork(s, route.mapAll(f -> f), base.mapAll(f -> f), layout));
+            n = BY_SEED.computeIfAbsent(seed, s -> new RiverNetwork(s, route.mapAll(f -> f), base.mapAll(f -> f), floor.mapAll(f -> f), layout));
         }
         return n;
     }
@@ -117,12 +118,12 @@ public final class RiverNetwork {
     }
 
     public final long seed;
-    private final DensityFunction route, base;
+    private final DensityFunction route, base, floor;
     private final CellLayout layout;
     private final Map<Long, Tile> tiles = new ConcurrentHashMap<>();
 
-    private RiverNetwork(long seed, DensityFunction route, DensityFunction base, CellLayout layout) {
-        this.seed = seed; this.route = route; this.base = base; this.layout = layout;
+    private RiverNetwork(long seed, DensityFunction route, DensityFunction base, DensityFunction floor, CellLayout layout) {
+        this.seed = seed; this.route = route; this.base = base; this.floor = floor; this.layout = layout;
     }
 
     // ---------------------------------------------------------------- nodes
@@ -223,14 +224,17 @@ public final class RiverNetwork {
                     int bi = hr >= sea ? layout.biome(px, pz, bh, 0, new CellLayout.Hit()).biome : -1;
                     biome[k] = (byte) (bi + 1);
                     Style s = style(bi);
-                    double inc = 0;
-                    if (s.kindId == CANYON) inc = Math.max(0, hr - bh) + s.incision;
+                    double inc = 0, fl = bh;
+                    if (s.kindId == CANYON && hr >= sea) fl = sample(floor, px, pz);
+                    if (s.kindId == CANYON) inc = Math.max(0, hr - fl) + s.incision;
                     else if (s.kindId == GORGE) inc = s.incision;
                     raw[k] = (float) Math.max(sea, hr - 1 - inc);
                     // B12 (spec G10): canyon rivers are antecedent, routed on the land before the plateau rose
-                    // (the base height), so they run straight through the mesas and cut the canyon down to their
-                    // level, instead of winding around the plateaus through the lowlands
-                    if (s.kindId == CANYON && hr >= sea) h[k] = (float) Math.max(sea, Math.min(hr, bh));
+                    // (the floor: the land after the relief envelope, before the landforms), so they run straight
+                    // through the mesas and cut the canyon down to their level, instead of winding around the plateaus
+                    // through the lowlands. G4: the floor was the raw base height, whose valleys the envelope had
+                    // filled, so canyon water left Colorado at sea level and cut 45-block trenches through the plains
+                    if (s.kindId == CANYON && hr >= sea) h[k] = (float) Math.max(sea, Math.min(hr, fl));
                     nodes.put(i, j, h[k], raw[k], biome[k]);
                 }
                 rain[k] = (float) (h[k] >= sea ? style((biome[k] & 0xFF) - 1).rain : 0);
@@ -257,6 +261,7 @@ public final class RiverNetwork {
             }
             float[] pitDepth = new float[n];
             breach(pitDepth);
+            openGorgeMouths();
             java.util.Arrays.fill(level, Float.NaN);
             java.util.Arrays.fill(lake, Float.NaN);
             // trace every window node downstream for up to K steps: flow and the lowest raw level reaching each node
@@ -329,7 +334,7 @@ public final class RiverNetwork {
                 }
                 if (bestK < 0) continue;
                 pitDepth[p] = (float) (bestSaddle - h[p]);
-                if (bestSaddle - h[p] > CONFIG.max_breach) continue;   // closed basin
+                if (bestSaddle - h[p] > maxBreach((biome[bestK] & 0xFF) - 1)) continue;   // closed basin
                 // reverse the path bestK -> ... -> p, then send bestK over the saddle
                 int prev = bestM, cur = bestK;
                 while (true) {
@@ -341,6 +346,50 @@ public final class RiverNetwork {
                 // the basin now drains over the saddle: its nodes share the root beyond it
                 int r2 = root[bestM];
                 for (int k = 0; k < n; k++) if (root[k] == p) root[k] = r2;
+            }
+        }
+
+        /**
+         * Deepest saddle cut a river may make in the biome at the saddle (G4 §1): a few blocks in flat and rolling
+         * biomes (whose relief envelope a deep breach cut would break; their deeper basins stay closed lakes),
+         * max_breach elsewhere.
+         */
+        private static double maxBreach(int bi) {
+            if (bi < 0) return CONFIG.max_breach;
+            double cap = CellLayout.entry(bi).relief_cap;
+            if (cap <= 0) return CONFIG.max_breach;
+            return Math.min(CONFIG.max_breach, cap < 15 ? 4 : cap < 40 ? 8 : CONFIG.max_breach);
+        }
+
+        /** Largest cut (blocks) a gorge or canyon may keep per node before its river leaves the incising biome. */
+        static final double MOUTH_STEP = 10;
+
+        /**
+         * G4 §1: a gorge or canyon opens out towards its mouth. A node of an incising biome whose downstream path
+         * reaches a non-incising biome within 4 nodes keeps at most MOUTH_STEP blocks of cut per node left, so the
+         * river leaves the gorge near the level of the plain beyond (a 35-block gorge level carried into a plain cut
+         * a trench through it: the level never rises downstream).
+         */
+        private void openGorgeMouths() {
+            int n = W * W;
+            double sea = TerrainConstants.SEA_LEVEL;
+            for (int k = 0; k < n; k++) {
+                if (h[k] < sea) continue;
+                int kind = style((biome[k] & 0xFF) - 1).kindId;
+                if (kind != CANYON && kind != GORGE) continue;
+                double cut = h[k] - 1 - raw[k];
+                if (cut <= 0) continue;
+                int cur = k;
+                for (int j = 1; j <= 4; j++) {
+                    cur = down[cur];
+                    if (cur < 0) break;
+                    int kd = style((biome[cur] & 0xFF) - 1).kindId;
+                    if (h[cur] < sea || (kd != CANYON && kd != GORGE)) {
+                        double cap = (j - 0.5) * MOUTH_STEP;
+                        if (cut > cap) raw[k] = (float) Math.max(sea, h[k] - 1 - cap);
+                        break;
+                    }
+                }
             }
         }
 

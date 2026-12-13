@@ -9,7 +9,7 @@
       "biomes": [
         "realterra:hejaz_wadis"
       ],
-      "fade": 80.0,
+      "fade": 700.0,
       "land_lo": 63.0,
       "land_hi": 71.0
     }
