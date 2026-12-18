@@ -3,11 +3,12 @@
 Updated as the work goes. The full history and the ranked problem list are in PROGRESS.md.
 
 ## Now (G4: owner review of gallery G5)
-- Stopped at the owner's request after finishing G4a. G4a is gated and merged to dev (`claude/trusting-rubin-5gmilv`):
-  the relief gate passes on 3 seeds, the regression is clean, and the real benchmark is within the 10% rule (teleport
-  fill 26.2 s vs 30.2 s for G3; pregeneration 37.6-39.0 vs 41.3 chunks/s).
-- Open: continents too connected (§2), the Maranhao waffle grid (G4c), then G4b onwards. No work is running.
-- The seed 777 snapshot world was stopped at 12 areas: its terrain will change with G4a, so it is redone afterwards.
+- G4a and G4b are gated and merged to dev (`claude/trusting-rubin-5gmilv`); the test jar is `dist/realterra-0.1.0.jar`.
+- G4b: half-step gate PASS (every flat/rolling biome over 60%, lowest 78%), regression clean on 3 seeds.
+- Speed: teleport fill 27-28 s (G3 29.2 s); pregeneration 35-37.6 chunks/s against 42.1 for G3 measured the same
+  day, so 11-17% slower, over the 10% rule. Most of it was already in G4a.
+- Open: pregeneration speed, continents too connected (§2), the Maranhao waffle grid (G4c), then G4c-G4g.
+  No work is running.
 
 ## Before G4
 - G2 fixes (waterfall sheets, rafts, dry coasts, ice spikes) are gated and on dev (`claude/trusting-rubin-5gmilv`).

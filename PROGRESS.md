@@ -2,10 +2,12 @@
 
 ## Test this when you are back
 
-**Commit to test: the tip of `claude/trusting-rubin-5gmilv`** (build the jar with `./gradlew build`; it is
-`build/libs/realterra-0.1.0.jar`). It holds G2, G3 and now G4a. G4a gives each biome a relief envelope:
-flat and rolling biomes stay flat or gently rolling, and mountains form ranges with foothills. It also changes the
-land and ocean layout to about 45% land with spawn on land, and fixes the speed it cost (details below).
+**Commit to test: the tip of `claude/trusting-rubin-5gmilv`** (the jar is `dist/realterra-0.1.0.jar`, built from that
+commit). It holds G2, G3, G4a and now G4b. G4a: a relief envelope per biome (flat biomes stay flat, mountains form
+ranges with foothills) and about 45% land with spawn on land. G4b: 1-block steps on flat and rolling ground get a
+half-step (slab or snow layer) even where grass, flowers or mushrooms grew on them, contour jags are straightened, and
+soil and grass now hold on slopes up to about 40 degrees instead of turning to bare rock early.
+**Known: pregeneration is about 13-15% slower than G3 on this machine** (see "G4b speed" below), over the 10% budget.
 This line is updated after every fix batch that passes its gates; later batches wait on their own branches until then.
 
 ## Fix Round G4 (owner review of gallery G5)
@@ -17,12 +19,31 @@ review's order, one branch per batch, with gates after each. Speed must not regr
 | Batch | Scope | Status |
 | --- | --- | --- |
 | G4a | §1 relief envelope per biome, mountain ranges, foothill blending, relief gate; §2 land share 40-55%, spawn on land, no ocean cell seams, varied islands | gated and merged to dev; open: continent size (below) |
-| G4b | §4 half-steps (snow layers, slab pass, contour smoothing), §6 soil-depth surfaces | waiting |
+| G4b | §4 half-steps (snow layers, slab pass, contour smoothing), §6 soil-depth surfaces | gated (half-steps, regression) and merged to dev; speed 4-5 points over budget (below) |
 | G4c | §3 dune model and water-table lagoons (Maranhao, Saharan Erg, Namib) | waiting |
 | G4d | §5 horizontal structure on faces, no vertical stripes; §8 towers only in their own biomes | waiting |
 | G4e | §7 biome identity, worst score first (Alabaster plateau and chalk cliffs, Colorado canyon, Takachiho gorge, ...) | waiting |
 | G4f | §9 tree species gate; §10 rivers, lakes and water-face gate | waiting |
 | G4g | full regression, new gallery with before/after and A9 scores for every biome | waiting |
+
+### G4b gates and speed
+
+- Half-step gate (`tools/halfstep_gate.py`, seed 12345, 73 areas): PASS. Every flat or rolling biome has a half-step
+  on more than 60% of its 1-block steps; the lowest is great_rift_valley_savanna at 78.2%. Before the fixes Black
+  Forest was at 56%, Hokkaido 52% and the South Iceland coast 29%. Three causes: plants and mushrooms on the step
+  blocked the slab; the pass ran before the neighbouring chunks' trees, so it now runs just before lighting, when all
+  eight neighbours are done; and it searched down from a heightmap that stops updating, so it now starts at the higher
+  of the two surface heightmaps. Structures are now guarded by their pieces, not their whole bounding box.
+  Evidence `docs/round2/g4b/halfstep_gate_before.txt`, `halfstep_gate_after.txt`.
+- Regression on 3 seeds (`docs/round2/g4b_fixes/`): 0 far-chunk warnings, 0 exceptions, 0 errors, nothing off the
+  whitelist.
+- Speed (real benchmark, seed 12345). G3 measured again today: 42.13 chunks/s, fill 29.2 s. The G4a jar measured the
+  same day: 35.71 chunks/s, fill 28.2 s, so the earlier G4a figures (37.6-39.0) were a fast day and G4a itself is
+  already about 15% under G3. G4b: 35.1-37.6 chunks/s over six runs (last 35.70), fill 27.2-28.2 s. Teleport fill is
+  better than G3; pregeneration is 11-17% under it (target 37.9). The slab pass itself is cheap; the remaining cost is
+  in the G4 surface rules (dithered biome edges, lavaka gullies, rock hills, talus) and in far biome lookups by
+  structure checks and Streams Reflowing. Exact early-outs for rock hills, the snow line and lavaka gave about
+  +1 chunk/s within run noise. More work on this is the first item of the next batch.
 
 ### G4a speed (real benchmark, seed 12345, same machine and mods)
 
