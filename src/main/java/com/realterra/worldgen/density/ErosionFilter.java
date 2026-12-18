@@ -57,19 +57,39 @@ public final class ErosionFilter implements DensityFunction {
     ).apply(i, ErosionFilter::new));
     public static final KeyDispatchDataCodec<ErosionFilter> CODEC = KeyDispatchDataCodec.of(DATA_CODEC);
 
-    /** Mean of the input on a 64-block lattice (for the altitude fade), shared by copies of one wiring. */
-    private static final int LATTICE = 64, BITS = 12, SIZE = 1 << BITS, MASK = SIZE - 1;
+    /** Mean of the input on a 64-block lattice (for the altitude fade), shared by copies of one wiring. G4 speed: 65536
+     *  slots (Streams Reflowing samples heights over wide areas and thrashed 4096), and the lattice points themselves
+     *  are cached too, so a mean costs one height evaluation instead of ten. */
+    private static final int LATTICE = 64, BITS = 16, SIZE = 1 << BITS, MASK = SIZE - 1;
     private record Entry(long key, double value) {}
 
     private final DensityFunction input;
     private final Params params;
     private final Output output;
     private final AtomicReferenceArray<Entry> means;
+    private final AtomicReferenceArray<Entry> points;
 
     public ErosionFilter(DensityFunction input, Params params, Output output) { this(input, params, output, new AtomicReferenceArray<>(SIZE)); }
 
     private ErosionFilter(DensityFunction input, Params params, Output output, AtomicReferenceArray<Entry> means) {
-        this.input = input; this.params = params; this.output = output; this.means = means;
+        this(input, params, output, means, new AtomicReferenceArray<>(SIZE));
+    }
+
+    private ErosionFilter(DensityFunction input, Params params, Output output, AtomicReferenceArray<Entry> means, AtomicReferenceArray<Entry> points) {
+        this.input = input; this.params = params; this.output = output; this.means = means; this.points = points;
+    }
+
+    private static int slot(long key) { return (int) ((key * 0x9E3779B97F4A7C15L) >>> (64 - BITS)) & MASK; }
+
+    /** The input at lattice point (lx, lz). */
+    private double point(int lx, int lz) {
+        long key = ((long) lx << 32) | (lz & 0xFFFFFFFFL);
+        int idx = slot(key);
+        Entry e = points.get(idx);
+        if (e != null && e.key == key) return e.value;
+        double v = in(lx * LATTICE, lz * LATTICE);
+        points.set(idx, new Entry(key, v));
+        return v;
     }
 
     public DensityFunction input() { return input; }
@@ -80,12 +100,11 @@ public final class ErosionFilter implements DensityFunction {
 
     private double latticeMean(int lx, int lz) {
         long key = ((long) lx << 32) | (lz & 0xFFFFFFFFL);
-        int idx = (int) ((key * 0x9E3779B97F4A7C15L) >>> (64 - BITS)) & MASK;
+        int idx = slot(key);
         Entry e = means.get(idx);
         if (e != null && e.key == key) return e.value;
-        int x = lx * LATTICE, z = lz * LATTICE;
-        double m = (2 * in(x, z) + in(x + LATTICE, z) + in(x - LATTICE, z) + in(x, z + LATTICE) + in(x, z - LATTICE)
-                + in(x + 2 * LATTICE, z) + in(x - 2 * LATTICE, z) + in(x, z + 2 * LATTICE) + in(x, z - 2 * LATTICE)) / 10.0;
+        double m = (2 * point(lx, lz) + point(lx + 1, lz) + point(lx - 1, lz) + point(lx, lz + 1) + point(lx, lz - 1)
+                + point(lx + 2, lz) + point(lx - 2, lz) + point(lx, lz + 2) + point(lx, lz - 2)) / 10.0;
         means.set(idx, new Entry(key, m));
         return m;
     }
@@ -166,7 +185,7 @@ public final class ErosionFilter implements DensityFunction {
     public DensityFunction mapAll(Visitor v) {
         ColumnCache.RebindWatch w = new ColumnCache.RebindWatch(v);
         DensityFunction a = input.mapAll(w);
-        return v.apply(new ErosionFilter(a, params, output, w.rebound ? new AtomicReferenceArray<>(SIZE) : means));
+        return v.apply(w.rebound ? new ErosionFilter(a, params, output, new AtomicReferenceArray<>(SIZE)) : new ErosionFilter(a, params, output, means, points));
     }
 
     @Override public boolean equals(Object o) {

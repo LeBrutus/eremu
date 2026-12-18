@@ -113,7 +113,7 @@ public record ReliefEnvelope(NoiseHolder noise, DensityFunction cells, DensityFu
     }
 
     /** Lattice spacing (blocks) of the envelope's blend parameters, interpolated between (G4 speed). */
-    static final int LATTICE = 8;
+    static final int LATTICE = 16;
     private static final ThreadLocal<double[]> PARAMS = ThreadLocal.withInitial(() -> new double[6]);
     private static final ThreadLocal<double[]> CORNER = ThreadLocal.withInitial(() -> new double[6]);
     /** Per-thread lattice cache: key, valid flag and the six parameters per slot. */
