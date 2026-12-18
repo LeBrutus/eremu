@@ -34,10 +34,16 @@ public class SlabSmoothingFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
-        if (com.realterra.RealTerra.isBenchmark(ctx.level())) return false;
+        // G4b: the pass now runs when the chunk's light is computed (SlabPassMixin), once all eight neighbours have
+        // placed their features: neighbours' boulders, basalt columns and coast sand landed on this chunk after
+        // its decoration and left a third of the steps without half-steps. Kept registered for old configs.
+        return false;
+    }
+
+    /** The slab pass over one chunk; {@code level} must allow writes in that chunk and reads one block around it. */
+    public static boolean smoothChunk(WorldGenLevel level, ChunkPos cp) {
+        if (com.realterra.RealTerra.isBenchmark(level)) return false;
         if (!RealTerraConfig.get().slabSmoothing) return false;
-        WorldGenLevel level = ctx.level();
-        ChunkPos cp = new ChunkPos(ctx.origin());
         int x0 = cp.getMinBlockX() - 1, z0 = cp.getMinBlockZ() - 1;
         int[][] ground = new int[18][18];
         BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
@@ -162,7 +168,8 @@ public class SlabSmoothingFeature extends Feature<NoneFeatureConfiguration> {
         if (s.isAir()) return true;
         if (!s.getFluidState().isEmpty() || s.is(BlockTags.LOGS) || s.is(BlockTags.LEAVES) || s.is(BlockTags.SAPLINGS)
                 || s.is(Blocks.SNOW) || s.is(BlockTags.CROPS)) return false;
-        if (!(s.is(BlockTags.REPLACEABLE) || s.is(BlockTags.FLOWERS) || s.is(Blocks.DEAD_BUSH) || s.is(Blocks.SWEET_BERRY_BUSH))) return false;
+        if (!(s.is(BlockTags.REPLACEABLE) || s.is(BlockTags.FLOWERS) || s.is(Blocks.DEAD_BUSH) || s.is(Blocks.SWEET_BERRY_BUSH)
+                || s.is(Blocks.BROWN_MUSHROOM) || s.is(Blocks.RED_MUSHROOM) || s.is(Blocks.MOSS_CARPET))) return false;
         if (s.hasProperty(net.minecraft.world.level.block.DoublePlantBlock.HALF)) {
             BlockState up = level.getBlockState(mp.set(x, y + 1, z));
             if (up.getBlock() == s.getBlock()) level.setBlock(mp, Blocks.AIR.defaultBlockState(), 2);
@@ -179,7 +186,10 @@ public class SlabSmoothingFeature extends Feature<NoneFeatureConfiguration> {
 
     /** Y of the top ground block of the column (not plants, leaves, logs, snow layers, slabs or water); UNKNOWN if none nearby. */
     private static int groundY(WorldGenLevel level, BlockPos.MutableBlockPos mp, int x, int z) {
-        int top = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
+        // G4b: the higher of the generation heightmap and the post-feature one. The _WG maps stop following a chunk
+        // once its own features are done, so boulders, basalt columns and sand that neighbours put on it later stood
+        // above the scan's start: their steps were never seen (a third of the Black Forest and South Iceland steps)
+        int top = Math.max(level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z), level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z)) - 1;
         for (int y = top; y > top - 48 && y > level.getMinBuildHeight(); y--) {
             BlockState s = level.getBlockState(mp.set(x, y, z));
             if (s.isAir() || s.is(Blocks.SNOW) || s.is(BlockTags.LEAVES) || s.is(BlockTags.LOGS) || s.is(BlockTags.SLABS)

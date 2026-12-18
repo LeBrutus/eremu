@@ -82,7 +82,10 @@ public class StructureGuard extends PlacementFilter {
                     }
                     if (start == null) continue;
                     StructureStart s = start.getStartForStructure(e.getKey());
-                    if (s != null && s.isValid()) out.add(s.getBoundingBox());
+                    // G4b: the pieces, not the structure's overall box: a mineshaft's or a village's overall box
+                    // covers open ground above the tunnels and between the houses, where half-steps and plants
+                    // were refused (a third of the steps in the Black Forest and on the South Iceland coast)
+                    if (s != null && s.isValid()) for (var p : s.getPieces()) out.add(p.getBoundingBox());
                 }
             }
         }
