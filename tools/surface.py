@@ -36,7 +36,7 @@ REPOSE = 33.0   # angle of repose of soil and scree (spec A4.3: 32-36 degrees)
 SOIL_LIMIT = 40.0
 
 
-def palette(entries, xz=0.6, vertical_stretch=8.0):
+def palette(entries, xz=0.6, vertical_stretch=0.35):   # G4d (owner §5): stretched along the beds, never vertically
     """entries: [(block, weight)] or [(block, weight, props)]"""
     out = []
     for e in entries:

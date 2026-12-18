@@ -4,7 +4,7 @@
     "type": "realterra:column_cache",
     "argument": {
       "type": "realterra:rock_hills",
-      "mask": "realterra:overworld/landform/43_rock_hills_hejaz_wadis_mask",
+      "mask": "realterra:overworld/landform/44_rock_hills_patagonian_steppe_mask",
       "noise": "realterra:landform_a",
       "noise2": "realterra:landform_b",
       "params": {
@@ -15,9 +15,9 @@
         "cell": 360.0,
         "aspect_lo": 0.9,
         "aspect_hi": 1.4,
-        "chance": 0.3
+        "chance": 0.1
       },
-      "input": "realterra:overworld/landform/40_plateau_canyon_socotra_coast"
+      "input": "realterra:overworld/landform/43_rock_hills_malagasy_highlands"
     }
   }
 }

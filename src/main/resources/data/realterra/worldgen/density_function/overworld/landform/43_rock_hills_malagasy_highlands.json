@@ -4,7 +4,7 @@
     "type": "realterra:column_cache",
     "argument": {
       "type": "realterra:rock_hills",
-      "mask": "realterra:overworld/landform/43_rock_hills_karelian_birch_forest_mask",
+      "mask": "realterra:overworld/landform/43_rock_hills_malagasy_highlands_mask",
       "noise": "realterra:landform_a",
       "noise2": "realterra:landform_b",
       "params": {
@@ -15,9 +15,9 @@
         "cell": 220.0,
         "aspect_lo": 1.4,
         "aspect_hi": 2.0,
-        "chance": 0.15
+        "chance": 0.3
       },
-      "input": "realterra:overworld/landform/42_rock_hills_hejaz_wadis"
+      "input": "realterra:overworld/landform/42_rock_hills_karelian_birch_forest"
     }
   }
 }

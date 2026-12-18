@@ -4,7 +4,7 @@
     "type": "realterra:column_cache",
     "argument": {
       "type": "realterra:oasis",
-      "mask": "realterra:overworld/landform/47_oasis_saharan_erg_mask",
+      "mask": "realterra:overworld/landform/46_oasis_saharan_erg_mask",
       "noise": "realterra:landform_a",
       "noise2": "realterra:landform_b",
       "params": {
@@ -14,7 +14,7 @@
         "depth": 4.0,
         "coast": 40.0
       },
-      "input": "realterra:overworld/landform/46_rock_hills_saharan_erg"
+      "input": "realterra:overworld/landform/45_rock_hills_saharan_erg"
     }
   }
 }

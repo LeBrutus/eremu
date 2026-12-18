@@ -19,10 +19,14 @@ import java.util.List;
  * are no single-block flecks beyond a small dither, and no bands by world Y:
  * <pre>
  *   idx = base + spread * patch(x, y, z)      low-frequency patches stretched along the beds (8-40 blocks)
- *       - ridge * ridgeMask(x, z)             gully ridges lighter, creases darker (erosion filter, A4.6)
- *       + face * depth below the column top   tall faces lighter toward the top, darker toward the foot
+ *       + face * bed(q)                       G4d: horizontal beds 4-11 blocks thick, one shade offset each, on the
+ *                                             geological coordinate q = y + gentle tilt + slow warp (owner §5)
+ *       - ridge * ridgeMask(x, z) * nearTop   gully ridges lighter, creases darker (erosion filter, A4.6), only on
+ *                                             the top few blocks: down a face it would paint one stripe per column
  *       + dither (at most +-0.45 step)
  * </pre>
+ * G4d: the old "darker with depth below the column top" term is gone: neighbouring columns of a tower or a jagged
+ * face have different tops, so it painted vertical stripes.
  */
 public record GradientRule(List<BlockState> steps, double base, double spread, ResourceKey<NormalNoise.NoiseParameters> noise,
                            double xzScale, double yScale, double ridge, double face, double dither) implements SurfaceRules.RuleSource {
@@ -44,8 +48,18 @@ public record GradientRule(List<BlockState> steps, double base, double spread, R
     /** Every gradient in use (for the self test's step-skip check, spec A9). */
     public static final java.util.Set<List<net.minecraft.world.level.block.Block>> KNOWN = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
-    /** Depth over which a face goes one `face` step darker. */
-    private static final double FACE_DEPTH = 24.0;
+    /** Shade offset (-0.4..0.4 steps) of the bed that q falls in; beds are 4-11 blocks thick, from a hash of the bed index. */
+    static double bed(double q) {
+        // walk beds of varying thickness: bed k spans [start(k), start(k+1)); thickness from a hash of k (period 64)
+        long k = (long) Math.floor(q / 7.5);
+        double off = 0;
+        for (long j = k - 1; j <= k + 1; j++) {
+            long h = j * 0x9E3779B97F4A7C15L; h ^= h >>> 31; h *= 0xBF58476D1CE4E5B9L; h ^= h >>> 29;
+            double start = j * 7.5 + ((h & 0xFF) / 255.0 - 0.5) * 3.5;     // jittered bed boundaries (4-11 thick)
+            if (q >= start) off = (((h >>> 8) & 0xFF) / 255.0 - 0.5) * 0.8;
+        }
+        return off;
+    }
 
     @Override
     public SurfaceRules.SurfaceRule apply(SurfaceRules.Context ctx) {
@@ -69,11 +83,13 @@ public record GradientRule(List<BlockState> steps, double base, double spread, R
                 } else rm = erosion.sample(x, z)[1];
             }
             int top = ColumnHeights.height(ctx.chunk, x, z);
-            double depth = Mth.clamp((top - 1 - y) / FACE_DEPTH, 0.0, 1.5);
+            double nearTop = 1.0 - Mth.clamp((top - 2 - y) / 4.0, 0.0, 1.0);
+            double q = y + 0.03 * x - 0.02 * z + 6.0 * n.getValue(x * 0.004 + 500, 0, z * 0.004 - 500);
+            double bed = bed(q);
             long h = (x * 0x9E3779B97F4A7C15L) ^ (y * 0xC2B2AE3D27D4EB4FL) ^ (z * 0x165667B19E3779F9L);
             h ^= h >>> 29; h *= 0xBF58476D1CE4E5B9L; h ^= h >>> 32;
             double d = ((h & 0xFFFF) / 65535.0 - 0.5) * 2 * dither;
-            double idx = base + spread * n.getValue(x * xzScale, y * yScale, z * xzScale) - ridge * rm + face * depth + d;
+            double idx = base + spread * n.getValue(x * xzScale, y * yScale, z * xzScale) - ridge * rm * nearTop + face * bed + d;
             return s[Mth.clamp((int) Math.round(idx), 0, last)];
         };
     }

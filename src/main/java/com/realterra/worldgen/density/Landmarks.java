@@ -219,8 +219,16 @@ public record Landmarks(DensityFunction.NoiseHolder noise, DensityFunction input
                 double ribs = wob + 0.07 * Math.sin(7 * ang + s.r1 * 18.85) + 0.045 * Math.sin(11 * ang + s.r2 * 31.4)
                         + 0.03 * Math.sin(17 * ang + s.r1 * 9.4);
                 double tilt = (top - base) * 0.08 * Mth.clamp((dx * Math.cos(s.r2 * 6.283) + dz * Math.sin(s.r2 * 6.283)) / R, -1, 1);
-                double sp = spire(r / ribs, R, base, top + tilt);
-                return Math.min(sp, top + tilt);
+                double sp = Math.min(spire(r / ribs, R, base, top + tilt), top + tilt);
+                // G4d (owner §5): horizontal structure: ledges every 12-20 blocks (a narrow bench, then the riser),
+                // their height wavering around the spire, so the nunatak is not a turned cylinder
+                double rel = sp - base;
+                if (rel > 8 && sp < top + tilt - 6) {
+                    double stp = 12 + 8 * s.r3, q = rel / stp + 0.25 * Math.sin(3 * ang + s.r1 * 6.283);
+                    double k = Math.floor(q), fr = q - k;
+                    if (fr < 0.22) sp = base + (k + 0.22 * smooth(fr / 0.22) * 0.3) * stp - 0.25 * Math.sin(3 * ang + s.r1 * 6.283) * stp;
+                }
+                return sp;
             }
             case "twin": {
                 double sep = R * 1.2, ca = Math.cos(s.r3 * 6.283), sa = Math.sin(s.r3 * 6.283);

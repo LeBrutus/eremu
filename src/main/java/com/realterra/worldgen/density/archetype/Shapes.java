@@ -32,7 +32,8 @@ final class Shapes {
         // spurs and re-entrants a few hundred blocks deep; the ground below it is the plain of the neighbour.
         double lm = m;
         if (f.p("scarp", 0) > 0) {
-            double sn = 0.34 * n2(f, x / 760 + 11, z / 760 - 7) + 0.14 * n2(f, x / 190 - 3, z / 190 + 5);
+            double sn = 0.34 * n2(f, x / 760 + 11, z / 760 - 7) + 0.14 * n2(f, x / 190 - 3, z / 190 + 5)
+                    + 0.06 * n2(f, x / 48 + 21, z / 48 - 17);   // G4d (owner §5): lobes and notches on the face, no planar wall
             lm = smooth(0.0, 1.0, (m - 0.42 + sn) / 0.1);
         }
         double h1 = h + lm * f.p("lift", 130) * v * tiers;
@@ -497,9 +498,12 @@ final class Shapes {
      *  cell has no pillar or (x, z) is beyond its reach. */
     private static double[] pillarSite(Landform f, long a, long b, double x, double z, double cell, double m) {
         long seed = f.seed();
-        if (Cells.rand(seed, a, b, 2) > f.p("chance", 0.6) * smooth(0.2, 0.8, m)) return null;
+        if (Cells.rand(seed, a, b, 2) > f.p("chance", 0.6)) return null;
         double cx = (a + 0.5 + (Cells.rand(seed, a, b, 0) - 0.5) * 0.85) * cell;
         double cz = (b + 0.5 + (Cells.rand(seed, a, b, 1) - 0.5) * 0.85) * cell;
+        // G4d (owner §8): a pillar belongs to the biome at its centre, deep inside it (core margin), and is whole or
+        // absent; the old per-column mask test cut pillars at the biome edge into flat-faced slabs and walls
+        if (f.cell(a, b, 3, () -> f.maskAt(cx, cz)) < f.p("core_mask", 0.9)) return null;
         double d = Math.sqrt((cx - x) * (cx - x) + (cz - z) * (cz - z));
         double rad = Mth.lerp(Cells.rand(seed, a, b, 3), f.p("min_radius", 7), f.p("max_radius", 22)) * hs();
         if (d > rad * (1.3 + f.p("flare", 0)) + (f.p("flare", 0) > 0 ? 10 : 2)) return null;
@@ -534,8 +538,14 @@ final class Shapes {
     private static double pillarDensity(Landform f, long a, long b, double[] s, double x, double y, double z) {
         long seed = f.seed();
         double top = s[3], base = s[4], rad = s[5], sea = Landform.sea();
-        if (y > top || y < base - 4) return -1;
-        double r = rad * (1.0 + 0.12 * f.noise.getValue(x / 9, y / 14, z / 9));
+        if (y > top || y < base - 40) return -1;   // G4d: down into any river cut beside it, so a tower never overhangs a channel
+        // G4d (owner §5): horizontal structure: ledges and notches (noise squashed vertically), and necks and
+        // shoulders per 10-18 block band of the tower, so no tower is a straight extrusion
+        double r = rad * (1.0 + 0.10 * f.noise.getValue(x / 14, y / 5, z / 14));
+        double band = (y - base) / (10 + 8 * Cells.rand(seed, a, b, 6));
+        long bi = (long) Math.floor(band);
+        double bf = band - bi, sh0 = Cells.rand(seed, a, b + 31 * bi, 7), sh1 = Cells.rand(seed, a, b + 31 * (bi + 1), 7);
+        r *= 1.0 + 0.3 * (Mth.lerp(smooth(0.7, 1.0, bf), sh0, sh1) - 0.5);
         double flare = f.p("flare", 0);                                // karst towers: wider foot, a fillet into the floor
         if (flare > 0) {
             double t = Mth.clamp((y - base) / Math.max(1, top - base), 0, 1);
@@ -594,7 +604,7 @@ final class Shapes {
             double ends = Math.min(us, sl - us) / Math.max(4, Math.min(tall, sl / 2));
             double top = h + tall * Math.sqrt(Mth.clamp(ends, 0, 1)) * (0.94 + 0.06 * n(f, x / 11, z / 11));
             if (y > top + 1 || y < h - 6) continue;
-            double w = half * (1.0 + 0.15 * f.noise.getValue(x / 7, y / 9, z / 7));
+            double w = half * (1.0 + 0.15 * f.noise.getValue(x / 12, y / 5, z / 12));   // G4d: ledges, not vertical grooves
             double below = top - y;
             if (below < half) w *= Math.sqrt(Math.max(0, below / half));      // rounded crest
             double d = (w - Math.abs(v - v0)) / 2.5;                       // soft: the density is interpolated over 4-block cells

@@ -78,8 +78,8 @@ INSTANCES = [
     ('plateau_canyon', ['alabaster_coast'], {'lift': 55, 'mesa_size': 2600, 'step': 60, 'riser': 0.1, 'canyon_depth': 0}, {'land_lo': 63, 'land_hi': 64.5, 'fade': 40}),
     # Socotra coast: low stepped limestone benches with rounded calcite and diorite outcrops
     ('plateau_canyon', ['socotra_coast'], {'lift': 24, 'mesa_size': 500, 'step': 7, 'riser': 0.4, 'canyon_depth': 0}, {}),
-    ('pillars', ['socotra_coast'], {'cell': 38, 'min_radius': 3, 'max_radius': 7, 'min_height': 5, 'max_height': 16,
-                                    'chance': 0.3, 'round': 1, 'dome': 0.8}, {}),
+    # (G4d, owner §8: the Socotra coast's small pillars are gone: towers only in Wulingyuan, Guilin, Ha Long, Phang Nga
+    # and the South Iceland stacks)
     ('pillars', ['south_iceland_coast'], {'sea': 1, 'cell': 170, 'min_radius': 6, 'max_radius': 14, 'min_height': 30,
                                           'max_height': 70, 'chance': 0.2, 'undercut': 2, 'round': 0.2}, {}),
 ]

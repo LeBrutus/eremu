@@ -111,7 +111,9 @@ ISLAND = {
 
 # transition biomes: strips along band (or biome) borders, never cells of their own
 TRANSITIONS = {
-    'scandinavian_taiga': {'between': [[POLAR], [COLD]]},
+    # G4d (owner §8, climate-compatible neighbours): the taiga strip runs only between the tundras and the cold band,
+    # never along an Antarctic ice sheet, shelf or peninsula
+    'scandinavian_taiga': {'between': [['siberian_tundra', 'chukotka_tundra'], [COLD]]},
     'sahel_scrub': {'between': [[ARID], [TROPICAL]]},
     'patagonian_forest': {'between': [['patagonian_andes'], ['patagonian_steppe', 'icelandic_highlands', 'southern_alps', 'black_forest', 'hokkaido_volcanic_plain', 'karelian_birch_forest']]},
     'kimberley_scrubland': {'between': [['@australian'], ['@arid_not_australian']]},
