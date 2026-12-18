@@ -1,0 +1,5 @@
+maranhao_dunes: dry ground 183383 columns, sand top 98.4%
+  other tops: grass_block 1213, stone 394, grass_slab 230, stone_slab 212, coarse_dirt 212, acacia_wood 147, gravel 79, sandstone 59, farmland 42, mud 33, spruce_planks 29, dirt_path 29, spruce_stairs 21, coarse_dirt_slab 21, jungle_planks 20, diorite 18, oak_slab 16, oak_fence 13, spruce_slab 12, spruce_fence 12, granite 9, oak_planks 9, white_terracotta_slab 9, oak_stairs 8, copper_ore 7, gravel_slab 7, jungl
+  lagoon bodies 7 (multi-level 0), level seams 0, flowing water blocks 0
+  body sizes (longest side, blocks): min 1 median 39 max 65; closest to sea 2 blocks
+RESULT: PASS
