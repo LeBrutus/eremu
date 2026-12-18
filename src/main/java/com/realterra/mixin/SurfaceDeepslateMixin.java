@@ -2,6 +2,8 @@ package com.realterra.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.BlockColumn;
@@ -21,17 +23,21 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class SurfaceDeepslateMixin {
     @Shadow @Final private BlockState defaultBlock;
 
-    /** Per thread: {last y seen, y of the last air or fluid block above in this column}. */
-    private static final ThreadLocal<int[]> REALTERRA$COLUMN = ThreadLocal.withInitial(() -> new int[]{Integer.MIN_VALUE, 0});
-
+    /**
+     * G4d speed: the column state lives in two locals of buildSurface shared with this handler (MixinExtras @Share),
+     * not in a ThreadLocal: a ThreadLocal lookup per block was 5% of all chunk generation time on C2ME's many threads.
+     * lastY holds y + 4096 of the last block seen (0 = none yet in this call), airY the y of the last air or fluid
+     * block above in this column.
+     */
     @WrapOperation(method = "buildSurface", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/chunk/BlockColumn;getBlock(I)Lnet/minecraft/world/level/block/state/BlockState;", ordinal = 0), require = 0)
-    private BlockState realterra$floorsOnly(BlockColumn column, int y, Operation<BlockState> original) {
+    private BlockState realterra$floorsOnly(BlockColumn column, int y, Operation<BlockState> original,
+                                            @Share("lastY") LocalIntRef lastY, @Share("airY") LocalIntRef airY) {
         BlockState s = original.call(column, y);
-        int[] c = REALTERRA$COLUMN.get();
-        if (y >= c[0]) c[1] = y + 1;                     // a new column starts at its top
-        c[0] = y;
-        if (s.isAir() || !s.getFluidState().isEmpty()) { c[1] = y; return s; }
-        if (y < -16 && s.is(Blocks.DEEPSLATE) && c[1] - y <= 16) return defaultBlock;
+        int prev = lastY.get();
+        if (prev == 0 || y >= prev - 4096) airY.set(y + 1);   // a new column starts at its top
+        lastY.set(y + 4096);
+        if (s.isAir() || !s.getFluidState().isEmpty()) { airY.set(y); return s; }
+        if (y < -16 && s.is(Blocks.DEEPSLATE) && airY.get() - y <= 16) return defaultBlock;
         return s;
     }
 }

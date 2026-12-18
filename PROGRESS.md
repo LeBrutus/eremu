@@ -20,8 +20,8 @@ review's order, one branch per batch, with gates after each. Speed must not regr
 | --- | --- | --- |
 | G4a | §1 relief envelope per biome, mountain ranges, foothill blending, relief gate; §2 land share 40-55%, spawn on land, no ocean cell seams, varied islands | gated and merged to dev; open: continent size (below) |
 | G4b | §4 half-steps (snow layers, slab pass, contour smoothing), §6 soil-depth surfaces | gated (half-steps, regression) and merged to dev; speed 4-5 points over budget (below) |
-| G4c | §3 dune model and water-table lagoons (Maranhao, Saharan Erg, Namib) | waiting |
-| G4d | §5 horizontal structure on faces, no vertical stripes; §8 towers only in their own biomes | waiting |
+| G4c | §3 dune model and water-table lagoons (Maranhao, Saharan Erg, Namib) | gated (lagoon gate PASS: 7 bodies, no seams, no flowing water; regression clean) and merged to dev |
+| G4d | §5 horizontal structure on faces, no vertical stripes; §8 towers only in their own biomes | gated (regression clean, tower scan, side views); speed check running |
 | G4e | §7 biome identity, worst score first (Alabaster plateau and chalk cliffs, Colorado canyon, Takachiho gorge, ...) | waiting |
 | G4f | §9 tree species gate; §10 rivers, lakes and water-face gate | waiting |
 | G4g | full regression, new gallery with before/after and A9 scores for every biome | waiting |

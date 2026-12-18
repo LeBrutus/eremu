@@ -102,6 +102,8 @@ public final class Landform implements DensityFunction, com.realterra.worldgen.d
     private Landform(Kind kind, DensityFunction input, DensityFunction mask, NoiseHolder noise, NoiseHolder noise2, Map<String, Double> params,
                      java.util.concurrent.atomic.AtomicReferenceArray<CellEntry> cellCache) {
         this.kind = kind; this.input = input; this.mask = mask; this.noise = noise; this.noise2 = noise2; this.params = params;
+        this.fastParams = new java.util.IdentityHashMap<>();
+        params.forEach((k, val) -> fastParams.put(k.intern(), val));
         this.cellCache = cellCache;
     }
 
@@ -109,10 +111,16 @@ public final class Landform implements DensityFunction, com.realterra.worldgen.d
     public DensityFunction input() { return input; }
     public DensityFunction mask() { return mask; }
 
+    /**
+     * G4d speed: every caller passes a string literal (interned), so the lookup is by identity on interned keys: no
+     * String hashing or equals per call (the HashMap lookup was over 1% of chunk generation time).
+     */
     double p(String key, double def) {
-        Double v = params.get(key);
+        Double v = fastParams.get(key);
         return v == null ? def : v;
     }
+
+    private final java.util.IdentityHashMap<String, Double> fastParams;
 
     /** Vertical exaggeration relative to the design value 2.5. */
     static double vs() { return RealTerraConfig.get().verticalScale / 2.5; }
