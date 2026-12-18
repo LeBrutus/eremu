@@ -222,7 +222,10 @@ def archetype_features():
     # interdune lagoons (Maranhao): water and white sand only, after terrain
     lag = archetypes.mask_ids(archetypes.FEATURES['dune_lagoons'][0], 'dunes')
     write(C + 'dune_lagoons.json', {'type': 'realterra:dune_lagoons', 'config': {'mask': lag[0], 'min_mask': 0.3, 'step': 4, 'min_depth': 1,
-                                                                             'bed': 'realterra:white_sand'}})
+                                                                             'bed': 'realterra:white_sand',
+                                                                             # G4c: water table 4.5-6.5 blocks above the sea, below the interdune plain (sea + 6): water only in the hollows
+                                                                             'water_table': 5.5, 'water_table_amp': 1.0,
+                                                                             'sea_gap': 32, 'max_size': 150}})
     write(P + 'dune_lagoons.json', {'feature': 'realterra:landform/dune_lagoons', 'placement': []})
     # desert oases (Saharan Erg landmark): the same pool filler on the oasis basins, sand bed
     oas = [m[:-len('_mask')] + '_spots' for m in archetypes.mask_ids(archetypes.FEATURES['oasis_pools'][0], 'oasis')]

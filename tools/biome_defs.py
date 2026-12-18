@@ -69,7 +69,7 @@ biome('aso_grasslands', band='temperate', base='plains', temperature=0.7, downfa
 biome('saharan_erg', band='arid', base='desert', temperature=2.0, downfall=0.0, precipitation=False,
       sky=0xD8C39A, fog=0xE8C08A, water=0x3D9DB8, water_fog=0x0D3B47, grass=0xBFB755, foliage=0xAEA42A,
       ground=dict(top=B + 'sand', top_depth=3, patches=[('minecraft:surface', 0.62, 0.9, B + 'gravel')], under=B + 'sandstone', underwater=B + 'sand'),
-      cliff=dict(palette=[(B + 'sandstone', 1)], wet=False, scree=False),
+      cliff=dict(palette=[(B + 'sandstone', 1)], wet=False, scree=False, dune=True),
       veg=[], boulders=None, plants=[(B + 'dead_bush', 0.12, 3, dict(clump=0.2, salt=41)), (B + 'short_grass', 4, 24, dict(near_water=4))],
       # date palms at oases only: the near-water filter finds the oasis pools (the erg has no other surface water)
       trees=[('date_palm', 3, dict(near_water=6))],
@@ -404,13 +404,14 @@ land('namib_coast', 'arid', ['desert', 'beach'], structures='desert', base='dese
      sky=0xB9CCE0, fog=0xD9D4C9, water=0x2A6F8A, water_fog=0x0B2630,
      ground=dict(top=B + 'red_sand', top_depth=3, patches=[('minecraft:surface', -0.2, 0.25, B + 'sand'), ('minecraft:surface', 0.5, 0.85, B + 'gravel')],
                  under=B + 'red_sandstone', underwater=B + 'sand'),
-     cliff=dict(palette=rock(('red_sandstone', 1)), wet=False, scree=False), veg=[], no_montane_rock=True,
+     cliff=dict(palette=rock(('red_sandstone', 1)), wet=False, scree=False, dune=True), veg=[], no_montane_rock=True,
      trees=[('dead_acacia', 0.03, dict(clump=0.3, salt=23))], plants=[(B + 'dead_bush', 0.5, 4, dict(clump=0.0, salt=19))])
 land('maranhao_dunes', 'arid', ['desert', 'beach'], structures='desert', base='beach', temperature=1.4, downfall=0.6, precipitation=True,
      sky=0x86B6EA, fog=0xDDE8EE, water=0x21D1C6, water_fog=0x0B5A55,
      ground=dict(top=RT + 'white_sand', top_depth=3, patches=[], under=B + 'sandstone', underwater=RT + 'white_sand'),
-     cliff=dict(palette=rock(('calcite', 1)), wet=False, scree=False), veg=[], no_montane_rock=True,
-     plants=[(B + 'short_grass', 3, 20, dict(near_water=3))])
+     cliff=dict(palette=rock(('calcite', 1)), wet=False, scree=False, dune=True), veg=[], no_montane_rock=True,
+     # G4c: sand shores round the lagoons, no grass ring
+     plants=[])
 TUWAIQ_STRATA = [(B + 'orange_terracotta', 5), (B + 'yellow_terracotta', 3), (B + 'white_terracotta', 2), (B + 'sandstone', 3),
                  (B + 'orange_terracotta', 3), (B + 'white_terracotta', 1), (B + 'yellow_terracotta', 2)]
 land('tuwaiq_escarpment', 'arid', ['desert', 'plateau'], structures='desert', base='badlands', temperature=2.0, downfall=0.0, precipitation=False,

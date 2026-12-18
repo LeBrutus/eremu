@@ -37,17 +37,27 @@ import java.util.PriorityQueue;
  */
 public class DuneLagoonsFeature extends Feature<DuneLagoonsFeature.Config> {
     /** {@code bed}: the block under and around the water (white sand for Maranhao, sand for desert oases). */
-    public record Config(Holder<DensityFunction> mask, double minMask, int step, int minDepth, Block bed) implements FeatureConfiguration {
+    /**
+     * {@code water_table}: if set, height of the water table above sea level (G4c): a hollow holds water only up to
+     * the table (rounded), and at most to its own spill height; {@code water_table_amp} is the table's slow swell in
+     * blocks; {@code sea_gap} keeps lagoons that many blocks from the sea; {@code max_size} drops bodies longer than that.
+     */
+    public record Config(Holder<DensityFunction> mask, double minMask, int step, int minDepth, Block bed,
+                         double waterTable, double waterTableAmp, int seaGap, int maxSize) implements FeatureConfiguration {
         public static final Codec<Config> CODEC = RecordCodecBuilder.create(i -> i.group(
                 DensityFunction.CODEC.fieldOf("mask").forGetter(Config::mask),
                 Codec.doubleRange(0, 1).optionalFieldOf("min_mask", 0.3).forGetter(Config::minMask),
                 Codec.intRange(2, 8).optionalFieldOf("step", 4).forGetter(Config::step),
                 Codec.intRange(1, 20).optionalFieldOf("min_depth", 1).forGetter(Config::minDepth),
-                net.minecraft.core.registries.BuiltInRegistries.BLOCK.byNameCodec().optionalFieldOf("bed", Blocks.SAND).forGetter(Config::bed)
+                net.minecraft.core.registries.BuiltInRegistries.BLOCK.byNameCodec().optionalFieldOf("bed", Blocks.SAND).forGetter(Config::bed),
+                Codec.DOUBLE.optionalFieldOf("water_table", Double.NaN).forGetter(Config::waterTable),
+                Codec.DOUBLE.optionalFieldOf("water_table_amp", 0.0).forGetter(Config::waterTableAmp),
+                Codec.intRange(0, 128).optionalFieldOf("sea_gap", 0).forGetter(Config::seaGap),
+                Codec.intRange(8, 1000).optionalFieldOf("max_size", 1000).forGetter(Config::maxSize)
         ).apply(i, Config::new));
     }
 
-    static final int TILE = 128, MARGIN = 112, PASSES = 6;
+    static final int TILE = 128, MARGIN = 160, PASSES = 6;
 
     /** Water level per grid point of one tile window (Integer.MIN_VALUE = no lagoon). */
     record Tile(int x0, int z0, int step, int n, int[] level) {
@@ -119,12 +129,80 @@ public class DuneLagoonsFeature extends Feature<DuneLagoonsFeature.Config> {
                 q.add(new long[]{Double.doubleToLongBits(w[m]), m});
             }
         }
-        int[] level = new int[n * n];
+        // water table (G4c): one smooth field; NaN = no table (oasis pools fill to their rim)
+        int[] table = new int[n * n];
+        boolean wt = !Double.isNaN(c.waterTable());
+        for (int i = 0; i < n; i++) for (int j = 0; j < n; j++)
+            table[i * n + j] = wt ? (int) Math.floor(sea + c.waterTable() + c.waterTableAmp() * tableNoise(state, x0 + i * s, z0 + j * s)) : Integer.MAX_VALUE;
+        // candidate water: below both the table and the spill height (rim minus one)
+        boolean[] cand = new boolean[n * n];
         for (int k = 0; k < n * n; k++) {
-            int lv = (int) Math.floor(w[k]) - 1;                      // rim minus one
-            level[k] = !outlet[k] && lv > sea && lv - h[k] >= c.minDepth() ? lv : Integer.MIN_VALUE;
+            int lv = Math.min(table[k], (int) Math.floor(w[k]) - 1);
+            cand[k] = !outlet[k] && lv > sea && lv - h[k] >= c.minDepth();
+        }
+        // distance (in grid steps) to the sea, for the sea gap
+        int gap = (c.seaGap() + s - 1) / s;
+        int[] dist = new int[n * n];
+        java.util.Arrays.fill(dist, Integer.MAX_VALUE);
+        java.util.ArrayDeque<Integer> bq = new java.util.ArrayDeque<>();
+        // the sea: low ground that spills at sea level (open to it), not a closed hollow whose floor dips below it
+        if (gap > 0) for (int k = 0; k < n * n; k++) if (h[k] < sea + 0.5 && w[k] < sea + 0.5) { dist[k] = 0; bq.add(k); }
+        while (!bq.isEmpty()) {
+            int k = bq.poll(), i = k / n, j = k % n;
+            if (dist[k] >= gap) continue;
+            for (int d = 0; d < 4; d++) {
+                int a = i + di[d], b = j + dj[d];
+                if (a < 0 || b < 0 || a >= n || b >= n || dist[a * n + b] != Integer.MAX_VALUE) continue;
+                dist[a * n + b] = dist[k] + 1; bq.add(a * n + b);
+            }
+        }
+        // one body = one connected set of candidate points: one water table level for all of it (the lowest table
+        // value in it), and nowhere above a point's own spill height. A body that reaches the window edge is longer
+        // than MARGIN; it is dropped, and so is every body over max_size, so every window that sees part of a body
+        // gives it the same level (or none).
+        int[] level = new int[n * n];
+        java.util.Arrays.fill(level, Integer.MIN_VALUE);
+        int[] comp = new int[n * n];
+        boolean[] seen = new boolean[n * n];
+        for (int k0 = 0; k0 < n * n; k0++) {
+            if (!cand[k0] || seen[k0]) continue;
+            int cnt = 0, lvl = Integer.MAX_VALUE, mini = n, maxi = -1, minj = n, maxj = -1;
+            boolean drop = false;
+            bq.add(k0); seen[k0] = true;
+            while (!bq.isEmpty()) {
+                int k = bq.poll(), i = k / n, j = k % n;
+                comp[cnt++] = k;
+                lvl = Math.min(lvl, table[k]);
+                mini = Math.min(mini, i); maxi = Math.max(maxi, i); minj = Math.min(minj, j); maxj = Math.max(maxj, j);
+                if (i <= 1 || j <= 1 || i >= n - 2 || j >= n - 2 || dist[k] <= gap) drop = true;
+                for (int d = 0; d < 4; d++) {
+                    int a = i + di[d], b = j + dj[d];
+                    if (a < 0 || b < 0 || a >= n || b >= n) continue;
+                    int m = a * n + b;
+                    if (cand[m] && !seen[m]) { seen[m] = true; bq.add(m); }
+                }
+            }
+            if (Math.max(maxi - mini, maxj - minj) * s > c.maxSize()) drop = true;
+            if (drop) continue;
+            for (int q2 = 0; q2 < cnt; q2++) {
+                int k = comp[q2];
+                int lv = Math.min(lvl, (int) Math.floor(w[k]) - 1);
+                if (lv - h[k] >= c.minDepth()) level[k] = lv;
+            }
         }
         return new Tile(x0, z0, s, n, level);
+    }
+
+    /** Smooth value noise in [-1, 1] on a 900-block lattice, from the world seed. */
+    static double tableNoise(RandomState state, int x, int z) {
+        var r = state.getOrCreateRandomFactory(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("realterra", "water_table"));
+        double gx = x / 900.0, gz = z / 900.0;
+        int ix = (int) Math.floor(gx), iz = (int) Math.floor(gz);
+        double fx = gx - ix, fz = gz - iz;
+        fx = fx * fx * (3 - 2 * fx); fz = fz * fz * (3 - 2 * fz);
+        double v00 = r.at(ix, 0, iz).nextDouble(), v10 = r.at(ix + 1, 0, iz).nextDouble();
+        double v01 = r.at(ix, 0, iz + 1).nextDouble(), v11 = r.at(ix + 1, 0, iz + 1).nextDouble();
+        return 2 * (v00 + (v10 - v00) * fx + (v01 - v00) * fz + (v00 - v10 - v01 + v11) * fx * fz) - 1;
     }
 
     @Override

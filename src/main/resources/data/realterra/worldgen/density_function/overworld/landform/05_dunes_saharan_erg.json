@@ -8,8 +8,14 @@
       "noise": "realterra:landform_a",
       "noise2": "realterra:landform_b",
       "params": {
-        "min_height": 12.0,
-        "max_height": 38.0
+        "min_height": 8.0,
+        "max_height": 26.0,
+        "wavelength": 170.0,
+        "breakup": 0.75,
+        "pans": 0.7,
+        "star": 40.0,
+        "star_radius": 280.0,
+        "star_cell": 620.0
       },
       "input": "realterra:overworld/landform/04_plateau_canyon_exmouth_peninsula"
     }

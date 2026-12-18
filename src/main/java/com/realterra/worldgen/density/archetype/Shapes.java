@@ -58,9 +58,19 @@ final class Shapes {
     }
 
     // ---------------------------------------------------------------- dune field
+    /**
+     * G4c dune model (owner review §3). One regional wind per dune sea (its direction drifts only over thousands of
+     * blocks). Transverse and barchanoid crests are the level lines of a warped phase along the wind, so they curve,
+     * their spacing varies (about 60-200 blocks) and noise along the crest breaks them into gaps and branches.
+     * Profile across a crest, in blocks: a long windward slope (5-12 degrees) up to the crest, then a slip face at
+     * the angle of repose (about 33 degrees) down to the interdune floor. Crest height is capped so the windward
+     * slope never passes 12 degrees. Options: {@code star} adds star dunes (a peak with three to five arms) on a
+     * coarse cell grid; {@code pans} opens broad flat pans; {@code floor_relief} gives the interdune floor gentle
+     * hollows (where Maranhao's lagoons form); {@code shore_taper} lowers crests over ground near sea level.
+     */
     static double dunes(Landform f, FunctionContext c, double h, double m) {
         if (m <= 0) return h;
-        double x = c.blockX(), z = c.blockZ(), hs = hs();
+        double x = c.blockX(), z = c.blockZ(), hs = hs(), v = Landform.vs();
         // a dune sea lies on a flat floor: pull the base terrain towards its smooth average first
         double fl = f.p("flatten", 0.75);
         if (fl > 0) {
@@ -68,30 +78,73 @@ final class Shapes {
             double avg = 0.25 * (f.heightAt(x + r, z) + f.heightAt(x - r, z) + f.heightAt(x, z + r) + f.heightAt(x, z - r));
             h += m * fl * (avg - h);
         }
+        double taper = 1;
+        double st = f.p("shore_taper", 0);                                 // Namib: crests die out before the shore
+        if (st > 0) taper = smooth(Landform.sea() + 1, Landform.sea() + st, h);
         // a coastal dune field (Maranhao) lies on a plain just above the sea, whatever the hills of the base terrain
         double lv = f.p("level", Double.NaN);
         if (!Double.isNaN(lv)) h += m * (Landform.sea() + lv - h);
-        double a = f.p("angle", 0.6), lam = f.p("wavelength", 230) * hs;
-        double u = x * Math.cos(a) + z * Math.sin(a), w = -x * Math.sin(a) + z * Math.cos(a);
-        double ph = u / lam + 0.8 * n(f, x / (lam * 4), z / (lam * 4));
-        double s = ph - Math.floor(ph), up = f.p("upwind", 0.72);
-        double prof = s < up ? Math.pow(s / up, 1.3) : (1.0 - s) / (1.0 - up);   // gentle upwind face, steep slip face
-        double amp = Mth.lerp(Mth.clamp(0.5 + 0.6 * n2(f, x / (lam * 6), z / (lam * 6)), 0, 1), f.p("min_height", 10), f.p("max_height", 60));
-        double brk = f.p("breakup", 0.7);
-        amp *= 1.0 - brk + brk * smooth(-0.35, 0.35, n2(f, u / (lam * 2.2) + 300, w / (lam * 0.9) + 300));   // crescents: crests break up
-        double net = f.p("network", 0);
-        if (net > 0) {
-            // barchanoid network (Maranhao): a second, lower ridge set crossing the first closes the interdune hollows
-            double a2 = a + 1.2, lam2 = lam * 1.3;
-            double u2 = x * Math.cos(a2) + z * Math.sin(a2);
-            double s2 = u2 / lam2 + 0.6 * n2(f, x / (lam2 * 4) + 40, z / (lam2 * 4)) ;
-            s2 -= Math.floor(s2);
-            double prof2 = 1.0 - Math.abs(2 * s2 - 1);                    // symmetric cross ridges
-            prof = Math.max(prof, net * Math.pow(prof2, 1.6));
+        double lam = f.p("wavelength", 130) * hs;
+        double a = f.p("angle", 0.6) + 0.45 * n2(f, x / (3200 * hs) + 17, z / (3200 * hs) - 23);
+        double ca = Math.cos(a), sa = Math.sin(a);
+        double u = x * ca + z * sa, w = -x * sa + z * ca;
+        // warped phase: curved crests, spacing varying by about +-40%
+        double ph = u / lam + 0.9 * n(f, x / (lam * 3.5), z / (lam * 3.5)) + 0.15 * n2(f, x / (lam * 1.3) + 77, z / (lam * 1.3) - 31)
+                + f.p("bend", 0.6) * n2(f, w / (lam * 2.0) - 51, u / (lam * 5.0) + 13);   // crests bend along their length (barchanoid)
+        double s = ph - Math.floor(ph), d = s * lam;
+        double amp = Mth.lerp(Mth.clamp(0.5 + 0.6 * n2(f, x / (lam * 6), z / (lam * 6)), 0, 1), f.p("min_height", 8), f.p("max_height", 30));
+        // gaps and branches along each crest
+        double brk = f.p("breakup", 0.6);
+        amp *= 1.0 - brk + brk * smooth(-0.12, 0.22, n2(f, w / (lam * 1.1) + 300, u / (lam * 2.4) + 300));   // ~40% of crest length is gap
+        double pans = f.p("pans", 0);
+        if (pans > 0) amp *= 1.0 - pans + pans * smooth(-0.2, 0.1, n(f, x / (lam * 9) + 900, z / (lam * 9) - 900));
+        // flat interdune corridor (Maranhao: where the lagoons lie) for the first `corridor` of each wavelength
+        double cor = f.p("corridor", 0) * lam;
+        amp = Math.min(amp, 0.159 * (lam - cor) / hs) * taper;            // windward slope at most ~12 degrees
+        double lee = amp * hs / 0.65, crest = lam - lee;                  // slip face at ~33 degrees
+        double prof = d < cor ? 0 : d < crest ? amp * Math.pow((d - cor) / (crest - cor), 1.15) : amp * (1.0 - (d - crest) / lee);
+        double star = f.p("star", 0);
+        if (star > 0) prof = Math.max(prof, starDune(f, x, z, star, taper));
+        // interdune hollows (Maranhao): in the flat corridor, one bowl per corridor cell (or none), elongated along the
+        // crest and curved with it (its coordinates follow the warped phase), always closed by the plain around it,
+        // shallow at the edge and deepest in the middle (down to floor_relief blocks)
+        double floor = 0, fr = f.p("floor_relief", 0);
+        if (fr > 0 && d < cor) {
+            long seed = f.seed(), k = (long) Math.floor(ph);
+            double cl = 130 * hs, wc = w / cl, cu = d / cor;
+            long j = (long) Math.floor(wc);
+            double fw = wc - j;
+            if (Cells.rand(seed, k, j, 40) < 0.8) {
+                double uc = 0.35 + 0.3 * Cells.rand(seed, k, j, 41), fc = 0.35 + 0.3 * Cells.rand(seed, k, j, 42);
+                double ha = 0.12 + 0.2 * Cells.rand(seed, k, j, 43), hb = 0.2 + 0.12 * Cells.rand(seed, k, j, 44);
+                double e = Math.pow((fw - fc) / ha, 2) + Math.pow((cu - uc) / hb, 2);
+                if (e < 1) floor = -fr * (0.6 + 0.4 * Cells.rand(seed, k, j, 45)) * Math.pow(1 - e, 0.6);
+            }
         }
-        double ff = f.p("flat_floor", 0);                                  // flat interdune floors
-        if (ff > 0) prof = Math.max(0, (prof - ff) / (1 - ff));
-        return h + m * (amp * prof * Landform.vs() + f.p("base_offset", 0));
+        double out = h + m * ((Math.max(0, prof) + floor) * v + f.p("base_offset", 0));
+        // hollow floors stay above the sea: ground below it would be filled with sea water by the noise router
+        return floor < 0 ? Math.max(out, Math.min(h, Landform.sea() + 1.5)) : out;
+    }
+
+    /** Star dune: a peak of {@code height} blocks with three to five arms, one per cell of a coarse grid (or none). */
+    static double starDune(Landform f, double x, double z, double height, double taper) {
+        double hs = hs(), cell = f.p("star_cell", 520) * hs, rad = f.p("star_radius", 190) * hs;
+        long gx = (long) Math.floor(x / cell), gz = (long) Math.floor(z / cell), seed = f.seed();
+        double best = 0;
+        for (long i = gx - 1; i <= gx + 1; i++) for (long j = gz - 1; j <= gz + 1; j++) {
+            if (Cells.rand(seed, i, j, 30) > f.p("star_chance", 0.55)) continue;
+            double px = (i + 0.2 + 0.6 * Cells.rand(seed, i, j, 31)) * cell, pz = (j + 0.2 + 0.6 * Cells.rand(seed, i, j, 32)) * cell;
+            double dx = x - px, dz = z - pz, r = Math.sqrt(dx * dx + dz * dz);
+            double R = rad * (0.7 + 0.5 * Cells.rand(seed, i, j, 33));
+            if (r >= R * 1.3) continue;
+            int arms = 3 + (int) (Cells.rand(seed, i, j, 34) * 3);
+            double th = Math.atan2(dz, dx) + Cells.rand(seed, i, j, 35) * 6.283;
+            double re = r / (R * (0.55 + 0.45 * Math.pow(0.5 + 0.5 * Math.cos(arms * th), 3)));
+            if (re >= 1) continue;
+            double hi = height * (0.7 + 0.3 * Cells.rand(seed, i, j, 36));
+            best = Math.max(best, hi * Math.pow(1.0 - re, 1.4));
+        }
+        return Math.min(best, best * taper + 0.0);
     }
 
     // ---------------------------------------------------------------- flooded U-valley (fjords)

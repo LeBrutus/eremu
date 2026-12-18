@@ -5,6 +5,10 @@
     "min_mask": 0.3,
     "step": 4,
     "min_depth": 1,
-    "bed": "realterra:white_sand"
+    "bed": "realterra:white_sand",
+    "water_table": 5.5,
+    "water_table_amp": 1.0,
+    "sea_gap": 32,
+    "max_size": 150
   }
 }

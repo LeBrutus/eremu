@@ -421,6 +421,8 @@ def biome_surface_rule(b):
     # spec A4.8: exposed rock as an index into an ordered (light to dark) gradient driven by a smooth field
     rock = strata(c['strata'], amplitude=c.get('amplitude', 10.0)) if 'strata' in c else gradients.rule(c['palette'])
     rules = cliff_rules(rock, wet=c.get('wet', False), scree=c.get('scree', True), slope_min=c.get('slope', CLIFF_SLOPE))
+    # G4c (owner review §3.1): dunes are sand on every slope, slip faces included; no rock, calcite or talus on them
+    if c.get('dune'): rules = []
     # B7: the owner's dome / inselberg hills (realterra:rock_hills) are bare rock where they rise 4+ blocks
     import archetypes
     if any(k == 'rock_hills' and b['id'] in bs for k, bs, *_ in archetypes.INSTANCES):

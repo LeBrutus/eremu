@@ -16,12 +16,19 @@ INSTANCES = [
     ('plateau_canyon', ['hamersley_gorges'], {'lift': 50, 'step': 12, 'canyon_depth': 0, 'scarp': 1}, {'fade': 700}),
     ('plateau_canyon', ['exmouth_peninsula'], {'lift': 40, 'step': 10, 'canyon_depth': 0, 'scarp': 1}, {'fade': 700}),   # round 2: gorges from the river network
     # dune fields (Maranhao's interdune lagoons are a feature after terrain: realterra:dune_lagoons)
-    ('dunes', ['saharan_erg'], {'min_height': 12, 'max_height': 38}, {}),   # G4: rolling envelope (dune relief only); G4c redoes the dune model
-    ('dunes', ['namib_coast'], {'max_height': 50, 'angle': 1.9, 'wavelength': 260}, {}),
-    # Maranhao: tall white dunes (10-40 blocks) right behind the beach (the mask is full from the coast, not 8 blocks
-    # above sea level as for other land), rain-water lagoons in the hollows
-    ('dunes', ['maranhao_dunes'], {'min_height': 20, 'max_height': 40, 'wavelength': 110, 'network': 0.8,
-                                  'breakup': 0.0, 'flat_floor': 0.45, 'flatten': 0.95, 'level': 4}, {'land_lo': 62, 'land_hi': 65, 'fade': 40}),
+    # G4c dune model (owner review §3): curved, broken transverse and barchanoid crests from one regional wind,
+    # windward 5-12 degrees, slip face ~33 degrees, crests 8-30 blocks, spacing 60-200
+    # Saharan Erg: crescent dunes, star dunes and broad flat pans
+    ('dunes', ['saharan_erg'], {'min_height': 8, 'max_height': 26, 'wavelength': 170, 'breakup': 0.75, 'pans': 0.7, 'star': 40,
+                                'star_radius': 280, 'star_cell': 620}, {}),
+    # Namib: orange sand, taller crests that taper out before the shore
+    ('dunes', ['namib_coast'], {'min_height': 14, 'max_height': 40, 'angle': 1.9, 'wavelength': 260, 'breakup': 0.6,
+                                'shore_taper': 18}, {}),
+    # Maranhao: white dunes right behind the beach on a plain 6 blocks above the sea (the mask is full from the coast,
+    # not 8 blocks above sea level as for other land); a gently hollowed interdune floor where the water table
+    # rises into lagoons (realterra:dune_lagoons)
+    ('dunes', ['maranhao_dunes'], {'min_height': 10, 'max_height': 26, 'wavelength': 200, 'corridor': 0.32, 'breakup': 0.85,
+                                  'floor_relief': 7, 'flatten': 0.95, 'level': 6}, {'land_lo': 62, 'land_hi': 65, 'fade': 40}),
     # flooded U-valleys; the mask reaches out over the shallow sea (sea_reach) so the troughs open to it between skerries
     ('u_valley', ['norwegian_fjords', 'fiordland'], {}, {}),
     # volcanic cones
