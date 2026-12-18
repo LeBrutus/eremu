@@ -209,6 +209,10 @@ final class Shapes {
             double hi = Mth.lerp(Cells.rand(seed, a, b, 4), f.p("min_height", 20), f.p("max_height", 60));
             double rad = hi * Mth.lerp(Cells.rand(seed, a, b, 5), f.p("aspect_lo", 0.9), f.p("aspect_hi", 1.4)) * hs;
             double dx = x - px, dz = z - pz;
+            // the wobble below widens the radius by at most 0.26 x the noise's bound: columns beyond that skip the
+            // noise (G4b speed; exact)
+            double reach = rad * (1.0 + 0.26 * f.noise2.maxValue());
+            if (dx * dx + dz * dz >= reach * reach) continue;
             // irregular outline: radius wobbled by two noise octaves sampled around the hill
             rad *= 1.0 + 0.18 * n2(f, dx / 40 + a * 3.1, dz / 40 + b * 3.1) + 0.08 * n2(f, dx / 13 + 50, dz / 13 - b);
             double t = Math.sqrt(dx * dx + dz * dz) / rad;
@@ -286,10 +290,11 @@ final class Shapes {
         double hs = hs(), v = Landform.vs(), cell = f.p("cell", 120) * hs, sea = Landform.sea();
         long gx = (long) Math.floor(x / cell), gz = (long) Math.floor(z / cell), seed = f.seed();
         double floor = Double.NaN, part = 0, fan = 0, cut = 0, rise = 0;
+        final double chance = f.p("chance", 0.5), length = f.p("length", 34);
         for (long a = gx - 1; a <= gx + 1; a++) for (long b = gz - 1; b <= gz + 1; b++) {
-            if (Cells.rand(seed, a, b, 2) > f.p("chance", 0.5)) continue;
+            if (Cells.rand(seed, a, b, 2) > chance) continue;
             double px = (a + 0.5 + (Cells.rand(seed, a, b, 0) - 0.5) * 0.7) * cell, pz = (b + 0.5 + (Cells.rand(seed, a, b, 1) - 0.5) * 0.7) * cell;
-            double len = (f.p("length", 34) + 30 * Cells.rand(seed, a, b, 3)) * hs;
+            double len = (length + 30 * Cells.rand(seed, a, b, 3)) * hs;
             double rx = x - px, rz = z - pz;
             if (rx * rx + rz * rz > len * len * 1.4) continue;
             final long ca = a, cb = b;

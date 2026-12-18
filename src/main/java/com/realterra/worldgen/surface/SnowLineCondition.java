@@ -40,6 +40,9 @@ public record SnowLineCondition(int y, double shade, double sun, double band, Re
                     last = ctx.lastUpdateXZ;
                     var ch = ctx.chunk;
                     int x = ctx.blockX, z = ctx.blockZ;
+                    // the line is never below y - 1.5 shade, and the rules only reach blocks up to the column's top:
+                    // a column whose top is lower has no snow, without the erosion sample (G4b speed; exact)
+                    if (ColumnHeights.height(ch, x, z) + 1 < y - 1.5 * shade) { line = Double.POSITIVE_INFINITY; cover = 0; return false; }
                     // height rises toward +z (south) on a slope that faces north
                     int zs = ColumnHeights.clampZ(ch, z + 2), zn = ColumnHeights.clampZ(ch, z - 2);
                     int xe = ColumnHeights.clampX(ch, x + 2), xw = ColumnHeights.clampX(ch, x - 2);
