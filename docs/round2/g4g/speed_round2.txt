@@ -1,0 +1,3 @@
+g4e run 1: fill 25x25 chunks (render distance 12) after a 20000-block jump: 26.2 s pregen square radius 512 around 0,0 (~4225 chunks): 110.3 s, 38.31 chunks/s 
+g3 run 1: fill 25x25 chunks (render distance 12) after a 20000-block jump: 30.2 s pregen square radius 512 around 0,0 (~4225 chunks): 102.2 s, 41.33 chunks/s 
+g4e run 2: fill 25x25 chunks (render distance 12) after a 20000-block jump: 27.2 s pregen square radius 512 around 0,0 (~4225 chunks): 112.3 s, 37.63 chunks/s 

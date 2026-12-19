@@ -8,7 +8,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.chunk.LevelChunkSection;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.Fluids;
 
 /**
@@ -58,22 +57,32 @@ public final class WaterSeal {
         }
         // a neighbour sealed earlier cannot see what this chunk's half-step pass removed along the shared edge: an air
         // block on this side of the border with still water beyond it is filled with the ground under it instead
-        for (int i = 0; i < 16; i++) for (int side = 0; side < 4; side++) {
-            int lx = side == 0 ? 0 : side == 1 ? 15 : i, lz = side == 2 ? 0 : side == 3 ? 15 : i;
+        for (int side = 0; side < 4; side++) {
             int ox = side == 0 ? -1 : side == 1 ? 1 : 0, oz = side == 2 ? -1 : side == 3 ? 1 : 0;
-            int x = x0 + lx, z = z0 + lz;
-            int top = Math.max(level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x + ox, z + oz),
-                    level.getHeight(Heightmap.Types.WORLD_SURFACE, x + ox, z + oz));
-            for (int y = surface; y < top; y++) {
-                p.set(x, y, z);
-                if (!chunk.getBlockState(p).isAir()) continue;
-                BlockState o = level.getBlockState(q.set(x + ox, y, z + oz));
-                if (!o.is(Blocks.WATER) || !o.getFluidState().isSource()) continue;
-                // the bed under the water beyond (a paddy's mud, a lake's bank), else the ground under this block
-                BlockState ground = solid(level, q.set(x + ox, y - 1, z + oz));
-                if (ground == null) ground = solid(level, q.set(x, y - 1, z));
-                chunk.setBlockState(p, ground == null ? Blocks.STONE.defaultBlockState() : ground, false);
-                sealed++;
+            ChunkAccess nb = level.getChunk(chunk.getPos().x + ox, chunk.getPos().z + oz);
+            // only the neighbour's sections that hold water (most chunk edges on land have none above the sea)
+            for (int si = nb.getSectionIndex(surface); si < nb.getSectionsCount(); si++) {
+                LevelChunkSection ns = nb.getSection(si);
+                if (ns.hasOnlyAir() || !ns.getStates().maybeHas(st -> st.is(Blocks.WATER))) continue;
+                int y0 = SectionPos.sectionToBlockCoord(nb.getSectionYFromSectionIndex(si));
+                for (int i = 0; i < 16; i++) {
+                    int lx = side == 0 ? 0 : side == 1 ? 15 : i, lz = side == 2 ? 0 : side == 3 ? 15 : i;
+                    int nlx = (lx + ox) & 15, nlz = (lz + oz) & 15;
+                    int x = x0 + lx, z = z0 + lz;
+                    for (int ly = 0; ly < 16; ly++) {
+                        int y = y0 + ly;
+                        if (y < surface) continue;
+                        BlockState o = ns.getBlockState(nlx, ly, nlz);
+                        if (!o.is(Blocks.WATER) || !o.getFluidState().isSource()) continue;
+                        p.set(x, y, z);
+                        if (!chunk.getBlockState(p).isAir()) continue;
+                        // the bed under the water beyond (a paddy's mud, a lake's bank), else the ground under this block
+                        BlockState ground = solid(level, q.set(x + ox, y - 1, z + oz));
+                        if (ground == null) ground = solid(level, q.set(x, y - 1, z));
+                        chunk.setBlockState(p, ground == null ? Blocks.STONE.defaultBlockState() : ground, false);
+                        sealed++;
+                    }
+                }
             }
         }
         return sealed;
