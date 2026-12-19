@@ -62,6 +62,8 @@ def dimension_type():
 NOISES = {
     # terrain: each one or two octaves lower (wider) than vanilla
     'continentalness': (-12, [1, 0.9, 0.7, 0.5, 0.35, 0.22, 0.14]),   # round 2: continents 10-25 km (Part B 1.1)
+    # G4 §2: ocean straits along the zero line of this noise split the land into continents (~16k wavelength)
+    'straits': (-12, [1, 0.6, 0.35]),
     'erosion': (-10, [1, 1, 0, 1, 1]),
     'ridge': (-9, [1, 1, 0.5, 0, 0, 0]),
     'spur': (-7, [1, 0.6, 0.3]),
@@ -93,7 +95,11 @@ def noises():
 # ---------------------------------------------------------------- density functions
 TERRAIN_WARP, CLIMATE_WARP = 520, 260
 # round 2: lowers continentalness so land is ~40% and splits into separate 10-25 km continents (was ~68%, one supercontinent)
-CONTINENT_SHIFT = -0.165   # G4 §2: 38.8% land on a 60k map at -0.19; the owner asks for 40-55%
+CONTINENT_SHIFT = -0.11   # G4 §2: 38.8% land on a 60k map at -0.19; the owner asks for 40-55%
+# G4 §2: thin land bridges joined the continents into masses 30-60k across. Continentalness is lowered by up to
+# STRAIT_DEPTH where the straits noise is within STRAIT_WIDTH of zero: its zero lines wind across the map and cut
+# winding sea channels a few hundred blocks wide between regions 10-25k across (spawn land near 0,0 is raised more)
+STRAIT_WIDTH, STRAIT_DEPTH = 0.06, 1.0
 # standard deviation of the raw climate noises (measured by the self test's climate spread over 262 km)
 CLIMATE_SIGMA = {'temperature': 0.35, 'humidity': 0.22}
 
@@ -111,8 +117,10 @@ def density_functions():
     df = {}
     # G4 §2: spawn on land: continentalness raised around the origin (full within 3,000 blocks, gone by 11,000), so the
     # spawn search near 0,0 finds land on every seed
+    straits = mul(-STRAIT_DEPTH / STRAIT_WIDTH, mx(0.0, add(STRAIT_WIDTH, mul(-1.0, {'type': 'minecraft:abs', 'argument':
+                  warped('realterra:straits', 'terrain', TERRAIN_WARP)}))))
     df['continents'] = flat(cc(add(add(CONTINENT_SHIFT, {'type': 'realterra:origin_land', 'amount': 0.5, 'inner': 3000.0, 'outer': 11000.0}),
-                                   warped('realterra:continentalness', 'terrain', TERRAIN_WARP))))
+                                   add(straits, warped('realterra:continentalness', 'terrain', TERRAIN_WARP)))))
     # G4 §1: mountain belts (low erosion) and their ridge lines stretched along a structural grain: ranges, not cones
     df['erosion'] = flat(cc(warped('realterra:erosion', 'terrain', TERRAIN_WARP, aniso=3.0)))
     df['ridges'] = flat(cc(warped('realterra:ridge', 'terrain', TERRAIN_WARP, aniso=2.5)))

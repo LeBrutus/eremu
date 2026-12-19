@@ -1,0 +1,12 @@
+run/selftest/world/realterra-selftest/noise_60000: step 96 blocks, land 46.2 %, 179 masses
+         km2        width     extent  edge
+         363        19046      32736  
+         309        17567      49344  edge  OVER
+         228        15108      24480  edge
+         193        13895      21504  edge
+         137        11723      22560  edge
+         113        10624      14304  edge
+          82         9080      19104  
+          50         7045       9600  edge
+          45         6728      10752  
+FAIL: 1 masses wider than 25000 or longer than 37500 blocks
