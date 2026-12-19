@@ -2,8 +2,8 @@
 
 ## Test this when you are back
 
-**Commit to test: the tip of `claude/trusting-rubin-5gmilv`** (the jar is `dist/realterra-0.1.0.jar`, built from that
-commit). It holds G2, G3, G4a-G4f, the speed work and the continent straits. G4e/G4f: Alabaster is a grassy chalk plateau
+**Release 0.1.1: tag `v0.1.1` on `claude/trusting-rubin-5gmilv`** (the jar is `dist/realterra-0.1.1.jar`, built from that
+commit; changes in `CHANGELOG.md`). Create a new world to test it. It holds G2, G3, G4a-G4f, the speed work and the continent straits. G4e/G4f: Alabaster is a grassy chalk plateau
 over the sea, Takachiho's gorge is ~60 blocks deep, rice paddies no longer form a chunk grid, no standing water walls
 (water gate 0), trees only in their listed biomes (tree gate), no straight river edges, lakes with bays and points. G4c: dunes with warped,
 broken crests and slip faces, star dunes in the erg, and Maranhao's freshwater lagoons in the hollows between crests.
@@ -26,7 +26,7 @@ review's order, one branch per batch, with gates after each. Speed must not regr
 | G4d | §5 horizontal structure on faces, no vertical stripes; §8 towers only in their own biomes | gated (regression clean, tower scan, side views) and merged to dev |
 | G4e | §7 biome identity, worst score first (Alabaster plateau and chalk cliffs, Colorado canyon, Takachiho gorge, ...) | gated (regression clean, water gate 0, tree gate PASS, river bends PASS) and merged to dev; details `docs/round2/g4e/README.md` |
 | G4f | §9 tree species gate; §10 rivers, lakes and water-face gate | done with G4e on the same branch (tree gate, water seal, lake shapes, river meanders) |
-| G4g | full regression, new gallery with before/after and A9 scores for every biome | waiting |
+| G4g | full regression, new gallery with before/after and A9 scores for every biome | regression, speed (91.2% of G3) and full-world water gate (0 faces, 72 areas) done; 213 client shots of the 0.1.1 world in progress, then scores and gallery |
 
 ### Speed and continents (after G4d)
 

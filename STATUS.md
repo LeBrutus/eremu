@@ -4,12 +4,14 @@ Updated as the work goes. The full history and the ranked problem list are in PR
 
 ## Now (G4: owner review of gallery G5)
 - Merged to dev (`claude/trusting-rubin-5gmilv`): G4a, G4b, G4c (dunes, Maranhao lagoons), G4d (faces, towers), G4e/G4f,
-  the speed work and the continent straits. The test jar is `dist/realterra-0.1.0.jar`.
+  the speed work and the continent straits. Released as 0.1.1 (tag `v0.1.1`, jar `dist/realterra-0.1.1.jar`).
 - Speed: 91.7% of G3 measured the same evening (inside the 10% budget); teleport fill faster than G3.
 - Continents: masses 16-19k wide on all three seeds, 40-46% land. Open: one edge mass on 20261206 is 49k long.
 - G4e and G4f (biome identity, trees, water) gated and merged: water gate 0 faces (was 20,240 on 20 areas), tree
   gate PASS, river bends PASS on 3 seeds, regression clean. See `docs/round2/g4e/README.md`.
-- Next: G4g (regression, gallery with before/after and A9 scores), speed check, then the 0.1.1 release.
+- Speed check for 0.1.1: 91.2% of G3 (G3 40.5/43.0/41.3, 0.1.1 38.3/37.6 chunks/s), fill faster than G3.
+- Full 73-biome world of 0.1.1 (seed 12345, r400): water gate 0 faces. Client shots (213 views) running, then
+  A9 scores (before scores done from the G5 shots) and the gallery.
 
 ## Before G4
 - G2 fixes (waterfall sheets, rafts, dry coasts, ice spikes) are gated and on dev (`claude/trusting-rubin-5gmilv`).
