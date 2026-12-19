@@ -519,17 +519,23 @@ public final class RiverNetwork {
         return out;
     }
 
-    /** Lake radius at angle a around a pit (irregular outline). */
+    /**
+     * Lake radius at angle a around a pit. G4 §10 (owner: circular lakes): an ellipse of the same area, 1.3-2.2 times
+     * longer than wide on a random axis, with six harmonics for bays and points instead of three gentle ones.
+     */
     private double lakeRadius(Node n, double a) {
         double base = Math.min(105, 26 + 5.5 * Math.sqrt(n.acc));
+        double e = 1.3 + 0.9 * rand(n.i, n.j, 40), ax = rand(n.i, n.j, 41) * Math.PI;
+        double c = Math.cos(a - ax), s = Math.sin(a - ax), A = base * Math.sqrt(e), B = base / Math.sqrt(e);
+        double ell = A * B / Math.sqrt(sq(B * c) + sq(A * s));
         double w = 0;
-        for (int k = 1; k <= 3; k++) w += Math.sin(k * a + rand(n.i, n.j, 30 + k) * 6.283) * (0.22 / k);
-        return base * (1 + w);
+        for (int k = 1; k <= 6; k++) w += Math.sin(k * a + rand(n.i, n.j, 30 + k) * 6.283) * (0.2 / Math.pow(k, 0.7));
+        return Math.min(190, ell * Math.max(0.45, 1 + w));   // the query reads nodes within 2 cells (~190 blocks)
     }
 
     private void lakeHit(Node n, double px, double pz, Hit out) {
         double dx = px - n.x, dz = pz - n.z, d = Math.sqrt(sq(dx) + sq(dz));
-        if (d > 150) return;
+        if (d > 200) return;
         double r = d / lakeRadius(n, Math.atan2(dz, dx));
         if (r < out.lakeR) { out.lakeR = r; out.lakeLevel = n.lake; }
     }
@@ -565,8 +571,8 @@ public final class RiverNetwork {
         double[] t0 = tangent(n);
         double[] t1 = d.down >= 0 ? tangent(d) : new double[]{ex / len, ez / len};
         // meander: a lateral bend vanishing at both nodes, size by hash, limited by the edge length
-        double amp = (rand(n.i, n.j, 7) - 0.5) * 0.36 * len, amp2 = (rand(n.i, n.j, 8) - 0.5) * 0.14 * len;
         double nx = -ez / len, nz = ex / len;
+        double amp = meander(n, len, t0, t1, nx, nz), amp2 = (rand(n.i, n.j, 8) - 0.5) * 0.14 * len;
         final int S = 12;
         double bestD = Double.MAX_VALUE, bestT = 0, bestSide = 0, bestBend = 0;
         double prevX = n.x, prevZ = n.z;
@@ -600,6 +606,39 @@ public final class RiverNetwork {
         out.kind = st.kindId;
         out.valleySlope = st.valley_slope;
         out.flow = n.acc;
+    }
+
+    /**
+     * Main meander bend of the edge from n, signed, in blocks. G4 §10 (owner: no straight river segments): at least
+     * 7% of the edge length to one side, up to 20%, so no edge runs as a straight line between its nodes.
+     */
+    private double meander(Node n, double len, double[] t0, double[] t1, double nx, double nz) {
+        double r = rand(n.i, n.j, 7) - 0.5;
+        // the Hermite curve alone bows to the side of (t0 - t1) . normal at mid-edge (0.125 len times that): bend the
+        // same way, so the meander adds to the bow instead of cancelling it into a straight run
+        double bow = (t0[0] - t1[0]) * nx + (t0[1] - t1[1]) * nz;
+        double sign = Math.abs(bow) > 0.05 ? Math.signum(bow) : Math.signum(r == 0 ? 1 : r);
+        return sign * (0.07 + 0.26 * Math.abs(r)) * len;
+    }
+
+    /**
+     * Largest distance of the river edge from node (i, j) to its straight chord, as a share of the chord length;
+     * NaN when the node carries no river. Used by the self test's straight-river check.
+     */
+    public double edgeBend(long i, long j) {
+        Node n = node(i, j);
+        if (n.down < 0 || n.acc < CONFIG.threshold) return Double.NaN;
+        Node d = near(n.di, n.dj);
+        double ex = d.x - n.x, ez = d.z - n.z, len = Math.sqrt(sq(ex) + sq(ez));
+        double[] t0 = tangent(n);
+        double[] t1 = d.down >= 0 ? tangent(d) : new double[]{ex / len, ez / len};
+        double nx = -ez / len, nz = ex / len, best = 0;
+        double amp = meander(n, len, t0, t1, nx, nz), amp2 = (rand(n.i, n.j, 8) - 0.5) * 0.14 * len;
+        for (int s = 1; s < 24; s++) {
+            double[] p = curve(n, d, t0, t1, len, amp, amp2, nx, nz, s / 24.0);
+            best = Math.max(best, Math.abs((p[0] - n.x) * nx + (p[1] - n.z) * nz));
+        }
+        return best / len;
     }
 
     /** Point at t on the edge n -> d: cubic Hermite with the shared node tangents, plus the meander bend. */

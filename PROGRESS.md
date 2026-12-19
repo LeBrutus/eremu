@@ -3,7 +3,9 @@
 ## Test this when you are back
 
 **Commit to test: the tip of `claude/trusting-rubin-5gmilv`** (the jar is `dist/realterra-0.1.0.jar`, built from that
-commit). It holds G2, G3, G4a, G4b and now G4c, G4d, the speed work and the continent straits. G4c: dunes with warped,
+commit). It holds G2, G3, G4a-G4f, the speed work and the continent straits. G4e/G4f: Alabaster is a grassy chalk plateau
+over the sea, Takachiho's gorge is ~60 blocks deep, rice paddies no longer form a chunk grid, no standing water walls
+(water gate 0), trees only in their listed biomes (tree gate), no straight river edges, lakes with bays and points. G4c: dunes with warped,
 broken crests and slip faces, star dunes in the erg, and Maranhao's freshwater lagoons in the hollows between crests.
 G4d: rock faces show horizontal beds instead of vertical stripes; towers have necks, shoulders and ledges, and stand
 only in their own biomes. Continents: winding sea straits now split the land into masses 10-20k across (one
@@ -22,8 +24,8 @@ review's order, one branch per batch, with gates after each. Speed must not regr
 | G4b | §4 half-steps (snow layers, slab pass, contour smoothing), §6 soil-depth surfaces | gated (half-steps, regression) and merged to dev; speed 4-5 points over budget (below) |
 | G4c | §3 dune model and water-table lagoons (Maranhao, Saharan Erg, Namib) | gated (lagoon gate PASS: 7 bodies, no seams, no flowing water; regression clean) and merged to dev |
 | G4d | §5 horizontal structure on faces, no vertical stripes; §8 towers only in their own biomes | gated (regression clean, tower scan, side views) and merged to dev |
-| G4e | §7 biome identity, worst score first (Alabaster plateau and chalk cliffs, Colorado canyon, Takachiho gorge, ...) | waiting |
-| G4f | §9 tree species gate; §10 rivers, lakes and water-face gate | waiting |
+| G4e | §7 biome identity, worst score first (Alabaster plateau and chalk cliffs, Colorado canyon, Takachiho gorge, ...) | gated (regression clean, water gate 0, tree gate PASS, river bends PASS) and merged to dev; details `docs/round2/g4e/README.md` |
+| G4f | §9 tree species gate; §10 rivers, lakes and water-face gate | done with G4e on the same branch (tree gate, water seal, lake shapes, river meanders) |
 | G4g | full regression, new gallery with before/after and A9 scores for every biome | waiting |
 
 ### Speed and continents (after G4d)

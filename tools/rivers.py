@@ -18,7 +18,7 @@ CONFIG = {
     'lake_threshold': 14,
     'jitter': 0.35,
     'max_breach': 24,       # basins with a saddle up to this many blocks over the pit drain out over it; deeper ones are closed lakes
-    'min_lake_depth': 6,    # a breached basin this deep or deeper holds a lake
+    'min_lake_depth': 14,   # a breached basin this deep or deeper holds a lake (G4 §10: 6 strung lakes along rivers like beads)
 }
 
 V, F, B, CY, GO = 'valley', 'floodplain', 'braided', 'canyon', 'gorge'

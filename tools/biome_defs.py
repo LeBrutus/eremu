@@ -26,7 +26,7 @@ biome('chukotka_tundra', band='polar', base='snowy_plains', temperature=0.2, dow
                   under=B + 'dirt', underwater=B + 'gravel'),
       cliff=dict(palette=[(B + 'andesite', 4), (B + 'stone', 3), (B + 'cobblestone', 1)], wet=True),
       veg=['minecraft:patch_berry_common', 'minecraft:patch_grass_taiga_2'],
-      lakes=dict(rarity=4, barrier=B + 'grass_block'),
+      lakes=dict(rarity=2, barrier=B + 'grass_block'),   # G4e (owner §7): wet tundra with ponds
       boulders=dict(rock=[(B + 'andesite', 3), (B + 'stone', 2), (B + 'mossy_cobblestone', 1)], rarity=14, moss=True),
       small_stones=8,
       tags=['minecraft:is_overworld', 'c:is_cold', 'c:is_cold/overworld', 'c:is_plains', 'c:is_wet', 'cobblemon:is_tundra', 'cobblemon:is_cold',
@@ -89,8 +89,7 @@ biome('colorado_plateau', band='arid', base='badlands', temperature=2.0, downfal
       # juniper-pinyon scrub, dry grass and dead bushes on the rims; green strips of grass and cottonwoods along the
       # canyon river (realterra:canyon_river greens its banks)
       veg=['minecraft:patch_dead_bush_badlands'],
-      trees=[('juniper', 0.8, dict(clump=0.05)), ('pinyon', 0.5, dict(clump=0.15, salt=29)),
-             ('cottonwood', 1.5, dict(near_water=4))],
+      trees=[('juniper', 0.8, dict(clump=0.05)), ('pinyon', 0.5, dict(clump=0.15, salt=29))],
       plants=[('realterra:dry_grass', 4, 24, dict(clump=-0.15, scale=90)),
               (B + 'short_grass', 6, 32, dict(near_water=4)), (B + 'tall_grass', 3, 16, dict(near_water=3)),
               (B + 'fern', 2, 12, dict(near_water=3))],
@@ -192,6 +191,8 @@ land('siberian_tundra', 'polar', ['tundra', 'plains', 'sparse'], extra_structure
                  under=B + 'dirt', underwater=B + 'gravel'),
      cliff=dict(palette=rock(('stone', 4), ('gravel', 1), ('andesite', 1)), wet=False),
      veg=['minecraft:patch_grass_taiga_2'], trees=[('dwarf_larch', 0.12, dict(clump=0.2))],
+     # G4e (owner §7): flat wet tundra with ponds, as in Chukotka
+     lakes=dict(rarity=3, barrier=B + 'grass_block'),
      plants=[(RT + 'tundra_shrub_rust', 3, 24, dict(clump=-0.1)), (RT + 'tundra_shrub_red', 2, 16, dict(clump=0.1, salt=41))],
      boulders=dict(rock=rock(('stone', 3), ('andesite', 1)), rarity=20), small_stones=10)
 # Chukotka gets its tundra shrubs now that the blocks exist
@@ -204,7 +205,8 @@ land('south_iceland_coast', 'cold', ['beach', 'sparse'], base='stony_shore', tem
                  beach=RT + 'black_sand', beach_height=4),
      cliff=dict(palette=rock(('basalt', 3), ('smooth_basalt', 1), ('blackstone', 1), ('deepslate', 1)), wet=True, slope=42),
      veg=['minecraft:patch_grass_plain'], plants=[(B + 'moss_carpet', 3, 24, dict(clump=0.0))], waterfalls=1.5,
-     boulders=dict(rock=rock(('basalt', 3), ('blackstone', 1)), rarity=10, moss=True), montane_rock=B + 'basalt')
+     # G4e (owner §7): no black rock blobs scattered over the grass (the boulders were every 10th chunk)
+     boulders=None, montane_rock=B + 'basalt')
 land('icelandic_highlands', 'cold', ['volcanic', 'hills', 'sparse'], structures='mountain', base='windswept_gravelly_hills', temperature=0.2,
      downfall=0.7, precipitation=True, sky=0x9DB2C6, fog=0xB4C0C8, water=0x5FB3C9, water_fog=0x1D4552, grass=0x6E9A52,
      ground=dict(top=B + 'moss_block', patches=[('minecraft:surface', 0.3, 0.55, B + 'coarse_dirt'), ('minecraft:surface', -0.6, -0.35, B + 'gravel')],
@@ -347,7 +349,7 @@ land('japanese_lily_fields', 'temperate', ['plains', 'floral', 'hills'], base='f
      sky=0x9CB6D4, fog=0xBFC3C6, water=0x4A7FB0, water_fog=0x13243A, grass=0x6EA448, foliage=0x5C9038,
      ground=dict(top=GRASS, patches=[], under=B + 'dirt', underwater=B + 'gravel'),
      cliff=dict(palette=rock(('stone', 3), ('tuff', 2)), wet=False),
-     veg=['minecraft:patch_grass_plain'], trees=[('japanese_maple', 0.4, dict(clump=0.1)), ('red_pine', 0.1)],
+     veg=['minecraft:patch_grass_plain'], trees=[('japanese_maple', 0.4, dict(clump=0.1))],
      plants=[(RT + 'red_spider_lily', 10, 64, dict(clump=-0.15, scale=110))],
      boulders=dict(rock=rock(('stone', 2), ('tuff', 1)), rarity=30), small_stones=12)
 land('rocky_mountain_geyser_basin', 'temperate', ['volcanic', 'plains', 'sparse'], base='meadow', temperature=0.5, downfall=0.4, precipitation=True,
@@ -378,7 +380,7 @@ land('northern_california_redwoods', 'temperate', ['forest', 'taiga', 'dense', '
      boulders=dict(rock=rock(('stone', 2), ('mossy_cobblestone', 1)), rarity=20, moss=True))
 AUTUMN = [('autumn_red', 1.0), ('autumn_orange', 1.0, dict(clump=-0.2, salt=3)), ('autumn_gold', 1.0, dict(clump=-0.2, salt=8))]
 land('guilin_karst', 'temperate', ['forest', 'hills', 'wet'], base='forest', temperature=0.7, downfall=0.8, precipitation=True,
-     sky=0x9BB8D6, fog=0xC9D3D0, water=0x3C8C5A, water_fog=0x123620, grass=0x7FA048, foliage=0xB06A2A,
+     sky=0x9BB8D6, fog=0xC9D3D0, water=0x3C8C5A, water_fog=0x123620, grass=0x7FA048, foliage=0x4F9A35,
      ground=dict(top=GRASS, patches=[('minecraft:surface', 0.45, 1e6, B + 'moss_block')], under=B + 'dirt', underwater=B + 'gravel'),
      cliff=dict(palette=rock(('stone', 3), ('calcite', 1), ('diorite', 1)), wet=True, slope=42),
      veg=['minecraft:patch_grass_forest'], trees=AUTUMN, plants=[(RT + 'fallen_red_leaves', 3, 32, dict(clump=0.0)),
@@ -522,8 +524,9 @@ land('kimberley_scrubland', 'arid', ['savanna', 'sparse'], base='savanna', tempe
 # ---------------------------------------------------------------- tropical
 land('menabe_baobab_plains', 'tropical', ['savanna', 'plains', 'sparse'], base='savanna', temperature=1.8, downfall=0.3, precipitation=True,
      sky=0x93B8E6, fog=0xE6CFA8, water=0x5CA0B8, water_fog=0x173440, grass=0xB8A85A, foliage=0x9E9A4A,
-     ground=dict(top=GRASS, patches=[('minecraft:surface', 0.15, 0.55, B + 'coarse_dirt'), ('minecraft:surface', -0.6, -0.35, B + 'red_sand')],
-                 under=B + 'coarse_dirt', underwater=B + 'red_sand'),
+     # G4e (owner §7: a dry flat red plain): red laterite (red sand) over half the ground, dry grass between
+     ground=dict(top=GRASS, patches=[('minecraft:surface', -1e6, -0.05, B + 'red_sand'), ('minecraft:surface', 0.3, 0.6, B + 'coarse_dirt')],
+                 under=B + 'red_sand', underwater=B + 'red_sand'),
      cliff=dict(palette=rock(('red_sandstone', 1)), wet=False),
      veg=['minecraft:patch_grass_savanna'], trees=[('baobab', 0.45, dict(clump=-0.2))], plants=[(RT + 'spinifex', 2, 16, dict(clump=0.1))])
 land('malagasy_highlands', 'tropical', ['plains', 'hills'], base='plains', temperature=1.2, downfall=0.7, precipitation=True,
@@ -536,14 +539,14 @@ land('northern_thai_rice_terraces', 'tropical', ['jungle', 'hills', 'wet'], stru
      precipitation=True, sky=0x93B8DC, fog=0xC8D2CC, water=0x4A9A8C, water_fog=0x123A33, grass=0x6EB040, foliage=0x4E9A30,
      ground=dict(top=GRASS, patches=[('minecraft:surface', 0.45, 1e6, B + 'mud')], under=B + 'dirt', underwater=B + 'mud'),
      cliff=dict(palette=rock(('stone', 1)), wet=True),
-     veg=['minecraft:patch_grass_jungle'], trees=[('tropical_jungle', 0.8, dict(clump=0.0)), ('jungle_small', 1)],
+     veg=['minecraft:patch_grass_jungle'], trees=[('tropical_jungle', 1.2, dict(clump=0.0))],   # G4f: the small jungle templates read as acacias
      plants=[(RT + 'rice_plant', 6, 64, dict(on='water', spread=6, states=[({'age': '1', 'half': 'lower'}, 1), ({'age': '2', 'half': 'lower'}, 2),
                                                                             ({'age': '3', 'half': 'lower'}, 3)]))])
 land('mu_cang_chai_terraces', 'tropical', ['hills', 'wet'], structures='jungle', base='sparse_jungle', temperature=1.1, downfall=0.9,
      precipitation=True, sky=0x93B8DC, fog=0xC8D2CC, water=0x4A9A8C, water_fog=0x123A33, grass=0x7EB848, foliage=0x5EA038,
      ground=dict(top=GRASS, patches=[('minecraft:surface', 0.5, 1e6, B + 'mud')], under=B + 'dirt', underwater=B + 'mud'),
      cliff=dict(palette=rock(('stone', 1)), wet=True),
-     veg=['minecraft:patch_grass_jungle'], trees=[('jungle_small', 0.2, dict(clump=0.2))],
+     veg=['minecraft:patch_grass_jungle'], trees=[('tropical_jungle', 0.25, dict(clump=0.2))],   # G4f: the small jungle templates read as acacias
      plants=[(RT + 'rice_plant', 8, 64, dict(on='water', spread=6, states=[({'age': '2', 'half': 'lower'}, 1), ({'age': '3', 'half': 'lower'}, 3)]))])
 land('ha_long_bay', 'tropical', ['jungle', 'coast', 'wet'], structures='jungle', base='sparse_jungle', temperature=1.3, downfall=0.9, precipitation=True,
      sky=0x9CBAD6, fog=0xCCD8D4, water=0x1F9E8A, water_fog=0x0A3E36, grass=0x5EAA3E, foliage=0x4A9A30,
@@ -783,11 +786,12 @@ _T = {
     'rocky_mountain_geyser_basin': [('lodgepole_pine', 2, dict(clump=0.25, scale=128)), ('dead_pine', 0.3, dict(clump=0.0, salt=19))],
     'northern_california_redwoods': [('coast_redwood', 1.0)],
     'wulingyuan_pillars': [('red_pine', 1.5), ('broadleaf_forest', 1.5, dict(clump=-0.1, salt=3))],
-    'guilin_karst': [('autumn_broadleaf', 1.0, dict(clump=-0.2, salt=3)), ('broadleaf_forest', 1.5)],
+    # G4f (owner §9: autumn multi-colour forests in Guilin): evergreen broadleaf and jungle, autumn trees only as accents
+    'guilin_karst': [('broadleaf_forest', 1.5), ('tropical_jungle', 0.6, dict(clump=0.1, salt=5)), ('autumn_broadleaf', 0.12, dict(clump=0.3, salt=3))],
     'sichuan_travertine_lakes': [('autumn_broadleaf', 2.0), ('spruce', 0.8, dict(clump=0.1, salt=31))],
     'menabe_baobab_plains': [('baobab', 0.45, dict(clump=-0.2)), ('baobab_avenue', 0.08, dict(clump=0.35, salt=23))],
     'malagasy_highlands': [('broadleaf_forest', 0.08, dict(clump=0.3))],
-    'ha_long_bay': [('tropical_jungle', 1), ('jungle_small', 1.5)],
+    'ha_long_bay': [('tropical_jungle', 1.5)],
 }
 for _bid, _trees in _T.items():
     if _bid in BIOMES:

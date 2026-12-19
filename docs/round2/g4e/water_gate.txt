@@ -1,0 +1,3 @@
+before (seed 12345, 20 areas, r240): 20240 still-water blocks with air beside them at Y >= 62
+first heightmap seal: 811
+final: 0 (PASS); 8-area recheck after the terrace and Takachiho changes: 0 (PASS)

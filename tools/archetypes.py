@@ -30,7 +30,7 @@ INSTANCES = [
     ('dunes', ['maranhao_dunes'], {'min_height': 10, 'max_height': 26, 'wavelength': 200, 'corridor': 0.32, 'breakup': 0.85,
                                   'floor_relief': 7, 'flatten': 0.95, 'level': 6}, {'land_lo': 62, 'land_hi': 65, 'fade': 40}),
     # flooded U-valleys; the mask reaches out over the shallow sea (sea_reach) so the troughs open to it between skerries
-    ('u_valley', ['norwegian_fjords', 'fiordland'], {}, {}),
+    ('u_valley', ['norwegian_fjords', 'fiordland'], {}, {'fade': 500}),   # G4e: the 300-block trough shallows over 500 blocks (it ended in a sheer underwater wall at the cell edge)
     # volcanic cones
     ('cones', ['hokkaido_volcanic_plain'], {'cell': 3400, 'chance': 0.9, 'height': 480, 'radius': 900, 'taper': 0.45}, {'fade': 1200}),   # G4: one dominant volcano per plain, its flanks inside the plain
     ('cones', ['icelandic_highlands'], {'chance': 0.35, 'height': 450}, {}),
@@ -75,7 +75,9 @@ INSTANCES = [
     ('fins', ['moab_red_rock_country'], {}, {}),
     # Alabaster Coast (B7): the plateau stands 30-80 blocks above the sea right from the shoreline (hard land mask: the
     # lift switches on between base heights 63 and 64.5), so the coast is a sheer chalk wall
-    ('plateau_canyon', ['alabaster_coast'], {'lift': 55, 'mesa_size': 2600, 'step': 60, 'riser': 0.1, 'canyon_depth': 0}, {'land_lo': 63, 'land_hi': 64.5, 'fade': 40}),
+    # G4e (owner §7): one grassy chalk plateau 55 blocks over the sea, its cliff where the base crosses the coastline (the
+    # 60-block terrace step rounded the coastal land down under the sea: the "flooding"; mesa tiers left gaps unlifted)
+    ('plateau_canyon', ['alabaster_coast'], {'lift': 55, 'tiers': 0, 'step': 5, 'riser': 0.6, 'canyon_depth': 0}, {'land_lo': 61.5, 'land_hi': 63.0, 'fade': 40}),
     # Socotra coast: low stepped limestone benches with rounded calcite and diorite outcrops
     ('plateau_canyon', ['socotra_coast'], {'lift': 24, 'mesa_size': 500, 'step': 7, 'riser': 0.4, 'canyon_depth': 0}, {}),
     # (G4d, owner §8: the Socotra coast's small pillars are gone: towers only in Wulingyuan, Guilin, Ha Long, Phang Nga
@@ -113,6 +115,9 @@ INSTANCES += _rock_hills()
 INSTANCES.append(('oasis', ['saharan_erg'], {'cell': 1500, 'chance': 0.6, 'radius': 48, 'depth': 4, 'coast': 40}, {}))
 # G3: Malagasy lavaka gullies (spec biome detail: red terracotta erosion gullies cut into hillsides)
 INSTANCES.append(('lavaka', ['malagasy_highlands'], {'cell': 120, 'chance': 0.5, 'length': 34, 'depth': 9, 'min_slope': 0.12}, {}))
+# G4e: Takachiho's gorge cuts a raised pyroclastic plateau (on low ground the 50-block incision was capped near the sea
+# and the gorge was only ~20 deep). Appended last so the other instances keep their file numbers.
+INSTANCES.append(('plateau_canyon', ['takachiho_gorge'], {'lift': 60, 'tiers': 0, 'step': 4, 'riser': 0.6, 'canyon_depth': 0}, {'fade': 600}))
 THREE_D = {'pillars', 'fins'}
 
 SEA = 63

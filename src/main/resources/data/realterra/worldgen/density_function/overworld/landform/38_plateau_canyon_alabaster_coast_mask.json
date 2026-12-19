@@ -10,8 +10,8 @@
         "realterra:alabaster_coast"
       ],
       "fade": 40.0,
-      "land_lo": 63.0,
-      "land_hi": 64.5
+      "land_lo": 61.5,
+      "land_hi": 63.0
     }
   }
 }

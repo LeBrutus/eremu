@@ -3,6 +3,7 @@ package com.realterra.worldgen.feature;
 import com.realterra.block.RealTerraBlocks;
 import com.realterra.config.RealTerraConfig;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
@@ -67,6 +68,11 @@ public class SlabSmoothingFeature extends Feature<NoneFeatureConfiguration> {
             if (!top.is(BlockTags.DIRT) && !top.is(BlockTags.SAND) && !top.is(Blocks.GRAVEL)) continue;
             if (!level.getBlockState(mp.set(x, g + 1, z)).isAir()) continue;
             if (guard && com.realterra.worldgen.placement.StructureGuard.near(level, mp.set(x, g + 1, z), 1)) continue;
+            // G4 §10: never open a hole beside water (a neighbour chunk's water was already sealed against this block)
+            boolean wet = false;
+            for (Direction d : Direction.Plane.HORIZONTAL) wet |= level.getFluidState(mp.set(x + d.getStepX(), g, z + d.getStepZ())).is(net.minecraft.tags.FluidTags.WATER);
+            mp.set(x, g, z);
+            if (wet && g > hi) continue;
             if (g > hi) {           // bump: drop the top block one level
                 level.setBlock(mp.set(x, g - 1, z), top, 2);
                 level.setBlock(mp.set(x, g, z), Blocks.AIR.defaultBlockState(), 2);

@@ -5,7 +5,7 @@
     "argument": {
       "type": "realterra:river_carve",
       "noise": "realterra:landform_a",
-      "input": "realterra:overworld/landform/47_lavaka_malagasy_highlands",
+      "input": "realterra:overworld/landform/48_plateau_canyon_takachiho_gorge",
       "base": "realterra:overworld/base_height",
       "floor": "realterra:overworld/eroded"
     }

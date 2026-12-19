@@ -1,9 +1,9 @@
 {
-  "feature": "realterra:tree_variant/tropical_jungle_small",
+  "feature": "realterra:tree_variant/tropical_jungle",
   "placement": [
     {
       "type": "minecraft:rarity_filter",
-      "chance": 5
+      "chance": 4
     },
     {
       "type": "minecraft:in_square"
@@ -16,7 +16,7 @@
       "type": "realterra:noise_mask",
       "noise": "realterra:ground_cover",
       "scale": 96.0,
-      "salt": 12.0,
+      "salt": 15.0,
       "min": 0.2
     },
     {

@@ -59,6 +59,27 @@ public final class SelfTest {
         });
     }
 
+    /**
+     * G4 §10 straight-river gate: every river edge within 8000 blocks of the origin; an edge whose course never leaves
+     * its straight chord by 4% of its length (5 blocks on a 128-block edge) counts as a straight segment.
+     */
+    private static void riverBends(ServerLevel level, PrintWriter rep) {
+        var rnet = com.realterra.worldgen.placement.WiredMasks.rivers(level.getChunkSource().randomState());
+        if (rnet == null) { rep.println("River bends: no river network"); return; }
+        int G = com.realterra.worldgen.water.RiverNetwork.G, edges = 0, straight = 0;
+        double sum = 0, min = Double.MAX_VALUE;
+        String worst = "";
+        for (long i = -8000 / G; i <= 8000 / G; i++) for (long j = -8000 / G; j <= 8000 / G; j++) {
+            double b = rnet.edgeBend(i, j);
+            if (Double.isNaN(b)) continue;
+            edges++; sum += b;
+            if (b < 0.04) straight++;
+            if (b < min) { min = b; worst = (long) rnet.nodeX(i, j) + "," + (long) rnet.nodeZ(i, j); }
+        }
+        rep.printf("River bends: %d river edges, mean bend %.3f, least %.3f at %s, straight (< 0.04) %d -> %s%n",
+                edges, edges == 0 ? 0 : sum / edges, min, worst, straight, straight == 0 ? "PASS" : "FAIL");
+    }
+
     private static void run(MinecraftServer server, int radius) throws Exception {
         ServerLevel level = server.overworld();
         Path out = server.getWorldPath(LevelResource.ROOT).resolve("realterra-selftest");
@@ -83,6 +104,7 @@ public final class SelfTest {
 
         cellChecks(level, rep);
         cavernStats(level, out, rep);
+        riverBends(level, rep);
 
         List<int[]> centers = new ArrayList<>();
         for (String c : System.getProperty("realterra.selftest.centers", "0,0").split(";")) {

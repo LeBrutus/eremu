@@ -34,7 +34,7 @@ LEAVES = [
     ('birch_leaves_yellow_green', 'birch_leaves', ((118, 132, 26), (210, 218, 84)), 'leaves'),
     ('birch_leaves_gold', 'birch_leaves', ((168, 120, 14), (252, 206, 64)), 'leaves'),
     ('olive_leaves', 'oak_leaves', ((70, 84, 62), (156, 170, 136)), 'leaves'),
-    ('juniper_leaves', 'spruce_leaves', ((36, 64, 52), (104, 140, 112)), 'leaves'),
+    ('juniper_leaves', 'spruce_leaves', ((70, 84, 58), (150, 162, 126)), 'leaves'),   # G4f: sage grey-green (was dark teal, like dragon's blood)
     # round 2 B7 (spec 3.3 Sagano Bamboo Grove): full-block canopy closing the tops of the densest bamboo stands
     ('bamboo_canopy_leaves', 'jungle_leaves', ((72, 118, 30), (176, 216, 98)), 'leaves'),
 ]

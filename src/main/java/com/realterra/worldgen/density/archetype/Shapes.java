@@ -26,7 +26,8 @@ final class Shapes {
         if (m <= 0) return h;
         double x = c.blockX(), z = c.blockZ(), v = Landform.vs(), hs = hs();
         double mesa = n(f, x / (f.p("mesa_size", 1400) * hs), z / (f.p("mesa_size", 1400) * hs));
-        double tiers = smooth(-0.04, 0.04, mesa) * 0.55 + smooth(0.30, 0.36, mesa) * 0.45;
+        // G4e: tiers 0 lifts the whole masked area as one plateau (Alabaster: a single chalk plateau over the sea)
+        double tiers = f.p("tiers", 1) > 0 ? smooth(-0.04, 0.04, mesa) * 0.55 + smooth(0.30, 0.36, mesa) * 0.45 : 1.0;
         // G4: with `scarp`, the plateau does not rise along the cell border (a straight wall, as the mask fades over
         // its fade width) but at an eroded escarpment: a noisy contour of the mask set back inside the cell, with
         // spurs and re-entrants a few hundred blocks deep; the ground below it is the plain of the neighbour.

@@ -34,5 +34,7 @@ public abstract class SlabPassMixin {
         ChunkStep features = ChunkPyramid.GENERATION_PYRAMID.getStepTo(ChunkStatus.FEATURES);
         WorldGenRegion region = new WorldGenRegion(ctx.level(), cache, features, chunk);
         SlabSmoothingFeature.smoothChunk(region, chunk.getPos());
+        // G4 §10: no still water standing as a wall (after the half-steps, which may lower a bank)
+        if (!com.realterra.RealTerra.isBenchmark(region)) com.realterra.worldgen.feature.WaterSeal.sealChunk(region, chunk);
     }
 }

@@ -21,7 +21,7 @@ COL = {
     'stone': (125, 125, 125), 'andesite': (136, 136, 136), 'diorite': (190, 190, 190), 'granite': (150, 105, 85),
     'calcite': (225, 226, 222), 'tuff': (108, 109, 102), 'deepslate': (80, 80, 82), 'cobblestone': (115, 115, 115),
     'mossy_cobblestone': (100, 120, 90), 'basalt': (75, 75, 80), 'smooth_basalt': (70, 70, 75), 'blackstone': (40, 35, 40),
-    'sand': (220, 205, 150), 'red_sand': (190, 105, 45), 'white_sand': (240, 238, 228), 'sandstone': (215, 200, 145),
+    'sand': (220, 205, 150), 'black_sand': (45, 45, 50), 'dirt_path': (150, 120, 70), 'spruce_planks': (115, 85, 50), 'red_sand': (190, 105, 45), 'white_sand': (240, 238, 228), 'sandstone': (215, 200, 145),
     'red_sandstone': (180, 100, 40), 'gravel': (135, 125, 120), 'dirt': (130, 95, 65), 'coarse_dirt': (120, 85, 60),
     'grass_block': (95, 160, 60), 'podzol': (100, 70, 40), 'moss_block': (90, 130, 50), 'mud': (60, 55, 55),
     'terracotta': (150, 90, 65), 'white_terracotta': (210, 180, 160), 'orange_terracotta': (160, 85, 35),
@@ -37,7 +37,7 @@ def colour(name):
     if n in COL: return COL[n]
     if 'leaves' in n: return (50, 110, 40)
     if 'log' in n or 'wood' in n: return (95, 70, 45)
-    if 'grass' in n or 'fern' in n or 'flower' in n: return (0, 0, 0, 0)
+    if 'grass' in n or 'fern' in n or 'flower' in n or n in ('rice_plant', 'seagrass', 'tall_seagrass'): return (0, 0, 0, 0)
     h = zlib.crc32(n.encode())
     return (h & 255, (h >> 8) & 255, (h >> 16) & 255)
 

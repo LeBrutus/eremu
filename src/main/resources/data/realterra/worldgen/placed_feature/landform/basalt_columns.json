@@ -16,7 +16,8 @@
       "type": "realterra:landform_mask",
       "min": 0.5,
       "masks": [
-        "realterra:overworld/landform/40_pillars_south_iceland_coast_mask"
+        "realterra:overworld/landform/40_pillars_south_iceland_coast_mask",
+        "realterra:overworld/landform/48_plateau_canyon_takachiho_gorge_mask"
       ]
     },
     {

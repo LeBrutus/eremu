@@ -10,7 +10,7 @@
         "realterra:norwegian_fjords",
         "realterra:fiordland"
       ],
-      "fade": 80.0,
+      "fade": 500.0,
       "land_lo": 23.0,
       "land_hi": 35.0
     }

@@ -14,7 +14,7 @@
       "tick_delay": 6000
     },
     "grass_color": 8364104,
-    "foliage_color": 11561514,
+    "foliage_color": 5216821,
     "music": {
       "max_delay": 24000,
       "min_delay": 12000,
@@ -194,7 +194,8 @@
       "realterra:guilin_karst/log_fallen",
       "realterra:guilin_karst/log_stump",
       "realterra:guilin_karst/tree_autumn_broadleaf",
-      "realterra:guilin_karst/tree_broadleaf_forest"
+      "realterra:guilin_karst/tree_broadleaf_forest",
+      "realterra:guilin_karst/tree_tropical_jungle"
     ],
     [
       "minecraft:freeze_top_layer"

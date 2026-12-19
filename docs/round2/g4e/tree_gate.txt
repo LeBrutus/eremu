@@ -1,0 +1,2 @@
+tree gate: 77 biome-tree placements checked, 0 outside their species lists
+PASS
