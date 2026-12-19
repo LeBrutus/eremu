@@ -3,11 +3,11 @@
 ## Test this when you are back
 
 **Commit to test: the tip of `claude/trusting-rubin-5gmilv`** (the jar is `dist/realterra-0.1.0.jar`, built from that
-commit). It holds G2, G3, G4a and now G4b. G4a: a relief envelope per biome (flat biomes stay flat, mountains form
-ranges with foothills) and about 45% land with spawn on land. G4b: 1-block steps on flat and rolling ground get a
-half-step (slab or snow layer) even where grass, flowers or mushrooms grew on them, contour jags are straightened, and
-soil and grass now hold on slopes up to about 40 degrees instead of turning to bare rock early.
-**Known: pregeneration is about 13-15% slower than G3 on this machine** (see "G4b speed" below), over the 10% budget.
+commit). It holds G2, G3, G4a, G4b and now G4c, G4d, the speed work and the continent straits. G4c: dunes with warped,
+broken crests and slip faces, star dunes in the erg, and Maranhao's freshwater lagoons in the hollows between crests.
+G4d: rock faces show horizontal beds instead of vertical stripes; towers have necks, shoulders and ledges, and stand
+only in their own biomes. Continents: winding sea straits now split the land into masses 10-20k across (one
+supercontinent before). Pregeneration speed is back inside the 10% budget (91.7% of G3; teleport fill faster than G3).
 This line is updated after every fix batch that passes its gates; later batches wait on their own branches until then.
 
 ## Fix Round G4 (owner review of gallery G5)
@@ -18,13 +18,39 @@ review's order, one branch per batch, with gates after each. Speed must not regr
 
 | Batch | Scope | Status |
 | --- | --- | --- |
-| G4a | §1 relief envelope per biome, mountain ranges, foothill blending, relief gate; §2 land share 40-55%, spawn on land, no ocean cell seams, varied islands | gated and merged to dev; open: continent size (below) |
+| G4a | §1 relief envelope per biome, mountain ranges, foothill blending, relief gate; §2 land share 40-55%, spawn on land, no ocean cell seams, varied islands | gated and merged to dev; continents split by straits (below) |
 | G4b | §4 half-steps (snow layers, slab pass, contour smoothing), §6 soil-depth surfaces | gated (half-steps, regression) and merged to dev; speed 4-5 points over budget (below) |
 | G4c | §3 dune model and water-table lagoons (Maranhao, Saharan Erg, Namib) | gated (lagoon gate PASS: 7 bodies, no seams, no flowing water; regression clean) and merged to dev |
-| G4d | §5 horizontal structure on faces, no vertical stripes; §8 towers only in their own biomes | gated (regression clean, tower scan, side views); speed check running |
+| G4d | §5 horizontal structure on faces, no vertical stripes; §8 towers only in their own biomes | gated (regression clean, tower scan, side views) and merged to dev |
 | G4e | §7 biome identity, worst score first (Alabaster plateau and chalk cliffs, Colorado canyon, Takachiho gorge, ...) | waiting |
 | G4f | §9 tree species gate; §10 rivers, lakes and water-face gate | waiting |
 | G4g | full regression, new gallery with before/after and A9 scores for every biome | waiting |
+
+### Speed and continents (after G4d)
+
+- Speed (real benchmark, seed 12345, G3 and the new jar run alternately the same evening): G3 41.33 and 43.00
+  chunks/s, fill 29.2 and 28.2 s. With the G4d speed work: 39.02 and 38.32 chunks/s (91.7% of G3, inside the 10%
+  budget), fill 27.2 and 26.2 s (faster than G3). What was fixed, from a profile:
+  - the cave-surface mixin kept its column state in a ThreadLocal, looked up once per block: 5% of all generation
+    time on C2ME's threads. Now shared locals of the method (MixinExtras `@Share`);
+  - landform parameters were looked up by string per column: now by interned key;
+  - the erosion filter's mean-height cache (4,096 slots) thrashed, 270,000 misses per run, because Streams Reflowing
+    samples heights over wide areas: 65,536 slots, and the lattice points are cached too, so a miss costs one height
+    evaluation instead of ten;
+  - the river test in biome lookups had one cache slot per 4x4 cell but the surface rules ask block by block: one slot
+    per block column now;
+  - the relief envelope's blend parameters (smooth over 350+ blocks) are read from a 16-block lattice (was 8).
+  What is left of the gap is mostly the taller relief from G4a: more solid blocks to write in the noise fill.
+- Continents (§2): a new straits noise (16k wavelength) lowers continentalness near its zero lines, which wind across
+  the map, so the land splits along winding sea channels. The land shift was raised to keep 40-55% land.
+  New gate `tools/landmass.py` (land masses on the 60k map: equal-area width at most 25k, length at most 37.5k).
+  Before: on 20261206 one mass of 1,454 km2 (38k wide) spanned the whole 60k map. After, largest equal-area width:
+  16.4k (12345), 19.2k (777), 19.0k (20261206); land 45.4%, 40.4%, 46.2%; spawn on land on all three.
+  Open: on 20261206 one mass along the map edge is 49k long inside the map (17.6k wide), so the length test fails there.
+  Evidence `docs/round2/continents/` (coloured masses, tables).
+- Regression with both (`docs/round2/g4_continents/`): 0 far-chunk writes, 0 exceptions, 0 ERROR lines, nothing off
+  the whitelist. One new large face on 20261206 (the coast moved) has 0.76% gradient step skips (earlier large faces
+  0.02-0.62%).
 
 ### G4b gates and speed
 

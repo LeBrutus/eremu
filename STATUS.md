@@ -3,12 +3,12 @@
 Updated as the work goes. The full history and the ranked problem list are in PROGRESS.md.
 
 ## Now (G4: owner review of gallery G5)
-- G4a and G4b are gated and merged to dev (`claude/trusting-rubin-5gmilv`); the test jar is `dist/realterra-0.1.0.jar`.
-- G4b: half-step gate PASS (every flat/rolling biome over 60%, lowest 78%), regression clean on 3 seeds.
-- Speed: teleport fill 27-28 s (G3 29.2 s); pregeneration 35-37.6 chunks/s against 42.1 for G3 measured the same
-  day, so 11-17% slower, over the 10% rule. Most of it was already in G4a.
-- Open: pregeneration speed, continents too connected (§2), the Maranhao waffle grid (G4c), then G4c-G4g.
-  No work is running.
+- Merged to dev (`claude/trusting-rubin-5gmilv`): G4a, G4b, G4c (dunes, Maranhao lagoons), G4d (faces, towers),
+  the speed work and the continent straits. The test jar is `dist/realterra-0.1.0.jar`.
+- Speed: 91.7% of G3 measured the same evening (inside the 10% budget); teleport fill faster than G3.
+- Continents: masses 16-19k wide on all three seeds, 40-46% land. Open: one edge mass on 20261206 is 49k long.
+- Next: G4e (biome identity) on `claude/round2-g4e-identity`, then G4f (trees, water), G4g (regression, gallery),
+  then the 0.1.1 release.
 
 ## Before G4
 - G2 fixes (waterfall sheets, rafts, dry coasts, ice spikes) are gated and on dev (`claude/trusting-rubin-5gmilv`).
